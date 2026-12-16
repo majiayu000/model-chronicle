@@ -31,4 +31,19 @@ describe("published data coverage", () => {
     expect(modelSchema.safeParse({ ...model, benchmarks: [{ ...benchmark, comparison_group: "same-table" }] }).success).toBe(false);
     expect(modelSchema.safeParse({ ...model, benchmarks: [{ ...benchmark, comparison_group: "same-table", evaluation: { ...benchmark.evaluation, harness: "documented harness" } }] }).success).toBe(true);
   });
+
+  it("does not credit empty or whitespace-only benchmark metadata", () => {
+    const model = makeModel();
+    const base = { name: "MMLU", score: 70, reported_by: "vendor", source: model.sources[0] };
+    const evaluation = { benchmark_version: "2024", tools: false, reasoning_effort: "high", harness: "official" };
+    const parse = (details: object) => modelSchema.safeParse({ ...model, benchmarks: [{ ...base, ...details }] });
+    expect(parse({ evaluation: {} }).success).toBe(false);
+    expect(parse({ evaluation, comparison_group: "  " }).success).toBe(false);
+    for (const key of ["benchmark_version", "reasoning_effort", "harness"]) {
+      expect(parse({ evaluation: { ...evaluation, [key]: "  " }, comparison_group: "known" }).success).toBe(false);
+    }
+    const partial = parse({ evaluation: { tools: false } });
+    if (!partial.success) throw partial.error;
+    expect(coverage([partial.data], "2026-09-27")).toMatchObject({ evaluation: 1, comparable: 0 });
+  });
 });
