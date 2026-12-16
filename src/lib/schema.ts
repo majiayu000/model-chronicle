@@ -44,7 +44,8 @@ export const modelSchema = z
     vendor: z.enum(VENDORS),
     family: z.string(),
     tier: z.enum(TIERS),
-    generation: z.coerce.string(),
+    // 保留未加引号的数字版本，但不能把缺值或结构化数据转成展示文本。
+    generation: z.union([z.string().regex(/\S/, "代号不能为空白"), z.number()]).transform(String),
     predecessor: z.string().nullable(),
     open_weights: z.boolean(),
     arch: architecture.nullable().optional(),
