@@ -39,6 +39,21 @@ describe("catalog search and tools", () => {
     expect(search("千问").hasMore).toBe(true);
     expect(search("千问", { searchAll: true }).hits).toHaveLength(search("千问").count);
   });
+  it("finds canonical vendor IDs alongside translated labels in the finder and palette", () => {
+    const { tools, mc } = load();
+    const labels = { zhipu: "Z.ai / 智谱", moonshot: "Kimi / 月之暗面" };
+    const search = q => mc.ext2({ ...mc.initState(), q, searchAll: true }, () => {}).pal.hits;
+    for (const [vendor, queries] of [["zhipu", ["Zhi Pu", "智谱", "Z.ai"]], ["moonshot", ["moonshot", "Kimi"]]]) {
+      const expected = records.filter(m => m.vendor === vendor);
+      expect(expected.length).toBeGreaterThan(0);
+      for (const q of queries) {
+        expect(tools.search(records, q, labels).map(m => m.id)).toEqual(expect.arrayContaining(expected.map(m => m.id)));
+        expect(search(q).map(hit => hit.name)).toEqual(expect.arrayContaining(expected.map(m => m.name)));
+      }
+    }
+    expect(search("glm 5.3")[0].name).toBe("GLM-5.3");
+  });
+
   it("opens the keyboard-selected search result and ignores composition Enter", () => {
     const { mc } = load();
     let state = { ...mc.initState(), q: "gpt 4o" };

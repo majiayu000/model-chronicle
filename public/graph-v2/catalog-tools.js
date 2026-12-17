@@ -16,7 +16,8 @@
         m.name,
         m.id,
         m.family,
-        labels[m.vendor] || m.vendor,
+        m.vendor,
+        labels[m.vendor],
         m.generation,
       ].some((v) => normalize(v).includes(q))
         ? 1

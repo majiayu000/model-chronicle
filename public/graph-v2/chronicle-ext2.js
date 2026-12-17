@@ -62,7 +62,21 @@
       const row = (label, vals, better, fmt) => ({
         label,
         cells: cell(vals, better, fmt),
+        differs: new Set(vals.map((v) => v ?? null)).size > 1,
       });
+      // 只在不同的 token 上限被缩写为同一标签时，整行展示精确值。
+      const tokenRow = (label, vals) => {
+        const known = new Set(vals.filter((v) => v != null));
+        const compact = new Set([...known].map(MC.fmtTokens));
+        return row(
+          label,
+          vals,
+          "hi",
+          compact.size < known.size
+            ? (v) => v.toLocaleString("en-US")
+            : MC.fmtTokens,
+        );
+      };
       const specs = [
         row(
           "厂商",
@@ -84,17 +98,13 @@
           "参数",
           ms.map((m) => m.paramsLabel),
         ),
-        row(
+        tokenRow(
           "上下文窗口",
           ms.map((m) => m.specs.context_window),
-          "hi",
-          MC.fmtTokens,
         ),
-        row(
+        tokenRow(
           "最大输出",
           ms.map((m) => m.specs.max_output),
-          "hi",
-          MC.fmtTokens,
         ),
         row(
           "输入发布价 / 百万 token",
@@ -181,9 +191,7 @@
             set({ cmp: ids.filter((x) => x !== m.id) });
           },
         })),
-        specs: s.diffOnly
-          ? specs.filter((r) => new Set(r.cells.map((c) => c.v)).size > 1)
-          : specs,
+        specs: s.diffOnly ? specs.filter((r) => r.differs) : specs,
         bench: s.diffOnly
           ? bench.filter((r) => new Set(r.cells.map((c) => c.v)).size > 1)
           : bench,
