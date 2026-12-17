@@ -25,6 +25,9 @@ bun run audit:sources --limit=10  # 抽查 10 个来源；完整检查省略 --l
 状态与事件处理在 `src/design/application.js`，维护入口和第三方运行时边界见 [前端维护说明](docs/FRONTEND_MAINTENANCE.md)。
 
 构建时还会生成 `public/dataset/` 下的 JSON、CSV、字段覆盖和待复核清单，随网站一起发布。来源链接检查每周运行一次，生成可下载的 Actions 报告；不可访问只进入人工复核，不会自动改写 YAML。
+
+引用整份数据时，请连同 `dataset/manifest.json` 一起保存。清单给出记录数、各导出文件与许可的 SHA-256、复核统计采用的 UTC 日期（`as_of`），以及构建时的 Git 提交（`source_commit`；工作区有改动或无法读取版本时为 `null`）。分享链接保存的是视图，不会锁定数据版本。在同一提交上运行 `DATASET_AS_OF=2026-12-24 bun run data` 可按指定日期重算覆盖率和待复核清单；该日期不改变模型记录，也不用于回溯历史价格。
+
 构建还会在 `public/model/` 生成每个模型的独立 HTML 页面、[模型索引](https://majiayu000.github.io/model-chronicle/model/)和[站点地图](https://majiayu000.github.io/model-chronicle/sitemap.xml)。这些目录是构建产物，不应手改；所有页面沿用 YAML 的缺失值和来源。
 
 ## 在线访问与部署
