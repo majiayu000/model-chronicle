@@ -376,6 +376,26 @@ describe("personal model visibility", () => {
 });
 
 describe("shared display state", () => {
+  it("keeps a repeated filter narrow after opening and sharing a timeline link", () => {
+    const { mc, view } = load([
+      model("selected", "2025-04-10", { tier: "mid" }),
+      model("other", "2025-04-11", { tier: "small" }),
+    ]);
+    const vendors = Array(mc.VENDORS.length).fill("openai").join(",");
+    const state = mc.route.parse(`#/timeline?window=all&vendors=${vendors}&tiers=mid,mid,mid`);
+    const shared = mc.route.parse(mc.route.serialize(state));
+    expect(liveIds(view(state))).toEqual(["selected"]);
+    expect(liveIds(view(shared))).toEqual(["selected"]);
+    expect(view(state).vendorFocus.value).toBe("openai");
+  });
+  it("preserves first choices, explicit empties and absent filters in shared routes", () => {
+    const { mc } = load([model("sample", "2025-04-10")]);
+    const state = mc.route.parse("#/timeline?vendors=meta,unknown,openai,meta&tiers=&caps=vision,code,vision");
+    expect(state).toMatchObject({ vendors: ["meta", "openai"], tiers: [], caps: ["vision", "code"] });
+    expect(mc.route.parse(mc.route.serialize(state))).toMatchObject(state);
+    expect(mc.route.parse("#/timeline")).not.toHaveProperty("vendors");
+    expect(mc.route.parse("#/timeline?vendors=")).toHaveProperty("vendors", []);
+  });
   it("round-trips versions, history and vendors while ignoring unknown entries", () => {
     const { mc } = load(), version = mc.timeline.catalog.find(r => r.family === "GPT").versions.find(v => v.label === "6");
     const state = { ...mc.initState(), vendors: ["openai"], variants: [version.id], history: ["series-openai-gpt"], view: "detail", id: "gpt-6-astra" };

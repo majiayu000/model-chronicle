@@ -12,8 +12,9 @@
     "compare",
     "detail",
   ]);
-  const keep = (value, allowed) =>
-    value.split(",").filter((item) => allowed.includes(item));
+  const keep = (value, allowed) => [
+    ...new Set(value.split(",").filter((item) => allowed.includes(item))),
+  ];
 
   function parse(hash) {
     const url = new URL(
@@ -34,19 +35,15 @@
     state.history = MC.timeline
       ? MC.timeline.normalizeHistoryIds(requestedHistory)
       : [];
-    state.archives = [...new Set(keep(q.get("archives") || "", MC.VENDORS))];
+    state.archives = keep(q.get("archives") || "", MC.VENDORS);
     if (q.has("vendors")) state.vendors = keep(q.get("vendors"), MC.VENDORS);
     if (q.has("tiers")) state.tiers = keep(q.get("tiers"), MC.TIERS);
     if (q.has("caps")) state.caps = keep(q.get("caps"), Object.keys(MC.CAPS));
     if (q.has("cmp"))
-      state.cmp = [
-        ...new Set(
-          keep(
-            q.get("cmp"),
-            MC.models.map((m) => m.id),
-          ),
-        ),
-      ].slice(0, 4);
+      state.cmp = keep(
+        q.get("cmp"),
+        MC.models.map((m) => m.id),
+      ).slice(0, 4);
     if (q.has("bench") && MC.BENCH.includes(q.get("bench")))
       state.bench = q.get("bench");
     state.diffOnly = q.get("diff") === "1";
