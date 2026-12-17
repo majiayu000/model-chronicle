@@ -2,6 +2,9 @@ import type { Model } from "./schema";
 
 export type ReviewReason = "ga" | "pricing" | "benchmark" | "comparison" | "architecture" | "stale";
 
+const isStale = (verifiedAt: string, todayMs: number) =>
+  (todayMs - Date.parse(verifiedAt)) / 86_400_000 > 90;
+
 export function reviewReasons(model: Model, today: string): ReviewReason[] {
   const reasons: ReviewReason[] = [];
   if (!model.dates.ga) reasons.push("ga");
@@ -9,24 +12,37 @@ export function reviewReasons(model: Model, today: string): ReviewReason[] {
   if (!model.benchmarks.length) reasons.push("benchmark");
   else if (!model.benchmarks.some((b) => b.comparison_group && b.evaluation)) reasons.push("comparison");
   if (!model.arch) reasons.push("architecture");
-  if ((Date.parse(today) - Date.parse(model.verified_at)) / 86_400_000 > 90) reasons.push("stale");
+  if (isStale(model.verified_at, Date.parse(today))) reasons.push("stale");
   return reasons;
 }
 
 export function coverage(models: Model[], today: string) {
-  const count = (test: (model: Model) => boolean) => models.filter(test).length;
-  return {
-    total: models.length,
-    ga: count((m) => !!m.dates.ga),
-    pricing: count((m) => m.specs.pricing.input_per_mtok !== null && m.specs.pricing.output_per_mtok !== null),
-    benchmark: count((m) => m.benchmarks.length > 0),
-    evaluation: count((m) => m.benchmarks.some((b) => !!b.evaluation)),
-    comparable: count((m) => m.benchmarks.some((b) => b.comparison_group && b.evaluation)),
-    architecture: count((m) => !!m.arch),
-    lifecycle: count((m) => !!m.dates.deprecated || !!m.dates.retired),
-    priceHistory: count((m) => (m.price_history?.length ?? 0) > 1),
-    knowledgeCutoff: count((m) => m.specs.knowledge_cutoff !== null),
-    maxOutput: count((m) => m.specs.max_output !== null),
-    stale: count((m) => reviewReasons(m, today).includes("stale")),
+  const result = {
+    total: models.length, ga: 0, pricing: 0, benchmark: 0, evaluation: 0,
+    comparable: 0, architecture: 0, lifecycle: 0, priceHistory: 0,
+    knowledgeCutoff: 0, maxOutput: 0, stale: 0,
   };
+  const todayMs = Date.parse(today);
+  models.forEach((m) => {
+    if (m.dates.ga) result.ga++;
+    if (m.specs.pricing.input_per_mtok !== null && m.specs.pricing.output_per_mtok !== null) result.pricing++;
+    if (m.benchmarks.length) result.benchmark++;
+    let evaluated = false;
+    for (const benchmark of m.benchmarks) {
+      if (!benchmark.evaluation) continue;
+      evaluated = true;
+      if (benchmark.comparison_group) {
+        result.comparable++;
+        break;
+      }
+    }
+    if (evaluated) result.evaluation++;
+    if (m.arch) result.architecture++;
+    if (m.dates.deprecated || m.dates.retired) result.lifecycle++;
+    if ((m.price_history?.length ?? 0) > 1) result.priceHistory++;
+    if (m.specs.knowledge_cutoff !== null) result.knowledgeCutoff++;
+    if (m.specs.max_output !== null) result.maxOutput++;
+    if (isStale(m.verified_at, todayMs)) result.stale++;
+  });
+  return result;
 }

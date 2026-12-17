@@ -21,9 +21,11 @@ export function validateModels(raw: { file: string; data: unknown }[]): Validati
   }
 
   const byId = new Map<string, Model>();
+  const fileById = new Map<string, string>();
   for (const { file, model } of models) {
     if (byId.has(model.id)) errors.push(`${file}: id "${model.id}" 重复`);
     byId.set(model.id, model);
+    fileById.set(model.id, file);
   }
 
   const claimed = new Map<string, string>();
@@ -63,6 +65,29 @@ export function validateModels(raw: { file: string; data: unknown }[]): Validati
     const other = claimed.get(prev.id);
     if (other) errors.push(`${file}: "${prev.id}" 已被 "${other}" 声明为前代，一条线不能分叉`);
     claimed.set(prev.id, model.id);
+  }
+
+  // Tied release dates can pass the chronological check even in a cycle.
+  // Walk each predecessor chain once; the current path distinguishes a cycle
+  // from reaching a chain already checked, without recursive stack growth.
+  const checked = new Set<string>();
+  for (const id of byId.keys()) {
+    if (checked.has(id)) continue;
+    const path = new Map<string, number>();
+    let current: string | null = id;
+    while (current !== null && !checked.has(current)) {
+      const entry = byId.get(current);
+      if (!entry) break; // The missing predecessor is already reported above.
+      const start = path.get(current);
+      if (start !== undefined) {
+        const cycle = [...path.keys()].slice(start).concat(current).join(" → ");
+        errors.push(`${fileById.get(current)}: predecessor 形成环：${cycle}`);
+        break;
+      }
+      path.set(current, path.size);
+      current = entry.predecessor;
+    }
+    for (const visited of path.keys()) checked.add(visited);
   }
 
   return { models, errors };
