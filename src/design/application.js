@@ -110,7 +110,12 @@ class Component extends DCLogic {
       }
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
-        this.update({ pal: !this.state.pal, q: "" });
+        this.update({
+          pal: !this.state.pal,
+          q: "",
+          searchIndex: 0,
+          searchAll: false,
+        });
         return;
       }
       if (e.key === "Escape" && this.state.pal) {
@@ -128,7 +133,7 @@ class Component extends DCLogic {
         return;
       if (e.key === "/") {
         e.preventDefault();
-        this.update({ pal: true, q: "" });
+        this.update({ pal: true, q: "", searchIndex: 0, searchAll: false });
         return;
       }
       const map = {
