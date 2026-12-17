@@ -16,8 +16,9 @@ function loadRaw(): { file: string; data: unknown }[] {
     .filter((d) => d.isDirectory())
     .sort((a, b) => a.name < b.name ? -1 : a.name > b.name ? 1 : 0)
     .flatMap((d) =>
-      readdirSync(join(MODELS_DIR, d.name))
-        .filter((f) => f.endsWith(".yaml"))
+      readdirSync(join(MODELS_DIR, d.name), { withFileTypes: true })
+        .filter((entry) => !entry.isDirectory() && entry.name.endsWith(".yaml"))
+        .map((entry) => entry.name)
         .sort()
         .map((f) => {
           const file = join("data/models", d.name, f);
