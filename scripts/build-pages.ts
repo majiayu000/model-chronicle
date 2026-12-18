@@ -12,8 +12,14 @@ const root = join(import.meta.dirname, "..");
 const models = JSON.parse(readFileSync(join(root, "src/generated/models.json"), "utf8")) as Model[];
 const modelById = new Map<string, Model>();
 const successorsById = new Map<string, Model[]>();
+const generationKey = ({ vendor, family, generation }: Model) => JSON.stringify([vendor, family, generation]);
+const modelsByGeneration = new Map<string, Model[]>();
 for (const model of models) {
   modelById.set(model.id, model);
+  const key = generationKey(model);
+  const group = modelsByGeneration.get(key);
+  if (group) group.push(model);
+  else modelsByGeneration.set(key, [model]);
   if (model.predecessor == null) continue;
   const successors = successorsById.get(model.predecessor);
   if (successors) successors.push(model);
@@ -65,7 +71,7 @@ function page(model: Model) {
   const sources = `<section><h2>记录来源</h2><ul>${model.sources.map((url) => `<li>${sourceLink(url)}</li>`).join("")}</ul></section>`;
   const previous = model.predecessor == null ? undefined : modelById.get(model.predecessor);
   const next = successorsById.get(model.id) ?? [];
-  const siblings = models.filter(m => m.vendor === model.vendor && m.family === model.family && m.generation === model.generation && m.id !== model.id);
+  const siblings = (modelsByGeneration.get(generationKey(model)) ?? []).filter(m => m.id !== model.id);
   const highlights = model.highlights.length ? `<section><h2>这一代的关键变化</h2><ul>${model.highlights.map(h => `<li>${escape(h)}</li>`).join("")}</ul></section>` : "";
   const changes = previous ? `<section><h2>与 ${escape(previous.name)} 相比</h2><p>发布间隔 ${formatGap(gapBetween(releaseDate(previous), releaseDate(model)))}；日期按 GA 优先。规格变化不直接代表性能提升。</p>${generationTable([previous, model])}<p><a href="../#/compare?cmp=${previous.id},${model.id}">打开交互对比</a></p></section>` : "";
   const related = `<section><h2>版本关系与同系列型号</h2><p>前代：${previous ? modelLink(previous) : "尚无记录"}</p><p>后继：${next.map(modelLink).join("、") || "尚无记录"}</p>${siblings.length ? `<p>同版本其他型号：${siblings.map(modelLink).join("、")}</p>` : ""}<p><a href="./family-${model.vendor}-${model.family}.html">查看系列演进</a> · <a href="./vendor-${model.vendor}.html">${escape(vendorName(model.vendor))} 全部收录</a></p><p class="muted">历史后继不等于官方迁移建议。迁移前请核对厂商公告。</p></section>`;

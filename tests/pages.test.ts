@@ -28,6 +28,17 @@ describe("static model pages", () => {
     expect(priced).toContain(`<link rel="canonical" href="${siteUrl()}model/gpt-4o.html"`);
   });
 
+  it("links only other models in the exact vendor, family and generation in catalog order", () => {
+    for (const model of data) {
+      const page = readFileSync(join(modelDir, `${model.id}.html`), "utf8");
+      const sameGeneration = page.match(/<p>同版本其他型号：([\s\S]*?)<\/p>/)?.[1] ?? "";
+      const links = [...sameGeneration.matchAll(/href="[^"]*\/([^/"]+)\.html"/g)].map((match) => match[1]);
+      const expected = data.filter(m => m.vendor === model.vendor && m.family === model.family
+        && m.generation === model.generation && m.id !== model.id).map(m => m.id);
+      expect(links).toEqual(expected);
+    }
+  });
+
   it("publishes sourced specifications, lifecycle dates, architecture and social metadata", () => {
     const model = data.find(m => m.id === "gpt-4-5")!;
     const page = readFileSync(join(modelDir, `${model.id}.html`), "utf8");
