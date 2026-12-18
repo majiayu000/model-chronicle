@@ -23,3 +23,47 @@ describe("API lifecycle display", () => {
     expect(result.upcoming.map(r => r.name)).toEqual(["Future shutdown"]);
   });
 });
+
+it("does not infer exact lifecycle days from month-only source dates", () => {
+  const template = parse(readFileSync(new URL("../data/models/google/gemini-2-0-pro.yaml", import.meta.url), "utf8"));
+  const model = (id, name, ga, deprecated, retired) => ({
+    ...template,
+    id,
+    name,
+    dates: { ...template.dates, ga, deprecated, retired },
+  });
+  const records = [
+    model("current-month", "Current month", "2025-02-05", "2026-04-22", "2026-09"),
+    model("future-month", "Future month", "2025-02-05", null, "2026-10"),
+    model("deprecated-month", "Deprecated month", "2025-02-05", "2026-09", null),
+    model("retired-month", "Retired month", "2025-02-05", null, "2026-08"),
+    model("release-month", "Release month", "2026-07", null, "2026-08-08"),
+    model("fully-dated", "Fully dated", "2026-08-01", "2026-08-04", "2026-08-11"),
+    model("upcoming-day", "Upcoming day", "2025-02-05", null, "2026-09-30"),
+  ];
+  const calculate = (today) => {
+    const window = { __CHRONICLE_MODELS__: records };
+    const context = createContext({ window });
+    runInContext(readFileSync(new URL("../public/graph-v2/chronicle.js", import.meta.url), "utf8"), context);
+    window.MC.today = today;
+    runInContext(readFileSync(new URL("../public/graph-v2/chronicle-ext.js", import.meta.url), "utf8"), context);
+    return window.MC.ext({ view: "life", vendors: ["google"], tiers: ["flagship"], caps: [] }, () => {}).li;
+  };
+  const result = calculate("2026-09-27");
+  const rows = Object.fromEntries(result.rows.map(r => [r.name, r]));
+  expect.soft(rows["Current month"]).toMatchObject({ stLabel: "弃用中", hasSched: false });
+  expect.soft(rows["Deprecated month"]).toMatchObject({ stLabel: "状态未核实", hasDep: false });
+  expect.soft(rows["Retired month"].stLabel).toBe("已下线");
+  expect.soft(rows["Upcoming day"].hasSched).toBe(true);
+  expect.soft(Object.fromEntries(result.upcoming.map(r => [r.name, r.left]))).toEqual({
+    "Current month": "仅知月份", "Upcoming day": "3 天", "Future month": "仅知月份",
+  });
+  expect.soft(result.served).toBe("10 天");
+
+  const states = (date) => Object.fromEntries(calculate(date).rows.map(r => [r.name, r.stLabel]));
+  expect.soft(states("2026-09-29")["Upcoming day"]).toBe("状态未核实");
+  expect.soft(states("2026-09-30")["Upcoming day"]).toBe("已下线");
+  expect.soft(states("2026-09-30")["Current month"]).toBe("弃用中");
+  expect.soft(states("2026-10-01")["Current month"]).toBe("已下线");
+  expect.soft(states("2026-10-01")["Deprecated month"]).toBe("弃用中");
+});

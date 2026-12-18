@@ -272,15 +272,16 @@
 
     if (out.isLife) {
       const T = (d) => (d ? MC.toTime(d) : null);
-      const st = (m) => {
-        const r = T(m.dates.retired),
-          d = T(m.dates.deprecated);
-        return r != null && r <= TODAY
+      const exact = (d) => d?.length === 10;
+      // Month-only source dates confirm the event only once the month ends.
+      const reached = (d) =>
+        !!d && (exact(d) ? d <= MC.today : d < MC.today.slice(0, 7));
+      const st = (m) =>
+        reached(m.dates.retired)
           ? "retired"
-          : d != null && d <= TODAY
+          : reached(m.dates.deprecated)
             ? "deprecated"
             : "unknown";
-      };
       const ST = {
         unknown: ["状态未核实", "#9a9ca3"],
         deprecated: ["弃用中", "#ff6b5b"],
@@ -295,7 +296,12 @@
       };
       models.forEach((m) => counts[st(m)]++);
       const served = models
-        .filter((m) => st(m) === "retired")
+        .filter(
+          (m) =>
+            st(m) === "retired" &&
+            exact(m.dates.retired) &&
+            exact(m.dates.ga || m.dates.announced),
+        )
         .map((m) => days(m.t, T(m.dates.retired)));
       const rows = [];
       let lastV = null;
@@ -308,7 +314,7 @@
               r = T(m.dates.retired),
               d = T(m.dates.deprecated),
               end = k === "retired" ? r : k === "unknown" ? m.t : TODAY;
-            const depStart = d != null && d <= TODAY ? d : null,
+            const depStart = reached(m.dates.deprecated) ? d : null,
               liveEnd = depStart ?? end;
             rows.push({
               group: v !== lastV,
@@ -326,7 +332,7 @@
               depW: pct(end) - pct(depStart || 0),
               isRetired: k === "retired",
               endLeft: pct(end),
-              hasSched: r != null && r > TODAY,
+              hasSched: exact(m.dates.retired) && !reached(m.dates.retired),
               schedLeft: todayPct,
               schedW: pct(r || 0) - todayPct,
               schedAt: pct(r || 0),
@@ -336,14 +342,16 @@
           }),
       );
       const upcoming = models
-        .filter((m) => T(m.dates.retired) > TODAY)
-        .sort((a, b) => T(a.dates.retired) - T(b.dates.retired))
+        .filter((m) => m.dates.retired && !reached(m.dates.retired))
+        .sort((a, b) => a.dates.retired.localeCompare(b.dates.retired))
         .map((m) => ({
           name: m.name,
           color: m.color,
           dep: m.dates.deprecated || "—",
           ret: m.dates.retired,
-          left: days(TODAY, T(m.dates.retired)) + " 天",
+          left: exact(m.dates.retired)
+            ? days(TODAY, T(m.dates.retired)) + " 天"
+            : "仅知月份",
           hasNext: !!m.next,
           noNext: !m.next,
           nextName: m.next ? m.next.name : "",
@@ -362,7 +370,8 @@
         deprecated: counts.deprecated,
         retired: counts.retired,
         served: served.length ? median(served) + " 天" : "—",
-        servedSub: served.length + " 个已下线模型，发布到下线的中位数",
+        servedSub:
+          served.length + " 个日期精确的已下线模型，发布到下线的中位数",
         modes: [
           ["all", "全部"],
           ["unknown", "未核实"],
