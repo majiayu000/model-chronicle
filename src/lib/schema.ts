@@ -3,15 +3,15 @@ import { BENCHMARKS, FAMILIES, TIERS, VENDORS } from "./constants";
 
 // YAML 会把未加引号的日期解析成 Date，这里统一转回字符串再校验精度
 const partialDate = z.preprocess(
-  (v) => (v instanceof Date ? v.toISOString().slice(0, 10) : v),
-  z.string().regex(/^\d{4}-\d{2}(-\d{2})?$/, "日期必须是 YYYY-MM 或 YYYY-MM-DD").refine((v) => {
+  (v) => (v instanceof Date && Number.isFinite(v.getTime()) ? v.toISOString().slice(0, 10) : v),
+  z.string().regex(/^\d{4}-\d{2}(-\d{2})?$/, { message: "日期必须是 YYYY-MM 或 YYYY-MM-DD", abort: true }).refine((v) => {
     const [year, month, day] = v.split("-").map(Number);
     if (month < 1 || month > 12) return false;
     return day === undefined || new Date(Date.UTC(year, month - 1, day)).toISOString().slice(0, 10) === v;
   }, "日期不存在"),
 );
 const month = z.preprocess(
-  (v) => (v instanceof Date ? v.toISOString().slice(0, 7) : v),
+  (v) => (v instanceof Date && Number.isFinite(v.getTime()) ? v.toISOString().slice(0, 7) : v),
   z.string().regex(/^\d{4}-\d{2}$/, "必须是 YYYY-MM"),
 );
 const modality = z.enum(["text", "image", "audio", "video", "pdf"]);
@@ -51,20 +51,20 @@ export const modelSchema = z
     open_weights: z.boolean(),
     arch: architecture.nullable().optional(),
     reasoning: z.boolean().optional(),
-    dates: z.object({
+    dates: z.strictObject({
       announced: partialDate.nullable(),
       ga: partialDate.nullable(),
       deprecated: partialDate.nullable(),
       retired: partialDate.nullable(),
     }),
-    specs: z.object({
+    specs: z.strictObject({
       context_window: z.number().int().positive().nullable(),
       max_output: z.number().int().positive().nullable(),
       modalities_in: z.array(modality),
       modalities_out: z.array(modality),
       knowledge_cutoff: month.nullable(),
       params_b: z.number().positive().nullable(),
-      pricing: z.object({
+      pricing: z.strictObject({
         input_per_mtok: z.number().nonnegative().nullable(),
         output_per_mtok: z.number().nonnegative().nullable(),
       }),
@@ -77,7 +77,7 @@ export const modelSchema = z
       note: z.string().max(120).optional(),
     }).strict()).optional(),
     benchmarks: z.array(
-      z.object({
+      z.strictObject({
         name: z.enum(BENCHMARKS),
         score: z.number().min(0).max(100),
         reported_by: z.enum(["vendor", "third_party"]),
