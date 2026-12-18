@@ -16,6 +16,7 @@ const month = z.preprocess(
 );
 const modality = z.enum(["text", "image", "audio", "video", "pdf"]);
 const sourceUrl = z.url().refine((value) => ["http:", "https:"].includes(new URL(value).protocol), "来源必须是 HTTP 或 HTTPS 链接");
+const benchmarkText = z.string().regex(/\S/, "评测信息不能为空白");
 const architecture = z.object({
   type: z.enum(["dense", "moe"]),
   source: sourceUrl,
@@ -44,7 +45,8 @@ export const modelSchema = z
     vendor: z.enum(VENDORS),
     family: z.string(),
     tier: z.enum(TIERS),
-    generation: z.coerce.string(),
+    // 保留未加引号的数字版本，但不能把缺值或结构化数据转成展示文本。
+    generation: z.union([z.string().regex(/\S/, "代号不能为空白"), z.number()]).transform(String),
     predecessor: z.string().nullable(),
     open_weights: z.boolean(),
     arch: architecture.nullable().optional(),
@@ -81,12 +83,15 @@ export const modelSchema = z
         reported_by: z.enum(["vendor", "third_party"]),
         source: sourceUrl,
         evaluation: z.object({
-          benchmark_version: z.string().min(1).optional(),
+          benchmark_version: benchmarkText.optional(),
           tools: z.boolean().optional(),
-          reasoning_effort: z.string().min(1).optional(),
-          harness: z.string().min(1).optional(),
-        }).strict().optional(),
-        comparison_group: z.string().min(1).optional(),
+          reasoning_effort: benchmarkText.optional(),
+          harness: benchmarkText.optional(),
+        }).strict().refine(
+          (ev) => Object.values(ev).some((value) => value !== undefined),
+          "evaluation 至少需要一项已知条件",
+        ).optional(),
+        comparison_group: benchmarkText.optional(),
       }).refine((b) => !b.comparison_group || !!(b.evaluation?.benchmark_version && b.evaluation.tools !== undefined && b.evaluation.reasoning_effort && b.evaluation.harness), {
         message: "comparison_group 需要完整 evaluation 条件",
         path: ["comparison_group"],

@@ -10,6 +10,18 @@ describe("validateModels", () => {
     expect(r.errors).toEqual([]);
     expect(r.models).toHaveLength(2);
   });
+  it("拒绝 null、空白、布尔及结构化的 generation", () => {
+    for (const generation of [null, "", "  ", false, ["3"], { major: 3 }]) {
+      expect(run({ ...makeModel(), generation }).errors.join()).toMatch(/generation/);
+    }
+  });
+  it("保留带引号的版本文本，兼容 YAML 数字版本", () => {
+    for (const generation of ["3.10", "2 Pro", 3.5, 0]) {
+      const result = run({ ...makeModel(), generation });
+      expect(result.errors).toEqual([]);
+      expect(result.models[0].model.generation).toBe(String(generation));
+    }
+  });
   it("YAML 解析出的 Date 对象会被转成字符串", () => {
     const r = run({ ...makeModel(), dates: { announced: null, ga: new Date("2024-01-01"), deprecated: null, retired: null } });
     expect(r.errors).toEqual([]);
