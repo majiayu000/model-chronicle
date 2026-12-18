@@ -176,9 +176,15 @@
         : fmtParams(m.specs.params_b);
     m.ctxLabel = fmtTokens(m.specs.context_window);
   });
+  // Index once in release order, preserving the first match for same-day records.
+  const firstSuccessor = new Map();
+  for (const m of all) {
+    if (m.predecessor && !firstSuccessor.has(m.predecessor))
+      firstSuccessor.set(m.predecessor, m);
+  }
   all.forEach((m) => {
     m.prev = m.predecessor ? byId[m.predecessor] || null : null;
-    m.next = all.find((x) => x.predecessor === m.id) || null;
+    m.next = firstSuccessor.get(m.id) || null;
   });
   function lines(models) {
     const map = new Map();
