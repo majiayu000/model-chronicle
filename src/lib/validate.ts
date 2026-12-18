@@ -1,9 +1,17 @@
 import { modelSchema, type Model } from "./schema";
-import { releaseDate, toTime } from "./intervals";
+import { releaseDate } from "./intervals";
 
 export interface ValidationResult {
   models: { file: string; model: Model }[];
   errors: string[];
+}
+
+/** Compare the shared precision of two validated ISO dates.
+ * If either is month-only, dates within the same month could overlap.
+ */
+function definitelyAfter(a: string, b: string): boolean {
+  const precision = Math.min(a.length, b.length);
+  return a.slice(0, precision) > b.slice(0, precision);
 }
 
 /** schema 校验 + 跨文件一致性校验（id 唯一、predecessor 存在且同线、时间先后） */
@@ -32,11 +40,6 @@ export function validateModels(raw: { file: string; data: unknown }[]): Validati
   const comparisonGroups = new Map<string, string>();
   for (const { file, model } of models) {
     const d = model.dates;
-    const definitelyAfter = (a: string, b: string) => {
-      const earliestA = a.length === 7 ? `${a}-01` : a;
-      const latestB = b.length === 7 ? new Date(Date.UTC(Number(b.slice(0, 4)), Number(b.slice(5, 7)), 0)).toISOString().slice(0, 10) : b;
-      return earliestA > latestB;
-    };
     const lifecycle = ["announced", "ga", "deprecated", "retired"] as const;
     // Even if an intermediate event is unknown or only known to a month,
     // the dates on either side still have to admit a chronological order.
@@ -67,7 +70,7 @@ export function validateModels(raw: { file: string; data: unknown }[]): Validati
     if (prev.vendor !== model.vendor || prev.family !== model.family || prev.tier !== model.tier) {
       errors.push(`${file}: predecessor "${prev.id}" 不在同一 vendor/family/tier`);
     }
-    if (toTime(releaseDate(prev)) > toTime(releaseDate(model))) {
+    if (definitelyAfter(releaseDate(prev), releaseDate(model))) {
       errors.push(`${file}: predecessor "${prev.id}" 发布晚于本模型`);
     }
     const other = claimed.get(prev.id);
