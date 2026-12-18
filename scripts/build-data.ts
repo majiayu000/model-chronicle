@@ -45,11 +45,9 @@ mkdirSync(OUT_DIR, { recursive: true });
 mkdirSync(DATASET_DIR, { recursive: true });
 copyFileSync(join(ROOT, "data/LICENSE.md"), join(DATASET_DIR, "LICENSE.md"));
 const data = sortModels(models.map((m) => m.model));
-writeFileSync(
-  join(OUT_DIR, "models.json"),
-  JSON.stringify(data, null, 2),
-);
-writeFileSync(join(DATASET_DIR, "models.json"), JSON.stringify(data, null, 2));
+const catalogJson = JSON.stringify(data, null, 2);
+writeFileSync(join(OUT_DIR, "models.json"), catalogJson);
+writeFileSync(join(DATASET_DIR, "models.json"), catalogJson);
 writeFileSync(join(DATASET_DIR, "models.csv"), modelsCsv(data));
 writeFileSync(join(DATASET_DIR, "coverage.json"), JSON.stringify(coverage(data, today), null, 2));
 const reviewQueue = data.map((m) => ({ id: m.id, verified_at: m.verified_at, reasons: reviewReasons(m, today), sources: m.sources })).filter((m) => m.reasons.length);
