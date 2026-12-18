@@ -34,9 +34,15 @@ export function buildDiscovery(models: Model[], out: string, layout: Layout) {
     urls.push({ url, date });
   };
   const chronologicallyDescending = descending(models);
-  const vendors = VENDORS.filter(v => models.some(m => m.vendor === v));
+  const byVendor = new Map<Model["vendor"], Model[]>();
+  for (const model of chronologicallyDescending) {
+    const items = byVendor.get(model.vendor);
+    if (items) items.push(model);
+    else byVendor.set(model.vendor, [model]);
+  }
+  const vendors = VENDORS.filter(v => byVendor.has(v));
   for (const vendor of vendors) {
-    const items = descending(models.filter(m => m.vendor === vendor));
+    const items = byVendor.get(vendor)!;
     const families = [...new Set(items.map(m => m.family))];
     write(`vendor-${vendor}`, `${vendorName(vendor)} 模型发布时间线`, `已收录 ${items.length} 个型号，按正式可用或宣布日期排列。每条记录可追溯到来源，收录不代表厂商全部产品。`, `<nav class="actions">${families.map(f => `<a href="./family-${vendor}-${f}.html">${e(f)} 系列</a>`).join("")}</nav>${list(items)}`);
     for (const family of families) {
