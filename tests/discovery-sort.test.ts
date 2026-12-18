@@ -31,3 +31,32 @@ test("discovery sorts the full catalog only once without changing finder orderin
     rmSync(dir, { recursive: true, force: true });
   }
 });
+
+test("discovery groups vendor pages from the ordered catalog without repeated catalog scans", () => {
+  const dir = mkdtempSync(join(tmpdir(), "chronicle-vendors-"));
+  try {
+    const out = join(dir, "model");
+    mkdirSync(out);
+    const models = [
+      makeModel({ id: "old", dates: { ga: "2024-01-01" } }),
+      makeModel({ id: "other", vendor: "openai", dates: { ga: "2024-01-02" } }),
+      makeModel({ id: "same-z", dates: { ga: "2024-01-03" } }),
+      makeModel({ id: "same-a", dates: { ga: "2024-01-03" } }),
+    ];
+    let searches = 0;
+    Object.defineProperty(models, "some", {
+      value: (...args: Parameters<typeof models.some>) => {
+        searches++;
+        return Array.prototype.some.apply(models, args);
+      },
+    });
+    buildDiscovery(models, out, (_title, _description, _canonical, body) => body);
+    const ids = (vendor: string) => [...readFileSync(join(out, `vendor-${vendor}.html`), "utf8")
+      .matchAll(/data-model-id="([^"]+)"/g)].map(m => m[1]);
+    expect(ids("anthropic")).toEqual(["same-a", "same-z", "old"]);
+    expect(ids("openai")).toEqual(["other"]);
+    expect(searches).toBe(0);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
