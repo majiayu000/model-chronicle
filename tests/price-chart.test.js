@@ -20,6 +20,34 @@ describe("price history chart", () => {
     const chart = render([{ input_per_mtok: 0, output_per_mtok: 0 }]);
     expect(chart.children.filter(c => c.tag === "circle").map(c => [c.props.cx, c.props.cy])).toEqual([[200, 130], [200, 130]]);
   });
+  it("spaces exact observations by elapsed UTC days rather than record order", () => {
+    const chart = render([
+      { observed_at: "2024-02-28", input_per_mtok: 5, output_per_mtok: 15 },
+      { observed_at: "2024-02-29", input_per_mtok: 3, output_per_mtok: 12 },
+      { observed_at: "2024-03-08", input_per_mtok: 2.5, output_per_mtok: 10 },
+    ]);
+    const circles = chart.children.filter(c => c.tag === "circle");
+    for (const [i, x] of [24, 24 + 352 / 9, 376].entries()) {
+      expect(circles[i].props.cx).toBeCloseTo(x);
+      expect(circles[i + 3].props.cx).toBeCloseTo(x);
+    }
+    expect(chart.children.filter(c => c.tag === "path").map(p => p.props.d)).toEqual([
+      "M24.0,93.3 L63.1,108.0 L376.0,111.7",
+      "M24.0,20.0 L63.1,42.0 L376.0,56.7",
+    ]);
+    expect(chart.props["aria-label"]).toBe("输入和输出价格随观测日期变化");
+  });
+  it("keeps ordinal spacing without implying exact dates for month-only observations", () => {
+    const chart = render([
+      { observed_at: "2024-02-28", input_per_mtok: 5, output_per_mtok: 15 },
+      { observed_at: "2024-03", input_per_mtok: 3, output_per_mtok: 12 },
+      { observed_at: "2024-10-01", input_per_mtok: 2.5, output_per_mtok: 10 },
+    ]);
+    expect(chart.children.filter(c => c.tag === "circle").map(c => c.props.cx)).toEqual([
+      24, 200, 376, 24, 200, 376,
+    ]);
+    expect(chart.props["aria-label"]).toBe("按观测顺序排列的输入和输出价格");
+  });
   it("does not expose SVG numeric placeholders to the HTML parser", () => {
     const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
     expect(html).not.toMatch(/\b(?:d|cx|cy)="\{\{/);
