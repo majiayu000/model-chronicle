@@ -35,8 +35,16 @@ export function validateModels(raw: { file: string; data: unknown }[]): Validati
       const latestB = b.length === 7 ? new Date(Date.UTC(Number(b.slice(0, 4)), Number(b.slice(5, 7)), 0)).toISOString().slice(0, 10) : b;
       return earliestA > latestB;
     };
-    for (const [first, second] of [["announced", "ga"], ["ga", "deprecated"], ["deprecated", "retired"]] as const) {
-      if (d[first] && d[second] && definitelyAfter(d[first], d[second])) errors.push(`${file}: ${first} 晚于 ${second}`);
+    const lifecycle = ["announced", "ga", "deprecated", "retired"] as const;
+    // Even if an intermediate event is unknown or only known to a month,
+    // the dates on either side still have to admit a chronological order.
+    for (const [i, first] of lifecycle.entries()) {
+      const a = d[first];
+      if (!a) continue;
+      for (const second of lifecycle.slice(i + 1)) {
+        const b = d[second];
+        if (b && definitelyAfter(a, b)) errors.push(`${file}: ${first} 晚于 ${second}`);
+      }
     }
     for (const benchmark of model.benchmarks) {
       if (!model.sources.includes(benchmark.source)) errors.push(`${file}: 基准 ${benchmark.name} 的来源未列在 sources 中`);

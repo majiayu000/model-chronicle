@@ -113,10 +113,26 @@
       output.textContent = "暂无可试算的价格资料。";
       return;
     }
+    const requestedModel = params.get("model");
+    const requestedPrice = params.get("price");
+    const model = models.find((m) => m.id === requestedModel);
+    const modelPrompt = model
+      ? `${model.name} 暂无可试算的价格资料`
+      : requestedModel === null
+        ? "请先选择型号"
+        : "链接中的型号不可试算";
+    const pricePrompt = "链接中的价格依据不可用";
+    const showPrompt = (select, label) => {
+      const option = new Option(label, "");
+      option.disabled = true;
+      select.prepend(option);
+      select.value = "";
+    };
     modelSelect.disabled = false;
-    priceSelect.disabled = false;
-    if (available.some((m) => m.id === params.get("model")))
-      modelSelect.value = params.get("model");
+    if (available.some((m) => m.id === requestedModel))
+      modelSelect.value = requestedModel;
+    else if (requestedModel !== null || requestedPrice !== null)
+      showPrompt(modelSelect, modelPrompt);
     for (const name of ["input", "output", "requests"])
       if (params.has(name))
         calculator.elements.namedItem(name).value = params.get(name);
@@ -124,6 +140,11 @@
     const setPrices = () => {
       const m = available.find((m) => m.id === modelSelect.value);
       choices = [];
+      priceSelect.disabled = !m;
+      if (!m) {
+        priceSelect.replaceChildren();
+        return;
+      }
       if (
         m.specs.pricing.input_per_mtok != null &&
         m.specs.pricing.output_per_mtok != null
@@ -147,6 +168,16 @@
     };
     const update = () => {
       const p = choices.find((p) => p.key === priceSelect.value);
+      if (!p) {
+        // Leave the original link intact until a new model/price is selected.
+        output.textContent = modelSelect.value
+          ? pricePrompt + "，请重新选择价格依据。"
+          : requestedModel === null
+            ? "请选择要试算的型号。"
+            : modelPrompt + "，请选择其他可试算的型号。";
+        basis.replaceChildren();
+        return;
+      }
       const values = ["input", "output", "requests"].map(
         (name) => calculator.elements.namedItem(name).valueAsNumber,
       );
@@ -174,8 +205,11 @@
       history.replaceState({}, "", `${location.pathname}?${query}`);
     };
     setPrices();
-    if (choices.some((p) => p.key === params.get("price")))
-      priceSelect.value = params.get("price");
+    if (requestedPrice !== null && choices.length) {
+      if (choices.some((p) => p.key === requestedPrice))
+        priceSelect.value = requestedPrice;
+      else showPrompt(priceSelect, pricePrompt);
+    }
     calculator.addEventListener("submit", (e) => e.preventDefault());
     calculator.addEventListener("input", (e) => {
       if (e.target === modelSelect) setPrices();

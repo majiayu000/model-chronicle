@@ -25,7 +25,8 @@ specs:
     input_per_mtok: null
     output_per_mtok: null
 benchmarks: []
-highlights: []
+highlights:
+  - "V3.1 于 2025-08-21 发布，API 当时沿用原价格政策；2025-09-05 16:00 UTC 起执行新版价格，同时取消夜间优惠。"
 sources:
   - https://api-docs.deepseek.com/news/news250821/
   - https://huggingface.co/deepseek-ai/DeepSeek-V3.1
