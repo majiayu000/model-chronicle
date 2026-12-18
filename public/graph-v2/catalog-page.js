@@ -184,10 +184,15 @@
       const total = calculator.checkValidity()
         ? T.estimate(p, ...values)
         : null;
+      // A small positive estimate should never read as a free request.
+      const precision =
+        total > 0 && total < 1e-6
+          ? { maximumSignificantDigits: 6 }
+          : { minimumFractionDigits: 2, maximumFractionDigits: 6 };
       output.textContent =
         total == null
           ? "请输入有效的非负整数用量。"
-          : `$${total.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 6 })} USD`;
+          : `$${total.toLocaleString("en-US", precision)} USD`;
       basis.replaceChildren(
         document.createTextNode(
           `${p.label}；输入 $${p.input_per_mtok} / 输出 $${p.output_per_mtok} 每百万 token。${p.note || ""} 来源：`,
