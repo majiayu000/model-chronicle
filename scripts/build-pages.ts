@@ -10,6 +10,15 @@ import { releaseDate, gapBetween, formatGap } from "../src/lib/intervals";
 
 const root = join(import.meta.dirname, "..");
 const models = JSON.parse(readFileSync(join(root, "src/generated/models.json"), "utf8")) as Model[];
+const modelById = new Map<string, Model>();
+const successorsById = new Map<string, Model[]>();
+for (const model of models) {
+  modelById.set(model.id, model);
+  if (model.predecessor == null) continue;
+  const successors = successorsById.get(model.predecessor);
+  if (successors) successors.push(model);
+  else successorsById.set(model.predecessor, [model]);
+}
 const out = join(root, "public/model");
 const base = siteUrl();
 const assetVersion = createHash("sha256").update(readFileSync(join(root, "public/graph-v2/catalog-tools.js"))).update(readFileSync(join(root, "public/graph-v2/catalog-page.js"))).digest("hex").slice(0, 12);
@@ -54,8 +63,8 @@ function page(model: Model) {
     ? `<section><h2>有来源的价格观测</h2><p class="muted">观测日期不等于价格生效日；最后一条也不代表今天仍按该价格计费。</p><ul>${model.price_history.map((p) => `<li><strong>${escape(p.observed_at)} · 输入 $${escape(p.input_per_mtok)} / 输出 $${escape(p.output_per_mtok)}</strong><span>${sourceLink(p.source, "来源")}${p.note ? ` · ${escape(p.note)}` : ""}</span></li>`).join("")}</ul></section>`
     : "";
   const sources = `<section><h2>记录来源</h2><ul>${model.sources.map((url) => `<li>${sourceLink(url)}</li>`).join("")}</ul></section>`;
-  const previous = models.find(m => m.id === model.predecessor);
-  const next = models.filter(m => m.predecessor === model.id);
+  const previous = model.predecessor == null ? undefined : modelById.get(model.predecessor);
+  const next = successorsById.get(model.id) ?? [];
   const siblings = models.filter(m => m.vendor === model.vendor && m.family === model.family && m.generation === model.generation && m.id !== model.id);
   const highlights = model.highlights.length ? `<section><h2>这一代的关键变化</h2><ul>${model.highlights.map(h => `<li>${escape(h)}</li>`).join("")}</ul></section>` : "";
   const changes = previous ? `<section><h2>与 ${escape(previous.name)} 相比</h2><p>发布间隔 ${formatGap(gapBetween(releaseDate(previous), releaseDate(model)))}；日期按 GA 优先。规格变化不直接代表性能提升。</p>${generationTable([previous, model])}<p><a href="../#/compare?cmp=${previous.id},${model.id}">打开交互对比</a></p></section>` : "";
