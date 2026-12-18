@@ -35,3 +35,42 @@ it("compiles catalog files without treating a .yaml-suffixed directory as a mode
     rmSync(root, { recursive: true, force: true });
   }
 });
+
+it("serializes the catalog once and gives both JSON destinations identical bytes", () => {
+  const root = mkdtempSync(join(tmpdir(), "chronicle-data-serialization-"));
+  try {
+    const source = join(import.meta.dirname, "..");
+    for (const dir of ["scripts", "src/lib"]) {
+      mkdirSync(join(root, dir), { recursive: true });
+      cpSync(join(source, dir), join(root, dir), { recursive: true });
+    }
+    symlinkSync(join(source, "node_modules"), join(root, "node_modules"), "junction");
+    const vendor = join(root, "data/models/anthropic");
+    mkdirSync(vendor, { recursive: true });
+    const records = ["zeta-fixture", "alpha-fixture"].map((id) => makeModel({ id }));
+    for (const record of records) {
+      writeFileSync(join(vendor, record.id + ".yaml"), stringify(record));
+    }
+    writeFileSync(join(root, "data/LICENSE.md"), "test fixture");
+
+    // Observe only serialization of the complete model array in the actual builder.
+    writeFileSync(join(root, "observe.ts"), `
+      const stringify = JSON.stringify;
+      let calls = 0;
+      JSON.stringify = (value, ...args) => {
+        if (Array.isArray(value) && value[0]?.specs && value[0].id === "alpha-fixture" && value[1]?.id === "zeta-fixture") calls++;
+        return Reflect.apply(stringify, JSON, [value, ...args]);
+      };
+      process.once("exit", () => console.log("fixture catalog serializations:", calls));
+    `);
+
+    const run = spawnSync("bun", ["--preload", "./observe.ts", "scripts/build-data.ts"], { cwd: root, encoding: "utf8" });
+    expect(run.status, run.stderr).toBe(0);
+    const generated = readFileSync(join(root, "src/generated/models.json"), "utf8");
+    expect(generated).toBe(readFileSync(join(root, "public/dataset/models.json"), "utf8"));
+    expect(JSON.parse(generated)).toEqual([records[1], records[0]]);
+    expect(run.stdout).toContain("fixture catalog serializations: 1");
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
