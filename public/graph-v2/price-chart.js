@@ -7,8 +7,26 @@
       1,
       ...history.flatMap((p) => [p.input_per_mtok, p.output_per_mtok]),
     );
-    const x = (i) =>
-      history.length === 1 ? 200 : 24 + (i * 352) / (history.length - 1);
+    // Month-only observations do not identify an exact day. Use the
+    // observation order for the whole series rather than inventing dates.
+    const dates = history.map(({ observed_at }) => {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(observed_at)) return NaN;
+      const timestamp = Date.parse(`${observed_at}T00:00:00Z`);
+      return Number.isFinite(timestamp) &&
+        new Date(timestamp).toISOString().slice(0, 10) === observed_at
+        ? timestamp
+        : NaN;
+    });
+    const byDate = dates.every(
+      (date, i) => Number.isFinite(date) && (i === 0 || date > dates[i - 1]),
+    );
+    const x = (i) => {
+      if (history.length === 1) return 200;
+      const position = byDate
+        ? (dates[i] - dates[0]) / (dates.at(-1) - dates[0])
+        : i / (history.length - 1);
+      return 24 + position * 352;
+    };
     const y = (price) => 130 - (price / max) * 110;
     const series = [
       ["input_per_mtok", "#5ad1c8"],
@@ -19,7 +37,9 @@
       {
         viewBox: "0 0 400 150",
         role: "img",
-        "aria-label": "输入和输出价格随观测日期变化",
+        "aria-label": byDate
+          ? "输入和输出价格随观测日期变化"
+          : "按观测顺序排列的输入和输出价格",
         style: {
           display: "block",
           width: "100%",
