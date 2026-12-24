@@ -59,6 +59,17 @@ describe("static model pages", () => {
     expect(readFileSync(join(root, "public/social-card.png")).subarray(1, 4).toString()).toBe("PNG");
   });
 
+  it("exposes every supported input modality in the model finder", () => {
+    const finder = readFileSync(join(modelDir, "finder.html"), "utf8");
+    const select = finder.match(/<select name="modality">(.*?)<\/select>/)?.[1];
+    const options = Array.from(select?.matchAll(/<option value="([^"]*)">/g) ?? [], match => match[1]);
+    expect(new Set(options)).toEqual(new Set(["", "text", "image", "audio", "video", "pdf"]));
+    expect(options).toHaveLength(6);
+    const presentModalities = new Set(data.flatMap(model => model.specs.modalities_in));
+    for (const modality of presentModalities) expect(options).toContain(modality);
+    expect(data.some(model => model.specs.modalities_in.includes("pdf"))).toBe(true);
+  });
+
   it("separates publication and verification RSS and never invents day precision", () => {
     const releases = readFileSync(join(root, "public/releases.xml"), "utf8");
     const updates = readFileSync(join(root, "public/updates.xml"), "utf8");
