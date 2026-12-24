@@ -12,7 +12,7 @@ const partialDate = z.preprocess(
 );
 const month = z.preprocess(
   (v) => (v instanceof Date && Number.isFinite(v.getTime()) ? v.toISOString().slice(0, 7) : v),
-  z.string().regex(/^\d{4}-\d{2}$/, "必须是 YYYY-MM"),
+  z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/, "必须是有效的 YYYY-MM"),
 );
 const modality = z.enum(["text", "image", "audio", "video", "pdf"]);
 const sourceUrl = z.url().refine((value) => ["http:", "https:"].includes(new URL(value).protocol), "来源必须是 HTTP 或 HTTPS 链接");
