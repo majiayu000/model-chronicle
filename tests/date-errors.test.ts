@@ -28,6 +28,20 @@ describe("日期校验诊断", () => {
     ]));
   });
 
+  it("拒绝不存在的知识截止月份，但保留合法月份和未知值", () => {
+    const invalid = ["2025-00", "2025-13"].map((knowledge_cutoff, i) => ({
+      file: `invalid-${i}.yaml`, data: makeModel({ id: `invalid-${i}`, specs: { knowledge_cutoff } }),
+    }));
+    const valid = ["2025-01", "2025-12", null].map((knowledge_cutoff, i) => ({
+      file: `valid-${i}.yaml`, data: makeModel({ id: `valid-${i}`, specs: { knowledge_cutoff } }),
+    }));
+    const result = validateModels([...invalid, ...valid]);
+    expect(result.errors).toHaveLength(2);
+    expect(result.errors[0]).toMatch(/^invalid-0\.yaml: specs\.knowledge_cutoff /);
+    expect(result.errors[1]).toMatch(/^invalid-1\.yaml: specs\.knowledge_cutoff /);
+    expect(result.models.map(({ model }) => model.specs.knowledge_cutoff)).toEqual(["2025-01", "2025-12", null]);
+  });
+
   it("保留月份、有效闰日和合法 Date 对象的精度", () => {
     const data = makeModel({ dates: { ga: "2024-02" } });
     const result = validateModels([{
