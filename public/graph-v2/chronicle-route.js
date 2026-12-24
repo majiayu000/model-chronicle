@@ -16,6 +16,34 @@
     ...new Set(value.split(",").filter((item) => allowed.includes(item))),
   ];
 
+  // Route restoration starts with fresh defaults for every serialized field.
+  function initState() {
+    const bench =
+      MC.BENCH.find((b) => MC.comparable(MC.models, b).models.length >= 2) ||
+      "GPQA Diamond";
+    return {
+      view: "timeline",
+      id: null,
+      vendors: MC.VENDORS.slice(),
+      tiers: MC.TIERS.slice(),
+      caps: [],
+      px: 840,
+      autoScale: true,
+      window: "recent",
+      history: [],
+      variants: [],
+      archives: [],
+      bench,
+      hover: null,
+      archMode: "total",
+      thr: {},
+      diffOnly: false,
+      cmp: null,
+      groups: {},
+      lifeMode: "all",
+    };
+  }
+
   function parse(hash) {
     const url = new URL(
       (hash || "#/timeline").slice(1),
@@ -116,5 +144,6 @@
     return `#${path}${q.size ? `?${q}` : ""}`;
   }
 
+  MC.initState = initState;
   MC.route = { parse, serialize };
 })();

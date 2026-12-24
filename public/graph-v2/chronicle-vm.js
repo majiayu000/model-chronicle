@@ -15,30 +15,6 @@
   const pct = (t) => ((t - T0) / (T1 - T0)) * 100;
   const logTop = (v) => (1 - Math.log10(v) / Math.log10(3000)) * 100;
 
-  function initState() {
-    const bench =
-      MC.BENCH.find((b) => MC.comparable(MC.models, b).models.length >= 2) ||
-      "GPQA Diamond";
-    return {
-      view: "timeline",
-      id: null,
-      vendors: MC.VENDORS.slice(),
-      tiers: MC.TIERS.slice(),
-      caps: [],
-      px: 840,
-      autoScale: true,
-      window: "recent",
-      history: [],
-      variants: [],
-      archives: [],
-      bench,
-      hover: null,
-      archMode: "total",
-      thr: {},
-      diffOnly: false,
-    };
-  }
-
   function vm(s, set, opts) {
     opts = opts || {};
     const tog = (arr, v) =>
@@ -1041,6 +1017,5 @@
     }
     return out;
   }
-  MC.initState = initState;
   MC.vm = vm;
 })();

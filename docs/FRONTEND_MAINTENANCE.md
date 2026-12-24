@@ -10,7 +10,7 @@
 - `chronicle-visibility.js`：个人隐藏 ID 的规范化、本地存储、隐藏与恢复；不修改数据或分享链接。
 - `chronicle-ext.js`：开源追赶、能力成本与生命周期。
 - `chronicle-ext2.js`：搜索和多模型对比。
-- `chronicle-route.js`：可分享链接的解析与序列化。
+- `chronicle-route.js`：默认路由状态、可分享链接的解析与序列化。
 - `price-chart.js`：价格图的 React/SVG 组件。SVG 数字属性不能直接放未解析的模板表达式，否则浏览器在运行时接管之前就会报错。
 
 上述应用文件是仓库维护的源码。执行 `bun run format:ui` 格式化，`bun run format:check` 检查；固定 Prettier 版本，避免每次编辑生成大量样式差异。HTML 保持一个入口以兼容导出运行时；状态逻辑已从 HTML 拆出。
