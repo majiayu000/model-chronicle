@@ -17,6 +17,7 @@ specs:
   max_output: null
   modalities_in:
     - text
+    - pdf
   modalities_out:
     - text
   knowledge_cutoff: null
@@ -28,4 +29,7 @@ benchmarks: []
 highlights: []
 sources:
   - https://www.anthropic.com/news/claude-sonnet-4-6
+  # PDF 输入能力专项核对于 2026-12-24，不代表重新核对整条记录或确认首发即支持。
+  - https://platform.claude.com/docs/en/build-with-claude/pdf-support
+  - https://platform.claude.com/docs/en/about-claude/model-deprecations
 verified_at: 2026-09-25
