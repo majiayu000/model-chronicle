@@ -511,3 +511,31 @@ describe("timeline hover previews", () => {
     enter(); instance.renderVals().vendorChips[0].toggle(); expect(instance.state.hover).toBeNull();
   });
 });
+
+describe("history restores omitted route fields", () => {
+  it("restores the default comparison after navigating back from an explicit empty selection", () => {
+    const { mc, app, window } = load();
+    const instance = app();
+    window.location.hash = "#/compare";
+    instance.componentDidMount();
+    const defaults = mc.ext2(instance.state, () => {}).cp.heads.map(h => h.name);
+    expect(defaults.length).toBeGreaterThan(0);
+    instance.update({ cmp: [] });
+    expect(mc.ext2(instance.state, () => {}).cp.empty).toBe(true);
+    window.location.hash = "#/compare";
+    instance._route();
+    expect(mc.ext2(instance.state, () => {}).cp.heads.map(h => h.name)).toEqual(defaults);
+  });
+
+  it("clears lifecycle and benchmark groups omitted by an incoming hash", () => {
+    const { mc, app, window } = load();
+    const instance = app();
+    instance.componentDidMount();
+    instance.update({ lifeMode: "retired", groups: { "SWE-bench Verified": "previous group" } });
+    window.location.hash = "#/life";
+    instance._route();
+    expect(instance.state.lifeMode).toBe("all");
+    expect(instance.state.groups).toEqual({});
+    expect(mc.route.serialize(instance.state)).not.toMatch(/(?:life|groups)=/);
+  });
+});
