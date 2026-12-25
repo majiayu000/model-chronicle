@@ -66,6 +66,8 @@ verified_at: 2026-09-24
 
 `specs.pricing` 始终是发布价。`price_history` 是逐次核实的历史观测，不等于当前可购买价格；不同缓存、地区、长上下文、批处理或快照价格不可混为一条记录。资料缺失时留空，不从旧观测推断今天的价格。
 
+`specs.modalities_in` 的 `pdf` 标签表示有官方资料确认厂商第一方模型 API 接受 PDF 文档输入；即使服务端先提取文本或渲染页面图像也可收录（例如 [Claude PDF 文档](https://platform.claude.com/docs/en/build-with-claude/pdf-support)）。仅能通过用户自行转换文档为文本或图像的情况不算。此标签不代表模型原生读取 PDF 二进制、不保证第三方平台也支持，也不推断首次支持日期；无标签仅表示目录未记录该能力，不证明不支持。
+
 ## family 取值
 
 | vendor | family |
