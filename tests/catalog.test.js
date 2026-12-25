@@ -99,6 +99,21 @@ describe("catalog search and tools", () => {
     expect(tools.filter([model], { from: "2026-09-25", to: "2026-10-01" })).toHaveLength(1);
     expect(tools.filter([model], { from: "2026-10-01" })).toEqual([]);
   });
+  it("filters PDF inputs without including models that only output PDF", () => {
+    const { tools } = load();
+    const supports = structuredClone(records[0]);
+    supports.specs.modalities_in = ["text", "pdf"];
+    const outputOnly = structuredClone(records[1]);
+    outputOnly.specs.modalities_in = ["text"];
+    outputOnly.specs.modalities_out = ["pdf"];
+    const unknown = structuredClone(records[2]);
+    unknown.specs.modalities_in = [];
+    expect(tools.filter([supports, outputOnly, unknown], { modality: "pdf" })).toEqual([supports]);
+    const actualPdf = records.filter(model => model.specs.modalities_in.includes("pdf"));
+    expect(actualPdf.length).toBeGreaterThan(0);
+    expect(tools.filter(records, { modality: "pdf" })).toEqual(actualPdf);
+  });
+
   it("calculates explicit usage without inventing missing prices", () => {
     const { tools } = load();
     const price = { input_per_mtok: 2, output_per_mtok: 10 };
