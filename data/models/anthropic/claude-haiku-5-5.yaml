@@ -18,6 +18,7 @@ specs:
   modalities_in:
     - text
     - image
+    - pdf
   modalities_out:
     - text
   knowledge_cutoff: 2026-06
@@ -33,4 +34,5 @@ highlights:
 sources:
   - https://www.anthropic.com/claude-haiku-5-5
   - https://platform.claude.com/docs/en/models/haiku-5-5/overview
+  - https://platform.claude.com/docs/en/build-with-claude/pdf-support
 verified_at: 2026-10-11
