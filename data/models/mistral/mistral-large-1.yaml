@@ -24,12 +24,6 @@ specs:
     input_per_mtok: null
     output_per_mtok: null
 benchmarks:
-  - name: MMLU
-    score: 81.2
-    reported_by: vendor
-    source: https://mistral.ai/news/mistral-large/
-    evaluation:
-      harness: 预训练模型，首发公告图 2
   - name: HumanEval
     score: 45.1
     reported_by: vendor

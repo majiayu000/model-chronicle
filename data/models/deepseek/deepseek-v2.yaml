@@ -1,5 +1,5 @@
 id: deepseek-v2
-name: DeepSeek-V2
+name: DeepSeek-V2-Chat
 vendor: deepseek
 family: deepseek-v
 tier: flagship
@@ -44,18 +44,6 @@ arch:
   tokens: 8.1
   source: https://huggingface.co/deepseek-ai/DeepSeek-V2/raw/main/config.json
 benchmarks:
-  - name: MMLU
-    score: 78.5
-    reported_by: vendor
-    source: https://github.com/deepseek-ai/DeepSeek-V2
-    evaluation:
-      benchmark_version: MMLU（Base）
-  - name: HumanEval
-    score: 48.8
-    reported_by: vendor
-    source: https://github.com/deepseek-ai/DeepSeek-V2
-    evaluation:
-      benchmark_version: HumanEval（Base）
   - name: MMLU-Pro
     score: 58.5
     reported_by: vendor
@@ -84,6 +72,20 @@ benchmarks:
     evaluation:
       benchmark_version: AIME 2024（Pass@1）
       harness: DeepSeek-V3 官方对照表，V2-0506 对话版
+  - name: MMLU
+    score: 77.8
+    reported_by: vendor
+    source: https://github.com/deepseek-ai/DeepSeek-V2
+    model_snapshot: DeepSeek-V2-Chat (RL)
+    evaluation:
+      benchmark_version: MMLU（官方 Chat 对比表）
+  - name: HumanEval
+    score: 81.1
+    reported_by: vendor
+    source: https://github.com/deepseek-ai/DeepSeek-V2
+    model_snapshot: DeepSeek-V2-Chat (RL)
+    evaluation:
+      benchmark_version: HumanEval（官方 Chat 对比表）
 highlights:
   - 引入多头潜在注意力和稀疏专家网络，每个 token 激活 21B 参数
   - 使用 8.1 万亿 token 预训练，并开放基座和对话权重

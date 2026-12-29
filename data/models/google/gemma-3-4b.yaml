@@ -40,6 +40,7 @@ benchmarks:
     source: https://gemma.ai/models/gemma-3/
     evaluation:
       harness: 预训练版，5-shot
+    model_snapshot: Gemma 3 4B（预训练版）
   - name: MMLU-Pro
     score: 43.6
     reported_by: vendor

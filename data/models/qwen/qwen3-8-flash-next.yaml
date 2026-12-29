@@ -46,18 +46,6 @@ benchmarks:
     score: 91.7
     reported_by: vendor
     source: https://huggingface.co/Qwen/Qwen3.8-Flash-Next
-  - name: MMLU
-    score: 90.36
-    reported_by: vendor
-    source: https://github.com/QwenLM/Qwen4/blob/main/tech_report.pdf
-    evaluation:
-      harness: 基础模型，5-shot，技术报告表 11
-  - name: MMLU-Pro
-    score: 73.23
-    reported_by: vendor
-    source: https://github.com/QwenLM/Qwen4/blob/main/tech_report.pdf
-    evaluation:
-      harness: 基础模型，5-shot，采用思维链提示，技术报告表 11
 highlights:
   - 8 月 26 日发布，采用线性注意力与稀疏注意力混合的 Qwen4 先行架构
   - 主体 125B，每步激活 6B。模型卡另列 51B 的 n-gram 嵌入与 4B 的多词元预测模块

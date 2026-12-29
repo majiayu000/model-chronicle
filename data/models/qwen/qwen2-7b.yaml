@@ -35,18 +35,21 @@ benchmarks:
     source: https://qwenlm.github.io/blog/qwen2/
     evaluation:
       harness: 基础模型，5-shot
+    model_snapshot: Qwen2-7B（基础版）
   - name: MMLU-Pro
     score: 40
     reported_by: vendor
     source: https://qwenlm.github.io/blog/qwen2/
     evaluation:
       harness: 基础模型，5-shot
+    model_snapshot: Qwen2-7B（基础版）
   - name: HumanEval
     score: 51.2
     reported_by: vendor
     source: https://qwenlm.github.io/blog/qwen2/
     evaluation:
       harness: 基础模型，EvalPlus 0-shot
+    model_snapshot: Qwen2-7B（基础版）
 highlights:
   - 基础模型使用 32K 序列预训练。指令版借助 YaRN 可处理 128K 上下文
   - 百炼已停用 qwen2-7b-instruct 接口，公开权重仍可下载

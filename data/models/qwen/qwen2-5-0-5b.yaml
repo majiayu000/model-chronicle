@@ -36,18 +36,21 @@ benchmarks:
     source: https://qwenlm.github.io/blog/qwen2.5-llm/
     evaluation:
       harness: 基础模型，5-shot
+    model_snapshot: Qwen2.5-0.5B（基础版）
   - name: MMLU-Pro
     score: 15.7
     reported_by: vendor
     source: https://qwenlm.github.io/blog/qwen2.5-llm/
     evaluation:
       harness: 基础模型，5-shot
+    model_snapshot: Qwen2.5-0.5B（基础版）
   - name: HumanEval
     score: 30.5
     reported_by: vendor
     source: https://qwenlm.github.io/blog/qwen2.5-llm/
     evaluation:
       harness: 基础模型，0-shot
+    model_snapshot: Qwen2.5-0.5B（基础版）
 highlights:
   - 指令版支持 32K 上下文，单次最多生成 8,192 个 token
   - 百炼已停用 qwen2.5-0.5b-instruct 接口，公开权重仍可下载

@@ -30,12 +30,14 @@ benchmarks:
     source: https://github.com/zai-org/GLM-4/blob/main/README_20240605.md
     evaluation:
       benchmark_version: MMLU（GLM-4-9B Base）
+    model_snapshot: GLM-4-9B（基础版）
   - name: HumanEval
     score: 70.1
     reported_by: vendor
     source: https://github.com/zai-org/GLM-4/blob/main/README_20240605.md
     evaluation:
       benchmark_version: HumanEval（GLM-4-9B Base）
+    model_snapshot: GLM-4-9B（基础版）
 highlights:
   - 开放 9B 基座和对话权重，支持 26 种语言
   - 基座上下文为 8K，Chat 版为 128K，另有 1M 长上下文对话版

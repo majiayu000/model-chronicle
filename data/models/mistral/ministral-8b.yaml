@@ -39,6 +39,7 @@ benchmarks:
     source: https://huggingface.co/mistralai/Ministral-8B-Instruct-2410
     evaluation:
       harness: 基础版
+    model_snapshot: Ministral 8B（基础版）
   - name: HumanEval
     score: 76.8
     reported_by: vendor

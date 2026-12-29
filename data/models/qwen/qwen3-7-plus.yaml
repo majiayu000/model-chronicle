@@ -38,18 +38,6 @@ benchmarks:
     score: 90.3
     reported_by: vendor
     source: https://huggingface.co/Qwen/Qwen3.8-Flash-Next
-  - name: MMLU
-    score: 90.43
-    reported_by: vendor
-    source: https://github.com/QwenLM/Qwen4/blob/main/tech_report.pdf
-    evaluation:
-      harness: 基础模型，5-shot，技术报告表 11
-  - name: MMLU-Pro
-    score: 70.9
-    reported_by: vendor
-    source: https://github.com/QwenLM/Qwen4/blob/main/tech_report.pdf
-    evaluation:
-      harness: 基础模型，5-shot，采用思维链提示，技术报告表 11
 highlights:
   - 支持读取屏幕、根据视觉参考生成代码并操作应用界面
   - Qwen 官方评测表列出 397B 总参数，每步激活 17B

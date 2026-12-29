@@ -38,18 +38,21 @@ benchmarks:
     source: https://qwenlm.github.io/blog/qwen2/
     evaluation:
       harness: 基础模型，5-shot
+    model_snapshot: Qwen2-57B-A14B（基础版）
   - name: MMLU-Pro
     score: 43
     reported_by: vendor
     source: https://qwenlm.github.io/blog/qwen2/
     evaluation:
       harness: 基础模型，5-shot
+    model_snapshot: Qwen2-57B-A14B（基础版）
   - name: HumanEval
     score: 53
     reported_by: vendor
     source: https://qwenlm.github.io/blog/qwen2/
     evaluation:
       harness: 基础模型，EvalPlus 0-shot
+    model_snapshot: Qwen2-57B-A14B（基础版）
 highlights:
   - 本代唯一的混合专家型号，共 57.41B 参数，每步激活约 14B。指令版支持 64K 上下文
   - 百炼已停用 qwen2-57b-a14b-instruct 接口，公开权重仍可下载

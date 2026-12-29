@@ -35,6 +35,7 @@ benchmarks:
     source: https://qwenlm.github.io/blog/codeqwen1.5/
     evaluation:
       harness: 基础模型，0-shot
+    model_snapshot: CodeQwen1.5-7B（基础版）
 highlights:
   - 覆盖 92 种编程语言，支持 64K 上下文和代码库级问答
   - 百炼已停用 codeqwen1.5-7b-chat 接口，公开权重仍可下载

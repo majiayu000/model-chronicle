@@ -40,12 +40,14 @@ benchmarks:
     source: https://gemma.ai/models/gemma-2/
     evaluation:
       harness: 预训练版，5-shot，top-1
+    model_snapshot: Gemma 2 9B（预训练版）
   - name: HumanEval
     score: 40.2
     reported_by: vendor
     source: https://gemma.ai/models/gemma-2/
     evaluation:
       harness: 预训练版，pass@1
+    model_snapshot: Gemma 2 9B（预训练版）
   - name: MMLU-Pro
     score: 46.8
     reported_by: vendor

@@ -82,20 +82,6 @@ benchmarks:
       reasoning_effort: high，未指定温度
       harness: mini-SWE-agent 2.0.0 · OpenRouter · Docker 内仅 Bash，单次尝试，最多 250 步或 3 美元，单次命令限时 60 秒
     comparison_group: SWE-bench Verified · mini-SWE-agent 2.0.0 · OpenRouter high
-  - name: MMLU
-    score: 87.8
-    reported_by: vendor
-    source: https://arxiv.org/html/2606.19348v1
-    evaluation:
-      benchmark_version: MMLU（Base，5-shot，EM）
-      harness: DeepSeek-V4 技术报告表 1 的 V3.2-Base 列
-  - name: HumanEval
-    score: 62.8
-    reported_by: vendor
-    source: https://arxiv.org/html/2606.19348v1
-    evaluation:
-      benchmark_version: HumanEval（Base，0-shot，Pass@1）
-      harness: DeepSeek-V4 技术报告表 1 的 V3.2-Base 列
 highlights:
   - 正式接替 V3.2-Exp，采用 DeepSeek 稀疏注意力降低长上下文的计算开销
   - 推理过程可以穿插工具调用，也支持非思考模式调用工具

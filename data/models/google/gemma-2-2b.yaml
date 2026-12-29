@@ -40,12 +40,14 @@ benchmarks:
     source: https://gemma.ai/models/gemma-2/
     evaluation:
       harness: 预训练版，5-shot，top-1
+    model_snapshot: Gemma 2 2B（预训练版）
   - name: HumanEval
     score: 17.7
     reported_by: vendor
     source: https://gemma.ai/models/gemma-2/
     evaluation:
       harness: 预训练版，pass@1
+    model_snapshot: Gemma 2 2B（预训练版）
 highlights:
   - 通过大模型蒸馏训练，面向边缘设备和笔记本电脑
   - 以分组查询注意力交替处理 4,096 token 局部窗口和 8,192 token 全局窗口

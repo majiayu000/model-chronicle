@@ -91,12 +91,6 @@ benchmarks:
       reasoning_effort: 0-shot，直接作答，温度 0，top_p 1，最多 4096 token
       harness: Stanford HELM Capabilities v1.15.0 · 每题 1 个回答，按逐题明细重算 prompt-level strict（全部指令通过的题数 / 541）
     comparison_group: Stanford HELM · IFEval · 541 题 · 4096 tokens
-  - name: HumanEval
-    score: 65.2
-    reported_by: vendor
-    source: https://github.com/deepseek-ai/DeepSeek-V3
-    evaluation:
-      benchmark_version: HumanEval（Base，0-shot，Pass@1）
   - name: IFEval
     score: 86.1
     reported_by: vendor

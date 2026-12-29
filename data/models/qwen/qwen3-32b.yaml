@@ -45,12 +45,6 @@ benchmarks:
     evaluation:
       reasoning_effort: 思考模式
       harness: 两卷共 30 题，每题采样 64 次取平均准确率，技术报告表 13
-  - name: MMLU
-    score: 83.61
-    reported_by: vendor
-    source: https://arxiv.org/pdf/2505.09388
-    evaluation:
-      harness: 基础模型，5-shot，技术报告表 4
   - name: GPQA Diamond
     score: 68.4
     reported_by: vendor

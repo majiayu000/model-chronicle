@@ -1,0 +1,70 @@
+id: deepseek-v3-base
+name: DeepSeek-V3-Base
+vendor: deepseek
+family: deepseek-v
+tier: flagship
+generation: V3
+predecessor: deepseek-v2-base
+open_weights: true
+dates:
+  announced: 2024-12-26
+  ga: 2024-12-26
+  deprecated: null
+  retired: null
+specs:
+  context_window: 128000
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 671
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  layers: 61
+  d: 7168
+  heads: 128
+  vocab: 129280
+  type: moe
+  experts: 256
+  topk: 8
+  shared: 1
+  attn: MLA
+  total: 671
+  active: 37
+  source: https://huggingface.co/deepseek-ai/DeepSeek-V3-Base/raw/main/config.json
+benchmarks:
+  - name: MMLU
+    score: 87.1
+    reported_by: vendor
+    source: https://huggingface.co/deepseek-ai/DeepSeek-V3-Base
+    model_snapshot: DeepSeek-V3-Base
+    evaluation:
+      benchmark_version: MMLU（5-shot，Accuracy）
+  - name: MMLU-Pro
+    score: 64.4
+    reported_by: vendor
+    source: https://huggingface.co/deepseek-ai/DeepSeek-V3-Base
+    model_snapshot: DeepSeek-V3-Base
+    evaluation:
+      benchmark_version: MMLU-Pro（5-shot，Accuracy）
+  - name: HumanEval
+    score: 65.2
+    reported_by: vendor
+    source: https://github.com/deepseek-ai/DeepSeek-V3
+    evaluation:
+      benchmark_version: HumanEval（Base，0-shot，Pass@1）
+    model_snapshot: DeepSeek-V3-Base
+highlights:
+  - 在 14.8 万亿 token 上预训练的基础权重，每个 token 激活 37B 参数
+  - 此处仅记录可下载的基础权重，未沿用对话 API 的价格、输出限制或退役日期
+sources:
+  - https://github.com/deepseek-ai/DeepSeek-V3/blob/4c2fdb8f55e049553b9f4f1a3241f86d739c8cf8/README.md
+  - https://api-docs.deepseek.com/news/news1226/
+  - https://huggingface.co/deepseek-ai/DeepSeek-V3-Base
+  - https://huggingface.co/deepseek-ai/DeepSeek-V3-Base/raw/main/config.json
+  - https://github.com/deepseek-ai/DeepSeek-V3
+verified_at: 2026-12-29

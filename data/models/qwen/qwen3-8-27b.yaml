@@ -42,18 +42,6 @@ benchmarks:
     score: 89.2
     reported_by: vendor
     source: https://huggingface.co/Qwen/Qwen3.8-27B
-  - name: MMLU
-    score: 87.51
-    reported_by: vendor
-    source: https://github.com/QwenLM/Qwen4/blob/main/tech_report.pdf
-    evaluation:
-      harness: 基础模型，5-shot，技术报告表 11
-  - name: MMLU-Pro
-    score: 68.6
-    reported_by: vendor
-    source: https://github.com/QwenLM/Qwen4/blob/main/tech_report.pdf
-    evaluation:
-      harness: 基础模型，5-shot，采用思维链提示，技术报告表 11
   - name: ARC-AGI-2
     score: 1.53
     reported_by: third_party

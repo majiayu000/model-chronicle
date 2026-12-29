@@ -42,6 +42,7 @@ benchmarks:
     evaluation:
       benchmark_version: MMLU（Base，5-shot）
       harness: DeepSeek 内部 hai-llm 框架
+    model_snapshot: DeepSeek LLM 67B（基础版）
   - name: HumanEval
     score: 42.7
     reported_by: vendor
@@ -49,6 +50,7 @@ benchmarks:
     evaluation:
       benchmark_version: HumanEval（Base，0-shot）
       harness: DeepSeek 内部 hai-llm 框架
+    model_snapshot: DeepSeek LLM 67B（基础版）
 highlights:
   - 使用 2 万亿中英文 token 从头训练，同步开放基座和对话权重
   - 公开日期按权重发布记录，所列基准采用 Base 版

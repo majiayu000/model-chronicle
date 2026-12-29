@@ -33,12 +33,6 @@ arch:
   type: dense
   source: https://huggingface.co/mistralai/Mistral-Large-Instruct-2407
 benchmarks:
-  - name: MMLU
-    score: 84
-    reported_by: vendor
-    source: https://mistral.ai/news/mistral-large-2407/
-    evaluation:
-      harness: 预训练模型
   - name: HumanEval
     score: 92
     reported_by: vendor

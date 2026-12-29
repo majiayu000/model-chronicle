@@ -35,18 +35,6 @@ arch:
   d: 2048
   source: https://huggingface.co/Qwen/Qwen3-30B-A3B
 benchmarks:
-  - name: MMLU
-    score: 81.38
-    reported_by: vendor
-    source: https://arxiv.org/pdf/2505.09388
-    evaluation:
-      harness: 基础模型，5-shot，技术报告表 5
-  - name: MMLU-Pro
-    score: 61.49
-    reported_by: vendor
-    source: https://arxiv.org/pdf/2505.09388
-    evaluation:
-      harness: 基础模型，5-shot，采用思维链提示，技术报告表 5
   - name: GPQA Diamond
     score: 65.8
     reported_by: vendor

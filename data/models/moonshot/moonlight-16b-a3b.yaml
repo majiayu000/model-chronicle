@@ -43,18 +43,21 @@ benchmarks:
     source: https://github.com/MoonshotAI/Moonlight
     evaluation:
       harness: Moonlight 基础模型，取自官方仓库的同规模模型对比表
+    model_snapshot: Moonlight 16B-A3B（基础版）
   - name: MMLU-Pro
     score: 42.4
     reported_by: vendor
     source: https://github.com/MoonshotAI/Moonlight
     evaluation:
       harness: Moonlight 基础模型，取自官方仓库的同规模模型对比表
+    model_snapshot: Moonlight 16B-A3B（基础版）
   - name: HumanEval
     score: 48.1
     reported_by: vendor
     source: https://github.com/MoonshotAI/Moonlight
     evaluation:
       harness: Moonlight 基础模型，取自官方仓库的同规模模型对比表
+    model_snapshot: Moonlight 16B-A3B（基础版）
 highlights:
   - 以 Muon 优化器训练了 5.7 万亿 token，公开基础版和指令版两套权重
   - 模型总参数约 160 亿，每个 token 激活约 30 亿参数

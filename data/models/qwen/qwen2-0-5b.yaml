@@ -35,18 +35,21 @@ benchmarks:
     source: https://qwenlm.github.io/blog/qwen2/
     evaluation:
       harness: 基础模型，5-shot
+    model_snapshot: Qwen2-0.5B（基础版）
   - name: MMLU-Pro
     score: 14.7
     reported_by: vendor
     source: https://qwenlm.github.io/blog/qwen2/
     evaluation:
       harness: 基础模型，5-shot
+    model_snapshot: Qwen2-0.5B（基础版）
   - name: HumanEval
     score: 22
     reported_by: vendor
     source: https://qwenlm.github.io/blog/qwen2/
     evaluation:
       harness: 基础模型，EvalPlus 0-shot
+    model_snapshot: Qwen2-0.5B（基础版）
 highlights:
   - 采用分组查询注意力，并共享输入和输出嵌入权重，指令版支持 32K 上下文
   - 百炼已停用 qwen2-0.5b-instruct 接口，公开权重仍可下载

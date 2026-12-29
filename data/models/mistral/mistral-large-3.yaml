@@ -51,6 +51,7 @@ benchmarks:
     source: https://mistral.ai/news/mistral-3/
     evaluation:
       harness: 基础版，5-shot，不使用思维链
+    model_snapshot: Mistral Large 3（基础版）
   - name: GPQA Diamond
     score: 64.1
     reported_by: vendor

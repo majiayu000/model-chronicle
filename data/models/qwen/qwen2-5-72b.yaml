@@ -37,18 +37,21 @@ benchmarks:
     source: https://qwenlm.github.io/blog/qwen2.5-llm/
     evaluation:
       harness: 基础模型，5-shot
+    model_snapshot: Qwen2.5-72B（基础版）
   - name: MMLU-Pro
     score: 58.1
     reported_by: vendor
     source: https://qwenlm.github.io/blog/qwen2.5-llm/
     evaluation:
       harness: 基础模型，5-shot
+    model_snapshot: Qwen2.5-72B（基础版）
   - name: HumanEval
     score: 59.1
     reported_by: vendor
     source: https://qwenlm.github.io/blog/qwen2.5-llm/
     evaluation:
       harness: 基础模型，0-shot
+    model_snapshot: Qwen2.5-72B（基础版）
   - name: GPQA Diamond
     score: 49
     reported_by: vendor

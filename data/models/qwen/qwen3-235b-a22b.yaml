@@ -35,18 +35,6 @@ arch:
   d: 4096
   source: https://huggingface.co/Qwen/Qwen3-235B-A22B
 benchmarks:
-  - name: MMLU
-    score: 87.81
-    reported_by: vendor
-    source: https://arxiv.org/pdf/2505.09388
-    evaluation:
-      harness: 基础模型，5-shot，技术报告表 3
-  - name: MMLU-Pro
-    score: 68.18
-    reported_by: vendor
-    source: https://arxiv.org/pdf/2505.09388
-    evaluation:
-      harness: 基础模型，5-shot，采用思维链提示，技术报告表 3
   - name: GPQA Diamond
     score: 71.1
     reported_by: vendor

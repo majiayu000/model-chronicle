@@ -43,18 +43,6 @@ benchmarks:
     source: https://qwenlm.github.io/blog/qwen2.5-max/
     evaluation:
       harness: 指令模型，发布公告第一张评测图
-  - name: MMLU
-    score: 87.9
-    reported_by: vendor
-    source: https://qwenlm.github.io/blog/qwen2.5-max/
-    evaluation:
-      harness: 基础模型，发布公告第二张评测图
-  - name: HumanEval
-    score: 73.2
-    reported_by: vendor
-    source: https://qwenlm.github.io/blog/qwen2.5-max/
-    evaluation:
-      harness: 基础模型，发布公告第二张评测图
 highlights:
   - 大规模 MoE 模型，经超过 20 万亿 token 预训练
   - 首发快照 qwen-max-2025-01-25 已于 2026 年 5 月 13 日停用。百炼将通用接口 qwen-max 标为功能等效版本

@@ -85,6 +85,7 @@ benchmarks:
     source: https://github.com/meta-llama/llama-models/blob/main/models/llama4/MODEL_CARD.md
     evaluation:
       harness: 预训练版，5-shot，macro_avg/acc_char
+    model_snapshot: Llama 4 Scout（预训练版）
 highlights:
   - 采用 MoE 架构，激活 17B 参数，16 个路由专家，共 109B 参数
   - 采用多模态早期融合，指令版上下文为 10,485,760 token，基础版为 262,144 token

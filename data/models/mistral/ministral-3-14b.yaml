@@ -65,6 +65,7 @@ benchmarks:
     source: https://huggingface.co/mistralai/Ministral-3-14B-Instruct-2512
     evaluation:
       harness: 基础版，5-shot
+    model_snapshot: Ministral 3 14B（基础版）
 highlights:
   - 该系列最大的图文模型，采用稠密架构，支持 256K 图文上下文
   - 基础版、指令版和推理版分别提供权重，均支持图像输入

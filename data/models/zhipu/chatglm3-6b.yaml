@@ -30,13 +30,7 @@ arch:
   heads: 32
   kv: 2
   source: https://huggingface.co/zai-org/chatglm3-6b/raw/main/config.json
-benchmarks:
-  - name: MMLU
-    score: 61.4
-    reported_by: vendor
-    source: https://github.com/zai-org/ChatGLM3
-    evaluation:
-      benchmark_version: MMLU（ChatGLM3-6B-Base）
+benchmarks: []
 highlights:
   - 新提示格式支持多轮对话、函数调用、代码解释和智能体任务
   - 标准对话版配置为 8,192 token，另有独立的 32K 和 128K 长文本版本

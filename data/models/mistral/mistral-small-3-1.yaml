@@ -103,18 +103,21 @@ benchmarks:
     source: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503
     evaluation:
       harness: 基础版，5-shot
+    model_snapshot: Mistral Small 3.1（基础版）
   - name: MMLU-Pro
     score: 56.03
     reported_by: vendor
     source: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503
     evaluation:
       harness: 基础版，5-shot CoT
+    model_snapshot: Mistral Small 3.1（基础版）
   - name: MMMU
     score: 59.27
     reported_by: vendor
     source: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503
     evaluation:
       harness: 基础版
+    model_snapshot: Mistral Small 3.1（基础版）
 highlights:
   - 在 24B 参数规模下加入图像理解并将上下文从 32K 扩展到 128K
   - 原厂托管 API 已退役，仍可下载 Apache 2.0 权重

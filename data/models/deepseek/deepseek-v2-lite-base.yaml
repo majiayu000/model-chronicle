@@ -1,0 +1,61 @@
+id: deepseek-v2-lite-base
+name: DeepSeek-V2-Lite Base
+vendor: deepseek
+family: deepseek-v
+tier: small
+generation: "2"
+predecessor: null
+open_weights: true
+dates:
+  announced: 2024-05-16
+  ga: 2024-05-16
+  deprecated: null
+  retired: null
+specs:
+  context_window: 32000
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 16
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  layers: 27
+  d: 2048
+  heads: 16
+  vocab: 102400
+  type: moe
+  experts: 64
+  topk: 6
+  shared: 2
+  attn: MLA
+  total: 16
+  active: 2.4
+  source: https://huggingface.co/deepseek-ai/DeepSeek-V2-Lite/raw/main/config.json
+benchmarks:
+  - name: HumanEval
+    score: 29.9
+    reported_by: vendor
+    source: https://github.com/deepseek-ai/DeepSeek-V2
+    evaluation:
+      benchmark_version: HumanEval（Lite Base）
+    model_snapshot: DeepSeek-V2-Lite Base
+  - name: MMLU
+    score: 58.3
+    reported_by: vendor
+    source: https://github.com/deepseek-ai/DeepSeek-V2
+    evaluation:
+      benchmark_version: MMLU（Lite Base）
+    model_snapshot: DeepSeek-V2-Lite Base
+highlights:
+  - 16B 预训练版本，单个 token 激活 2.4B 参数。同日另行开放 SFT 对话权重
+  - 此处仅记录可下载的基础权重，未沿用对话 API 的价格、输出限制或退役日期
+sources:
+  - https://github.com/deepseek-ai/DeepSeek-V2
+  - https://huggingface.co/deepseek-ai/DeepSeek-V2-Lite
+  - https://huggingface.co/deepseek-ai/DeepSeek-V2-Lite/raw/main/config.json
+verified_at: 2026-12-29

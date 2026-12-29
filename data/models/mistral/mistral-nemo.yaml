@@ -47,6 +47,7 @@ benchmarks:
     source: https://mistral.ai/news/mistral-nemo/
     evaluation:
       harness: 基础版，首发公告表 1，5-shot
+    model_snapshot: Mistral NeMo（基础版）
 highlights:
   - 与 NVIDIA 合作开发，12B 参数，支持 128K 上下文
   - 采用面向多种语言和代码的 Tekken 分词器，基础版和指令版均按 Apache 2.0 发布

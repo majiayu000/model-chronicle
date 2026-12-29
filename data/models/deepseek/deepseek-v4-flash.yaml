@@ -46,27 +46,6 @@ arch:
   tokens: 32
   mtp: true
 benchmarks:
-  - name: MMLU
-    score: 88.7
-    reported_by: vendor
-    source: https://arxiv.org/html/2606.19348v1
-    evaluation:
-      benchmark_version: MMLU（Base，5-shot，EM）
-      harness: V4 技术报告表 1，V4-Flash-Base 列
-  - name: MMLU-Pro
-    score: 68.3
-    reported_by: vendor
-    source: https://arxiv.org/html/2606.19348v1
-    evaluation:
-      benchmark_version: MMLU-Pro（Base，5-shot，EM）
-      harness: V4 技术报告表 1，V4-Flash-Base 列
-  - name: HumanEval
-    score: 69.5
-    reported_by: vendor
-    source: https://arxiv.org/html/2606.19348v1
-    evaluation:
-      benchmark_version: HumanEval（Base，0-shot，Pass@1）
-      harness: V4 技术报告表 1，V4-Flash-Base 列
   - name: GPQA Diamond
     score: 89.9
     reported_by: vendor

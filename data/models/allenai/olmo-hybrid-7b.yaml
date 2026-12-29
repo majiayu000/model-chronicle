@@ -24,18 +24,19 @@ specs:
     input_per_mtok: null
     output_per_mtok: null
 benchmarks:
-- name: HumanEval
-  score: 49
-  reported_by: vendor
-  source: https://huggingface.co/allenai/Olmo-Hybrid-7B
-  evaluation:
-    harness: Olmo 3-Eval Code
-- name: MMLU-Pro
-  score: 41.7
-  reported_by: vendor
-  source: https://huggingface.co/allenai/Olmo-Hybrid-7B
-  evaluation:
-    harness: Olmo Hybrid 基座，多项选择准确率
+  - name: HumanEval
+    score: 49
+    reported_by: vendor
+    source: https://huggingface.co/allenai/Olmo-Hybrid-7B
+    evaluation:
+      harness: Olmo 3-Eval Code
+  - name: MMLU-Pro
+    score: 41.7
+    reported_by: vendor
+    source: https://huggingface.co/allenai/Olmo-Hybrid-7B
+    evaluation:
+      harness: Olmo Hybrid 基座，多项选择准确率
+    model_snapshot: Olmo Hybrid 7B（基础版）
 highlights:
 - 32 层中每 3 层 Gated DeltaNet 后接 1 层全注意力，支持 64K 上下文
 - 公开预训练数据、训练代码和 7B 基座权重

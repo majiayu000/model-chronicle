@@ -34,18 +34,6 @@ arch:
   ctxTrain: 32768
   source: https://huggingface.co/Qwen/Qwen3-4B
 benchmarks:
-  - name: MMLU
-    score: 72.99
-    reported_by: vendor
-    source: https://arxiv.org/pdf/2505.09388
-    evaluation:
-      harness: 基础模型，5-shot，技术报告表 7
-  - name: MMLU-Pro
-    score: 50.58
-    reported_by: vendor
-    source: https://arxiv.org/pdf/2505.09388
-    evaluation:
-      harness: 基础模型，5-shot，思维链提示，技术报告表 7
   - name: GPQA Diamond
     score: 55.9
     reported_by: vendor

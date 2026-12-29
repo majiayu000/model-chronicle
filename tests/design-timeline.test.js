@@ -232,14 +232,16 @@ describe("forecast tracks on the homepage", () => {
     expect(row.forecastNotes).toMatchObject([
       { id: "deepseek-v4-pro", overdue: true, reason: "历史周期已过，暂无法推测未来日期" },
       { id: "deepseek-v4-1-flash", count: 2, reason: "仅有 2 个有效周期，至少需要 3 个" },
+      { id: "deepseek-v4-flash-base", count: 0, samples: [] },
+      { id: "deepseek-v4-pro-base", count: 0, samples: [] },
     ]);
     expect(result.tl).toMatchObject({ forecastCount: 0, hasFutureForecasts: false });
-    expect(result.shown).toBe(6);
-    const hidden = view({ vendors: ["deepseek"], hiddenModels: ["deepseek-v4-pro", "deepseek-v4-1-flash"] });
+    expect(result.shown).toBe(8);
+    const hidden = view({ vendors: ["deepseek"], hiddenModels: ["deepseek-v4-pro", "deepseek-v4-1-flash", "deepseek-v4-flash-base", "deepseek-v4-pro-base"] });
     expect(hidden.tl.rows.filter(r => r.isLine).flatMap(r => r.forecasts)).toEqual([]);
     expect(hidden.tl.rows.filter(r => r.isLine).flatMap(r => r.forecastNotes)).toEqual([]);
     const flagship = view({ vendors: ["deepseek"], tiers: ["flagship"] });
-    expect(flagship.tl.rows.filter(r => r.isLine).flatMap(r => r.forecastNotes).map(f => f.id)).toEqual(["deepseek-v4-pro"]);
+    expect(flagship.tl.rows.filter(r => r.isLine).flatMap(r => r.forecastNotes).map(f => f.id)).toEqual(["deepseek-v4-pro", "deepseek-v4-pro-base"]);
     const all = view({ vendors: ["deepseek"], window: "all" });
     expect(all.tl.rows.find(r => r.key === "series-deepseek-deepseek-r").forecastNotes).toMatchObject([{ id: "deepseek-r1-0528", count: 1 }, { id: "deepseek-r1-lite-preview", count: 0 }]);
   });

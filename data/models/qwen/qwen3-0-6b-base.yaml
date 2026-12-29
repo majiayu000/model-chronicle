@@ -1,0 +1,59 @@
+id: qwen3-0-6b-base
+name: Qwen3-0.6B-Base
+vendor: qwen
+family: qwen
+tier: small
+generation: "3"
+predecessor: null
+open_weights: true
+dates:
+  announced: 2025-04-29
+  ga: 2025-04-29
+  deprecated: null
+  retired: null
+specs:
+  context_window: 32768
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 0.6
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  layers: 28
+  d: 1024
+  heads: 16
+  vocab: 151936
+  type: dense
+  attn: GQA
+  kv: 8
+  total: 0.6
+  source: https://huggingface.co/Qwen/Qwen3-0.6B-Base/raw/main/config.json
+benchmarks:
+  - name: MMLU
+    score: 52.81
+    reported_by: vendor
+    source: https://arxiv.org/pdf/2505.09388
+    evaluation:
+      harness: 基础模型，5-shot，技术报告表 8
+    model_snapshot: Qwen3-0.6B-Base
+  - name: MMLU-Pro
+    score: 24.74
+    reported_by: vendor
+    source: https://arxiv.org/pdf/2505.09388
+    evaluation:
+      harness: 基础模型，5-shot，思维链提示，技术报告表 8
+    model_snapshot: Qwen3-0.6B-Base
+highlights:
+  - Qwen3 系列公开的预训练权重，独立于支持思考模式的后训练版
+  - 小规模稠密模型，28 层、16 个查询头和 8 个键值头
+sources:
+  - https://qwenlm.github.io/blog/qwen3/
+  - https://huggingface.co/Qwen/Qwen3-0.6B-Base
+  - https://huggingface.co/Qwen/Qwen3-0.6B-Base/raw/main/config.json
+  - https://arxiv.org/pdf/2505.09388
+verified_at: 2026-12-29

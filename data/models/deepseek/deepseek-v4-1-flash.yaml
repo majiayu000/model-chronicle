@@ -46,20 +46,6 @@ benchmarks:
     evaluation:
       benchmark_version: GPQA Diamond (Pass@1)
       reasoning_effort: 100（最大推理强度）
-  - name: MMLU-Pro
-    score: 74.1
-    reported_by: vendor
-    source: https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/raw/main/README.md
-    evaluation:
-      benchmark_version: MMLU-Pro（Base，5-shot，EM）
-      harness: 官方基座模型表，DeepSeek-V4.1-Flash-Base 列
-  - name: HumanEval
-    score: 79.4
-    reported_by: vendor
-    source: https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/raw/main/README.md
-    evaluation:
-      benchmark_version: HumanEval（Base，0-shot，Pass@1）
-      harness: 官方基座模型表，DeepSeek-V4.1-Flash-Base 列
   - name: Terminal-Bench 4.0
     score: 19.697
     reported_by: third_party

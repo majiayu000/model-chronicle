@@ -1,0 +1,59 @@
+id: qwen3-14b-base
+name: Qwen3-14B-Base
+vendor: qwen
+family: qwen
+tier: mid
+generation: "3"
+predecessor: null
+open_weights: true
+dates:
+  announced: 2025-04-29
+  ga: 2025-04-29
+  deprecated: null
+  retired: null
+specs:
+  context_window: 32768
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 14.8
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  layers: 40
+  d: 5120
+  heads: 40
+  vocab: 151936
+  type: dense
+  attn: GQA
+  kv: 8
+  total: 14.8
+  source: https://huggingface.co/Qwen/Qwen3-14B-Base/raw/main/config.json
+benchmarks:
+  - name: MMLU
+    score: 81.05
+    reported_by: vendor
+    source: https://arxiv.org/pdf/2505.09388
+    evaluation:
+      harness: 基础模型，5-shot，技术报告表 5
+    model_snapshot: Qwen3-14B-Base
+  - name: MMLU-Pro
+    score: 61.03
+    reported_by: vendor
+    source: https://arxiv.org/pdf/2505.09388
+    evaluation:
+      harness: 基础模型，5-shot，思维链提示，技术报告表 5
+    model_snapshot: Qwen3-14B-Base
+highlights:
+  - Qwen3 系列公开的预训练权重，独立于支持思考模式的后训练版
+  - 约 148 亿个参数，采用 40 层分组查询注意力
+sources:
+  - https://qwenlm.github.io/blog/qwen3/
+  - https://huggingface.co/Qwen/Qwen3-14B-Base
+  - https://huggingface.co/Qwen/Qwen3-14B-Base/raw/main/config.json
+  - https://arxiv.org/pdf/2505.09388
+verified_at: 2026-12-29
