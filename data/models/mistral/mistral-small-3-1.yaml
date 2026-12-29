@@ -49,30 +49,35 @@ benchmarks:
     score: 80.62
     reported_by: vendor
     source: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503
+    model_snapshot: Mistral Small 3.1（指令版）
     evaluation:
       harness: 指令版
   - name: MMLU-Pro
     score: 66.76
     reported_by: vendor
     source: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503
+    model_snapshot: Mistral Small 3.1（指令版）
     evaluation:
       harness: 指令版，5-shot CoT
   - name: GPQA Diamond
     score: 45.96
     reported_by: vendor
     source: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503
+    model_snapshot: Mistral Small 3.1（指令版）
     evaluation:
       harness: 指令版，5-shot CoT
   - name: HumanEval
     score: 88.41
     reported_by: vendor
     source: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503
+    model_snapshot: Mistral Small 3.1（指令版）
     evaluation:
       harness: 指令版
   - name: MMMU
     score: 64
     reported_by: vendor
     source: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503
+    model_snapshot: Mistral Small 3.1（指令版）
     evaluation:
       harness: 指令版
   - name: MMLU-Pro

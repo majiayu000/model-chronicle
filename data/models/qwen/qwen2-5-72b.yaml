@@ -56,18 +56,21 @@ benchmarks:
     score: 49
     reported_by: vendor
     source: https://arxiv.org/pdf/2505.09388
+    model_snapshot: Qwen2.5-72B-Instruct
     evaluation:
       harness: Qwen2.5-72B-Instruct，Qwen3 技术报告表 14 对照列
   - name: AIME 2024
     score: 18.9
     reported_by: vendor
     source: https://arxiv.org/pdf/2505.09388
+    model_snapshot: Qwen2.5-72B-Instruct
     evaluation:
       harness: Qwen2.5-72B-Instruct，Qwen3 技术报告表 14 对照列
   - name: AIME 2025
     score: 15
     reported_by: vendor
     source: https://arxiv.org/pdf/2505.09388
+    model_snapshot: Qwen2.5-72B-Instruct
     evaluation:
       harness: Qwen2.5-72B-Instruct，Qwen3 技术报告表 14 对照列
 highlights:

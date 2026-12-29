@@ -207,6 +207,21 @@ describe("forecast tracks on the homepage", () => {
     expect(mc.route.parse("#/forecast/unknown-model")).toMatchObject({ view: "forecast", id: null });
   });
 
+  it("keeps the parent forecast and reading position when following a historical sample", () => {
+    const { view, changes, mc, window } = load();
+    mc.today = "2026-10-12";
+    const card = view({ view: "forecast", vendors: ["openai"] }).fc.available[0];
+    const sample = card.samples[0];
+    window.history.replaceState = state => { window.history.state = state; };
+    const node = { id: "forecast-" + card.id, getBoundingClientRect: () => ({top:-155}), querySelector: () => ({open:true}) };
+    const currentTarget = { href:sample.fromHref, closest:() => node };
+    sample.openFrom({ currentTarget, ctrlKey:true });
+    expect(window.history.state).toBeUndefined();
+    sample.openFrom({ currentTarget, preventDefault() {} });
+    expect(window.history.state.forecast).toEqual({ id:node.id, top:-155, open:true });
+    expect(changes.at(-1)).toMatchObject({ view:"detail", id:sample.fromId });
+  });
+
   it("explains expired cycles without drawing predictions in the past", () => {
     const records = [model("first", "2026-01-01"), model("second", "2026-01-11", { predecessor: "first" }),
       model("third", "2026-01-21", { predecessor: "second" }), model("fourth", "2026-01-31", { predecessor: "third" }),

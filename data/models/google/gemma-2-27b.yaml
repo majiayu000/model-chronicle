@@ -52,12 +52,14 @@ benchmarks:
     score: 56.9
     reported_by: vendor
     source: https://arxiv.org/html/2503.19786v1
+    model_snapshot: Gemma 2 27B（指令微调版）
     evaluation:
       harness: 指令微调版，0-shot，Gemma 3 论文表 6
   - name: GPQA Diamond
     score: 34.3
     reported_by: vendor
     source: https://arxiv.org/html/2503.19786v1
+    model_snapshot: Gemma 2 27B（指令微调版）
     evaluation:
       harness: 指令微调版，0-shot，Gemma 3 论文表 6
 highlights:

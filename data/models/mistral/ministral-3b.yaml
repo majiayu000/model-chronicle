@@ -36,6 +36,7 @@ benchmarks:
     score: 77.4
     reported_by: vendor
     source: https://huggingface.co/mistralai/Ministral-8B-Instruct-2410
+    model_snapshot: Ministral 3B（指令版）
     evaluation:
       harness: 指令版，pass@1
 highlights:

@@ -28,8 +28,9 @@ benchmarks:
     score: 49
     reported_by: vendor
     source: https://huggingface.co/allenai/Olmo-Hybrid-7B
+    model_snapshot: Olmo Hybrid 7B（基础版）
     evaluation:
-      harness: Olmo 3-Eval Code
+      harness: 官方 Core model results 表的 HumanEval 单项，非 Olmo 3-Eval Code 汇总
   - name: MMLU-Pro
     score: 41.7
     reported_by: vendor

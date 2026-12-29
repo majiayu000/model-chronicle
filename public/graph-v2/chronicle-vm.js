@@ -74,6 +74,22 @@
       )
         return;
       if (e && e.preventDefault) e.preventDefault();
+      if (s.view === "forecast" && view === "detail") {
+        const card = e?.currentTarget?.closest(
+          ".forecast-card, .forecast-insufficient",
+        );
+        if (card) {
+          const forecast = {
+            id: card.id,
+            top: card.getBoundingClientRect().top,
+            open: !!card.querySelector(".forecast-evidence")?.open,
+          };
+          window.history.replaceState(
+            { ...window.history.state, forecast },
+            "",
+          );
+        }
+      }
       set({ view, id: id || null, hover: null });
       window.scrollTo(0, 0);
     };

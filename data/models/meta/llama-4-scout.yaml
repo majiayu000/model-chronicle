@@ -43,18 +43,21 @@ benchmarks:
     score: 69.4
     reported_by: vendor
     source: https://github.com/meta-llama/llama-models/blob/main/models/llama4/MODEL_CARD.md
+    model_snapshot: Llama 4 Scout（指令微调版）
     evaluation:
       harness: 指令微调版，0-shot，准确率
   - name: MMLU-Pro
     score: 74.3
     reported_by: vendor
     source: https://github.com/meta-llama/llama-models/blob/main/models/llama4/MODEL_CARD.md
+    model_snapshot: Llama 4 Scout（指令微调版）
     evaluation:
       harness: 指令微调版，0-shot，宏平均准确率
   - name: GPQA Diamond
     score: 57.2
     reported_by: vendor
     source: https://github.com/meta-llama/llama-models/blob/main/models/llama4/MODEL_CARD.md
+    model_snapshot: Llama 4 Scout（指令微调版）
     evaluation:
       harness: 指令微调版，0-shot，准确率
   - name: MMLU-Pro

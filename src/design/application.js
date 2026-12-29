@@ -194,19 +194,30 @@ class Component extends DCLogic {
       }
     }
     const key = `${this.state.view}/${this.state.window}/${this.state.lifeMode}/${this.state.vendors}/${this.state.tiers}/${this.state.caps}`;
-    const forecastId = this.state.view === "forecast" && this.state.id;
+    const inForecast = this.state.view === "forecast";
+    const previousCard = inForecast && window.history.state?.forecast;
+    const forecastId =
+      inForecast &&
+      (previousCard?.id || (this.state.id && `forecast-${this.state.id}`));
     if (forecastId && this._forecastId !== forecastId) {
-      const card = document.getElementById(`forecast-${forecastId}`);
+      const card = document.getElementById(forecastId);
       if (card) {
         const archive = card.closest(".forecast-archive");
         if (archive) archive.open = true;
         const evidence = card.querySelector(".forecast-evidence");
-        if (evidence) evidence.open = true;
+        if (evidence) evidence.open = previousCard?.open ?? true;
         // 浏览器在 popstate 后恢复滚动位置，等这一帧完成再对齐目标。
         requestAnimationFrame(() => {
           if (card.isConnected && this._forecastId === forecastId) {
             card.focus({ preventScroll: true });
-            card.scrollIntoView({ block: "start" });
+            if (previousCard) {
+              window.scrollBy(
+                0,
+                card.getBoundingClientRect().top - previousCard.top,
+              );
+            } else {
+              card.scrollIntoView({ block: "start" });
+            }
           }
         });
       }

@@ -45,18 +45,21 @@ benchmarks:
     score: 85
     reported_by: vendor
     source: https://huggingface.co/mistralai/Ministral-3-14B-Instruct-2512
+    model_snapshot: Ministral 3 14B（推理版）
     evaluation:
       harness: 推理版
   - name: AIME 2024
     score: 89.8
     reported_by: vendor
     source: https://huggingface.co/mistralai/Ministral-3-14B-Instruct-2512
+    model_snapshot: Ministral 3 14B（推理版）
     evaluation:
       harness: 推理版
   - name: GPQA Diamond
     score: 71.2
     reported_by: vendor
     source: https://huggingface.co/mistralai/Ministral-3-14B-Instruct-2512
+    model_snapshot: Ministral 3 14B（推理版）
     evaluation:
       harness: 推理版
   - name: MMLU

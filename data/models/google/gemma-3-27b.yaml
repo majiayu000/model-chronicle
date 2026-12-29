@@ -45,18 +45,21 @@ benchmarks:
     score: 67.5
     reported_by: vendor
     source: https://gemma.ai/models/gemma-3/
+    model_snapshot: Gemma 3 27B（指令微调版）
     evaluation:
       harness: 指令微调版，0-shot
   - name: HumanEval
     score: 87.8
     reported_by: vendor
     source: https://gemma.ai/models/gemma-3/
+    model_snapshot: Gemma 3 27B（指令微调版）
     evaluation:
       harness: 指令微调版，0-shot
   - name: MMMU
     score: 64.9
     reported_by: vendor
     source: https://gemma.ai/models/gemma-3/
+    model_snapshot: Gemma 3 27B（指令微调版）
     evaluation:
       benchmark_version: MMMU 验证集
       harness: 指令微调版
@@ -64,6 +67,7 @@ benchmarks:
     score: 42.4
     reported_by: vendor
     source: https://gemma.ai/models/gemma-3/
+    model_snapshot: Gemma 3 27B（指令微调版）
     evaluation:
       harness: 指令微调版，0-shot
 highlights:
