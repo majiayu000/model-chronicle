@@ -27,8 +27,9 @@ async function boot() {
   const paths = [
     "graph-v2/vendor/react.production.min.js", "graph-v2/vendor/react-dom.production.min.js",
     "graph-v2/catalog-tools.js", "graph-v2/chronicle.js", "graph-v2/chronicle-timeline.js",
-    "graph-v2/chronicle-visibility.js", "graph-v2/chronicle-route.js", "graph-v2/chronicle-vm.js",
-    "graph-v2/chronicle-ext.js", "graph-v2/chronicle-ext2.js", "graph-v2/price-chart.js", "graph-v2/support.js",
+    "graph-v2/chronicle-visibility.js", "graph-v2/chronicle-route.js", "graph-v2/chronicle-vm.js", "graph-v2/chronicle-inspect.js",
+    "graph-v2/chronicle-ext.js", "graph-v2/chronicle-ext2.js", "graph-v2/chronicle-forecast.js",
+    "graph-v2/price-chart.js", "graph-v2/support.js",
   ];
   // Download in parallel while retaining the runtime's execution order.
   for (const path of paths) {

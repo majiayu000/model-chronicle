@@ -228,6 +228,293 @@
           ::-webkit-scrollbar-track {
             background: transparent;
           }
+          .forecast {
+            margin-top: 28px;
+          }
+          .forecast-heading {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 12px;
+          }
+          .forecast h2 {
+            font-size: 24px;
+            letter-spacing: -0.02em;
+            margin: 0;
+          }
+          .forecast-asof,
+          .forecast-caption {
+            color: #9a9ca3;
+            font-size: 12px;
+          }
+          .forecast-caption {
+            margin: 8px 0 22px;
+            line-height: 1.8;
+          }
+          .forecast-method,
+          .forecast-archive {
+            background: #141518;
+            border: 1px solid #26282d;
+            border-radius: 10px;
+            margin: 20px 0;
+          }
+          .forecast summary {
+            cursor: pointer;
+            padding: 14px 18px;
+            font-size: 13px;
+          }
+          .forecast a {
+            color: inherit;
+            text-underline-offset: 3px;
+          }
+          .forecast a:hover {
+            color: #d4f53c;
+          }
+          .forecast summary:focus-visible,
+          .forecast a:focus-visible {
+            outline: 2px solid #d4f53c;
+            outline-offset: 4px;
+          }
+          .forecast-method p {
+            margin: 0;
+            padding: 0 18px 16px;
+            color: #9a9ca3;
+            line-height: 1.9;
+            font-size: 13px;
+          }
+          .forecast-summary {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px 28px;
+            padding: 16px 0 22px;
+            color: #9a9ca3;
+            font-size: 12px;
+          }
+          .forecast-summary b {
+            font:
+              500 22px "Geist Mono",
+              monospace;
+            color: #ecebe6;
+            margin-right: 7px;
+          }
+          .forecast-legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            font-size: 11px;
+            color: #9a9ca3;
+            margin: 0 0 16px;
+          }
+          .forecast-legend span {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+          }
+          .forecast-legend i {
+            display: inline-block;
+            width: 16px;
+            height: 6px;
+            border: 1px dashed #d4f53c;
+            background: #d4f53122;
+          }
+          .forecast-legend .forecast-dot {
+            width: 6px;
+            height: 6px;
+            background: #d4f53c;
+            border: 0;
+            border-radius: 50%;
+          }
+          .forecast-legend .forecast-now {
+            width: 1px;
+            height: 12px;
+            background: #ecebe6;
+            border: 0;
+          }
+          .forecast-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 16px;
+          }
+          .forecast-card {
+            min-width: 0;
+            padding: 22px;
+            background: #141518;
+            border: 1px solid #303229;
+            border-radius: 12px;
+          }
+          .forecast-card-head {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            font-size: 11px;
+          }
+          .forecast-card h3 {
+            font-size: 16px;
+            font-weight: 500;
+            margin: 14px 0 6px;
+            overflow-wrap: anywhere;
+          }
+          .forecast-card h3 a {
+            text-decoration: none;
+          }
+          .forecast-last {
+            font-size: 11px;
+            color: #9a9ca3;
+            margin: 0 0 22px;
+          }
+          .forecast-date-label {
+            font-size: 11px;
+            color: #9a9ca3;
+          }
+          .forecast-date {
+            display: block;
+            font:
+              500 clamp(24px, 3vw, 32px) "Geist Mono",
+              monospace;
+            letter-spacing: -0.04em;
+            margin: 3px 0 8px;
+          }
+          .forecast-window {
+            font:
+              11px "Geist Mono",
+              "Noto Sans SC",
+              monospace;
+            color: #b5b7be;
+            line-height: 1.8;
+            overflow-wrap: anywhere;
+          }
+          .forecast-track {
+            position: relative;
+            height: 26px;
+            margin: 20px 4px 6px;
+          }
+          .forecast-track::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 12px;
+            height: 1px;
+            background: #33363c;
+          }
+          .forecast-range {
+            position: absolute;
+            top: 6px;
+            height: 12px;
+            min-width: 2px;
+            box-sizing: border-box;
+            border: 1px dashed #d4f53c;
+            background: #d4f53122;
+          }
+          .forecast-target {
+            position: absolute;
+            top: 9px;
+            width: 7px;
+            height: 7px;
+            transform: translateX(-50%);
+            border-radius: 50%;
+            background: #d4f53c;
+          }
+          .forecast-today {
+            position: absolute;
+            top: 2px;
+            width: 1px;
+            height: 21px;
+            background: #ecebe6;
+          }
+          .forecast-track-labels,
+          .forecast-stats {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 6px;
+            color: #9a9ca3;
+            font-size: 11px;
+          }
+          .forecast-stats {
+            justify-content: flex-start;
+            gap: 8px 18px;
+            margin: 18px 0 10px;
+          }
+          .forecast-note {
+            color: #b5b7be;
+            font-size: 12px;
+            line-height: 1.8;
+            min-height: 22px;
+            margin: 0 0 16px;
+          }
+          .forecast-evidence {
+            border-top: 1px solid #26282d;
+            font-size: 11px;
+            color: #9a9ca3;
+          }
+          .forecast-evidence summary {
+            padding: 12px 0 0;
+            font-size: 11px;
+          }
+          .forecast-evidence ol {
+            margin: 14px 0 0;
+            padding-left: 18px;
+          }
+          .forecast-evidence li {
+            margin-bottom: 12px;
+            overflow-wrap: anywhere;
+          }
+          .forecast-evidence time {
+            display: block;
+            color: #858892;
+            margin-top: 3px;
+          }
+          .forecast-empty {
+            padding: 32px 20px;
+            text-align: center;
+            color: #9a9ca3;
+            border: 1px dashed #33363c;
+            border-radius: 10px;
+            line-height: 1.9;
+            font-size: 13px;
+          }
+          .forecast-archive-content {
+            padding: 0 18px 18px;
+          }
+          .forecast-archive-content > p {
+            margin: 0 0 16px;
+            font-size: 12px;
+            color: #9a9ca3;
+            line-height: 1.8;
+          }
+          .forecast-archive .forecast-card {
+            border-color: #26282d;
+          }
+          .forecast-insufficient {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 6px 20px;
+            border-top: 1px solid #26282d;
+            padding: 12px 0;
+            font-size: 12px;
+          }
+          .forecast-insufficient small {
+            color: #9a9ca3;
+          }
+          @media (max-width: 760px) {
+            .forecast-grid {
+              grid-template-columns: minmax(0, 1fr);
+            }
+            .forecast-card {
+              padding: 18px;
+            }
+            .forecast-heading h2 {
+              font-size: 22px;
+            }
+            .forecast-archive-content {
+              padding: 0 12px 12px;
+            }
+          }
         </style>
 
         <style>
@@ -687,6 +974,158 @@
               10px "Geist Mono",
               monospace;
             fill: #9a9ca3;
+          }
+          .timeline-future {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            pointer-events: none;
+            background: repeating-linear-gradient(
+              135deg,
+              #b9a2fb05 0 8px,
+              #b9a2fb0b 8px 9px
+            );
+            border-left: 1px dashed #b9a2fb33;
+          }
+          .timeline-forecast-caption {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px 18px;
+            padding: 12px 16px;
+            border-bottom: 1px solid #26282d;
+            color: #9a9ca3;
+            font-size: 11px;
+            line-height: 1.7;
+          }
+          .timeline-forecast-caption strong,
+          .prediction-key {
+            color: #c5adff;
+            font-weight: 500;
+          }
+          .timeline-forecast-caption a {
+            color: #c5adff;
+            text-underline-offset: 3px;
+          }
+          .timeline-forecast-caption button {
+            font: inherit;
+            color: #c5adff;
+            background: #b9a2fb0d;
+            border: 1px dashed #b9a2fb66;
+            padding: 3px 9px;
+            border-radius: 5px;
+            cursor: pointer;
+          }
+          .prediction-region-label {
+            position: absolute;
+            top: 31px;
+            color: #c5adff;
+            white-space: nowrap;
+            font-size: 10px;
+            letter-spacing: 0.04em;
+          }
+          .prediction-connector {
+            stroke: #b9a2fb;
+            stroke-width: 1.2;
+            stroke-dasharray: 4 5;
+            opacity: 0.55;
+            pointer-events: none;
+          }
+          .timeline-prediction {
+            position: absolute;
+            z-index: 2;
+            height: 62px;
+            color: #c5adff;
+            text-decoration: none;
+          }
+          .prediction-band {
+            position: absolute;
+            top: 4px;
+            height: 16px;
+            border: 1px dashed #b9a2fb99;
+            background: #b9a2fb14;
+            border-radius: 3px;
+            box-sizing: border-box;
+          }
+          .prediction-marker {
+            position: absolute;
+            top: 6px;
+            width: 12px;
+            height: 12px;
+            box-sizing: border-box;
+            transform: translateX(-50%) rotate(45deg);
+            border: 1.5px dashed #d6c6ff;
+            background: #1d1927;
+          }
+          .prediction-label {
+            position: absolute;
+            top: 26px;
+            display: flex;
+            flex-direction: column;
+            font-size: 11px;
+            line-height: 1.6;
+            text-align: center;
+          }
+          .prediction-label strong {
+            font-weight: 500;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+          }
+          .prediction-label small {
+            color: #a398bc;
+            font:
+              10px/1.8 "Geist Mono",
+              monospace;
+          }
+          @media (max-width: 469px) {
+            .prediction-label strong {
+              white-space: normal;
+              text-wrap: balance;
+              font-size: 10px;
+              line-height: 1.4;
+            }
+            .prediction-label small {
+              line-height: 1.5;
+              text-wrap: balance;
+            }
+          }
+          .timeline-forecast-notes {
+            position: sticky;
+            left: 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px 20px;
+            padding: 10px 16px;
+            border-bottom: 1px solid #26282d;
+            font-size: 11px;
+            line-height: 1.8;
+          }
+          .timeline-forecast-notes a {
+            color: #a3a5ad;
+            text-underline-offset: 3px;
+            overflow-wrap: anywhere;
+          }
+          .timeline-forecast-notes a:hover {
+            color: #ecebe6;
+          }
+          .timeline-forecast-notes .forecast-note-overdue {
+            color: #edb96d;
+          }
+          .timeline-forecast-notes a:focus-visible {
+            outline: 2px solid #c5adff;
+            outline-offset: 3px;
+          }
+          .timeline-prediction:hover .prediction-band,
+          .timeline-prediction:focus-visible .prediction-band {
+            background: #b9a2fb30;
+            border-color: #dccdff;
+          }
+          .timeline-prediction:focus-visible,
+          .timeline-forecast-caption button:focus-visible,
+          .timeline-forecast-caption a:focus-visible {
+            outline: 2px solid #c5adff;
+            outline-offset: 3px;
           }
           .version-open {
             position: absolute;
@@ -1358,7 +1797,7 @@
                   text-wrap: pretty;
                 "
               >
-                聚焦最近一年的新发布，随时展开更早的历史。每个系列占一行，按版本展开具体型号。可隐藏暂时不想看的型号，随时恢复。日期优先使用正式可用时间，缺失时标出宣布日期。
+                每个系列占一行，按版本展开型号。已收录的节点优先显示正式可用日，缺失时显示宣布日。淡紫色虚线按历史宣布日推测下一代，非厂商预告。
               </p></sc-if
             >
             <sc-if value="{{ isTrends }}"
@@ -1373,6 +1812,20 @@
                 "
               >
                 各基准的来源分数按发布时间展示；仅核实同条件后计算前沿。
+              </p></sc-if
+            >
+            <sc-if value="{{ isForecast }}"
+              ><p
+                style="
+                  margin: 0;
+                  max-width: 560px;
+                  color: #9a9ca3;
+                  font-size: 15px;
+                  line-height: 1.75;
+                  text-wrap: pretty;
+                "
+              >
+                根据同系列、同档位型号的历史宣布间隔，推测下一代可能的宣布时间。推测不代表厂商预告。展开卡片可查看计算依据。
               </p></sc-if
             >
             <sc-if value="{{ isArch }}"
@@ -1648,7 +2101,7 @@
               </div>
             </div></sc-if
           >
-          <sc-if value="{{ visibility.hasNotice && !visibility.managerOpen }}"
+          <sc-if value="{{ visibility.hasNotice }}"
             ><div class="hide-notice" role="status">
               <span>{{ visibility.notice }}</span
               ><button
@@ -1938,6 +2391,23 @@
                 </button>
               </div>
             </div>
+            <div class="timeline-forecast-caption">
+              <strong>◇ 推测子轨</strong>
+              <sc-if value="{{ tl.hasForecasts }}"
+                ><span
+                  >{{ tl.forecastCount }} 个观察窗口 · 按首次宣布日推算 ·
+                  非厂商预告</span
+                ><button type="button" onClick="{{ tl.panForecast }}">
+                  跳到推测区 →
+                </button></sc-if
+              >
+              <sc-if value="{{ tl.noForecasts }}"
+                ><span>当前可见型号暂无推测窗口</span></sc-if
+              >
+              <a href="#/forecast" onClick="{{ tl.seeForecast }}"
+                >全部推测与计算依据 ↗</a
+              >
+            </div>
             <div class="timeline-scroll" style="overflow-x: auto">
               <div
                 style="
@@ -1958,8 +2428,19 @@
                   "
                 ></div>
                 <div
-                  style="position:relative;flex:none;margin-right:48px;height:38px;width:{{ tl.width }}px"
+                  style="position:relative;flex:none;margin-right:48px;height:58px;width:{{ tl.width }}px"
                 >
+                  <sc-if value="{{ tl.hasFutureForecasts }}"
+                    ><span
+                      class="timeline-future"
+                      style="left:{{ tl.todayPx }}px;width:{{ tl.futureWidth }}px"
+                    ></span
+                    ><span
+                      class="prediction-region-label"
+                      style="left:{{ tl.futureLabelLeft }}px"
+                      >未来 · 历史推测</span
+                    ></sc-if
+                  >
                   <sc-for
                     list="{{ tl.years }}"
                     as="y"
@@ -1976,7 +2457,7 @@
                     ></sc-for
                   >
                   <span
-                    style="position:absolute;top:9px;transform:translateX(-50%);font-family:'Geist Mono',monospace;font-size:10px;font-weight:600;color:#0e0f11;background:#d4f53c;border-radius:4px;padding:0 6px;line-height:18px;white-space:nowrap;left:{{ tl.todayPx }}px"
+                    style="position:absolute;top:30px;transform:translateX(-50%);font-family:'Geist Mono',monospace;font-size:10px;font-weight:600;color:#0e0f11;background:#d4f53c;border-radius:4px;padding:0 6px;line-height:18px;white-space:nowrap;left:{{ tl.todayPx }}px"
                     >now</span
                   >
                 </div>
@@ -2063,6 +2544,10 @@
                       <div class="series-meta">
                         <span>{{ r.family }}</span
                         ><small>{{ r.n }} 个型号</small
+                        ><sc-if value="{{ r.hasForecasts }}"
+                          ><small class="prediction-key"
+                            >◇ {{ r.forecasts.length }} 条推测</small
+                          ></sc-if
                         ><sc-if value="{{ r.hasHistory }}"
                           ><button
                             class="line-history-toggle"
@@ -2080,6 +2565,12 @@
                       class="series-axis"
                       style="height:{{ r.height }}px;width:{{ tl.width }}px"
                     >
+                      <sc-if value="{{ tl.hasFutureForecasts }}"
+                        ><span
+                          class="timeline-future"
+                          style="left:{{ tl.todayPx }}px;width:{{ tl.futureWidth }}px"
+                        ></span
+                      ></sc-if>
                       <sc-for list="{{ tl.years }}" as="y"
                         ><span
                           class="series-grid"
@@ -2227,8 +2718,56 @@
                           </button>
                         </div></sc-for
                       >
+                      <sc-for list="{{ r.forecasts }}" as="f"
+                        ><a
+                          class="timeline-prediction"
+                          href="#/forecast"
+                          style="left:{{ f.left }}px;top:{{ f.hitTop }}px;width:{{ f.width }}px"
+                          aria-label="{{ f.action }}"
+                          onClick="{{ f.go }}"
+                          onMouseEnter="{{ f.enter }}"
+                          onMouseLeave="{{ f.leave }}"
+                          onFocus="{{ f.enter }}"
+                          onBlur="{{ f.leave }}"
+                        >
+                          <span
+                            class="prediction-band"
+                            style="width:{{ f.rangeWidth }}px"
+                            aria-hidden="true"
+                          ></span>
+                          <sc-if value="{{ f.hasFutureTarget }}"
+                            ><span
+                              class="prediction-marker"
+                              style="left:{{ f.markerLeft }}px"
+                              aria-hidden="true"
+                            ></span
+                          ></sc-if>
+                          <span
+                            class="prediction-label"
+                            style="left:{{ f.labelLeft }}px;width:{{ f.labelWidth }}px"
+                            ><strong
+                              >{{ f.labelTag }} · {{ f.name }} → 下一代</strong
+                            ><small>{{ f.displayWindow }}</small></span
+                          >
+                        </a></sc-for
+                      >
                     </div>
                   </div>
+                  <sc-if value="{{ r.forecastNotes.length }}"
+                    ><div
+                      class="timeline-forecast-notes"
+                      aria-label="{{ r.family }} 暂无未来推测的原因"
+                    >
+                      <sc-for list="{{ r.forecastNotes }}" as="f"
+                        ><a
+                          class="{{ f.className }}"
+                          href="#/forecast"
+                          onClick="{{ f.go }}"
+                          >{{ f.text }}</a
+                        ></sc-for
+                      >
+                    </div></sc-if
+                  >
                   <sc-if value="{{ r.historyOpen }}"
                     ><div
                       class="timeline-history"
@@ -2406,6 +2945,36 @@
               >
                 {{ hover.title }}
               </div>
+              <sc-if value="{{ hover.forecast }}"
+                ><div
+                  style="
+                    padding: 0 14px 14px;
+                    font-size: 12px;
+                    line-height: 1.9;
+                    color: #55575e;
+                  "
+                >
+                  <strong style="color: #685090"
+                    >历史周期推测 · 非厂商预告</strong
+                  >
+                  <div>剩余窗口 {{ hover.forecast.remainingWindow }}</div>
+                  <div>状态 {{ hover.forecast.status }}</div>
+                  <sc-if value="{{ hover.forecast.hasFutureTarget }}"
+                    ><div>中位数参考 {{ hover.forecast.target }}</div></sc-if
+                  >
+                  <div>
+                    依据 {{ hover.forecast.count }} 个周期 · 间隔中位数 {{
+                    hover.forecast.median }} 天
+                  </div>
+                  <sc-if value="{{ !hover.forecast.hasFutureTarget }}"
+                    ><div>参考日已过，仅显示剩余窗口。</div></sc-if
+                  >
+                  <div style="margin-top: 6px; font-size: 11px">
+                    按首次宣布日计算。窗口源于历史间隔的第 25 至 75
+                    百分位，不能据此判断发布概率。点击查看计算依据。
+                  </div>
+                </div></sc-if
+              >
               <sc-if value="{{ hover.line }}">
                 <div
                   style="padding: 0 14px 12px; font-size: 12px; color: #55575e"
@@ -5132,6 +5701,237 @@
           </section>
         </sc-if>
 
+        <sc-if value="{{ isForecast }}">
+          <section class="forecast" aria-label="模型发布推测">
+            <div class="forecast-heading">
+              <h2>下一代可能何时宣布？</h2>
+              <span class="forecast-asof"
+                >计算日 {{ fc.today }} · 仅据库内记录</span
+              >
+            </div>
+            <p class="forecast-caption">
+              按继任链计数，每条分支单独统计。仅推测首次宣布日，非厂商预告。收录可能滞后。
+            </p>
+            <details class="forecast-method">
+              <summary>怎么算的？</summary>
+              <p>
+                沿人工标注的同厂商、同系列、同档位继任关系，取最近最多 5
+                个有效间隔，至少需要 3
+                个。相邻两次首次宣布必须精确到天，且间隔大于
+                0。跳过缺失、仅知月份和非正间隔，不跨记录拼接，也不用正式可用日补缺。
+              </p>
+              <p>
+                从最新型号的宣布日往后推，按间隔中位数取参考日（四舍五入到整天），按第
+                25 和第 75
+                百分位取窗口边界（线性插值，向外取整）。四分位窗口只描述历史样本，不能解读为未来的命中概率或置信区间。
+              </p>
+              <p>
+                窗口含结束当天。参考日已过时只显示剩余窗口，整个窗口已过则保留历史依据，不往后顺延。厂商、档位和能力筛选只看每条链的最新型号。未收录后继型号不能证明厂商尚未发布。
+              </p>
+            </details>
+            <div class="forecast-summary" aria-label="当前筛选的推测统计">
+              <span><b>{{ fc.available.length }}</b>窗口未结束</span>
+              <span><b>{{ fc.overdue.length }}</b>窗口已过</span>
+              <span><b>{{ fc.insufficient.length }}</b>依据不足</span>
+            </div>
+            <sc-if value="{{ fc.available.length }}">
+              <div class="forecast-legend" aria-label="时间线图例">
+                <span><i></i>剩余推测窗口</span
+                ><span><i class="forecast-dot"></i>中位数参考日</span
+                ><span><i class="forecast-now"></i>今日</span>
+              </div>
+            </sc-if>
+            <sc-if value="{{ fc.noAvailable }}"
+              ><div class="forecast-empty">
+                当前筛选下暂无可显示的推测窗口。
+                <sc-if value="{{ fc.count }}"
+                  ><br />窗口已过或依据不足的原因见下方记录。</sc-if
+                >
+              </div></sc-if
+            >
+            <div class="forecast-grid">
+              <sc-for list="{{ fc.available }}" as="f">
+                <article class="forecast-card">
+                  <div class="forecast-card-head">
+                    <span style="color:{{ f.color }}"
+                      >{{ f.vendor }} · {{ f.tier }}</span
+                    ><span style="color:{{ f.statusColor }}"
+                      >{{ f.status }}</span
+                    >
+                  </div>
+                  <h3><a href="{{ f.href }}">{{ f.name }}</a> → 下一代</h3>
+                  <p class="forecast-last">
+                    首次宣布 {{ f.date }} · 记录复核 {{ f.verified }}
+                  </p>
+                  <sc-if value="{{ f.hasFutureTarget }}"
+                    ><span class="forecast-date-label"
+                      >推测参考日（中位数）</span
+                    >
+                    <time class="forecast-date">{{ f.target }}</time></sc-if
+                  >
+                  <sc-if value="{{ !f.hasFutureTarget }}"
+                    ><span class="forecast-date-label"
+                      >参考日已过 · 观察剩余窗口</span
+                    ></sc-if
+                  >
+                  <div class="forecast-window">
+                    剩余窗口 {{ f.remainingWindow }}
+                  </div>
+                  <div class="forecast-track" aria-hidden="true">
+                    <span
+                      class="forecast-range"
+                      style="left:{{ f.rangeLeft }}%;width:{{ f.rangeWidth }}%"
+                    ></span>
+                    <sc-if value="{{ f.hasFutureTarget }}"
+                      ><span
+                        class="forecast-target"
+                        style="left:{{ f.targetLeft }}%"
+                      ></span
+                    ></sc-if>
+                    <span
+                      class="forecast-today"
+                      style="left:{{ f.todayLeft }}%"
+                    ></span>
+                  </div>
+                  <div class="forecast-track-labels" aria-hidden="true">
+                    <span>上次宣布</span><span>推测窗口 →</span>
+                  </div>
+                  <div class="forecast-stats">
+                    <span>间隔中位数 {{ f.median }} 天</span
+                    ><span>已过 {{ f.elapsed }} 天</span
+                    ><span>{{ f.count }} 个历史周期</span>
+                  </div>
+                  <p class="forecast-note">{{ f.note }}</p>
+                  <details class="forecast-evidence">
+                    <summary>查看 {{ f.count }} 个周期的依据</summary>
+                    <p>原窗口 {{ f.window }} · 原参考日 {{ f.target }}</p>
+                    <ol>
+                      <sc-for list="{{ f.samples }}" as="p"
+                        ><li>
+                          <a href="{{ p.fromHref }}">{{ p.from }}</a> →
+                          <a href="{{ p.href }}">{{ p.to }}</a
+                          ><time
+                            >{{ p.start }} → {{ p.end }} · {{ p.days }} 天</time
+                          >
+                        </li></sc-for
+                      >
+                    </ol>
+                    <sc-if value="{{ f.earlier }}"
+                      ><p>
+                        另有 {{ f.earlier }} 个更早的有效间隔，未纳入最近 5
+                        个样本。
+                      </p></sc-if
+                    >
+                    <sc-if value="{{ f.excluded }}"
+                      ><p>
+                        跳过 {{ f.excluded }} 个日期不完整或非正的间隔。
+                      </p></sc-if
+                    >
+                    <p>点击型号查看来源。</p>
+                  </details>
+                </article>
+              </sc-for>
+            </div>
+            <sc-if value="{{ fc.hasOverdue }}">
+              <details class="forecast-archive">
+                <summary>
+                  窗口已过，暂无未来日期 · {{ fc.overdue.length }} 条继任链
+                </summary>
+                <div class="forecast-archive-content">
+                  <p>
+                    以下日期仅作历史依据。发布节奏可能已变，库内记录也可能尚未更新。
+                  </p>
+                  <div class="forecast-grid">
+                    <sc-for list="{{ fc.overdue }}" as="f">
+                      <article class="forecast-card">
+                        <div class="forecast-card-head">
+                          <span style="color:{{ f.color }}"
+                            >{{ f.vendor }} · {{ f.tier }}</span
+                          ><span style="color:{{ f.statusColor }}"
+                            >{{ f.status }}</span
+                          >
+                        </div>
+                        <h3>
+                          <a href="{{ f.href }}">{{ f.name }}</a> · 历史周期参考
+                        </h3>
+                        <p class="forecast-last">
+                          首次宣布 {{ f.date }} · 记录复核 {{ f.verified }}
+                        </p>
+                        <div class="forecast-window">
+                          原参考日 {{ f.target }}
+                        </div>
+                        <div class="forecast-window">
+                          原推测窗口 {{ f.window }}
+                        </div>
+                        <div class="forecast-stats">
+                          <span>间隔中位数 {{ f.median }} 天</span
+                          ><span>已过 {{ f.elapsed }} 天</span
+                          ><span>{{ f.count }} 个历史周期</span>
+                        </div>
+                        <p class="forecast-note">{{ f.note }}</p>
+                        <details class="forecast-evidence">
+                          <summary>查看 {{ f.count }} 个周期的依据</summary>
+                          <ol>
+                            <sc-for list="{{ f.samples }}" as="p"
+                              ><li>
+                                <a href="{{ p.fromHref }}">{{ p.from }}</a> →
+                                <a href="{{ p.href }}">{{ p.to }}</a
+                                ><time
+                                  >{{ p.start }} → {{ p.end }} · {{ p.days }}
+                                  天</time
+                                >
+                              </li></sc-for
+                            >
+                          </ol>
+                          <sc-if value="{{ f.earlier }}"
+                            ><p>
+                              另有 {{ f.earlier }} 个更早的有效间隔，未纳入最近
+                              5 个样本。
+                            </p></sc-if
+                          >
+                          <sc-if value="{{ f.excluded }}"
+                            ><p>
+                              跳过 {{ f.excluded }} 个日期不完整或非正的间隔。
+                            </p></sc-if
+                          >
+                          <p>点击型号查看来源。</p>
+                        </details>
+                      </article>
+                    </sc-for>
+                  </div>
+                </div>
+              </details>
+            </sc-if>
+            <sc-if value="{{ fc.hasInsufficient }}">
+              <details class="forecast-archive">
+                <summary>
+                  依据不足 · {{ fc.insufficient.length }} 条继任链
+                </summary>
+                <div class="forecast-archive-content">
+                  <p>
+                    最新型号缺少确切宣布日，或同一继任链不足 3
+                    个有效间隔，暂不给出日期。
+                  </p>
+                  <sc-for list="{{ fc.insufficient }}" as="f"
+                    ><div class="forecast-insufficient">
+                      <a href="{{ f.href }}"
+                        >{{ f.name }}
+                        <small>{{ f.vendor }} · {{ f.tier }}</small></a
+                      ><small>{{ f.reason }}</small>
+                    </div></sc-for
+                  >
+                </div>
+              </details>
+            </sc-if>
+            <sc-if value="{{ fc.hasEnded }}"
+              ><p class="forecast-caption">
+                另有 {{ fc.ended }}
+                条继任链的最新型号已弃用或下线，未计入以上统计。
+              </p></sc-if
+            >
+          </section>
+        </sc-if>
+
         <sc-if value="{{ isDetail }}">
           <div
             style="
@@ -6383,7 +7183,7 @@
             gap: 6px;
             border-left: 1px solid #26282d;
           "
-          >1–7 切换视图 · ⌘K 搜索 · esc 返回</span
+          >1–8 切换视图 · ⌘K 搜索 · esc 返回</span
         >
         <span
           style="

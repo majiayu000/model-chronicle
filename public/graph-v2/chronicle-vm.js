@@ -1,19 +1,10 @@
-// 两个设计方向共用的视图模型：筛选、时间轴、趋势、架构、详情
+// 页面共用的筛选状态与时间轴视图。
 (function init() {
   if (!window.MC || !window.MC.models) return setTimeout(init, 20);
   const MC = window.MC;
   const YEAR = 365.25 * 864e5;
   const CAP_KEYS = ["reasoning", "code", "vision", "long", "open"];
-  const startYear = Math.min(2023, ...MC.models.map((m) => m.year)),
-    endYear = Number(MC.today.slice(0, 4));
-  const T0 = Date.UTC(startYear, 0, 1),
-    T1 = Date.UTC(endYear + 1, 0, 1);
-  const xTicks = Array.from({ length: endYear - startYear + 1 }, (_, i) => {
-    const y = startYear + i;
-    return { y, left: ((Date.UTC(y, 0, 1) - T0) / (T1 - T0)) * 100 };
-  });
-  const pct = (t) => ((t - T0) / (T1 - T0)) * 100;
-  const logTop = (v) => (1 - Math.log10(v) / Math.log10(3000)) * 100;
+  const T0 = Date.UTC(Math.min(2023, ...MC.models.map((m) => m.year)), 0, 1);
 
   function vm(s, set, opts) {
     opts = opts || {};
@@ -71,7 +62,7 @@
           restore: () => restore([m.id]),
         })),
       restoreAll: () => restore(hidden),
-      hasNotice: !!s.hideNotice,
+      hasNotice: !!s.hideNotice && !s.hiddenManager,
       notice: s.hideNotice || "",
       undo: () => restore(s.hideUndo || []),
       storageFailed: s.hiddenPersistent === false,
@@ -178,23 +169,46 @@
 
     // —— 时间轴（横向泳道）
     if (s.view === "timeline") {
-      const viewport = window.innerWidth || 1440;
-      const available =
-        Math.min(viewport, 1440) - (viewport <= 760 ? 32 + 164 : 64 + 232) - 72;
-      const P =
-          s.autoScale !== false && range.mode !== "all"
-            ? Math.max(
-                220,
-                Math.min(840, Math.floor(available / (13 / 12) / 20) * 20),
-              )
-            : s.px,
-        today = range.end,
+      // Keep the time scale stable when hiding models; only the visible overlay changes.
+      const forecastResult = MC.forecast(s);
+      const forecastCandidates = forecastResult.available.filter((f) =>
+        MC.timeline.inWindow(MC.byId[f.id], range),
+      );
+      const forecasts = forecastCandidates.filter((f) => !hiddenSet.has(f.id));
+      const forecastNotes = [
+        ...forecastResult.overdue,
+        ...forecastResult.insufficient,
+      ].filter(
+        (f) =>
+          !hiddenSet.has(f.id) && MC.timeline.inWindow(MC.byId[f.id], range),
+      );
+      const hasFutureForecasts = forecasts.some((f) => f.end > MC.today);
+      const today = range.end,
         start = range.mode === "all" ? T0 : range.start,
-        end = today + YEAR / 12;
+        end =
+          Math.max(today, ...forecastCandidates.map((f) => Date.parse(f.end))) +
+          YEAR / 12;
+      const viewport = window.innerWidth || 1440;
+      const mobile = viewport <= 760;
+      const axisSpace =
+        Math.min(viewport, 1440) - (mobile ? 32 + 164 : 64 + 232);
+      const labelWidth = Math.min(260, Math.max(100, axisSpace - 14));
+      const trackStep = labelWidth < 260 ? 92 : 70;
+      const available = axisSpace - 72;
+      const P =
+        s.autoScale !== false && range.mode !== "all"
+          ? Math.max(
+              220,
+              Math.min(
+                840,
+                Math.floor(available / ((end - start) / YEAR) / 20) * 20,
+              ),
+            )
+          : s.px;
       const x = (t) => 24 + ((t - start) / YEAR) * P;
       const fullModels = availableModels.filter(pass);
       const grouped = MC.timeline.partition(fullModels, range);
-      const preview = (items, title) => ({
+      const preview = (items, title, extra = {}) => ({
         enter: (e) => {
           const r = e.currentTarget.getBoundingClientRect();
           const height = window.innerHeight || 900;
@@ -203,6 +217,7 @@
             hover: {
               ids: items.map((m) => m.id),
               title,
+              ...extra,
               x: Math.max(8, Math.min(r.left, viewport - 328)),
               y: above ? height - r.top + 12 : r.bottom + 12,
               above,
@@ -305,7 +320,8 @@
         const t = Date.UTC(y, 0, 1);
         if (t >= start) years.push({ y, px: x(t) });
       }
-      if (range.mode !== "all")
+      // Near New Year, the first January tick already occupies this label's space.
+      if (range.mode !== "all" && (!years.length || years[0].px >= 76))
         years.unshift({ y: range.startDate.slice(0, 7), px: 0 });
       const quarters = [];
       for (
@@ -460,6 +476,38 @@
             }));
             treeBottom += v.models.length * 56 + 12;
           }
+          const predictions = forecasts
+            .filter((f) => MC.timeline.seriesOf(MC.byId[f.id]).id === row.id)
+            .map((f, i) => {
+              const source = versions.find((v) =>
+                v.models.some((m) => m.id === f.id),
+              );
+              const left = x(Math.max(Date.parse(f.start), today)),
+                right = x(Date.parse(f.end));
+              const target = x(Math.max(Date.parse(f.target), today)),
+                top = treeBottom + 16 + i * trackStep;
+              // Keep the text clear of the pinned series column after “跳到推测区”.
+              const labelLeft = mobile
+                ? Math.max(x(today) - 18, target - Math.max(labelWidth, 180))
+                : Math.max(8, Math.min(target - 130, x(end) - 268));
+              return {
+                ...f,
+                labelTag: f.hasFutureTarget ? "推测" : "推测剩余窗口",
+                displayWindow: f.remainingWindow,
+                left,
+                top,
+                hitTop: top - 12,
+                width: Math.max(20, right - left),
+                rangeWidth: Math.max(2, right - left),
+                markerLeft: target - left,
+                labelWidth,
+                labelLeft: labelLeft - left,
+                connector: `M${source.px},${source.top + 12} V${top} H${left}`,
+                action: `${f.name} 的下一代，${f.status}，剩余窗口 ${f.remainingWindow}，${f.hasFutureTarget ? `参考日期 ${f.target}` : "参考日已过，不给出单日推测"}。历史推测，非厂商预告。查看计算依据`,
+                ...preview([], `${f.name} → 下一代`, { forecast: f }),
+                go: go("forecast"),
+              };
+            });
           const earlier =
             range.mode === "all"
               ? []
@@ -476,7 +524,20 @@
             n: versions.reduce((n, v) => n + v.n, 0),
             versions,
             links: MC.timeline.versionLinks(versions).map(linkPreview),
-            height: treeBottom,
+            forecasts: predictions,
+            hasForecasts: predictions.length > 0,
+            forecastNotes: forecastNotes
+              .filter((f) => MC.timeline.seriesOf(MC.byId[f.id]).id === row.id)
+              .map((f) => ({
+                ...f,
+                className: f.overdue ? "forecast-note-overdue" : "",
+                text: `${f.name} · ${f.overdue ? f.reason : `依据不足：${f.reason}`}`,
+                go: go("forecast"),
+              })),
+            height:
+              treeBottom +
+              predictions.length * trackStep +
+              (predictions.length ? 12 : 0),
             hideLabel: `隐藏 ${row.family} 系列的全部型号`,
             hide: () =>
               hide(
@@ -544,6 +605,21 @@
         years,
         quarters,
         todayPx: x(today),
+        futureWidth: x(end) - x(today),
+        futureLabelLeft: x(today) + 24,
+        hasForecasts: forecasts.length > 0,
+        hasFutureForecasts,
+        noForecasts: forecasts.length === 0,
+        forecastCount: forecasts.length,
+        seeForecast: go("forecast"),
+        panForecast: (e) =>
+          e.currentTarget
+            .closest("section")
+            ?.querySelector(".timeline-scroll")
+            ?.scrollTo({
+              left: Math.max(0, x(today) - (mobile ? 24 : 80)),
+              behavior: "smooth",
+            }),
         rows,
         recent: range.mode !== "all",
         all: range.mode === "all",
@@ -565,456 +641,29 @@
         .map((id) => fullModels.find((m) => m.id === id))
         .filter(Boolean);
       const h = hovered.length === 1 ? hovered[0] : null;
-      out.hover = s.hover?.line
-        ? { ...s.hover, position: s.hover.above ? "bottom" : "top" }
-        : hovered.length
-          ? {
-              ...s.hover,
-              position: s.hover.above ? "bottom" : "top",
-              title: h ? h.name : s.hover.title,
-              m: h,
-              group: !h,
-              count: hovered.length,
-              models: hovered.slice(0, 6),
-              remaining: Math.max(0, hovered.length - 6),
-              caps: h?.capLabels || [],
-              bench: h?.benchmarks.slice(0, 3) || [],
-              hasBench: !!h?.benchmarks.length,
-              hasCaps: !!h?.caps.length,
-            }
-          : null;
-
-      // —— 年表（纵向矩阵）
-      const cols = MC.VENDORS.filter((v) => s.vendors.includes(v));
-      const byMonth = {};
-      models.forEach((m) => {
-        (byMonth[m.month] = byMonth[m.month] || []).push(m);
-      });
-      const months = Object.keys(byMonth).sort().reverse();
-      let prevY = null;
-      out.chron = {
-        cols: cols.map((v) => ({
-          label: MC.V[v].label,
-          color: MC.V[v].color,
-          n: models.filter((m) => m.vendor === v).length,
-        })),
-        colsTemplate: "96px repeat(" + cols.length + ", minmax(0,1fr))",
-        rows: months.map((k) => {
-          const y = k.slice(0, 4);
-          const head = y !== prevY;
-          prevY = y;
-          const list = byMonth[k];
-          return {
-            key: k,
-            head,
-            year: y,
-            yearCount: models.filter((m) => m.date.startsWith(y)).length,
-            month: k.slice(5) + " 月",
-            mo: +k.slice(5),
-            cells: cols.map((v) => ({
-              color: MC.V[v].color,
-              models: list
-                .filter((m) => m.vendor === v)
-                .map((m) => ({
-                  ...m,
-                  open: open(m.id),
-                  day: m.date.length === 10 ? m.date.slice(8) : "",
-                  capsText: m.capLabels.join(" · "),
-                  moe: m.archType === "moe",
-                })),
-            })),
-          };
-        }),
-      };
-    }
-
-    // —— 能力趋势
-    if (s.view === "trends") {
-      const pts = models
-        .filter((m) => MC.bench(m, s.bench) != null)
-        .map((m) => ({ m, t: m.t, v: MC.bench(m, s.bench) }))
-        .sort((a, b) => a.t - b.t || b.v - a.v);
-      const comparable = MC.comparable(models, s.bench, s.groups?.[s.bench]);
-      const groups = MC.comparisonGroups(models, s.bench).map(
-        ([name, members]) => ({
-          name,
-          count: members.length,
-          on: name === comparable.name,
-          pick: () => set({ groups: { ...(s.groups || {}), [s.bench]: name } }),
-        }),
-      );
-      const comparableIds = new Set(comparable.models.map((m) => m.id));
-      const comparablePts = pts.filter((p) => comparableIds.has(p.m.id));
-      const step = (list) => {
-        const f = [];
-        let best = -1;
-        list.forEach((p) => {
-          if (p.v > best) {
-            best = p.v;
-            f.push(p);
-          }
-        });
-        return f;
-      };
-      const fAll = step(comparablePts),
-        fOpen = step(comparablePts.filter((p) => p.m.open_weights));
-      const segsOf = (f, endT) => {
-        const segs = [];
-        f.forEach((p, i) => {
-          const nx = f[i + 1];
-          const x2 = pct(nx ? nx.t : endT);
-          segs.push({
-            left: pct(p.t),
-            top: 100 - p.v,
-            w: Math.max(0, x2 - pct(p.t)),
-          });
-          if (nx)
-            segs.push({ left: x2, top: 100 - nx.v, h: nx.v - p.v, v: true });
-        });
-        return segs;
-      };
-      const endT = pts.length ? pts[pts.length - 1].t : T1;
-      const fset = new Set(fAll.map((p) => p.m.id)),
-        oset = new Set(fOpen.map((p) => p.m.id));
-      const bestClosed = Math.max(
-          -1,
-          ...comparablePts.filter((p) => !p.m.open_weights).map((p) => p.v),
-        ),
-        bestOpen = Math.max(
-          -1,
-          ...comparablePts.filter((p) => p.m.open_weights).map((p) => p.v),
-        );
-      out.trend = {
-        bench: s.bench,
-        groups,
-        hasGroups: groups.length > 0,
-        tabs: MC.BENCH.map((b) => ({
-          label: b,
-          on: b === s.bench,
-          n: models.filter((m) => MC.bench(m, b) != null).length,
-          pick: () => set({ bench: b }),
-        })),
-        points: pts.map((p) => ({
-          left: pct(p.t),
-          top: 100 - p.v,
-          bottom: p.v,
-          color: p.m.color,
-          open: p.m.open_weights,
-          name: p.m.name,
-          score: p.v,
-          date: p.m.date,
-          frontier: fset.has(p.m.id),
-          openFrontier: oset.has(p.m.id) && !fset.has(p.m.id),
-          label: fset.has(p.m.id) || oset.has(p.m.id),
-          go: open(p.m.id),
-        })),
-        hAll: segsOf(fAll, endT).filter((x) => !x.v),
-        vAll: segsOf(fAll, endT).filter((x) => x.v),
-        hOpen: segsOf(fOpen, endT).filter((x) => !x.v),
-        vOpen: segsOf(fOpen, endT).filter((x) => x.v),
-        yTicks: [0, 20, 40, 60, 80, 100].map((v) => ({ v, top: 100 - v })),
-        xTicks,
-        count: pts.length,
-        comparisonGroup: comparable.name || "暂无同条件对照组",
-        comparableCount: comparablePts.length,
-        bestAll: fAll.length ? fAll[fAll.length - 1].v : "—",
-        bestClosed: bestClosed < 0 ? "—" : bestClosed,
-        bestOpen: bestOpen < 0 ? "—" : bestOpen,
-        gap:
-          bestClosed < 0 || bestOpen < 0
-            ? "—"
-            : (bestClosed - bestOpen).toFixed(1),
-        leader: fAll.length ? fAll[fAll.length - 1].m.name : "—",
-        openLeader: fOpen.length ? fOpen[fOpen.length - 1].m.name : "—",
-      };
-    }
-
-    // —— 架构演进
-    if (s.view === "arch") {
-      const known = models
-        .filter((m) => m.arch && m.arch.total)
-        .sort((a, b) => a.t - b.t);
-      const LABEL = new Set([
-        "llama-65b",
-        "llama-2-70b",
-        "llama-3-1-405b",
-        "llama-4-maverick",
-        "llama-4-behemoth",
-        "llama-4-scout",
-        "deepseek-v2",
-        "deepseek-v3",
-        "qwen3-235b-a22b",
-        "qwen3-coder-480b",
-        "gpt-oss-120b",
-        "gemma-3-27b",
-        "llama-7b",
-        "gpt-oss-20b",
-      ]);
-      out.arch = {
-        points: known.map((m) => {
-          const a = m.arch,
-            moe = a.type === "moe" && !!a.active;
-          return {
-            left: pct(m.t),
-            top: logTop(a.total),
-            activeTop: moe ? logTop(a.active) : logTop(a.total),
-            barH: moe ? logTop(a.active) - logTop(a.total) : 0,
-            moe,
-            color: m.color,
-            name: m.name,
-            label: LABEL.has(m.id),
-            params: m.paramsLabel,
-            go: open(m.id),
-          };
-        }),
-        yTicks: [1, 3, 10, 30, 100, 300, 1000, 3000].map((v) => ({
-          label: v >= 1000 ? v / 1000 + "T" : v + "B",
-          top: logTop(v),
-        })),
-        xTicks,
-        attn: ["MHA", "GQA", "MLA"].map((k) => ({
-          k,
-          name:
-            k === "MHA" ? "多头注意力" : k === "GQA" ? "分组查询" : "多头潜在",
-          dots: known
-            .filter((m) => m.arch.attn === k)
-            .map((m) => ({
-              left: pct(m.t),
-              color: m.color,
-              title: m.name,
-              go: open(m.id),
-            })),
-        })),
-        moeCount: known.filter((m) => m.arch.type === "moe").length,
-        denseCount: known.filter((m) => m.arch.type === "dense").length,
-        closedCount: models.filter((m) => !m.arch).length,
-        table: known
-          .slice()
-          .reverse()
-          .map((m) => {
-            const a = m.arch,
-              moe = a.type === "moe";
-            return {
-              name: m.name,
-              color: m.color,
-              date: m.date,
-              type: moe ? "MoE" : "Dense",
-              moe,
-              total: MC.fmtParams(a.total),
-              active: moe ? MC.fmtParams(a.active) : "—",
-              layers: a.layers || "—",
-              attn: a.attn || "—",
-              experts:
-                moe && a.experts
-                  ? a.experts +
-                    (a.topk ? "/" + a.topk : "") +
-                    (a.shared ? "+" + a.shared : "")
-                  : "—",
-              tokens: a.tokens ? a.tokens + "T" : "—",
-              ctx: m.ctxLabel,
-              go: open(m.id),
-            };
-          }),
-      };
-    }
-
-    // —— 详情
-    if (s.view === "detail" && s.id) {
-      const m = MC.byId[s.id],
-        p = m.prev,
-        n = m.next;
-      const lineModels = MC.models.filter(
-        (x) =>
-          x.vendor === m.vendor && x.family === m.family && x.tier === m.tier,
-      );
-      const num = (label, c, pv, f, hi) => {
-        const value = c == null ? "未公开" : f(c);
-        if (c == null || pv == null || pv === 0)
-          return { label, value, delta: "", tone: "none" };
-        if (c === pv) return { label, value, delta: "持平", tone: "none" };
-        const r = c / pv;
-        const delta =
-          r >= 2 || r <= 0.5
-            ? "×" + r.toFixed(r < 1 ? 2 : 1)
-            : (r > 1 ? "+" : "") + Math.round((r - 1) * 100) + "%";
-        return {
-          label,
-          value,
-          delta,
-          tone: (hi ? r > 1 : r < 1) ? "up" : "down",
-        };
-      };
-      const ps = p && p.specs;
-      const specRows = [
-        num(
-          "上下文窗口",
-          m.specs.context_window,
-          ps && ps.context_window,
-          MC.fmtTokens,
-          true,
-        ),
-        num(
-          "输入价格 / 百万 token",
-          m.specs.pricing.input_per_mtok,
-          ps && ps.pricing.input_per_mtok,
-          (v) => "$" + v,
-          false,
-        ),
-        num(
-          "输出价格 / 百万 token",
-          m.specs.pricing.output_per_mtok,
-          ps && ps.pricing.output_per_mtok,
-          (v) => "$" + v,
-          false,
-        ),
-        num("参数量", m.specs.params_b, ps && ps.params_b, MC.fmtParams, true),
-        {
-          label: "知识截止",
-          value: m.specs.knowledge_cutoff || "未公开",
-          delta: "",
-          tone: "none",
-        },
-        {
-          label: "输入模态",
-          value: m.specs.modalities_in.join(" / "),
-          delta: "",
-          tone: "none",
-        },
-      ];
-      specRows.forEach((r) => {
-        r.color =
-          r.tone === "up"
-            ? opts.up || "#1d8a5f"
-            : r.tone === "down"
-              ? opts.down || "#c2463d"
-              : opts.muted || "#7a7a74";
-      });
-      const benchRows = m.benchmarks.map((b) => {
-        const prior = p ? MC.benchRecord(p, b.name) : null;
-        const pb =
-          prior &&
-          b.comparison_group &&
-          b.comparison_group === prior.comparison_group
-            ? prior.score
+      out.hover =
+        s.hover?.line || s.hover?.forecast
+          ? { ...s.hover, position: s.hover.above ? "bottom" : "top" }
+          : hovered.length
+            ? {
+                ...s.hover,
+                position: s.hover.above ? "bottom" : "top",
+                title: h ? h.name : s.hover.title,
+                m: h,
+                group: !h,
+                count: hovered.length,
+                models: hovered.slice(0, 6),
+                remaining: Math.max(0, hovered.length - 6),
+                caps: h?.capLabels || [],
+                bench: h?.benchmarks.slice(0, 3) || [],
+                hasBench: !!h?.benchmarks.length,
+                hasCaps: !!h?.caps.length,
+              }
             : null;
-        const ev = b.evaluation,
-          conditions = ev
-            ? [
-                ev.benchmark_version,
-                ev.tools === undefined
-                  ? null
-                  : ev.tools
-                    ? "用工具"
-                    : "不用工具",
-                ev.reasoning_effort ? "推理 " + ev.reasoning_effort : null,
-                ev.harness || "评测框架未记录",
-              ]
-                .filter(Boolean)
-                .join(" · ")
-            : "评测条件未核实";
-        return {
-          name: b.name,
-          score: b.score,
-          w: b.score,
-          prevW: pb == null ? 0 : pb,
-          hasPrev: pb != null,
-          prevScore: pb,
-          delta:
-            pb == null
-              ? ""
-              : (b.score >= pb ? "+" : "") + (b.score - pb).toFixed(1),
-          color:
-            pb == null
-              ? opts.muted || "#7a7a74"
-              : b.score >= pb
-                ? opts.up || "#1d8a5f"
-                : opts.down || "#c2463d",
-          by: b.reported_by === "vendor" ? "厂商自报" : "第三方",
-          evaluation: conditions,
-        };
-      });
-      const diag = MC.archDiagram(m);
-      const priceHistory = m.price_history || [];
-
-      out.d = {
-        m,
-        diag,
-        hasDiag: !!diag,
-        noDiag: !diag,
-        benchRows,
-        hasBench: benchRows.length > 0,
-        noBench: benchRows.length === 0,
-        specRows,
-        caps: m.capLabels,
-        hasCaps: m.caps.length > 0,
-        priceHistory: priceHistory.map((p) => ({
-          ...p,
-          inputLabel: "$" + p.input_per_mtok,
-          outputLabel: "$" + p.output_per_mtok,
-        })),
-        hasPriceHistory: priceHistory.length > 0,
-        facts: [
-          [m.dateLabel, m.date],
-          ["架构", m.archLabel],
-          ["参数", m.paramsLabel],
-          ["上下文", m.ctxLabel],
-          [
-            "发布价 入/出",
-            m.specs.pricing.input_per_mtok == null
-              ? "—"
-              : "$" +
-                m.specs.pricing.input_per_mtok +
-                " / $" +
-                m.specs.pricing.output_per_mtok,
-          ],
-        ].map(([k, v]) => ({ k, v })),
-        prev: p
-          ? {
-              name: p.name,
-              gap:
-                p.dateKind === "ga" && m.dateKind === "ga"
-                  ? MC.fmtGap(p.date, m.date)
-                  : "日期口径不同，暂不计算",
-              go: open(p.id),
-            }
-          : null,
-        next: n
-          ? {
-              name: n.name,
-              gap:
-                m.dateKind === "ga" && n.dateKind === "ga"
-                  ? MC.fmtGap(m.date, n.date)
-                  : "日期口径不同，暂不计算",
-              go: open(n.id),
-            }
-          : null,
-        noPrev: !p,
-        noNext: !n,
-        cmp: p ? "对比 " + p.name : "",
-        life: [
-          ["announced", "宣布"],
-          ["ga", "正式可用"],
-          ["deprecated", "弃用"],
-          ["retired", "下线"],
-        ].map(([k, label]) => ({
-          label,
-          d: m.dates[k] || "—",
-          done: !!m.dates[k],
-        })),
-        line: lineModels.map((x) => ({
-          gen: x.generation,
-          name: x.name,
-          date: x.date,
-          cur: x.id === m.id,
-          go: open(x.id),
-        })),
-        lineLabel: m.family + " · " + m.tierLabel,
-        sources: m.sources,
-        hasSources: m.sources.length > 0,
-        staticUrl: `./model/${m.id}.html`,
-        back: go("timeline"),
-      };
     }
+
+    if (out.isTrends || out.isArch || out.isDetail)
+      Object.assign(out, MC.inspect(s, set, models, go, opts));
     return out;
   }
   MC.vm = vm;

@@ -10,6 +10,7 @@
     "cost",
     "life",
     "compare",
+    "forecast",
     "detail",
   ]);
   const keep = (value, allowed) => [

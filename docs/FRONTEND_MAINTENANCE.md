@@ -5,12 +5,14 @@
 - `index.html`：页面模板和样式；动态数据通过 `{{ … }}` 绑定。
 - `src/design/application.js`：页面状态、键盘事件、路由同步与展示层组合。由 `bootstrap.ts` 以原文注入 `data-dc-script`，交给运行时编译。
 - `public/graph-v2/chronicle.js`：模型适配、同条件基准规则。
-- `chronicle-vm.js`：时间轴、详情、趋势与架构视图。
+- `chronicle-vm.js`：公共筛选、导航和时间轴视图。
+- `chronicle-inspect.js`：趋势、架构图与型号详情。
 - `chronicle-timeline.js`：日历年窗口、系列与版本分组、旧链接迁移；不修改前后代关系。
 - `chronicle-visibility.js`：个人隐藏 ID 的规范化、本地存储、隐藏与恢复；不修改数据或分享链接。
 - `chronicle-ext.js`：开源追赶、能力成本与生命周期。
 - `chronicle-ext2.js`：搜索和多模型对比。
 - `chronicle-route.js`：默认路由状态、可分享链接的解析与序列化。
+- `chronicle-forecast.js`：按继任链的首次宣布日统计最近最多 5 个有效间隔，计算中位数和四分位窗口。首页仅画尚未结束的窗口，参考日已过时不画单日标记。窗口已过或依据不足时仅解释原因。筛选只作用于链尾，不改动样本和模型数据。
 - `price-chart.js`：价格图的 React/SVG 组件。SVG 数字属性不能直接放未解析的模板表达式，否则浏览器在运行时接管之前就会报错。
 
 上述应用文件是仓库维护的源码。执行 `bun run format:ui` 格式化，`bun run format:check` 检查；固定 Prettier 版本，避免每次编辑生成大量样式差异。HTML 保持一个入口以兼容导出运行时；状态逻辑已从 HTML 拆出。

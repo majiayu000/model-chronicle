@@ -18,7 +18,7 @@ function load(records = catalog, initialStorage) {
   const context = createContext({ window, URL, URLSearchParams, document: { querySelector: selector => ({ focus(options) { focused.push({ selector, options }); } }) },
     React: { Component: class {}, createElement(tag, props, ...children) { return { tag, props, children }; } },
     DCLogic: class { setState(p, callback) { this.state = { ...this.state, ...p }; callback?.(); } } });
-  for (const name of ["chronicle.js", "catalog-tools.js", "chronicle-timeline.js", "chronicle-visibility.js", "chronicle-route.js", "chronicle-vm.js", "chronicle-ext.js", "chronicle-ext2.js"]) {
+  for (const name of ["chronicle.js", "catalog-tools.js", "chronicle-timeline.js", "chronicle-visibility.js", "chronicle-route.js", "chronicle-forecast.js", "chronicle-vm.js", "chronicle-inspect.js", "chronicle-ext.js", "chronicle-ext2.js"]) {
     runInContext(readFileSync(new URL(`../public/graph-v2/${name}`, import.meta.url), "utf8"), context);
     window.MC.today = "2026-09-30";
   }
@@ -105,6 +105,131 @@ describe("series and version timeline", () => {
     const a = versions.find(v => v.label === "5.3"), b = versions.find(v => v.label === "5.4");
     expect(a.px + a.hitLeft + a.hitWidth).toBeLessThanOrEqual(b.px + b.hitLeft);
     for (const v of versions) expect(v.hitLeft + v.glyphLeft + 7).toBe(0);
+  });
+});
+
+describe("forecast tracks on the homepage", () => {
+  it("adds separate forecast tracks while keeping real versions, counts and exports unchanged", () => {
+    const { view, mc } = load();
+    mc.today = "2026-10-12";
+    const result = view();
+    const predictions = result.tl.rows.filter(r => r.isLine).flatMap(r => r.forecasts);
+    expect(predictions.length).toBeGreaterThan(0);
+    expect(result.tl.forecastCount).toBe(predictions.length);
+    expect(predictions.every(f => mc.byId[f.id] && f.count >= 3 && !f.overdue)).toBe(true);
+    const expected = mc.models.filter(m => mc.timeline.inWindow(m, result.range));
+    expect(liveIds(result).sort()).toEqual(expected.map(m => m.id).sort());
+    expect(result.exportModels.map(m => m.id).sort()).toEqual(expected.map(m => m.id).sort());
+    expect(result.shown).toBe(expected.length);
+    expect(result.tl.years.some(y => y.y === 2027)).toBe(true);
+    expect(result.tl.futureWidth).toBeGreaterThan(0);
+    for (const f of predictions) {
+      expect(f.left).toBeGreaterThanOrEqual(result.tl.todayPx);
+      expect(f.left + f.rangeWidth).toBeLessThan(result.tl.width);
+      expect(f.left + f.labelLeft).toBeGreaterThanOrEqual(8);
+      expect(f.left + f.labelLeft + 260).toBeLessThanOrEqual(result.tl.width);
+    }
+  });
+
+  it("separates multiple GPT forecasts vertically and anchors dashed paths to actual source versions", () => {
+    const { render, mc } = load();
+    mc.today = "2026-10-12";
+    const row = render({ vendors: ["openai"] }).tl.rows.find(r => r.family === "GPT");
+    expect(row.forecasts.map(f => f.id).sort()).toEqual(["gpt-6-astra", "gpt-6-1-sol", "gpt-6-luna"].sort());
+    expect(new Set(row.forecasts.map(f => f.top)).size).toBe(3);
+    for (const f of row.forecasts) {
+      const source = row.versions.find(v => v.models.some(m => m.id === f.id));
+      expect(f.connector).toBe(`M${source.px},${source.top + 12} V${f.top} H${f.left}`);
+      expect(f.top).toBeGreaterThan(source.top);
+      expect(f.top + 50).toBeLessThan(row.height);
+    }
+    expect(row.linksEl.children.filter(c => c.props?.className === "prediction-connector")).toHaveLength(3);
+    expect(row.linksEl.children.filter(c => c.tag === "g")).toHaveLength(row.links.length);
+  });
+
+  it("hides a prediction with its source without moving surviving version nodes or losing historical samples", () => {
+    const { view, mc } = load();
+    mc.today = "2026-10-12";
+    const state = { vendors: ["openai"] };
+    const before = view(state), after = view({ ...state, hiddenModels: ["gpt-6-luna", "gpt-5-4"] });
+    const original = before.tl.rows.find(r => r.family === "GPT"), row = after.tl.rows.find(r => r.family === "GPT");
+    expect(after.tl.width).toBe(before.tl.width);
+    expect(row.forecasts.map(f => f.id)).not.toContain("gpt-6-luna");
+    for (const f of row.forecasts) expect(f.samples).toEqual(original.forecasts.find(p => p.id === f.id).samples);
+    expect(row.versions.find(v => v.label === "6").px).toBe(original.versions.find(v => v.label === "6").px);
+    expect(view({ ...state, hiddenModels: mc.models.map(m => m.id) }).tl.forecastCount).toBe(0);
+  });
+
+  it("previews the forecast on focus, dismisses it and opens its calculation view", () => {
+    const { view, changes, mc } = load();
+    mc.today = "2026-10-12";
+    const forecast = view().tl.rows.find(r => r.family === "Opus").forecasts[0];
+    forecast.enter({ currentTarget: { getBoundingClientRect: () => ({ left: 300, top: 200, bottom: 260 }) } });
+    expect(view(changes.at(-1)).hover).toMatchObject({ forecast: { id: "claude-opus-5-5", target: "2026-11-21" }, position: "top" });
+    expect(view(changes.at(-1)).hover.m).toBeUndefined();
+    forecast.leave(); expect(view(changes.at(-1)).hover).toBeNull();
+    forecast.go({ preventDefault() {} }); expect(changes.at(-1)).toEqual({ view: "forecast", id: null, hover: null });
+  });
+
+  it("explains expired cycles without drawing predictions in the past", () => {
+    const records = [model("first", "2026-01-01"), model("second", "2026-01-11", { predecessor: "first" }),
+      model("third", "2026-01-21", { predecessor: "second" }), model("fourth", "2026-01-31", { predecessor: "third" }),
+      model("separate", "2026-06-01")];
+    const { view } = load(records);
+    const result = view();
+    expect(result.tl).toMatchObject({ hasForecasts: false, forecastCount: 0, hasFutureForecasts: false });
+    const rows = result.tl.rows.filter(r => r.isLine);
+    expect(rows.flatMap(r => r.forecasts)).toEqual([]);
+    expect(rows.flatMap(r => r.forecastNotes)).toMatchObject([
+      { id: "fourth", overdue: true, reason: "历史周期已过，暂无法推测未来日期", target: "2026-02-10" },
+      { id: "separate", count: 0, reason: "仅有 0 个有效周期，至少需要 3 个" },
+    ]);
+    expect(liveIds(result)).toHaveLength(5);
+  });
+
+  it("shows why DeepSeek has no future estimate without combining Pro and Flash histories", () => {
+    const { view, mc } = load();
+    mc.today = "2026-10-12";
+    const result = view({ vendors: ["deepseek"] });
+    const row = result.tl.rows.find(r => r.key === "series-deepseek-deepseek-v");
+    expect(row.forecasts).toEqual([]);
+    expect(row.forecastNotes).toMatchObject([
+      { id: "deepseek-v4-pro", overdue: true, reason: "历史周期已过，暂无法推测未来日期" },
+      { id: "deepseek-v4-1-flash", count: 1, reason: "仅有 1 个有效周期，至少需要 3 个" },
+    ]);
+    expect(result.tl).toMatchObject({ forecastCount: 0, hasFutureForecasts: false });
+    expect(result.shown).toBe(4);
+    const hidden = view({ vendors: ["deepseek"], hiddenModels: ["deepseek-v4-pro", "deepseek-v4-1-flash"] });
+    expect(hidden.tl.rows.filter(r => r.isLine).flatMap(r => r.forecasts)).toEqual([]);
+    expect(hidden.tl.rows.filter(r => r.isLine).flatMap(r => r.forecastNotes)).toEqual([]);
+    const flagship = view({ vendors: ["deepseek"], tiers: ["flagship"] });
+    expect(flagship.tl.rows.filter(r => r.isLine).flatMap(r => r.forecastNotes).map(f => f.id)).toEqual(["deepseek-v4-pro"]);
+    const all = view({ vendors: ["deepseek"], window: "all" });
+    expect(all.tl.rows.find(r => r.key === "series-deepseek-deepseek-r").forecastNotes).toMatchObject([{ id: "deepseek-r1-0528", count: 1 }]);
+  });
+
+  it("draws only the remaining window when the median date has passed", () => {
+    const { view, mc } = load();
+    mc.today = "2026-10-12";
+    const result = view({ vendors: ["qwen"] });
+    const f = result.tl.rows.filter(r => r.isLine).flatMap(r => r.forecasts).find(f => f.id === "qwen3-8-max");
+    expect(f).toMatchObject({ hasFutureTarget: false, target: "2026-09-19", displayWindow: "2026-10-12 — 2026-10-15", labelTag: "推测剩余窗口" });
+    expect(f.left).toBe(result.tl.todayPx);
+    expect(f.action).toContain("参考日已过，不给出单日推测");
+    expect(f.action).toContain("非厂商预告");
+  });
+
+  it("keeps the time scale but removes forecast labels when the last visible source is hidden", () => {
+    const { view, mc } = load();
+    mc.today = "2026-12-27";
+    const before = view();
+    const ids = before.tl.rows.filter(r => r.isLine).flatMap(r => r.forecasts.map(f => f.id));
+    expect(ids.length).toBeGreaterThan(0);
+    const after = view({ hiddenModels: ids });
+    expect(after.tl).toMatchObject({ width: before.tl.width, todayPx: before.tl.todayPx, forecastCount: 0, hasFutureForecasts: false });
+    expect(after.tl.years[1].px - after.tl.years[0].px).toBeGreaterThan(75);
+    expect(after.heatModels.map(m => m.id)).toEqual(mc.models.filter(m => !ids.includes(m.id) && m.date <= mc.today).map(m => m.id));
+    expect(after.statsModels).toEqual(after.exportModels);
   });
 });
 

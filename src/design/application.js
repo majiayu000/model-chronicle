@@ -144,6 +144,7 @@ class Component extends DCLogic {
         5: "cost",
         6: "life",
         7: "compare",
+        8: "forecast",
       };
       if (map[e.key]) this.update({ view: map[e.key], id: null, hover: null });
       else if (e.key === "Escape" && this.state.view === "detail")
@@ -315,6 +316,15 @@ class Component extends DCLogic {
             : null,
         );
       }),
+      ...row.forecasts.map((f) =>
+        h("path", {
+          key: `forecast-${f.id}`,
+          d: f.connector,
+          className: "prediction-connector",
+          fill: "none",
+          "aria-hidden": true,
+        }),
+      ),
     );
   }
   heatmap(models, today, peak) {
@@ -405,6 +415,8 @@ class Component extends DCLogic {
       muted: "#858892",
     });
     Object.assign(v, base, MC.ext(this.state, set), MC.ext2(this.state, set));
+    v.isForecast = this.state.view === "forecast";
+    if (v.isForecast) v.fc = MC.forecast(this.state);
     if (v.tl)
       for (const row of v.tl.rows) {
         if (row.isLine) row.linksEl = this.linksEl(row, v.tl.width);
@@ -442,6 +454,7 @@ class Component extends DCLogic {
         ["cost", "能力成本"],
         ["life", "在役状态"],
         ["compare", "对比"],
+        ["forecast", "发布推测"],
       ].map(([k, label]) => ({
         label,
         on: this.state.view === k,
@@ -466,6 +479,7 @@ class Component extends DCLogic {
         cost: "COST",
         life: "LIFECYCLE",
         compare: "COMPARE",
+        forecast: "FORECAST",
         detail: "DETAIL",
       }[this.state.view] || "READY";
     v.hero = showHero && !v.isDetail;
