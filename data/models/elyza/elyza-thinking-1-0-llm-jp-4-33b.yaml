@@ -1,0 +1,60 @@
+id: elyza-thinking-1-0-llm-jp-4-33b
+name: ELYZA-Thinking-1.0-llm-jp-4-33b
+vendor: elyza
+family: elyza-thinking
+tier: flagship
+generation: 1.0 llm-jp-4
+predecessor: elyza-thinking-1-0-qwen-32b
+open_weights: true
+reasoning: true
+dates:
+  announced: 2026-10-02
+  ga: 2026-10-02
+  deprecated: null
+  retired: null
+specs:
+  context_window: 65536
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 33
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/elyza/ELYZA-Thinking-1.0-llm-jp-4-33b/blob/main/config.json
+  layers: 64
+  d: 5120
+  heads: 40
+  kv: 8
+  attn: GQA
+  vocab: 196608
+benchmarks:
+  - name: MMLU-Pro
+    score: 77.53
+    reported_by: vendor
+    source: https://huggingface.co/elyza/ELYZA-Thinking-1.0-llm-jp-4-33b
+    evaluation:
+      benchmark_version: 英文版
+      reasoning_effort: 推理开启，无强度选项
+      harness: temperature 0.6，top_p 0.95
+  - name: GPQA Diamond
+    score: 69.95
+    reported_by: vendor
+    source: https://huggingface.co/elyza/ELYZA-Thinking-1.0-llm-jp-4-33b
+    evaluation:
+      benchmark_version: 英文版
+      reasoning_effort: 推理开启，无强度选项
+      harness: temperature 0.6，top_p 0.95
+highlights:
+  - 在 llm-jp-4 稠密模型上补充日英双语推理、日语知识和工具调用训练
+  - 用程序验证答案、代码与工具调用，结合监督微调和强化学习
+sources:
+  - https://elyza.ai/news/2026/10/02/rsiresearch
+  - https://huggingface.co/elyza/ELYZA-Thinking-1.0-llm-jp-4-33b
+  - https://huggingface.co/elyza/ELYZA-Thinking-1.0-llm-jp-4-33b/blob/main/config.json
+verified_at: 2026-12-29

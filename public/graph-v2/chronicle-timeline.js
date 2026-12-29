@@ -193,6 +193,21 @@
     "palmyra-mini": "Palmyra Mini",
     "palmyra-vision": "Palmyra Vision",
     "palmyra-x": "Palmyra X",
+    "elyza-diffusion": "ELYZA Diffusion",
+    "elyza-jp": "ELYZA Japanese",
+    "elyza-shortcut": "ELYZA Shortcut",
+    "elyza-thinking": "ELYZA Thinking",
+    exaone: "EXAONE",
+    "exaone-deep": "EXAONE Deep",
+    "k-exaone": "K-EXAONE",
+    "hyperclova-x": "HyperCLOVA X",
+    "hyperclova-x-seed": "HyperCLOVA X SEED",
+    plamo: "PLaMo",
+    "plamo-nict": "PLaMo NICT",
+    "plamo-prime": "PLaMo Prime",
+    "evollm-jp": "EvoLLM-JP",
+    "evovlm-jp": "EvoVLM-JP",
+    tinyswallow: "TinySwallow",
   };
   function seriesOf(model) {
     let family = model.family;

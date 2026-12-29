@@ -1,0 +1,41 @@
+id: llama-3-evovlm-jp-v2
+name: Llama-3-EvoVLM-JP-v2
+vendor: sakanaai
+family: evovlm-jp
+tier: flagship
+generation: v2
+predecessor: evovlm-jp-v1-7b
+open_weights: true
+dates:
+  announced: 2024-08-02
+  ga: 2024-08-02
+  deprecated: null
+  retired: null
+specs:
+  context_window: 8192
+  max_output: null
+  modalities_in:
+    - text
+    - image
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/SakanaAI/Llama-3-EvoVLM-JP-v2/blob/main/config.json
+  kv: 8
+  vocab: 128258
+  interleave: true
+benchmarks: []
+highlights:
+  - 支持将多张图片穿插在文字中，并用日语进行跨图问答
+  - 合并 Mantis、ELYZA 和 Bunny 三个基于 Llama 3 的模型
+sources:
+  - https://sakana.ai/evovlm-jp/
+  - https://huggingface.co/SakanaAI/Llama-3-EvoVLM-JP-v2
+  - https://huggingface.co/SakanaAI/Llama-3-EvoVLM-JP-v2/blob/main/config.json
+verified_at: 2026-12-29

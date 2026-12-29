@@ -1,0 +1,32 @@
+id: llama-3-elyza-jp-70b
+name: Llama-3-ELYZA-JP-70B
+vendor: elyza
+family: elyza-jp
+tier: flagship
+generation: Llama 3
+predecessor: elyza-japanese-llama-2-13b-instruct
+open_weights: false
+dates:
+  announced: 2024-06-26
+  ga: null
+  deprecated: null
+  retired: null
+specs:
+  context_window: null
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 70
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+  - 基于 Llama 3 70B Instruct 继续训练，增强日语生成和指令遵循
+  - 发布时通过 ELYZA 演示站提供试用
+sources:
+  - https://note.com/elyza/n/n360b6084fdbd
+verified_at: 2026-12-29

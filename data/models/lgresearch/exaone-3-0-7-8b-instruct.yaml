@@ -1,0 +1,55 @@
+id: exaone-3-0-7-8b-instruct
+name: EXAONE 3.0 7.8B Instruct
+vendor: lgresearch
+family: exaone
+tier: mid
+generation: "3.0"
+predecessor: null
+open_weights: true
+dates:
+  announced: 2024-08-07
+  ga: 2024-08-07
+  deprecated: null
+  retired: null
+specs:
+  context_window: 4096
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 7.8
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://arxiv.org/pdf/2408.03541
+  layers: 32
+  d: 4096
+  heads: 32
+  kv: 8
+  attn: GQA
+  vocab: 102400
+benchmarks:
+  - name: HumanEval
+    score: 72
+    reported_by: vendor
+    source: https://arxiv.org/pdf/2408.03541
+    evaluation:
+      harness: 0-shot，pass@1
+  - name: MMLU-Pro
+    score: 27.4
+    reported_by: vendor
+    source: https://arxiv.org/pdf/2408.03541
+    evaluation:
+      harness: 5-shot，准确率
+highlights:
+  - 开放韩英双语指令模型权重，预训练使用 8 万亿个词元
+  - 后训练结合监督微调和直接偏好优化
+sources:
+  - https://github.com/LG-AI-EXAONE/EXAONE-3.0
+  - https://huggingface.co/LGAI-EXAONE/EXAONE-3.0-7.8B-Instruct
+  - https://arxiv.org/pdf/2408.03541
+verified_at: 2026-12-29

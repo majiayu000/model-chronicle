@@ -1,0 +1,73 @@
+id: k-exaone-236b-a23b
+name: K-EXAONE 236B A23B
+vendor: lgresearch
+family: k-exaone
+tier: flagship
+generation: K-EXAONE
+predecessor: null
+open_weights: true
+reasoning: true
+dates:
+  announced: 2025-12-31
+  ga: 2025-12-31
+  deprecated: null
+  retired: null
+specs:
+  context_window: 262144
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: 2024-12
+  params_b: 236
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  source: https://huggingface.co/LGAI-EXAONE/K-EXAONE-236B-A23B
+  total: 236
+  active: 23
+  experts: 128
+  topk: 8
+  shared: 1
+  layers: 48
+  d: 6144
+  heads: 64
+  kv: 8
+  attn: GQA
+  vocab: 153600
+  mtp: true
+benchmarks:
+  - name: MMLU-Pro
+    score: 83.8
+    reported_by: vendor
+    source: https://huggingface.co/LGAI-EXAONE/K-EXAONE-236B-A23B
+    evaluation:
+      reasoning_effort: 推理模式
+  - name: GPQA Diamond
+    score: 79.1
+    reported_by: vendor
+    source: https://huggingface.co/LGAI-EXAONE/K-EXAONE-236B-A23B
+    evaluation:
+      reasoning_effort: 推理模式
+  - name: AIME 2025
+    score: 92.8
+    reported_by: vendor
+    source: https://huggingface.co/LGAI-EXAONE/K-EXAONE-236B-A23B
+    evaluation:
+      reasoning_effort: 推理模式
+  - name: SWE-bench Verified
+    score: 49.4
+    reported_by: vendor
+    source: https://huggingface.co/LGAI-EXAONE/K-EXAONE-236B-A23B
+    evaluation:
+      reasoning_effort: 推理模式
+highlights:
+  - 采用混合专家架构，每个词元激活约 230 亿参数
+  - 支持韩、英、西、德、日、越六种语言，可关闭默认推理模式
+sources:
+  - https://github.com/LG-AI-EXAONE/K-EXAONE
+  - https://huggingface.co/LGAI-EXAONE/K-EXAONE-236B-A23B
+verified_at: 2026-12-29

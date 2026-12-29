@@ -1,0 +1,69 @@
+id: exaone-4-5-33b
+name: EXAONE 4.5 33B
+vendor: lgresearch
+family: exaone
+tier: flagship
+generation: "4.5"
+predecessor: exaone-4-0-32b
+open_weights: true
+reasoning: true
+dates:
+  announced: 2026-04-09
+  ga: 2026-04-09
+  deprecated: null
+  retired: null
+specs:
+  context_window: 262144
+  max_output: null
+  modalities_in:
+    - text
+    - image
+  modalities_out:
+    - text
+  knowledge_cutoff: 2024-12
+  params_b: 33
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/LGAI-EXAONE/EXAONE-4.5-33B
+  layers: 64
+  d: 5120
+  heads: 40
+  kv: 8
+  attn: GQA
+  vocab: 153600
+  mtp: true
+benchmarks:
+  - name: MMMU
+    score: 78.7
+    reported_by: vendor
+    source: https://huggingface.co/LGAI-EXAONE/EXAONE-4.5-33B
+    evaluation:
+      reasoning_effort: 推理模式
+  - name: AIME 2025
+    score: 92.9
+    reported_by: vendor
+    source: https://huggingface.co/LGAI-EXAONE/EXAONE-4.5-33B
+    evaluation:
+      reasoning_effort: 推理模式
+  - name: GPQA Diamond
+    score: 80.5
+    reported_by: vendor
+    source: https://huggingface.co/LGAI-EXAONE/EXAONE-4.5-33B
+    evaluation:
+      reasoning_effort: 推理模式
+  - name: MMLU-Pro
+    score: 83.3
+    reported_by: vendor
+    source: https://huggingface.co/LGAI-EXAONE/EXAONE-4.5-33B
+    evaluation:
+      reasoning_effort: 推理模式
+highlights:
+  - 在 EXAONE 4.0 上接入自研视觉编码器，可分析文档和图表
+  - 上下文增至 262,144 个词元，支持多词元预测
+sources:
+  - https://www.lg.co.kr/media/release/30024
+  - https://huggingface.co/LGAI-EXAONE/EXAONE-4.5-33B
+verified_at: 2026-12-29

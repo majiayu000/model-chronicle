@@ -1,0 +1,33 @@
+id: hyperclova-x
+name: HyperCLOVA X
+vendor: naver
+family: hyperclova-x
+tier: flagship
+generation: X
+predecessor: null
+open_weights: false
+dates:
+  announced: 2023-02-27
+  ga: null
+  deprecated: null
+  retired: null
+specs:
+  context_window: null
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+  - NAVER 在 DEVIEW 大会上公布可结合企业数据定制的韩语大模型
+  - 2023 年 8 月 24 日，基于该模型的对话服务 CLOVA X 开始公测
+sources:
+  - https://www.navercorp.com/media/pressReleasesDetail?seq=31086
+  - https://www.navercorp.com/en/media/pressReleasesDetail?seq=31266
+verified_at: 2026-12-29

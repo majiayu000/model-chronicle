@@ -52,7 +52,12 @@ export const vendorName = (id: string) => ({
   perplexity: "Perplexity / Sonar",
   snowflake: "Snowflake / Arctic",
   togetherai: "Together AI",
-  writer: "Writer / Palmyra"
+  writer: "Writer / Palmyra",
+  elyza: "ELYZA",
+  lgresearch: "LG AI Research / EXAONE",
+  naver: "NAVER / HyperCLOVA",
+  preferrednetworks: "Preferred Networks / PLaMo",
+  sakanaai: "Sakana AI"
 } as Record<string, string>)[id] || id;
 export const modelLink = (m: Model) => `<a href="./${m.id}.html">${e(m.name)}</a>`;
 const source = (m: Model) => `<a href="${e(m.sources[0])}" target="_blank" rel="noopener noreferrer">来源</a>`;

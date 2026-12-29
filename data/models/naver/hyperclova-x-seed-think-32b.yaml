@@ -1,0 +1,53 @@
+id: hyperclova-x-seed-think-32b
+name: HyperCLOVA X SEED 32B Think
+vendor: naver
+family: hyperclova-x-seed
+tier: flagship
+generation: SEED Think
+predecessor: hyperclova-x-seed-think-14b
+open_weights: true
+reasoning: true
+dates:
+  announced: 2025-12-29
+  ga: 2025-12-29
+  deprecated: null
+  retired: null
+specs:
+  context_window: 131072
+  max_output: null
+  modalities_in:
+    - text
+    - image
+    - video
+  modalities_out:
+    - text
+  knowledge_cutoff: 2025-05
+  params_b: 32
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/naver-hyperclovax/HyperCLOVAX-SEED-Think-32B/blob/main/config.json
+  layers: 72
+  d: 5120
+  heads: 40
+  kv: 8
+  attn: GQA
+  vocab: 128256
+benchmarks:
+  - name: MMLU
+    score: 87.7
+    reported_by: vendor
+    source: https://huggingface.co/naver-hyperclovax/HyperCLOVAX-SEED-Think-32B/resolve/main/HyperCLOVA_X_32B_Think.pdf
+    evaluation:
+      harness: 纯文本任务
+highlights:
+  - 在 14B Think 基础上加入图像和视频理解，支持切换推理模式
+  - 支持基于视觉信息的推理和工具调用，输出为文本
+sources:
+  - https://www.navercorp.com/en/media/pressReleasesDetail?seq=34256
+  - https://huggingface.co/naver-hyperclovax/HyperCLOVAX-SEED-Think-32B
+  - https://huggingface.co/naver-hyperclovax/HyperCLOVAX-SEED-Think-32B/blob/main/config.json
+  - https://huggingface.co/naver-hyperclovax/HyperCLOVAX-SEED-Think-32B/resolve/main/HyperCLOVA_X_32B_Think.pdf
+verified_at: 2026-12-29

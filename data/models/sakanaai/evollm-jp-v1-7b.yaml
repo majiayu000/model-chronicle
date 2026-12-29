@@ -1,0 +1,44 @@
+id: evollm-jp-v1-7b
+name: EvoLLM-JP-v1-7B
+vendor: sakanaai
+family: evollm-jp
+tier: mid
+generation: v1
+predecessor: null
+open_weights: true
+dates:
+  announced: 2024-03-21
+  ga: 2024-03-21
+  deprecated: null
+  retired: null
+specs:
+  context_window: 32768
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 7
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/SakanaAI/EvoLLM-JP-v1-7B/blob/main/config.json
+  layers: 32
+  d: 4096
+  heads: 32
+  kv: 8
+  attn: GQA
+  vocab: 32000
+benchmarks: []
+highlights:
+  - 将日语模型与数学模型合并，兼顾日语通用问答和数学能力
+  - 通过进化搜索选择模型合并方案，权重按研究许可开放
+sources:
+  - https://sakana.ai/evolutionary-model-merge/
+  - https://github.com/SakanaAI/evolutionary-model-merge
+  - https://huggingface.co/SakanaAI/EvoLLM-JP-v1-7B
+  - https://huggingface.co/SakanaAI/EvoLLM-JP-v1-7B/blob/main/config.json
+verified_at: 2026-12-29

@@ -1,0 +1,56 @@
+id: exaone-3-5-2-4b-instruct
+name: EXAONE 3.5 2.4B Instruct
+vendor: lgresearch
+family: exaone
+tier: small
+generation: "3.5"
+predecessor: null
+open_weights: true
+dates:
+  announced: 2024-12-09
+  ga: 2024-12-09
+  deprecated: null
+  retired: null
+specs:
+  context_window: 32768
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 2.4
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://arxiv.org/pdf/2412.04862
+  layers: 30
+  d: 2560
+  heads: 32
+  kv: 8
+  attn: GQA
+  vocab: 102400
+benchmarks:
+  - name: HumanEval
+    score: 76.2
+    reported_by: vendor
+    source: https://arxiv.org/pdf/2412.04862
+    evaluation:
+      benchmark_version: EvalPlus base
+      harness: 0-shot，pass@1
+  - name: MMLU
+    score: 60.4
+    reported_by: vendor
+    source: https://arxiv.org/pdf/2412.04862
+    evaluation:
+      harness: 0-shot CoT，准确率
+highlights:
+  - 面向端侧设备和算力有限的环境，输入和输出共享词嵌入
+  - 通过长上下文微调增强韩文和英文长文本处理能力
+sources:
+  - https://github.com/LG-AI-EXAONE/EXAONE-3.5
+  - https://huggingface.co/LGAI-EXAONE/EXAONE-3.5-2.4B-Instruct
+  - https://arxiv.org/pdf/2412.04862
+verified_at: 2026-12-29

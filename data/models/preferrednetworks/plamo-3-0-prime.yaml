@@ -1,0 +1,39 @@
+id: plamo-3-0-prime
+name: PLaMo 3.0 Prime
+vendor: preferrednetworks
+family: plamo-prime
+tier: flagship
+generation: "3.0"
+predecessor: plamo-2-2-prime
+open_weights: false
+reasoning: true
+dates:
+  announced: 2026-03-19
+  ga: 2026-06-22
+  deprecated: 2026-10-30
+  retired: null
+specs:
+  context_window: 262144
+  max_output: 20480
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+  - 测试版引入推理，正式版提供推理和快速回答两种模型
+  - 正式版将上下文从 64K 扩至 256K，支持结构化输出
+  - 原厂计划在 2027 年 1 月 31 日停供，次日起旧 API 请求自动转到 3.1 Prime
+sources:
+  - https://www.preferred.jp/ja/blog/tech/plamo-3-prime-beta-release
+  - https://www.preferred.jp/ja/news/829
+  - https://www.preferred.jp/ja/blog/tech/plamo-3-0-prime-release
+  - https://docs.plamo.preferredai.jp/ja/api
+  - https://plamo.preferredai.jp/news/20261030-plamo-3-0-close
+  - https://plamo.preferredai.jp/news
+verified_at: 2026-12-29

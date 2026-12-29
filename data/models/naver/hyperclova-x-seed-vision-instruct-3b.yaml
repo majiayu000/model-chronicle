@@ -1,0 +1,45 @@
+id: hyperclova-x-seed-vision-instruct-3b
+name: HyperCLOVA X SEED 3B Vision Instruct
+vendor: naver
+family: hyperclova-x-seed
+tier: flagship
+generation: SEED
+predecessor: null
+open_weights: true
+dates:
+  announced: 2025-04-23
+  ga: 2025-04-24
+  deprecated: null
+  retired: null
+specs:
+  context_window: 16384
+  max_output: null
+  modalities_in:
+    - text
+    - image
+    - video
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 3.63
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/naver-hyperclovax/HyperCLOVAX-SEED-Vision-Instruct-3B/blob/main/config.json
+  layers: 32
+  d: 3072
+  heads: 24
+  kv: 8
+  attn: GQA
+  vocab: 110592
+benchmarks: []
+highlights:
+  - 通过 SigLIP 视觉编码器理解图像和视频，可处理图表问答
+  - 语言模块约 32 亿参数，视觉模块约 4.3 亿参数
+sources:
+  - https://www.navercorp.com/en/media/pressReleasesDetail?seq=32495
+  - https://huggingface.co/naver-hyperclovax/HyperCLOVAX-SEED-Vision-Instruct-3B
+  - https://huggingface.co/naver-hyperclovax/HyperCLOVAX-SEED-Vision-Instruct-3B/blob/main/config.json
+verified_at: 2026-12-29

@@ -1,0 +1,62 @@
+id: exaone-deep-7-8b
+name: EXAONE Deep 7.8B
+vendor: lgresearch
+family: exaone-deep
+tier: mid
+generation: Deep
+predecessor: null
+open_weights: true
+reasoning: true
+dates:
+  announced: 2025-03-18
+  ga: 2025-03-18
+  deprecated: null
+  retired: null
+specs:
+  context_window: 32768
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 7.8
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/LGAI-EXAONE/EXAONE-Deep-7.8B/blob/main/config.json
+  layers: 32
+  d: 4096
+  heads: 32
+  kv: 8
+  attn: GQA
+  vocab: 102400
+benchmarks:
+  - name: AIME 2024
+    score: 70
+    reported_by: vendor
+    source: https://huggingface.co/LGAI-EXAONE/EXAONE-Deep-7.8B
+    evaluation:
+      harness: pass@1
+  - name: AIME 2025
+    score: 59.6
+    reported_by: vendor
+    source: https://huggingface.co/LGAI-EXAONE/EXAONE-Deep-7.8B
+    evaluation:
+      harness: pass@1
+  - name: GPQA Diamond
+    score: 62.6
+    reported_by: vendor
+    source: https://huggingface.co/LGAI-EXAONE/EXAONE-Deep-7.8B
+    evaluation:
+      harness: pass@1
+highlights:
+  - 基于 EXAONE 3.5 7.8B 训练，强化数学和编程推理
+  - 使用独立标记区分推理过程与最终回答
+sources:
+  - https://github.com/LG-AI-EXAONE/EXAONE-Deep
+  - https://huggingface.co/LGAI-EXAONE/EXAONE-Deep-7.8B
+  - https://huggingface.co/LGAI-EXAONE/EXAONE-Deep-7.8B/blob/main/config.json
+verified_at: 2026-12-29

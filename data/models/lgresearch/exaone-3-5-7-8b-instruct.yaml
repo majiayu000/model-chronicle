@@ -1,0 +1,56 @@
+id: exaone-3-5-7-8b-instruct
+name: EXAONE 3.5 7.8B Instruct
+vendor: lgresearch
+family: exaone
+tier: mid
+generation: "3.5"
+predecessor: exaone-3-0-7-8b-instruct
+open_weights: true
+dates:
+  announced: 2024-12-09
+  ga: 2024-12-09
+  deprecated: null
+  retired: null
+specs:
+  context_window: 32768
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 7.8
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://arxiv.org/pdf/2412.04862
+  layers: 32
+  d: 4096
+  heads: 32
+  kv: 8
+  attn: GQA
+  vocab: 102400
+benchmarks:
+  - name: HumanEval
+    score: 84.2
+    reported_by: vendor
+    source: https://arxiv.org/pdf/2412.04862
+    evaluation:
+      benchmark_version: EvalPlus base
+      harness: 0-shot，pass@1
+  - name: MMLU
+    score: 69
+    reported_by: vendor
+    source: https://arxiv.org/pdf/2412.04862
+    evaluation:
+      harness: 0-shot CoT，准确率
+highlights:
+  - 保持上一代 7.8B 规模，上下文从 4,096 扩至 32,768 个词元
+  - 通过长上下文微调增强韩文和英文长文本处理能力
+sources:
+  - https://github.com/LG-AI-EXAONE/EXAONE-3.5
+  - https://huggingface.co/LGAI-EXAONE/EXAONE-3.5-7.8B-Instruct
+  - https://arxiv.org/pdf/2412.04862
+verified_at: 2026-12-29

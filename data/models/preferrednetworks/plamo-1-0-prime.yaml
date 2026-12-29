@@ -1,0 +1,38 @@
+id: plamo-1-0-prime
+name: PLaMo 1.0 Prime
+vendor: preferrednetworks
+family: plamo-prime
+tier: flagship
+generation: "1.0"
+predecessor: null
+open_weights: false
+dates:
+  announced: 2024-08-07
+  ga: 2024-12-02
+  deprecated: 2025-05-22
+  retired: 2025-06-30
+specs:
+  context_window: 16384
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+  - 基于 PLaMo-100B 开发，后训练将上下文从 4,096 扩到 16,384 个词元
+  - 正式推出 API，支持函数调用和长文档处理
+  - 原型号停供后，旧 API 请求于 2025 年 7 月起转到 2.0 Prime，后续随旧版统一转到 3.0 Prime
+sources:
+  - https://www.preferred.jp/ja/news/pr20240807
+  - https://www.preferred.jp/ja/news/pr20241202
+  - https://www.preferred.jp/ja/blog/tech/extending-plamo-context-length
+  - https://plamo.preferredai.jp/news
+  - https://plamo.preferredai.jp/news/20250522-plamo-1-0-close
+  - https://plamo.preferredai.jp/news/20260622-plamo-api-new-plan-migration
+verified_at: 2026-12-29

@@ -1,0 +1,36 @@
+id: hyperclova-x-seed-text-instruct-1-5b
+name: HyperCLOVA X SEED 1.5B Text Instruct
+vendor: naver
+family: hyperclova-x-seed
+tier: mid
+generation: SEED
+predecessor: null
+open_weights: true
+dates:
+  announced: 2025-04-23
+  ga: 2025-04-24
+  deprecated: null
+  retired: null
+specs:
+  context_window: 16384
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 1.5
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/naver-hyperclovax/HyperCLOVAX-SEED-Text-Instruct-1.5B
+benchmarks: []
+highlights:
+  - 面向韩文多轮对话和指令跟随，上下文为 16K
+  - 训练语料采集于 2024 年 8 月之前
+sources:
+  - https://www.navercorp.com/en/media/pressReleasesDetail?seq=32495
+  - https://huggingface.co/naver-hyperclovax/HyperCLOVAX-SEED-Text-Instruct-1.5B
+verified_at: 2026-12-29

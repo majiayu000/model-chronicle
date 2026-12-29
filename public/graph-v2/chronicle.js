@@ -122,6 +122,27 @@
       searchLabel: "Writer / Palmyra",
       color: "#F197BB",
     },
+    elyza: { label: "ELYZA", searchLabel: "ELYZA", color: "#F2A85E" },
+    lgresearch: {
+      label: "LG AI Research",
+      searchLabel: "LG AI Research / EXAONE",
+      color: "#DC849C",
+    },
+    naver: {
+      label: "NAVER",
+      searchLabel: "NAVER / HyperCLOVA",
+      color: "#52D293",
+    },
+    preferrednetworks: {
+      label: "Preferred Networks",
+      searchLabel: "Preferred Networks / PLaMo",
+      color: "#7FB5E3",
+    },
+    sakanaai: {
+      label: "Sakana AI",
+      searchLabel: "Sakana AI",
+      color: "#AEA0F2",
+    },
   };
   const VENDORS = Object.keys(V),
     TIERS = ["flagship", "mid", "small"];

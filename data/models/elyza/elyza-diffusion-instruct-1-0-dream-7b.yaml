@@ -1,0 +1,43 @@
+id: elyza-diffusion-instruct-1-0-dream-7b
+name: ELYZA-Diffusion-Instruct-1.0-Dream-7B
+vendor: elyza
+family: elyza-diffusion
+tier: flagship
+generation: 1.0 Dream
+predecessor: null
+open_weights: true
+dates:
+  announced: 2026-01-16
+  ga: 2026-01-16
+  deprecated: null
+  retired: null
+specs:
+  context_window: 131072
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 7
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/elyza/ELYZA-Diffusion-Instruct-1.0-Dream-7B/blob/main/config.json
+  layers: 28
+  d: 3584
+  heads: 28
+  kv: 4
+  attn: GQA
+  vocab: 152064
+benchmarks: []
+highlights:
+  - 日语扩散语言模型，从整段掩码开始反复去噪，逐步生成文本
+  - 基于 Dream 继续预训练并使用日语指令数据微调
+sources:
+  - https://zenn.dev/elyza/articles/f9dd010e895a34
+  - https://huggingface.co/elyza/ELYZA-Diffusion-Instruct-1.0-Dream-7B
+  - https://huggingface.co/elyza/ELYZA-Diffusion-Instruct-1.0-Dream-7B/blob/main/config.json
+verified_at: 2026-12-29

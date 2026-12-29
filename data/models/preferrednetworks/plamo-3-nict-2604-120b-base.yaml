@@ -1,0 +1,32 @@
+id: plamo-3-nict-2604-120b-base
+name: PLaMo 3 NICT 2604 120B Base
+vendor: preferrednetworks
+family: plamo-nict
+tier: flagship
+generation: 3 NICT 2604
+predecessor: plamo-3-nict-31b-base
+open_weights: false
+dates:
+  announced: 2026-07-09
+  ga: null
+  deprecated: null
+  retired: null
+specs:
+  context_window: null
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 120
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+  - 复用前代 31B 权重初始化，预训练使用 3 万亿个词元
+  - 引入 YaRN 并继续训练，原厂长文本评测覆盖到 256K 词元
+sources:
+  - https://www.preferred.jp/ja/blog/tech/plamo_3_120b_distillation_cpt
+verified_at: 2026-12-29

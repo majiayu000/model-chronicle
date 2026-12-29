@@ -6,7 +6,8 @@ export const VENDORS = [
   "internlm", "baichuan", "tii", "liquid", "huawei", "inclusionai",
   "meituan", "sensetime", "xiaomi", "databricks", "essentialai", "nousresearch",
   "primeintellect", "reflection", "reka", "thinkingmachines", "upstage", "arcee",
-  "perplexity", "snowflake", "togetherai", "writer",
+  "perplexity", "snowflake", "togetherai", "writer", "elyza", "lgresearch",
+  "naver", "preferrednetworks", "sakanaai",
 ] as const;
 export const TIERS = ["flagship", "mid", "small"] as const;
 export const BENCHMARKS = [
@@ -69,4 +70,9 @@ export const FAMILIES: Record<(typeof VENDORS)[number], readonly string[]> = {
   snowflake: ["arctic"],
   togetherai: ["dragonfly", "gpt-jt", "hybridagent", "openchatkit", "redpajama", "stripedhyena"],
   writer: ["palmyra", "palmyra-mini", "palmyra-vision", "palmyra-x"],
+  elyza: ["elyza-diffusion", "elyza-jp", "elyza-shortcut", "elyza-thinking"],
+  lgresearch: ["exaone", "exaone-deep", "k-exaone"],
+  naver: ["hyperclova-x", "hyperclova-x-seed"],
+  preferrednetworks: ["plamo", "plamo-nict", "plamo-prime"],
+  sakanaai: ["evollm-jp", "evovlm-jp", "tinyswallow"],
 };

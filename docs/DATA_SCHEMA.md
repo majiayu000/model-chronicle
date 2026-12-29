@@ -119,6 +119,11 @@ verified_at: 2026-09-24
 | snowflake | `arctic` |
 | togetherai | `dragonfly`、`gpt-jt`、`hybridagent`、`openchatkit`、`redpajama`、`stripedhyena` |
 | writer | `palmyra`、`palmyra-mini`、`palmyra-vision`、`palmyra-x` |
+| elyza | `elyza-diffusion`、`elyza-jp`、`elyza-shortcut`、`elyza-thinking` |
+| lgresearch | `exaone`、`exaone-deep`、`k-exaone` |
+| naver | `hyperclova-x`、`hyperclova-x-seed` |
+| preferrednetworks | `plamo`、`plamo-nict`、`plamo-prime` |
+| sakanaai | `evollm-jp`、`evovlm-jp`、`tinyswallow` |
 
 ## tier 判定
 
