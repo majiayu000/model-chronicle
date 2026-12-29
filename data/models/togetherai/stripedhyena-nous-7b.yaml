@@ -1,0 +1,34 @@
+id: stripedhyena-nous-7b
+name: StripedHyena-Nous-7B
+vendor: togetherai
+family: stripedhyena
+tier: flagship
+generation: Nous
+predecessor: null
+open_weights: true
+dates:
+  announced: 2023-12-08
+  ga: 2023-12-08
+  deprecated: null
+  retired: null
+specs:
+  context_window: 32768
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 7
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+  - 与 Nous Research 合作推出的对话版，交替使用分组查询注意力和 Hyena 门控卷积
+  - 训练序列最长 32K，Hyena 模块能以固定大小的状态进行解码
+sources:
+  - https://www.together.ai/blog/stripedhyena-7b
+  - https://huggingface.co/togethercomputer/StripedHyena-Nous-7B
+  - https://huggingface.co/togethercomputer/StripedHyena-Nous-7B/blob/main/config.json
+verified_at: 2026-12-29

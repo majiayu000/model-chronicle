@@ -1,0 +1,74 @@
+id: palmyra-mini-thinking-a
+name: Palmyra-mini-thinking-a
+vendor: writer
+family: palmyra-mini
+tier: small
+generation: thinking-a
+predecessor: null
+open_weights: true
+reasoning: true
+dates:
+  announced: 2025-09
+  ga: 2025-09
+  deprecated: null
+  retired: null
+specs:
+  context_window: 131072
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 1.7
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/Writer/palmyra-mini-thinking-a/blob/main/config.json
+  layers: 28
+  d: 1536
+  heads: 12
+  kv: 2
+  vocab: 151665
+benchmarks:
+  - name: MMLU-Pro
+    score: 27.48
+    reported_by: vendor
+    source: https://huggingface.co/Writer/palmyra-mini-thinking-a
+    evaluation:
+      harness: exact match
+  - name: HumanEval
+    score: 23.78
+    reported_by: vendor
+    source: https://huggingface.co/Writer/palmyra-mini-thinking-a
+    evaluation:
+      harness: pass@1
+  - name: GPQA Diamond
+    score: 38.26
+    reported_by: vendor
+    source: https://huggingface.co/Writer/palmyra-mini-thinking-a
+    evaluation:
+      harness: LightEval，pass@1，8 次采样
+  - name: AIME 2024
+    score: 43.33
+    reported_by: vendor
+    source: https://huggingface.co/Writer/palmyra-mini-thinking-a
+    evaluation:
+      harness: pass@1，单次采样
+  - name: AIME 2025
+    score: 36.67
+    reported_by: vendor
+    source: https://huggingface.co/Writer/palmyra-mini-thinking-a
+    evaluation:
+      harness: pass@1，单次采样
+highlights:
+  - 在 Qwen2.5-1.5B 上微调的推理版，侧重多步数学问题和程序设计
+  - 与 thinking-b 同期发布，提供独立权重和单次采样评测
+sources:
+  - https://writer.com/engineering/palmyra-mini-open-source-models/
+  - https://research.writer.com/catalog/palmyra-mini/
+  - https://huggingface.co/Writer/palmyra-mini-thinking-a
+  - https://huggingface.co/Writer/palmyra-mini-thinking-a/blob/main/config.json
+verified_at: 2026-12-29

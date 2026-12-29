@@ -97,6 +97,31 @@
       searchLabel: "Upstage / Solar",
       color: "#E9A85B",
     },
+    arcee: {
+      label: "Arcee AI",
+      searchLabel: "Arcee AI / Trinity",
+      color: "#A1AAFA",
+    },
+    perplexity: {
+      label: "Perplexity",
+      searchLabel: "Perplexity / Sonar",
+      color: "#57B1BC",
+    },
+    snowflake: {
+      label: "Snowflake",
+      searchLabel: "Snowflake / Arctic",
+      color: "#66BBE8",
+    },
+    togetherai: {
+      label: "Together AI",
+      searchLabel: "Together AI",
+      color: "#6AD7B4",
+    },
+    writer: {
+      label: "Writer",
+      searchLabel: "Writer / Palmyra",
+      color: "#F197BB",
+    },
   };
   const VENDORS = Object.keys(V),
     TIERS = ["flagship", "mid", "small"];

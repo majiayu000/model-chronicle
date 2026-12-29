@@ -1,0 +1,67 @@
+id: trinity-large-preview
+name: Trinity Large Preview
+vendor: arcee
+family: trinity
+tier: flagship
+generation: Large Preview
+predecessor: null
+open_weights: true
+reasoning: false
+dates:
+  announced: 2026-01-27
+  ga: null
+  deprecated: null
+  retired: null
+specs:
+  context_window: 512000
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 398
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  source: https://huggingface.co/arcee-ai/Trinity-Large-Preview/blob/main/config.json
+  layers: 60
+  d: 3072
+  heads: 48
+  kv: 8
+  vocab: 200192
+  experts: 256
+  topk: 4
+  shared: 1
+  total: 398
+  active: 13
+  ctxTrain: 8192
+benchmarks:
+  - name: MMLU
+    score: 87.21
+    reported_by: vendor
+    source: https://www.arcee.ai/blog/trinity-large-tech-report
+  - name: MMLU-Pro
+    score: 75.25
+    reported_by: vendor
+    source: https://www.arcee.ai/blog/trinity-large-tech-report
+  - name: GPQA Diamond
+    score: 63.32
+    reported_by: vendor
+    source: https://www.arcee.ai/blog/trinity-large-tech-report
+  - name: AIME 2025
+    score: 24
+    reported_by: vendor
+    source: https://www.arcee.ai/blog/trinity-large
+highlights:
+  - 在完成 17 万亿个 token 预训练的底座上轻量微调，侧重对话、创作和工具使用，不启用思考模式
+  - 模型卡标注扩展窗口为 512K，预览 API 提供 128K，公开配置文件默认设为 262144
+sources:
+  - https://www.arcee.ai/blog/trinity-large
+  - https://www.arcee.ai/blog/trinity-large-tech-report
+  - https://www.arcee.ai/trinity
+  - https://huggingface.co/arcee-ai/Trinity-Large-Preview
+  - https://huggingface.co/arcee-ai/Trinity-Large-Preview/blob/main/config.json
+verified_at: 2026-12-29

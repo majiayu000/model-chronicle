@@ -1,0 +1,49 @@
+id: virtuoso-small
+name: Virtuoso-Small
+vendor: arcee
+family: virtuoso
+tier: small
+generation: "1"
+predecessor: null
+open_weights: true
+dates:
+  announced: 2024-12-03
+  ga: 2024-12-03
+  deprecated: null
+  retired: null
+specs:
+  context_window: 131072
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 14
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/arcee-ai/Virtuoso-Small/blob/main/config.json
+  layers: 48
+  d: 5120
+  heads: 40
+  kv: 8
+  vocab: 152064
+benchmarks:
+  - name: MMLU-Pro
+    score: 46.57
+    reported_by: third_party
+    source: https://huggingface.co/arcee-ai/Virtuoso-Small
+    evaluation:
+      harness: Open LLM Leaderboard，5-shot
+highlights:
+  - Virtuoso 首批公开权重，基于 Qwen2.5 14B，面向指令跟随、内容创作和客户支持
+  - 原厂已将该版本列为退役，仍可下载开放权重
+sources:
+  - https://huggingface.co/arcee-ai/Virtuoso-Small/commits/main
+  - https://docs.arcee.ai/other/post-trains
+  - https://huggingface.co/arcee-ai/Virtuoso-Small
+  - https://huggingface.co/arcee-ai/Virtuoso-Small/blob/main/config.json
+verified_at: 2026-12-29

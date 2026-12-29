@@ -1,0 +1,48 @@
+id: arcee-nova
+name: Arcee Nova
+vendor: arcee
+family: arcee-nova
+tier: flagship
+generation: Nova
+predecessor: null
+open_weights: true
+dates:
+  announced: 2024-07-18
+  ga: 2024-07-18
+  deprecated: null
+  retired: null
+specs:
+  context_window: 32768
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 72
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/arcee-ai/Arcee-Nova/blob/main/config.json
+  layers: 80
+  d: 8192
+  heads: 64
+  kv: 8
+  vocab: 152064
+benchmarks:
+  - name: MMLU-Pro
+    score: 50.35
+    reported_by: vendor
+    source: https://huggingface.co/arcee-ai/Arcee-Nova
+    evaluation:
+      harness: 采用 Open LLM Leaderboard 2.0 评测流程，Arcee 自测
+highlights:
+  - 将 Qwen2 72B Instruct 与使用通用数据微调的模型合并，支持写作、代码生成和复杂问答
+sources:
+  - https://www.arcee.ai/models/arcee-nova
+  - https://huggingface.co/arcee-ai/Arcee-Nova/commits/main
+  - https://huggingface.co/arcee-ai/Arcee-Nova
+  - https://huggingface.co/arcee-ai/Arcee-Nova/blob/main/config.json
+verified_at: 2026-12-29

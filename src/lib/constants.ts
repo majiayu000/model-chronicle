@@ -5,7 +5,8 @@ export const VENDORS = [
   "nvidia", "stepfun", "iflytek", "ai21", "allenai", "01ai",
   "internlm", "baichuan", "tii", "liquid", "huawei", "inclusionai",
   "meituan", "sensetime", "xiaomi", "databricks", "essentialai", "nousresearch",
-  "primeintellect", "reflection", "reka", "thinkingmachines", "upstage",
+  "primeintellect", "reflection", "reka", "thinkingmachines", "upstage", "arcee",
+  "perplexity", "snowflake", "togetherai", "writer",
 ] as const;
 export const TIERS = ["flagship", "mid", "small"] as const;
 export const BENCHMARKS = [
@@ -63,4 +64,9 @@ export const FAMILIES: Record<(typeof VENDORS)[number], readonly string[]> = {
   reka: ["reka", "rho"],
   thinkingmachines: ["inkling"],
   upstage: ["solar", "solar-mini", "solar-open", "solar-pro", "syn"],
+  arcee: ["afm", "arcee-nova", "arcee-spark", "supernova", "trinity", "virtuoso"],
+  perplexity: ["pplx", "sonar"],
+  snowflake: ["arctic"],
+  togetherai: ["dragonfly", "gpt-jt", "hybridagent", "openchatkit", "redpajama", "stripedhyena"],
+  writer: ["palmyra", "palmyra-mini", "palmyra-vision", "palmyra-x"],
 };

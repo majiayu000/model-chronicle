@@ -1,0 +1,38 @@
+id: dragonfly-v1
+name: Llama-3-8B-Dragonfly-v1
+vendor: togetherai
+family: dragonfly
+tier: flagship
+generation: "1"
+predecessor: null
+open_weights: true
+dates:
+  announced: 2024-06-06
+  ga: 2024-06-06
+  deprecated: null
+  retired: null
+specs:
+  context_window: null
+  max_output: null
+  modalities_in:
+    - text
+    - image
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks:
+  - name: MMMU
+    score: 37.8
+    reported_by: vendor
+    source: https://www.together.ai/blog/dragonfly-v1
+highlights:
+  - 在 Llama 3 8B 上扩展图文问答，用多种分辨率观察整图及局部细节
+  - 通用版可分析图表和科学问题，与同期医学专版分别发布
+sources:
+  - https://www.together.ai/blog/dragonfly-v1
+  - https://github.com/togethercomputer/Dragonfly/tree/dragonfly-v1
+verified_at: 2026-12-29

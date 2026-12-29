@@ -1,0 +1,41 @@
+id: gpt-jt-6b
+name: GPT-JT 6B
+vendor: togetherai
+family: gpt-jt
+tier: flagship
+generation: "1"
+predecessor: null
+open_weights: true
+dates:
+  announced: 2022-11-29
+  ga: 2022-11-29
+  deprecated: null
+  retired: null
+specs:
+  context_window: 2048
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 6
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/togethercomputer/GPT-JT-6B-v1/blob/main/config.json
+  layers: 28
+  d: 4096
+  heads: 16
+  vocab: 50400
+benchmarks: []
+highlights:
+  - 从 GPT-J 6B 继续训练约 35.3 亿个 token，混合通用文本、提示与自然语言指令
+  - 输入前缀使用双向注意力，生成阶段保留因果注意力
+sources:
+  - https://www.together.ai/blog/releasing-v1-of-gpt-jt-powered-by-open-source-ai
+  - https://huggingface.co/togethercomputer/GPT-JT-6B-v1
+  - https://huggingface.co/togethercomputer/GPT-JT-6B-v1/blob/main/config.json
+verified_at: 2026-12-29

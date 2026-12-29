@@ -1,0 +1,74 @@
+id: palmyra-mini
+name: Palmyra-mini
+vendor: writer
+family: palmyra-mini
+tier: small
+generation: mini
+predecessor: null
+open_weights: true
+reasoning: false
+dates:
+  announced: 2025-09
+  ga: 2025-09
+  deprecated: null
+  retired: null
+specs:
+  context_window: 131072
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 1.7
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/Writer/palmyra-mini/blob/main/config.json
+  layers: 28
+  d: 1536
+  heads: 12
+  kv: 2
+  vocab: 151665
+benchmarks:
+  - name: MMLU-Pro
+    score: 31.4
+    reported_by: vendor
+    source: https://huggingface.co/Writer/palmyra-mini
+    evaluation:
+      harness: exact match
+  - name: HumanEval
+    score: 50
+    reported_by: vendor
+    source: https://huggingface.co/Writer/palmyra-mini
+    evaluation:
+      harness: pass@1
+  - name: GPQA Diamond
+    score: 44.2
+    reported_by: vendor
+    source: https://huggingface.co/Writer/palmyra-mini
+    evaluation:
+      harness: LightEval，pass@1，8 次采样
+  - name: AIME 2024
+    score: 20
+    reported_by: vendor
+    source: https://huggingface.co/Writer/palmyra-mini
+    evaluation:
+      harness: pass@1，单次采样
+  - name: AIME 2025
+    score: 25
+    reported_by: vendor
+    source: https://huggingface.co/Writer/palmyra-mini
+    evaluation:
+      harness: pass@1，单次采样
+highlights:
+  - 常规对话版，基于 Qwen2.5-1.5B 微调，支持故事写作、数学和逻辑问答
+  - 开放 Apache 2.0 权重，支持 131072 个 token 的上下文
+sources:
+  - https://writer.com/engineering/palmyra-mini-open-source-models/
+  - https://research.writer.com/catalog/palmyra-mini/
+  - https://huggingface.co/Writer/palmyra-mini
+  - https://huggingface.co/Writer/palmyra-mini/blob/main/config.json
+verified_at: 2026-12-29

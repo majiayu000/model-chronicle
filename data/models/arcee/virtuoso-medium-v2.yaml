@@ -1,0 +1,44 @@
+id: virtuoso-medium-v2
+name: Virtuoso-Medium-v2
+vendor: arcee
+family: virtuoso
+tier: mid
+generation: "2"
+predecessor: null
+open_weights: true
+dates:
+  announced: 2025-01-28
+  ga: 2025-01-28
+  deprecated: null
+  retired: null
+specs:
+  context_window: 131072
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: 2024-06
+  params_b: 32
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/arcee-ai/Virtuoso-Medium-v2/blob/main/config.json
+  layers: 64
+  d: 5120
+  heads: 40
+  kv: 8
+  vocab: 151665
+benchmarks: []
+highlights:
+  - 在 Qwen2.5 32B 上进行 DeepSeek V3 的跨架构蒸馏，面向复杂指令、代码和多步数学任务
+  - 原厂已将这一型号列为退役，仍可下载开放权重
+sources:
+  - https://www.arcee.ai/models/virtuoso-medium-v2
+  - https://huggingface.co/arcee-ai/Virtuoso-Medium-v2/commits/main
+  - https://huggingface.co/arcee-ai/Virtuoso-Medium-v2
+  - https://huggingface.co/arcee-ai/Virtuoso-Medium-v2/blob/main/config.json
+  - https://docs.arcee.ai/other/post-trains
+verified_at: 2026-12-29

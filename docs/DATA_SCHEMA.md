@@ -114,6 +114,11 @@ verified_at: 2026-09-24
 | reka | `reka`、`rho` |
 | thinkingmachines | `inkling` |
 | upstage | `solar`、`solar-mini`、`solar-open`、`solar-pro`、`syn` |
+| arcee | `afm`、`arcee-nova`、`arcee-spark`、`supernova`、`trinity`、`virtuoso` |
+| perplexity | `pplx`、`sonar` |
+| snowflake | `arctic` |
+| togetherai | `dragonfly`、`gpt-jt`、`hybridagent`、`openchatkit`、`redpajama`、`stripedhyena` |
+| writer | `palmyra`、`palmyra-mini`、`palmyra-vision`、`palmyra-x` |
 
 ## tier 判定
 

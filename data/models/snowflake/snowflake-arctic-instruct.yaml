@@ -1,0 +1,47 @@
+id: snowflake-arctic-instruct
+name: Snowflake Arctic Instruct
+vendor: snowflake
+family: arctic
+tier: flagship
+generation: Arctic
+predecessor: null
+open_weights: true
+dates:
+  announced: 2024-04-24
+  ga: 2024-04-24
+  deprecated: null
+  retired: null
+specs:
+  context_window: 4096
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 480
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  source: https://huggingface.co/Snowflake/snowflake-arctic-instruct/blob/main/config.json
+  layers: 35
+  d: 7168
+  heads: 56
+  kv: 8
+  vocab: 32000
+  experts: 128
+  topk: 2
+  total: 480
+  active: 17
+benchmarks: []
+highlights:
+  - 将 10B 稠密 Transformer 与残差 MoE 结合，每个 token 在 128 个专家中选用 2 个
+  - 先训练通用语言能力，再加强代码、数学和 SQL，基础版与指令版均以 Apache 2.0 开放权重
+sources:
+  - https://www.snowflake.com/en/blog/arctic-open-efficient-foundation-language-models-snowflake/
+  - https://www.snowflake.com/en/news/press-releases/snowflake-launches-arctic-the-most-open-enterprise-grade-large-language-model-2/
+  - https://huggingface.co/Snowflake/snowflake-arctic-instruct
+  - https://huggingface.co/Snowflake/snowflake-arctic-instruct/blob/main/config.json
+verified_at: 2026-12-29

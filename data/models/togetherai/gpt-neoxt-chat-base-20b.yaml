@@ -1,0 +1,41 @@
+id: gpt-neoxt-chat-base-20b
+name: GPT-NeoXT-Chat-Base-20B
+vendor: togetherai
+family: openchatkit
+tier: flagship
+generation: "0.15"
+predecessor: null
+open_weights: true
+dates:
+  announced: 2023-03-10
+  ga: 2023-03-10
+  deprecated: null
+  retired: null
+specs:
+  context_window: 2048
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 20
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/togethercomputer/GPT-NeoXT-Chat-Base-20B/blob/main/config.json
+  layers: 44
+  d: 6144
+  heads: 64
+  vocab: 50432
+benchmarks: []
+highlights:
+  - OpenChatKit 首批对话权重，用约 4300 万条指令微调 GPT-NeoX-20B
+  - 支持多轮对话、提取信息和根据给定材料做摘要或问答
+sources:
+  - https://www.together.ai/blog/openchatkit
+  - https://huggingface.co/togethercomputer/GPT-NeoXT-Chat-Base-20B
+  - https://huggingface.co/togethercomputer/GPT-NeoXT-Chat-Base-20B/blob/main/config.json
+verified_at: 2026-12-29

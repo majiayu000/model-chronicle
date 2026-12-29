@@ -1,0 +1,49 @@
+id: arcee-supernova-lite
+name: Llama-3.1-SuperNova-Lite
+vendor: arcee
+family: supernova
+tier: small
+generation: Lite
+predecessor: null
+open_weights: true
+dates:
+  announced: 2024-09-10
+  ga: 2024-09-10
+  deprecated: null
+  retired: null
+specs:
+  context_window: 131072
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 8
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/arcee-ai/Llama-3.1-SuperNova-Lite/blob/main/config.json
+  layers: 32
+  d: 4096
+  heads: 32
+  kv: 8
+  vocab: 128256
+benchmarks:
+  - name: MMLU-Pro
+    score: 31.97
+    reported_by: third_party
+    source: https://huggingface.co/arcee-ai/Llama-3.1-SuperNova-Lite
+    evaluation:
+      harness: Open LLM Leaderboard，5-shot
+highlights:
+  - 通过离线蒸馏将 Llama 3.1 405B Instruct 的输出分布迁移到 8B 指令模型
+  - 提供较小的开放权重，方便在算力有限的环境中部署和微调
+sources:
+  - https://www.arcee.ai/models/supernova-lite
+  - https://huggingface.co/arcee-ai/Llama-3.1-SuperNova-Lite/commits/main
+  - https://huggingface.co/arcee-ai/Llama-3.1-SuperNova-Lite
+  - https://huggingface.co/arcee-ai/Llama-3.1-SuperNova-Lite/blob/main/config.json
+verified_at: 2026-12-29

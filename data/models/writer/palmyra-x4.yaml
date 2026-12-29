@@ -1,0 +1,41 @@
+id: palmyra-x4
+name: Palmyra X4
+vendor: writer
+family: palmyra-x
+tier: flagship
+generation: "4"
+predecessor: null
+open_weights: false
+dates:
+  announced: 2024-10-09
+  ga: 2024-10-09
+  deprecated: 2026-12-14
+  retired: null
+specs:
+  context_window: 128000
+  max_output: 4096
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+price_history:
+  - observed_at: 2026-12-29
+    input_per_mtok: 2.5
+    output_per_mtok: 10
+    source: https://dev.writer.com/home/pricing
+    note: Writer 标准 API 文本价，按价目表记录，已列为弃用。
+benchmarks: []
+highlights:
+  - 以 Palmyra X 004 发布，引入工具调用、内置检索和代码生成，后改名为 X4
+  - 可在 Ask Writer 和 AI Studio 中调用外部系统，支持 128K 上下文
+sources:
+  - https://writer.com/engineering/actions-with-palmyra-x4/
+  - https://dev.writer.com/home/changelog
+  - https://dev.writer.com/home/models
+  - https://dev.writer.com/home/pricing
+verified_at: 2026-12-29

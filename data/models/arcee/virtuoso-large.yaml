@@ -1,0 +1,44 @@
+id: virtuoso-large
+name: Virtuoso-Large
+vendor: arcee
+family: virtuoso
+tier: flagship
+generation: Large
+predecessor: null
+open_weights: true
+dates:
+  announced: 2024-12
+  ga: 2025-06
+  deprecated: null
+  retired: null
+specs:
+  context_window: 131072
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 72
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/arcee-ai/Virtuoso-Large/blob/main/config.json
+  layers: 80
+  d: 8192
+  heads: 64
+  kv: 8
+  vocab: 152064
+benchmarks: []
+highlights:
+  - Arcee Model Engine 公测中的 72B 通用模型，以 Qwen2.5 为底座，面向长文写作、报告生成和多语言问答
+  - 2025 年 6 月公开权重，原厂已将该型号列为退役，权重仍可下载
+sources:
+  - https://docs.arcee.ai/other/post-trains
+  - https://www.julien.org/youtube/2024/20241206_Introducing_the_Arcee_Model_Engine.html
+  - https://huggingface.co/arcee-ai/Virtuoso-Large/commits/main
+  - https://huggingface.co/arcee-ai/Virtuoso-Large
+  - https://huggingface.co/arcee-ai/Virtuoso-Large/blob/main/config.json
+verified_at: 2026-12-29

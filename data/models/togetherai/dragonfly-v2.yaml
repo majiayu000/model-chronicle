@@ -1,0 +1,45 @@
+id: dragonfly-v2
+name: Llama-3.1-8B-Dragonfly-v2
+vendor: togetherai
+family: dragonfly
+tier: flagship
+generation: "2"
+predecessor: dragonfly-v1
+open_weights: true
+dates:
+  announced: 2024-10
+  ga: 2024-10
+  deprecated: null
+  retired: null
+specs:
+  context_window: 8192
+  max_output: null
+  modalities_in:
+    - text
+    - image
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/togethercomputer/Llama-3.1-8B-Dragonfly-v2/blob/main/config.json
+  layers: 32
+  d: 4096
+  heads: 32
+  kv: 8
+  vocab: 128256
+  vision: adapter
+benchmarks: []
+highlights:
+  - 语言底座改为 Llama 3.1 8B Instruct，搭配 CLIP 图像编码器
+  - 局部图像放大后通过平均池化压缩视觉 token，用于图表、文字和细粒度问答
+sources:
+  - https://github.com/togethercomputer/Dragonfly/commit/90b5d5fa7fb8554ac8f69e1ccbf33ab1ab3cb0be
+  - https://arxiv.org/html/2406.00977v2
+  - https://huggingface.co/togethercomputer/Llama-3.1-8B-Dragonfly-v2
+  - https://huggingface.co/togethercomputer/Llama-3.1-8B-Dragonfly-v2/blob/main/config.json
+verified_at: 2026-12-29

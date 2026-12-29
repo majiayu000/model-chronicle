@@ -1,0 +1,46 @@
+id: hybridagent-14b-agentic
+name: HybridAgent-14B-Agentic
+vendor: togetherai
+family: hybridagent
+tier: flagship
+generation: Agentic
+predecessor: null
+open_weights: true
+reasoning: true
+dates:
+  announced: 2026-10
+  ga: 2026-10
+  deprecated: null
+  retired: null
+specs:
+  context_window: 32768
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 14
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/togethercomputer/HybridAgent-14B-Agentic/blob/main/config.json
+  layers: 40
+  d: 5120
+  heads: 40
+  kv: 8
+  vocab: 151671
+benchmarks: []
+highlights:
+  - 从 Qwen3-14B-Base 出发，先用监督微调学习工具交互，再通过强化学习控制推理过程
+  - 在连续隐空间推理与文本交互间切换，结合 Python 和网页检索处理跨领域问题
+  - 仅载入语言模型可生成文本，混合推理还需配套的 HybridLink 权重和运行代码
+sources:
+  - https://github.com/togethercomputer/HybridAgent
+  - https://arxiv.org/abs/2610.18861
+  - https://github.com/togethercomputer/HybridAgent/commit/8ad7d8f56a802ca85f0bcad65e6475b96294fe0e
+  - https://huggingface.co/togethercomputer/HybridAgent-14B-Agentic
+  - https://huggingface.co/togethercomputer/HybridAgent-14B-Agentic/blob/main/config.json
+verified_at: 2026-12-29
