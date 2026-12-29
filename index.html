@@ -822,6 +822,126 @@
           .reset-filters {
             margin-left: auto;
           }
+          .compare-grid {
+            --key-width: 178px;
+            --value-width: 176px;
+            overflow-wrap: anywhere;
+            scroll-padding-left: var(--key-width);
+            scrollbar-color: #555962 #17181c;
+          }
+          .compare-grid:focus-visible,
+          .plot-area:focus-visible {
+            outline: 2px solid #d4f53c;
+            outline-offset: -2px;
+          }
+          .compare-line > :first-child {
+            position: sticky;
+            left: 0;
+            z-index: 2;
+            background: #17181b;
+            box-shadow: 2px 0 5px #0002;
+          }
+          .compare-line > * {
+            min-width: 0;
+          }
+          .compare-line button {
+            max-width: 100%;
+            white-space: normal;
+            line-height: 1.35;
+          }
+          .compare-name {
+            margin-right: 18px;
+            line-height: 1.4;
+          }
+          .comparison-tip {
+            display: none;
+            color: #acafb7;
+            font-size: 12px;
+            margin: -4px 0 12px;
+          }
+          .compare-note {
+            font-size: 11px;
+            color: #acafb8;
+          }
+          .arch-count {
+            margin: 0;
+            padding: 14px 16px 0;
+            color: #a8abb4;
+            line-height: 1.6;
+            font-size: 12px;
+          }
+          .plot-tag {
+            pointer-events: none;
+          }
+          .plot-area {
+            overflow-x: auto;
+            scrollbar-width: thin;
+          }
+          .plot-area > div {
+            min-width: 510px;
+          }
+          .arch-list {
+            max-height: min(76vh, 880px);
+            scrollbar-width: thin;
+          }
+          .arch-list thead {
+            position: sticky;
+            top: 0;
+            z-index: 2;
+            background: #1c1d20;
+          }
+          .arch-list th:first-child,
+          .arch-list td:first-child {
+            position: sticky;
+            left: 0;
+            background: #17181b;
+            max-width: 250px;
+            white-space: normal;
+            overflow-wrap: anywhere;
+          }
+          .arch-list td:first-child {
+            min-width: 144px;
+          }
+          @media (max-width: 920px) {
+            .compare-grid {
+              --key-width: 132px;
+              --value-width: 155px;
+            }
+            .comparison-tip {
+              display: block;
+            }
+          }
+          @media (max-width: 640px) {
+            .compare-grid {
+              --key-width: clamp(82px, 24vw, 114px);
+              --value-width: clamp(102px, 33vw, 154px);
+            }
+            .compare-line > * {
+              padding-inline: 8px !important;
+            }
+            .compare-line > :first-child {
+              font-size: 11px !important;
+              line-height: 1.5;
+            }
+            .compare-line .compare-name {
+              font-size: 13px;
+            }
+            .compare-line button {
+              font-size: 10px;
+              text-align: left;
+            }
+            .arch-list td:first-child {
+              width: 136px;
+              min-width: 116px;
+              max-width: 136px;
+            }
+            .arch-list td:first-child a {
+              line-height: 1.45;
+            }
+            .plot-tag {
+              display: none;
+            }
+          }
           .benchmark-runs {
             background: #141518;
             border-radius: 10px;
@@ -3752,7 +3872,13 @@
                   >开源权重</span
                 >
               </div>
-              <div style="padding: 24px 36px 44px 60px">
+              <div
+                class="plot-area"
+                tabindex="0"
+                role="region"
+                aria-label="基准分数图，可横向滚动"
+                style="padding: 24px 36px 44px 60px"
+              >
                 <div style="position: relative; height: 460px">
                   <sc-for list="{{ trend.yTicks }}" as="y"
                     ><div
@@ -3821,6 +3947,7 @@
                     ></a>
                     <sc-if value="{{ p.label }}"
                       ><span
+                        class="plot-tag"
                         style="position:absolute;transform:translate(9px,-19px);font-size:11px;white-space:nowrap;z-index:1;left:{{ p.left }}%;top:{{ p.top }}%"
                         >{{ p.name }}
                         <span
@@ -4038,7 +4165,17 @@
                   >MoE 激活参数</span
                 >
               </div>
-              <div style="padding: 24px 36px 44px 64px">
+              <p class="arch-count">
+                已收录 {{ arch.known }} 款架构，图中展示总参数已知的 {{
+                arch.plotted }} 款。点击数据点查看型号和来源。
+              </p>
+              <div
+                class="plot-area"
+                tabindex="0"
+                role="region"
+                aria-label="模型参数量图，可横向滚动"
+                style="padding: 24px 36px 44px 64px"
+              >
                 <div style="position: relative; height: 460px">
                   <sc-for list="{{ arch.yTicks }}" as="y"
                     ><div
@@ -4077,14 +4214,15 @@
                     </div></sc-for
                   >
                   <sc-for list="{{ arch.points }}" as="p">
-                    <sc-if value="{{ p.moe }}">
+                    <sc-if value="{{ p.hasActive }}">
                       <span
                         style="position:absolute;width:0;border-left:1px dashed;opacity:.6;left:{{ p.left }}%;top:{{ p.top }}%;height:{{ p.barH }}%;border-color:{{ p.color }}"
                       ></span>
                       <span
                         style="position:absolute;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:#141518;border:1.5px solid {{ p.color }};left:{{ p.left }}%;top:{{ p.activeTop }}%"
-                      ></span>
-                      <a
+                      ></span> </sc-if
+                    ><sc-if value="{{ p.moe }}"
+                      ><a
                         href="#"
                         onClick="{{ p.go }}"
                         title="{{ p.tip }}"
@@ -4101,6 +4239,7 @@
                     ></sc-if>
                     <sc-if value="{{ p.label }}"
                       ><span
+                        class="plot-tag"
                         style="position:absolute;transform:translate(10px,-8px);font-size:11px;white-space:nowrap;left:{{ p.left }}%;top:{{ p.top }}%"
                         >{{ p.name }}</span
                       ></sc-if
@@ -4166,6 +4305,10 @@
               </div>
             </div>
             <div
+              class="arch-list"
+              tabindex="0"
+              role="region"
+              aria-label="模型架构明细，可滚动查阅"
               style="
                 background: #141518;
                 border: 1px solid #26282d;
@@ -4840,7 +4983,7 @@
                   step="1"
                   value="{{ co.thr }}"
                   onChange="{{ co.onThr }}"
-                  style="width: 200px"
+                  style="width: min(200px, 48vw)"
                 /><span
                   style="
                     font-family: &quot;Geist Mono&quot;, monospace;
@@ -5004,7 +5147,13 @@
                   >未达标</span
                 >
               </div>
-              <div style="padding: 24px 36px 44px 64px">
+              <div
+                class="plot-area"
+                tabindex="0"
+                role="region"
+                aria-label="能力成本图，可横向滚动"
+                style="padding: 24px 36px 44px 64px"
+              >
                 <div style="position: relative; height: 420px">
                   <sc-for list="{{ co.yTicks }}" as="y"
                     ><div
@@ -5065,6 +5214,7 @@
                     ></a>
                     <sc-if value="{{ p.label }}"
                       ><span
+                        class="plot-tag"
                         style="position:absolute;transform:translate(10px,4px);font-size:11px;white-space:nowrap;z-index:3;left:{{ p.left }}%;top:{{ p.top }}%"
                         >{{ p.name }}
                         <span
@@ -5529,17 +5679,6 @@
                     style="
                       width: 18px;
                       height: 6px;
-                      border-radius: 3px;
-                      background: #5ad1c8;
-                    "
-                  ></span
-                  >开放权重</span
-                >
-                <span style="display: flex; align-items: center; gap: 6px"
-                  ><span
-                    style="
-                      width: 18px;
-                      height: 6px;
                       background: repeating-linear-gradient(
                         135deg,
                         #ff6b5b 0 2px,
@@ -5853,7 +5992,16 @@
               </div>
             </sc-if>
             <sc-if value="{{ cp.n }}">
+              <sc-if value="{{ cp.scrollHint }}"
+                ><p class="comparison-tip">
+                  左右滑动查看其余型号，首列固定显示指标。
+                </p></sc-if
+              >
               <div
+                class="compare-grid"
+                tabindex="0"
+                role="region"
+                aria-label="型号对比表，可横向滚动"
                 style="
                   background: #141518;
                   border: 1px solid #26282d;
@@ -5861,8 +6009,9 @@
                   overflow-x: auto;
                 "
               >
-                <div style="min-width: 720px">
+                <div style="min-width:{{ cp.minWidth }}">
                   <div
+                    class="compare-line"
                     style="display:grid;grid-template-columns:{{ cp.cols }};border-bottom:1px solid #26282d;position:sticky;top:0;background:#141518"
                   >
                     <div
@@ -5910,13 +6059,8 @@
                             style="width:8px;height:8px;border-radius:2px;flex:none;background:{{ h.color }}"
                           ></span
                           ><span
-                            style="
-                              font-weight: 600;
-                              font-size: 14px;
-                              white-space: nowrap;
-                              overflow: hidden;
-                              text-overflow: ellipsis;
-                            "
+                            class="compare-name"
+                            style="font-weight: 600; font-size: 14px"
                             >{{ h.name }}</span
                           ></a
                         >
@@ -5977,6 +6121,7 @@
                     hint-placeholder-count="10"
                   >
                     <div
+                      class="compare-line"
                       style="display:grid;grid-template-columns:{{ cp.cols }};border-top:1px solid #1f2125;font-size:13px"
                       style-hover="background:#18191d"
                     >
@@ -6015,6 +6160,7 @@
                       hint-placeholder-count="5"
                     >
                       <div
+                        class="compare-line"
                         style="display:grid;grid-template-columns:{{ cp.cols }};border-top:1px solid #1f2125"
                         style-hover="background:#18191d"
                       >
@@ -6030,7 +6176,7 @@
                               onClick="{{ g.pick }}"
                               aria-pressed="{{ g.on }}"
                               title="{{ g.name }}"
-                              style="font:inherit;font-size:10px;display:block;margin-top:4px;padding:2px 4px;background:{{ g.bg }};color:{{ g.fg }};border:1px solid #33363c;border-radius:4px;cursor:pointer;max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+                              style="font:inherit;font-size:10px;display:block;margin-top:4px;padding:2px 4px;background:{{ g.bg }};color:{{ g.fg }};border:1px solid #33363c;border-radius:4px;cursor:pointer;max-width:100%;overflow-wrap:anywhere;white-space:normal"
                             >
                               {{ g.name }}
                             </button></sc-for
@@ -6060,8 +6206,12 @@
                                 "
                                 ><span
                                   style="display:block;height:100%;width:{{ c.w }}%;background:{{ c.bar }}"
-                                ></span></span
-                            ></sc-if>
+                                ></span></span></sc-if
+                            ><sc-if value="{{ c.ungrouped }}"
+                              ><small class="compare-note"
+                                >本组以外的观测</small
+                              ></sc-if
+                            >
                           </span>
                         </sc-for>
                       </div>

@@ -34,6 +34,22 @@ function load(records = catalog, initialStorage) {
 }
 const liveIds = v => v.tl.rows.filter(r => r.isLine).flatMap(r => r.versions.flatMap(v => v.models.map(m => m.id)));
 
+it("charts documented spec totals including sub-billion models and keeps partial architectures in the table", () => {
+  const records = [
+    model("small", "2025-02-03", { specs: { ...base.specs, params_b: 0.128 }, arch: { type: "dense", attn: "GQA", heads: 8 } }),
+    model("sparse", "2025-06-01", { specs: { ...base.specs, params_b: 35 }, arch: { type: "moe" } }),
+    model("partial", "2025-07-01", { specs: { ...base.specs, params_b: null }, arch: { type: "moe", layers: 22 } }),
+    model("unknown", "2025-08-01", { arch: null }),
+  ];
+  const { view, mc } = load(records);
+  const { arch } = view({ view: "arch" });
+  expect(arch).toMatchObject({ denseCount: 1, moeCount: 2, closedCount: 1, plotted: 2, known: 3 });
+  expect(arch.table[0]).toMatchObject({ name: "partial", layers: 22 });
+  expect(arch.points.every(p => p.top >= 0 && p.top <= 100)).toBe(true);
+  expect(arch.points[1]).toMatchObject({ moe: true, hasActive: false, activeTop: null });
+  expect(mc.archDiagram(mc.byId.small).attnDetail).not.toContain("undefined");
+});
+
 describe("series and version timeline", () => {
   it("keeps all three Fable and Mythos generations visible under the vision filter", () => {
     const { mc, view } = load();

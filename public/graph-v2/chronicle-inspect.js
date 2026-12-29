@@ -10,7 +10,17 @@
     return { y, left: ((Date.UTC(y, 0, 1) - T0) / (T1 - T0)) * 100 };
   });
   const pct = (t) => ((t - T0) / (T1 - T0)) * 100;
-  const logTop = (v) => (1 - Math.log10(v) / Math.log10(3000)) * 100;
+  const paramScale = MC.models
+    .flatMap((m) => [m.arch?.total, m.arch?.active])
+    .filter((v) => v > 0);
+  const low = Math.floor(Math.log10(Math.min(0.1, ...paramScale)));
+  const high = Math.ceil(Math.log10(Math.max(3000, ...paramScale) / 3));
+  const paramTicks = Array.from(
+    { length: high - low + 1 },
+    (_, i) => 10 ** (i + low),
+  ).flatMap((v) => [v, 3 * v]);
+  const logTop = (v) =>
+    (1 - (Math.log10(v) - low) / (high + Math.log10(3) - low)) * 100;
 
   MC.inspect = function (s, set, models, go, opts) {
     const out = {};
@@ -141,9 +151,8 @@
 
     // —— 架构演进
     if (s.view === "arch") {
-      const known = models
-        .filter((m) => m.arch && m.arch.total)
-        .sort((a, b) => a.t - b.t);
+      const known = models.filter((m) => m.arch).sort((a, b) => a.t - b.t);
+      const plotted = known.filter((m) => m.arch.total > 0);
       const LABEL = new Set([
         "llama-65b",
         "llama-2-70b",
@@ -161,14 +170,18 @@
         "gpt-oss-20b",
       ]);
       out.arch = {
-        points: known.map((m) => {
+        known: known.length,
+        plotted: plotted.length,
+        points: plotted.map((m) => {
           const a = m.arch,
-            moe = a.type === "moe" && !!a.active;
+            moe = a.type === "moe",
+            hasActive = moe && !!a.active;
           return {
             left: pct(m.t),
             top: logTop(a.total),
-            activeTop: moe ? logTop(a.active) : logTop(a.total),
-            barH: moe ? logTop(a.active) - logTop(a.total) : 0,
+            activeTop: hasActive ? logTop(a.active) : null,
+            barH: hasActive ? logTop(a.active) - logTop(a.total) : 0,
+            hasActive,
             moe,
             color: m.color,
             name: m.name,
@@ -177,8 +190,8 @@
             go: open(m.id),
           };
         }),
-        yTicks: [1, 3, 10, 30, 100, 300, 1000, 3000].map((v) => ({
-          label: v >= 1000 ? v / 1000 + "T" : v + "B",
+        yTicks: paramTicks.map((v) => ({
+          label: v < 1 ? Math.round(v * 1000) + "M" : MC.fmtParams(v),
           top: logTop(v),
         })),
         xTicks,

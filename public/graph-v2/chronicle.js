@@ -142,7 +142,9 @@
   const verified = window.__CHRONICLE_MODELS__ || [];
   const all = verified.map((m) => ({
     ...m,
-    arch: m.arch || null,
+    arch: m.arch
+      ? { ...m.arch, total: m.arch.total ?? m.specs.params_b }
+      : null,
     reasoning: !!m.reasoning,
     sample: false,
   }));
@@ -168,7 +170,9 @@
       ? "未公开"
       : n >= 1e6
         ? Math.round(n / 1e5) / 10 + "M"
-        : Math.round(n / 1000) + "K";
+        : n < 1000
+          ? String(n)
+          : Math.round(n / 1000) + "K";
   const fmtParams = (n) =>
     n == null ? "未公开" : n >= 1000 ? n / 1000 + "T" : n + "B";
   const gapDays = (a, b) => Math.round((toTime(b) - toTime(a)) / 864e5);
@@ -248,7 +252,7 @@
     m.paramsLabel =
       a && a.type === "moe"
         ? fmtParams(a.total) + " · 激活 " + fmtParams(a.active)
-        : fmtParams(m.specs.params_b);
+        : fmtParams(a?.total ?? m.specs.params_b);
     m.ctxLabel = fmtTokens(m.specs.context_window);
   });
   // Index once in release order, preserving the first match for same-day records.
@@ -307,7 +311,7 @@
             ? "多头注意力 MHA"
             : "注意力结构未公开";
     const attnDetail =
-      a.attn === "GQA" && a.heads
+      a.attn === "GQA" && a.heads && a.kv
         ? a.heads + " Q 头 / " + a.kv + " KV 头"
         : a.heads
           ? a.heads + " 头"

@@ -177,6 +177,8 @@
             ...x,
             w: vals[i] == null ? 0 : vals[i],
             has: vals[i] != null,
+            ungrouped:
+              vals[i] != null && !!group.name && !eligible.has(ms[i].id),
             bar: x.best ? "#d4f53c" : "#33363c",
           })),
         };
@@ -185,7 +187,9 @@
         (m, i) => bench.filter((r) => r.cells[i].best).length,
       );
       out.cp = {
-        cols: "200px repeat(" + Math.max(1, n) + ", minmax(170px,1fr))",
+        cols: "var(--key-width) repeat(" + Math.max(1, n) + ", minmax(0,1fr))",
+        minWidth: "calc(var(--key-width) + " + n + " * var(--value-width))",
+        scrollHint: n > 2,
         heads: ms.map((m, i) => ({
           name: m.name,
           color: m.color,
