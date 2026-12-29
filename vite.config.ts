@@ -2,6 +2,7 @@ import { defineConfig } from "vite";
 import { createHash } from "node:crypto";
 import { readdirSync, readFileSync } from "node:fs";
 import { siteUrl, escapeHtml, socialMeta } from "./scripts/site-config.ts";
+import { catalogPath } from "./scripts/dataset-manifest.ts";
 
 // Keep the exported runtime modules from mixing versions in a returning visitor's cache.
 const runtimeHash = createHash("sha256");
@@ -19,6 +20,7 @@ export default defineConfig({
     name: "site-metadata",
     transformIndexHtml(html) {
       const url = siteUrl();
+      const catalog = `<link id="catalog-data" rel="preload" as="fetch" href="./${catalogPath()}" crossorigin="anonymous">`;
       const dataset = {
         "@context": "https://schema.org", "@type": "Dataset", name: "模型编年史",
         description: "带来源的大模型发布时间、规格、发布价与基准观测数据集；缺失字段不代表零。",
@@ -29,7 +31,7 @@ export default defineConfig({
           { "@type": "DataDownload", encodingFormat: "text/csv", contentUrl: `${url}dataset/models.csv` },
         ],
       };
-      return html.replace("<!-- SITE_METADATA -->", `<link rel="canonical" href="${escapeHtml(url)}"><link rel="alternate" type="application/rss+xml" title="模型发布" href="${escapeHtml(url)}releases.xml"><link rel="alternate" type="application/rss+xml" title="记录复核" href="${escapeHtml(url)}updates.xml">\n${socialMeta("模型编年史｜大模型发布时间线、规格与发布价格", dataset.description, url)}\n<script type="application/ld+json">${JSON.stringify(dataset).replaceAll("<", "\\u003c")}</script>`);
+      return html.replace("<!-- SITE_METADATA -->", `${catalog}<link rel="canonical" href="${escapeHtml(url)}"><link rel="alternate" type="application/rss+xml" title="模型发布" href="${escapeHtml(url)}releases.xml"><link rel="alternate" type="application/rss+xml" title="记录复核" href="${escapeHtml(url)}updates.xml">\n${socialMeta("模型编年史｜大模型发布时间线、规格与发布价格", dataset.description, url)}\n<script type="application/ld+json">${JSON.stringify(dataset).replaceAll("<", "\\u003c")}</script>`);
     },
   }],
 });

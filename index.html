@@ -2505,7 +2505,8 @@
             tl.rowCount }} 个系列 · 范围内隐藏 {{ visibility.inScope }} 个</span
           >
           <p>
-            日期优先取正式可用日，缺失时用宣布日。发布列表和热图覆盖全部年份，跟随筛选与隐藏。淡紫色虚线为历史间隔推测。
+            优先取正式可用日，缺失时用宣布日。近 30
+            天只计精确到日的发布，月历也含仅知月份的型号。两者跟随筛选与隐藏，覆盖全部年份。淡紫色虚线表示历史间隔推测。
           </p>
           <sc-if value="{{ visibility.managerOpen }}"
             ><div
@@ -2605,7 +2606,7 @@
             ><strong>数据覆盖</strong>
             <span style="color: #9a9ca3"
               >正式可用 {{ coverage.ga }}/{{ coverageTotal }} · 发布价 {{
-              coverage.pricing }}/{{ coverageTotal }} · 同条件基准 {{
+              coverage.pricing }}/{{ coverageTotal }} · 有评测对照组 {{
               coverage.comparable }}/{{ coverageTotal }}</span
             >
             <span

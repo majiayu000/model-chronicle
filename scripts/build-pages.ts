@@ -4,6 +4,7 @@ import { join } from "node:path";
 import type { Model } from "../src/lib/schema";
 import { VENDORS } from "../src/lib/constants";
 import { siteUrl, escapeHtml as escape, socialMeta, repositoryUrl } from "./site-config";
+import { catalogPath } from "./dataset-manifest";
 
 import { buildDiscovery, generationTable, modelLink, vendorName } from "./build-discovery";
 import { releaseDate, gapBetween, formatGap } from "../src/lib/intervals";
@@ -21,7 +22,8 @@ for (const model of models) {
 }
 const out = join(root, "public/model");
 const base = siteUrl();
-const assetVersion = createHash("sha256").update(readFileSync(join(root, "public/graph-v2/catalog-tools.js"))).update(readFileSync(join(root, "public/graph-v2/catalog-page.js"))).digest("hex").slice(0, 12);
+const dataset = catalogPath();
+const assetVersion = createHash("sha256").update(readFileSync(import.meta.filename)).update(readFileSync(join(root, "public/graph-v2/catalog-tools.js"))).update(readFileSync(join(root, "public/graph-v2/catalog-page.js"))).digest("hex").slice(0, 12);
 const show = (value: unknown) => value === null || value === undefined ? "未核实" : escape(value);
 const fact = (label: string, value: unknown) => `<div class="fact"><dt>${escape(label)}</dt><dd>${show(value)}</dd></div>`;
 const sourceLink = (url: string, label = url) => `<a href="${escape(url)}" rel="noopener noreferrer" target="_blank">${escape(label)}</a>`;
@@ -29,7 +31,7 @@ const sourceLink = (url: string, label = url) => `<a href="${escape(url)}" rel="
 function layout(title: string, description: string, canonical: string, body: string) {
   return `<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${escape(title)}</title><meta name="description" content="${escape(description)}"><link rel="canonical" href="${escape(canonical)}">${socialMeta(title, description, canonical)}<link rel="stylesheet" href="./site.css"><link rel="alternate" type="application/rss+xml" title="模型发布" href="../releases.xml"><link rel="alternate" type="application/rss+xml" title="记录复核" href="../updates.xml"><script defer src="../graph-v2/catalog-tools.js?v=${assetVersion}"></script><script defer src="../graph-v2/catalog-page.js?v=${assetVersion}" data-dataset="../dataset/models.json"></script></head>
+<title>${escape(title)}</title><meta name="description" content="${escape(description)}"><link rel="canonical" href="${escape(canonical)}">${socialMeta(title, description, canonical)}<link rel="stylesheet" href="./site.css?v=${assetVersion}"><link rel="alternate" type="application/rss+xml" title="模型发布" href="../releases.xml"><link rel="alternate" type="application/rss+xml" title="记录复核" href="../updates.xml"><script defer src="../graph-v2/catalog-tools.js?v=${assetVersion}"></script><script defer src="../graph-v2/catalog-page.js?v=${assetVersion}" data-dataset="../${dataset}"></script></head>
 <body><header><a class="brand" href="../">▦ <span>model-chronicle</span></a><nav><a href="./finder.html">找模型</a><a href="./recent.html">近期发布</a><a href="./explore.html">资料与工具</a><a href="./">模型索引</a><a href="../">交互时间轴</a></nav></header><main>${body}</main><footer>模型编年史 · 只展示已有来源的数据；未核实不等于零。 <a href="../dataset/models.csv">下载 CSV</a> · <a href="../dataset/LICENSE.md">数据许可</a></footer></body></html>`;
 }
 
