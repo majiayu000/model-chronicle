@@ -62,6 +62,17 @@ benchmarks:
       benchmark_version: AIME 2025
       tools: false
       harness: 温度为 1
+  - name: SWE-bench Verified
+    score: 71.4
+    reported_by: third_party
+    source: https://github.com/SWE-bench/experiments/blob/40f164d5b8f1d249bf95a6df8b74b577fd8e519d/evaluation/verified/20260217_mini-v2.0.0_claude-4-5-sonnet-high/metadata.yaml
+    model_snapshot: anthropic/claude-sonnet-4-5-20250929
+    evaluation:
+      benchmark_version: SWE-bench Verified · 完整 500 题（0821947f）
+      tools: true
+      reasoning_effort: high，启用交错思考，未指定温度
+      harness: mini-SWE-agent 2.0.0 · LiteLLM · Docker 内仅 Bash，单次尝试，最多 250 步或 3 美元，单次命令限时 60 秒
+    comparison_group: SWE-bench Verified · mini-SWE-agent 2.0.0 · LiteLLM high
 highlights:
   - 改进长时间编程和电脑操作能力，SWE-bench Verified 主结果采用 200K 上下文
   - 百万上下文测试于 2026 年 4 月 30 日结束
@@ -73,4 +84,5 @@ sources:
   - https://platform.claude.com/docs/en/release-notes/overview
   - https://www.anthropic.com/transparency
   - https://github.com/anthropics/claude-cookbooks/blob/2e7b63258d512376d2e8fd4f54241a3dbe6b07a2/misc/pdf_upload_summarization.ipynb
+  - https://github.com/SWE-bench/experiments/blob/40f164d5b8f1d249bf95a6df8b74b577fd8e519d/evaluation/verified/20260217_mini-v2.0.0_claude-4-5-sonnet-high/metadata.yaml
 verified_at: 2026-09-25

@@ -82,6 +82,7 @@ export const modelSchema = z
         score: z.number().min(0).max(100),
         reported_by: z.enum(["vendor", "third_party"]),
         source: sourceUrl,
+        model_snapshot: benchmarkText.optional(),
         evaluation: z.object({
           benchmark_version: benchmarkText.optional(),
           tools: z.boolean().optional(),

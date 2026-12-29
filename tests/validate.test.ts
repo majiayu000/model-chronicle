@@ -57,9 +57,12 @@ describe("validateModels", () => {
   it("仅允许评测条件完整且一致的基准进入同一对照组", () => {
     const base = { name: "MMLU" as const, score: 88, reported_by: "vendor" as const, source: "https://example.com/source", comparison_group: "mmlu-standard" };
     const evaluation = { benchmark_version: "2024", tools: false, reasoning_effort: "standard", harness: "official" };
-    const withBench = (id: string, benchmark: typeof base & { evaluation?: typeof evaluation }) => makeModel({ id, sources: [base.source], benchmarks: [benchmark] });
+    const withBench = (id: string, benchmark: typeof base & { model_snapshot?: string; evaluation?: typeof evaluation }) => makeModel({ id, sources: [base.source], benchmarks: [benchmark] });
     expect(run(withBench("a", base)).errors.join()).toMatch(/comparison_group/);
     expect(run(withBench("a", { ...base, evaluation }), withBench("b", { ...base, evaluation: { ...evaluation, tools: true } })).errors.join()).toMatch(/评测条件不一致/);
     expect(run(withBench("a", { ...base, evaluation }), withBench("b", { ...base, evaluation })).errors).toEqual([]);
+    const pair = run(withBench("a", { ...base, evaluation, model_snapshot: "a-2024-01" }), withBench("b", { ...base, evaluation, model_snapshot: "b-2024-04" }));
+    expect(pair.errors).toEqual([]);
+    expect(pair.models.map(({ model }) => model.benchmarks[0].model_snapshot)).toEqual(["a-2024-01", "b-2024-04"]);
   });
 });

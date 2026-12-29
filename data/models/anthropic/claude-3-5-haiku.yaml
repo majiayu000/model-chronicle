@@ -75,6 +75,28 @@ benchmarks:
       benchmark_version: AIME 2024 I 和 II
       reasoning_effort: 0-shot CoT
       harness: 单次作答，不使用多数投票
+  - name: MMLU-Pro
+    score: 60.5
+    reported_by: third_party
+    source: https://storage.googleapis.com/crfm-helm-public/capabilities/benchmark_output/runs/v1.0.0/mmlu_pro:subset=all,use_chain_of_thought=true,use_few_shot=false,model=anthropic_claude-3-5-haiku-20241022/stats.json
+    model_snapshot: anthropic/claude-3-5-haiku-20241022
+    evaluation:
+      benchmark_version: HELM Capabilities · MMLU-Pro test 固定 1,000 题（c29295d7）
+      tools: false
+      reasoning_effort: 0-shot，逐步推理，温度 1，top_p 1，最多 4096 token
+      harness: Stanford HELM Capabilities v1.15.0 · 同一提示，逐题 1 个回答，正则提取选项，按正确率计分
+    comparison_group: Stanford HELM · MMLU-Pro · 1000 题 · 4096 tokens
+  - name: IFEval
+    score: 69.5
+    reported_by: third_party
+    source: https://storage.googleapis.com/crfm-helm-public/capabilities/benchmark_output/runs/v1.0.0/ifeval:model=anthropic_claude-3-5-haiku-20241022/display_predictions.json
+    model_snapshot: anthropic/claude-3-5-haiku-20241022
+    evaluation:
+      benchmark_version: HELM Capabilities · IFEval 541 题（755bd85）
+      tools: false
+      reasoning_effort: 0-shot，直接作答，温度 0，top_p 1，最多 4096 token
+      harness: Stanford HELM Capabilities v1.15.0 · 每题 1 个回答，按逐题明细重算 prompt-level strict（全部指令通过的题数 / 541）
+    comparison_group: Stanford HELM · IFEval · 541 题 · 4096 tokens
 highlights:
   - 2024 年 10 月 22 日公布，11 月 4 日以纯文本模型开放 Claude API
   - 2025 年 2 月 24 日增加图像输入，可用于图文分析
@@ -83,4 +105,6 @@ sources:
   - https://platform.claude.com/docs/en/about-claude/model-deprecations
   - https://assets.anthropic.com/m/1cd9d098ac3e6467/original/Claude-3-Model-Card-October-Addendum.pdf
   - https://platform.claude.com/docs/en/release-notes/overview
+  - https://storage.googleapis.com/crfm-helm-public/capabilities/benchmark_output/runs/v1.0.0/mmlu_pro:subset=all,use_chain_of_thought=true,use_few_shot=false,model=anthropic_claude-3-5-haiku-20241022/stats.json
+  - https://storage.googleapis.com/crfm-helm-public/capabilities/benchmark_output/runs/v1.0.0/ifeval:model=anthropic_claude-3-5-haiku-20241022/display_predictions.json
 verified_at: 2026-09-25

@@ -51,6 +51,7 @@ benchmarks:                    # 只允许下方“基准白名单”里的 name
     score: 62.3                # 百分比数值
     reported_by: vendor        # vendor | third_party
     source: https://...
+    # model_snapshot: "..."      # 实测的 API 快照或权重名，可与型号首发版不同，不属于运行条件
     # evaluation:                # 可选；只填来源明确说明的项目，允许部分已知
     #   benchmark_version: "..." # 试题集/版本
     #   tools: false             # 是否允许外部工具

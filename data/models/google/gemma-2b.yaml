@@ -45,6 +45,39 @@ benchmarks:
     source: https://gemma.ai/models/gemma-1/
     evaluation:
       harness: 预训练版，pass@1
+  - name: MMLU-Pro
+    score: 13.66
+    reported_by: third_party
+    source: https://huggingface.co/datasets/open-llm-leaderboard/results/raw/aa81ecc38fdc5708254b833923368970efdf5ef5/google/gemma-2b/results_2024-06-16T17-00-40.486001.json
+    model_snapshot: google/gemma-2b
+    evaluation:
+      benchmark_version: TIGER-Lab/MMLU-Pro · test 12,032 题 · HF 任务 v0.1
+      tools: false
+      reasoning_effort: 5-shot（validation 前 5 例），单次比较选项字母的对数似然，不生成推理文本
+      harness: HF Open LLM Leaderboard v2 · lm-eval 8f1dc26 / Transformers 4.41.2 · BF16 · batch 4 · 无对话模板 · acc · 713f0e0f
+    comparison_group: HF v2 · MMLU-Pro · Gemma 1 基座
+  - name: GPQA Diamond
+    score: 22.73
+    reported_by: third_party
+    source: https://huggingface.co/datasets/open-llm-leaderboard/results/raw/aa81ecc38fdc5708254b833923368970efdf5ef5/google/gemma-2b/results_2024-06-16T17-00-40.486001.json
+    model_snapshot: google/gemma-2b
+    evaluation:
+      benchmark_version: Idavidrein/gpqa · gpqa_diamond 全 198 题 · HF 任务 v1.0
+      tools: false
+      reasoning_effort: 0-shot，单次比较选项标签的对数似然，不生成推理文本
+      harness: HF Open LLM Leaderboard v2 · lm-eval 8f1dc26 / Transformers 4.41.2 · BF16 · batch 4 · 无对话模板 · acc_norm · 47fe703b
+    comparison_group: HF v2 · GPQA Diamond · Gemma 1 基座
+  - name: IFEval
+    score: 14.97
+    reported_by: third_party
+    source: https://huggingface.co/datasets/open-llm-leaderboard/results/raw/aa81ecc38fdc5708254b833923368970efdf5ef5/google/gemma-2b/results_2024-06-16T17-00-40.486001.json
+    model_snapshot: google/gemma-2b
+    evaluation:
+      benchmark_version: wis-k/instruction-following-eval · train 541 题 · HF 任务 v2.0
+      tools: false
+      reasoning_effort: 0-shot，单次贪心生成，温度 0，最多 1,280 token
+      harness: HF Open LLM Leaderboard v2 · lm-eval 8f1dc26 / Transformers 4.41.2 · BF16 · batch 4 · 无对话模板 · prompt-level strict · 35b1a968
+    comparison_group: HF v2 · IFEval · Gemma 1 基座
 highlights:
   - 首代轻量尺寸，采用多查询注意力，以约 2 万亿 token 预训练
   - 提供预训练和指令微调权重，输入输出均为文本
@@ -52,4 +85,5 @@ sources:
   - https://blog.google/innovation-and-ai/technology/developers-tools/gemma-open-models/
   - https://gemma.ai/models/gemma-1/
   - https://arxiv.org/html/2403.08295v1
+  - https://huggingface.co/datasets/open-llm-leaderboard/results/raw/aa81ecc38fdc5708254b833923368970efdf5ef5/google/gemma-2b/results_2024-06-16T17-00-40.486001.json
 verified_at: 2026-09-25

@@ -80,6 +80,28 @@ benchmarks:
     evaluation:
       benchmark_version: SWE-bench Verified（477 题）
       harness: GPT-4o 2024-11-20 快照
+  - name: MMLU-Pro
+    score: 71.3
+    reported_by: third_party
+    source: https://storage.googleapis.com/crfm-helm-public/capabilities/benchmark_output/runs/v1.0.0/mmlu_pro:subset=all,use_chain_of_thought=true,use_few_shot=false,model=openai_gpt-4o-2024-11-20/stats.json
+    model_snapshot: openai/gpt-4o-2024-11-20
+    evaluation:
+      benchmark_version: HELM Capabilities · MMLU-Pro test 固定 1,000 题（c29295d7）
+      tools: false
+      reasoning_effort: 0-shot，逐步推理，温度 1，top_p 1，最多 4096 token
+      harness: Stanford HELM Capabilities v1.15.0 · 同一提示，逐题 1 个回答，正则提取选项，按正确率计分
+    comparison_group: Stanford HELM · MMLU-Pro · 1000 题 · 4096 tokens
+  - name: IFEval
+    score: 73.57
+    reported_by: third_party
+    source: https://storage.googleapis.com/crfm-helm-public/capabilities/benchmark_output/runs/v1.0.0/ifeval:model=openai_gpt-4o-2024-11-20/display_predictions.json
+    model_snapshot: openai/gpt-4o-2024-11-20
+    evaluation:
+      benchmark_version: HELM Capabilities · IFEval 541 题（755bd85）
+      tools: false
+      reasoning_effort: 0-shot，直接作答，温度 0，top_p 1，最多 4096 token
+      harness: Stanford HELM Capabilities v1.15.0 · 每题 1 个回答，按逐题明细重算 prompt-level strict（全部指令通过的题数 / 541）
+    comparison_group: Stanford HELM · IFEval · 541 题 · 4096 tokens
 highlights:
   - 将文本、视觉和音频整合到同一模型，标准 gpt-4o API 接受文本和图像，音频另有专门端点
   - 2026 年 10 月 23 日停用的是 2024-05-13 快照，其他快照和通用型号另有安排
@@ -94,4 +116,6 @@ sources:
   - https://github.com/openai/simple-evals
   - https://github.com/openai/simple-evals/blob/main/gpqa_eval.py
   - https://openai.com/index/gpt-4-1/
+  - https://storage.googleapis.com/crfm-helm-public/capabilities/benchmark_output/runs/v1.0.0/mmlu_pro:subset=all,use_chain_of_thought=true,use_few_shot=false,model=openai_gpt-4o-2024-11-20/stats.json
+  - https://storage.googleapis.com/crfm-helm-public/capabilities/benchmark_output/runs/v1.0.0/ifeval:model=openai_gpt-4o-2024-11-20/display_predictions.json
 verified_at: 2026-09-25

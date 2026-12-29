@@ -75,6 +75,28 @@ benchmarks:
     source: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503
     evaluation:
       harness: 指令版
+  - name: MMLU-Pro
+    score: 61
+    reported_by: third_party
+    source: https://storage.googleapis.com/crfm-helm-public/capabilities/benchmark_output/runs/v1.1.0/mmlu_pro:subset=all,use_chain_of_thought=true,use_few_shot=false,model=mistralai_mistral-small-2503/stats.json
+    model_snapshot: mistralai/mistral-small-2503
+    evaluation:
+      benchmark_version: HELM Capabilities · MMLU-Pro test 固定 1,000 题（c29295d7）
+      tools: false
+      reasoning_effort: 0-shot，逐步推理，温度 1，top_p 1，最多 4096 token
+      harness: Stanford HELM Capabilities v1.15.0 · 同一提示，逐题 1 个回答，正则提取选项，按正确率计分
+    comparison_group: Stanford HELM · MMLU-Pro · 1000 题 · 4096 tokens
+  - name: IFEval
+    score: 64.33
+    reported_by: third_party
+    source: https://storage.googleapis.com/crfm-helm-public/capabilities/benchmark_output/runs/v1.1.0/ifeval:model=mistralai_mistral-small-2503/display_predictions.json
+    model_snapshot: mistralai/mistral-small-2503
+    evaluation:
+      benchmark_version: HELM Capabilities · IFEval 541 题（755bd85）
+      tools: false
+      reasoning_effort: 0-shot，直接作答，温度 0，top_p 1，最多 4096 token
+      harness: Stanford HELM Capabilities v1.15.0 · 每题 1 个回答，按逐题明细重算 prompt-level strict（全部指令通过的题数 / 541）
+    comparison_group: Stanford HELM · IFEval · 541 题 · 4096 tokens
 highlights:
   - 在 24B 参数规模下加入图像理解并将上下文从 32K 扩展到 128K
   - 原厂托管 API 已退役，仍可下载 Apache 2.0 权重
@@ -88,4 +110,6 @@ sources:
   - https://mistral.ai/news/devstral-2507/
   - https://docs.mistral.ai/studio/document-processing/document-qna
   - https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/raw/main/SYSTEM_PROMPT.txt
+  - https://storage.googleapis.com/crfm-helm-public/capabilities/benchmark_output/runs/v1.1.0/mmlu_pro:subset=all,use_chain_of_thought=true,use_few_shot=false,model=mistralai_mistral-small-2503/stats.json
+  - https://storage.googleapis.com/crfm-helm-public/capabilities/benchmark_output/runs/v1.1.0/ifeval:model=mistralai_mistral-small-2503/display_predictions.json
 verified_at: 2026-09-26

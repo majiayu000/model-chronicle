@@ -70,21 +70,36 @@ benchmarks:
   - name: MMLU
     score: 90.3
     reported_by: vendor
-    source: https://github.com/openai/simple-evals
+    source: https://github.com/openai/simple-evals/blob/245dba1f578c15e7ef1e7a040e99a4068436d3bb/README.md#benchmark-results
+    model_snapshot: o4-mini-high
     evaluation:
-      benchmark_version: MMLU
+      benchmark_version: OpenAI simple-evals · mmlu.csv 英文全量（EN-US）
       tools: false
-      reasoning_effort: high
-      harness: OpenAI simple-evals
+      reasoning_effort: 0-shot，提示逐步推理，high
+      harness: OpenAI simple-evals 245dba1f · Responses API，无系统提示 · 每题 1 次，正则提取选项后取准确率
+    comparison_group: OpenAI simple-evals · MMLU · o 系列 high
   - name: HumanEval
     score: 99.3
     reported_by: vendor
-    source: https://github.com/openai/simple-evals
+    source: https://github.com/openai/simple-evals/blob/245dba1f578c15e7ef1e7a040e99a4068436d3bb/README.md#benchmark-results
+    model_snapshot: o4-mini-high
     evaluation:
-      benchmark_version: HumanEval
+      benchmark_version: OpenAI HumanEval · human_eval.data.read_problems() 全量
       tools: false
-      reasoning_effort: high
-      harness: OpenAI simple-evals
+      reasoning_effort: 0-shot，仅输出函数代码，high
+      harness: OpenAI simple-evals 245dba1f · Responses API，无系统提示 · 每题 5 次独立补全，以执行测试的平均通过率计分
+    comparison_group: OpenAI simple-evals · HumanEval · o 系列 high
+  - name: GPQA Diamond
+    score: 81.3
+    reported_by: vendor
+    source: https://github.com/openai/simple-evals/blob/245dba1f578c15e7ef1e7a040e99a4068436d3bb/README.md#benchmark-results
+    model_snapshot: o4-mini-high
+    evaluation:
+      benchmark_version: OpenAI simple-evals · gpqa_diamond.csv 全量
+      tools: false
+      reasoning_effort: 0-shot，提示逐步推理，high
+      harness: OpenAI simple-evals 245dba1f · Responses API，无系统提示 · 随机种子 0，每题 10 次打乱选项，正则提取答案后取准确率
+    comparison_group: OpenAI simple-evals · GPQA Diamond · o 系列 high
 highlights:
   - 面向高频推理任务，可在思考过程中结合图像和工具
   - API 停用时，官方建议改用 GPT-5.6 Terra
@@ -95,4 +110,5 @@ sources:
   - https://developers.openai.com/api/docs/guides/file-inputs
   - https://arxiv.org/pdf/2508.10925
   - https://github.com/openai/simple-evals
+  - https://github.com/openai/simple-evals/blob/245dba1f578c15e7ef1e7a040e99a4068436d3bb/README.md#benchmark-results
 verified_at: 2026-09-25

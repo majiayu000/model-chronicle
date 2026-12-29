@@ -69,6 +69,28 @@ benchmarks:
     source: https://github.com/deepseek-ai/DeepSeek-V3
     evaluation:
       benchmark_version: SWE Verified（Resolved）
+  - name: MMLU-Pro
+    score: 72.3
+    reported_by: third_party
+    source: https://storage.googleapis.com/crfm-helm-public/capabilities/benchmark_output/runs/v1.0.0/mmlu_pro:subset=all,use_chain_of_thought=true,use_few_shot=false,model=deepseek-ai_deepseek-v3/stats.json
+    model_snapshot: deepseek-ai/deepseek-v3
+    evaluation:
+      benchmark_version: HELM Capabilities · MMLU-Pro test 固定 1,000 题（c29295d7）
+      tools: false
+      reasoning_effort: 0-shot，逐步推理，温度 1，top_p 1，最多 4096 token
+      harness: Stanford HELM Capabilities v1.15.0 · 同一提示，逐题 1 个回答，正则提取选项，按正确率计分
+    comparison_group: Stanford HELM · MMLU-Pro · 1000 题 · 4096 tokens
+  - name: IFEval
+    score: 74.49
+    reported_by: third_party
+    source: https://storage.googleapis.com/crfm-helm-public/capabilities/benchmark_output/runs/v1.0.0/ifeval:model=deepseek-ai_deepseek-v3/display_predictions.json
+    model_snapshot: deepseek-ai/deepseek-v3
+    evaluation:
+      benchmark_version: HELM Capabilities · IFEval 541 题（755bd85）
+      tools: false
+      reasoning_effort: 0-shot，直接作答，温度 0，top_p 1，最多 4096 token
+      harness: Stanford HELM Capabilities v1.15.0 · 每题 1 个回答，按逐题明细重算 prompt-level strict（全部指令通过的题数 / 541）
+    comparison_group: Stanford HELM · IFEval · 541 题 · 4096 tokens
 highlights:
   - 使用 14.8 万亿 token 预训练，引入多 token 预测和无辅助损失的负载均衡策略
   - 首发沿用 V2 价格，公告列出 2025 年 2 月 8 日起的标准价，每百万 token 非缓存输入 0.27 美元、输出 1.10 美元
@@ -76,4 +98,6 @@ sources:
   - https://api-docs.deepseek.com/news/news1226/
   - https://github.com/deepseek-ai/DeepSeek-V3
   - https://huggingface.co/deepseek-ai/DeepSeek-V3/raw/main/config.json
+  - https://storage.googleapis.com/crfm-helm-public/capabilities/benchmark_output/runs/v1.0.0/mmlu_pro:subset=all,use_chain_of_thought=true,use_few_shot=false,model=deepseek-ai_deepseek-v3/stats.json
+  - https://storage.googleapis.com/crfm-helm-public/capabilities/benchmark_output/runs/v1.0.0/ifeval:model=deepseek-ai_deepseek-v3/display_predictions.json
 verified_at: 2026-09-25

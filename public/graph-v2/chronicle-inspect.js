@@ -346,7 +346,9 @@
                 ? opts.up || "#1d8a5f"
                 : opts.down || "#c2463d",
           by: b.reported_by === "vendor" ? "厂商自报" : "第三方",
-          evaluation: conditions,
+          evaluation: b.model_snapshot
+            ? "实测版本 " + b.model_snapshot + " · " + conditions
+            : conditions,
           source: b.source,
           protocol: b.comparison_group || "",
         };

@@ -60,6 +60,28 @@ benchmarks:
     source: https://openai.com/index/gpt-4-1/
     evaluation:
       benchmark_version: SWE-bench Verified（477 题）
+  - name: MMLU-Pro
+    score: 60.3
+    reported_by: third_party
+    source: https://storage.googleapis.com/crfm-helm-public/capabilities/benchmark_output/runs/v1.0.0/mmlu_pro:subset=all,use_chain_of_thought=true,use_few_shot=false,model=openai_gpt-4o-mini-2024-07-18/stats.json
+    model_snapshot: openai/gpt-4o-mini-2024-07-18
+    evaluation:
+      benchmark_version: HELM Capabilities · MMLU-Pro test 固定 1,000 题（c29295d7）
+      tools: false
+      reasoning_effort: 0-shot，逐步推理，温度 1，top_p 1，最多 4096 token
+      harness: Stanford HELM Capabilities v1.15.0 · 同一提示，逐题 1 个回答，正则提取选项，按正确率计分
+    comparison_group: Stanford HELM · MMLU-Pro · 1000 题 · 4096 tokens
+  - name: IFEval
+    score: 68.76
+    reported_by: third_party
+    source: https://storage.googleapis.com/crfm-helm-public/capabilities/benchmark_output/runs/v1.0.0/ifeval:model=openai_gpt-4o-mini-2024-07-18/display_predictions.json
+    model_snapshot: openai/gpt-4o-mini-2024-07-18
+    evaluation:
+      benchmark_version: HELM Capabilities · IFEval 541 题（755bd85）
+      tools: false
+      reasoning_effort: 0-shot，直接作答，温度 0，top_p 1，最多 4096 token
+      harness: Stanford HELM Capabilities v1.15.0 · 每题 1 个回答，按逐题明细重算 prompt-level strict（全部指令通过的题数 / 541）
+    comparison_group: Stanford HELM · IFEval · 541 题 · 4096 tokens
 highlights:
   - 首发支持文本和视觉输入，128,000 token 上下文，面向大量并行请求和低延迟应用
   - API 计划于 2027 年 1 月 14 日停用，官方建议改用 GPT-6 Luna
@@ -69,4 +91,6 @@ sources:
   - https://developers.openai.com/api/docs/guides/file-inputs
   - https://developers.openai.com/api/docs/deprecations
   - https://openai.com/index/gpt-4-1/
+  - https://storage.googleapis.com/crfm-helm-public/capabilities/benchmark_output/runs/v1.0.0/mmlu_pro:subset=all,use_chain_of_thought=true,use_few_shot=false,model=openai_gpt-4o-mini-2024-07-18/stats.json
+  - https://storage.googleapis.com/crfm-helm-public/capabilities/benchmark_output/runs/v1.0.0/ifeval:model=openai_gpt-4o-mini-2024-07-18/display_predictions.json
 verified_at: 2026-09-25

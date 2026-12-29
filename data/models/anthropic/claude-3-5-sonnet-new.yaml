@@ -77,6 +77,28 @@ benchmarks:
     evaluation:
       benchmark_version: MMMU validation
       reasoning_effort: 0-shot CoT
+  - name: MMLU-Pro
+    score: 77.7
+    reported_by: third_party
+    source: https://storage.googleapis.com/crfm-helm-public/capabilities/benchmark_output/runs/v1.0.0/mmlu_pro:subset=all,use_chain_of_thought=true,use_few_shot=false,model=anthropic_claude-3-5-sonnet-20241022/stats.json
+    model_snapshot: anthropic/claude-3-5-sonnet-20241022
+    evaluation:
+      benchmark_version: HELM Capabilities · MMLU-Pro test 固定 1,000 题（c29295d7）
+      tools: false
+      reasoning_effort: 0-shot，逐步推理，温度 1，top_p 1，最多 4096 token
+      harness: Stanford HELM Capabilities v1.15.0 · 同一提示，逐题 1 个回答，正则提取选项，按正确率计分
+    comparison_group: Stanford HELM · MMLU-Pro · 1000 题 · 4096 tokens
+  - name: IFEval
+    score: 78
+    reported_by: third_party
+    source: https://storage.googleapis.com/crfm-helm-public/capabilities/benchmark_output/runs/v1.0.0/ifeval:model=anthropic_claude-3-5-sonnet-20241022/display_predictions.json
+    model_snapshot: anthropic/claude-3-5-sonnet-20241022
+    evaluation:
+      benchmark_version: HELM Capabilities · IFEval 541 题（755bd85）
+      tools: false
+      reasoning_effort: 0-shot，直接作答，温度 0，top_p 1，最多 4096 token
+      harness: Stanford HELM Capabilities v1.15.0 · 每题 1 个回答，按逐题明细重算 prompt-level strict（全部指令通过的题数 / 541）
+    comparison_group: Stanford HELM · IFEval · 541 题 · 4096 tokens
 highlights:
   - 10 月升级版首次开放电脑操作测试，可根据截图点击和输入
   - 11 月 1 日起 Claude API 支持直接提交 PDF
@@ -85,4 +107,6 @@ sources:
   - https://platform.claude.com/docs/en/about-claude/model-deprecations
   - https://assets.anthropic.com/m/1cd9d098ac3e6467/original/Claude-3-Model-Card-October-Addendum.pdf
   - https://platform.claude.com/docs/en/release-notes/overview
+  - https://storage.googleapis.com/crfm-helm-public/capabilities/benchmark_output/runs/v1.0.0/mmlu_pro:subset=all,use_chain_of_thought=true,use_few_shot=false,model=anthropic_claude-3-5-sonnet-20241022/stats.json
+  - https://storage.googleapis.com/crfm-helm-public/capabilities/benchmark_output/runs/v1.0.0/ifeval:model=anthropic_claude-3-5-sonnet-20241022/display_predictions.json
 verified_at: 2026-09-25

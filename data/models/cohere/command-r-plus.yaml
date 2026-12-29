@@ -15,33 +15,67 @@ specs:
   context_window: 128000
   max_output: 4000
   modalities_in:
-  - text
+    - text
   modalities_out:
-  - text
+    - text
   knowledge_cutoff: null
   params_b: 104
   pricing:
     input_per_mtok: 3
     output_per_mtok: 15
 price_history:
-- observed_at: 2024-04-04
-  input_per_mtok: 3
-  output_per_mtok: 15
-  source: https://cohere.com/blog/command-r-plus-microsoft-azure
-  note: Cohere API 发布价。
-- observed_at: 2026-12-29
-  input_per_mtok: 3
-  output_per_mtok: 15
-  source: https://cohere.com/pricing
-  note: Cohere 价格页仍列出的历史型号单价，原 API 已弃用。
-benchmarks: []
+  - observed_at: 2024-04-04
+    input_per_mtok: 3
+    output_per_mtok: 15
+    source: https://cohere.com/blog/command-r-plus-microsoft-azure
+    note: Cohere API 发布价。
+  - observed_at: 2026-12-29
+    input_per_mtok: 3
+    output_per_mtok: 15
+    source: https://cohere.com/pricing
+    note: Cohere 价格页仍列出的历史型号单价，原 API 已弃用。
+benchmarks:
+  - name: MMLU-Pro
+    score: 39.92
+    reported_by: third_party
+    source: https://huggingface.co/datasets/open-llm-leaderboard/results/raw/aa81ecc38fdc5708254b833923368970efdf5ef5/CohereForAI/c4ai-command-r-plus/results_2024-06-20T10-16-23.151914.json
+    model_snapshot: CohereForAI/c4ai-command-r-plus
+    evaluation:
+      benchmark_version: TIGER-Lab/MMLU-Pro · test 12,032 题 · HF 任务 v0.1
+      tools: false
+      reasoning_effort: 5-shot（validation 前 5 例），单次比较选项字母的对数似然，不生成推理文本
+      harness: HF Open LLM Leaderboard v2 · lm-eval 8f1dc26 / Transformers 4.41.2 · FP16 · batch 2 · 模板 ed57ab85 · acc · 0239502f
+    comparison_group: HF v2 · MMLU-Pro · Command R / R+
+  - name: GPQA Diamond
+    score: 29.29
+    reported_by: third_party
+    source: https://huggingface.co/datasets/open-llm-leaderboard/results/raw/aa81ecc38fdc5708254b833923368970efdf5ef5/CohereForAI/c4ai-command-r-plus/results_2024-06-20T10-16-23.151914.json
+    model_snapshot: CohereForAI/c4ai-command-r-plus
+    evaluation:
+      benchmark_version: Idavidrein/gpqa · gpqa_diamond 全 198 题 · HF 任务 v1.0
+      tools: false
+      reasoning_effort: 0-shot，单次比较选项标签的对数似然，不生成推理文本
+      harness: HF Open LLM Leaderboard v2 · lm-eval 8f1dc26 / Transformers 4.41.2 · FP16 · batch 2 · 模板 ed57ab85 · acc_norm · 88c5a664
+    comparison_group: HF v2 · GPQA Diamond · Command R / R+
+  - name: IFEval
+    score: 72.83
+    reported_by: third_party
+    source: https://huggingface.co/datasets/open-llm-leaderboard/results/raw/aa81ecc38fdc5708254b833923368970efdf5ef5/CohereForAI/c4ai-command-r-plus/results_2024-06-20T10-16-23.151914.json
+    model_snapshot: CohereForAI/c4ai-command-r-plus
+    evaluation:
+      benchmark_version: wis-k/instruction-following-eval · train 541 题 · HF 任务 v2.0
+      tools: false
+      reasoning_effort: 0-shot，单次贪心生成，温度 0，最多 1,280 token
+      harness: HF Open LLM Leaderboard v2 · lm-eval 8f1dc26 / Transformers 4.41.2 · FP16 · batch 2 · 模板 ed57ab85 · prompt-level strict · bed8fcd0
+    comparison_group: HF v2 · IFEval · Command R / R+
 highlights:
-- 面向企业的检索增强生成、多步工具使用和多语言任务
-- 2025 年 9 月 15 日弃用 command-r-plus-04-2024 和别名 command-r-plus，2024 年 8 月更新版不在此次范围内
+  - 面向企业的检索增强生成、多步工具使用和多语言任务
+  - 2025 年 9 月 15 日弃用 command-r-plus-04-2024 和别名 command-r-plus，2024 年 8 月更新版不在此次范围内
 sources:
-- https://cohere.com/blog/command-r-plus-microsoft-azure
-- https://huggingface.co/CohereLabs/c4ai-command-r-plus
-- https://docs.cohere.com/v2/docs/models
-- https://docs.cohere.com/v2/docs/deprecations
-- https://cohere.com/pricing
+  - https://cohere.com/blog/command-r-plus-microsoft-azure
+  - https://huggingface.co/CohereLabs/c4ai-command-r-plus
+  - https://docs.cohere.com/v2/docs/models
+  - https://docs.cohere.com/v2/docs/deprecations
+  - https://cohere.com/pricing
+  - https://huggingface.co/datasets/open-llm-leaderboard/results/raw/aa81ecc38fdc5708254b833923368970efdf5ef5/CohereForAI/c4ai-command-r-plus/results_2024-06-20T10-16-23.151914.json
 verified_at: '2026-09-26'

@@ -15,29 +15,53 @@ specs:
   context_window: 4096
   max_output: null
   modalities_in:
-  - text
+    - text
   modalities_out:
-  - text
+    - text
   knowledge_cutoff: null
   params_b: 13
   pricing:
     input_per_mtok: null
     output_per_mtok: null
 benchmarks:
-- name: MMLU
-  score: 68.5
-  reported_by: vendor
-  source: https://huggingface.co/allenai/OLMo-2-1124-13B-Instruct
-  evaluation:
-    harness: OLMES，2025 年 1 月更新的同名权重
+  - name: MMLU
+    score: 68.5
+    reported_by: vendor
+    source: https://huggingface.co/allenai/OLMo-2-1124-13B-Instruct
+    evaluation:
+      harness: OLMES，2025 年 1 月更新的同名权重
+  - name: MMLU-Pro
+    score: 31
+    reported_by: third_party
+    source: https://storage.googleapis.com/crfm-helm-public/capabilities/benchmark_output/runs/v1.8.0/mmlu_pro:subset=all,use_chain_of_thought=true,use_few_shot=false,num_output_tokens=2048,model=allenai_olmo-2-1124-13b-instruct/stats.json
+    model_snapshot: allenai/olmo-2-1124-13b-instruct
+    evaluation:
+      benchmark_version: HELM Capabilities · MMLU-Pro test 固定 1,000 题（c29295d7）
+      tools: false
+      reasoning_effort: 0-shot，逐步推理，温度 1，top_p 1，最多 2048 token
+      harness: Stanford HELM Capabilities v1.15.0 · 同一提示，逐题 1 个回答，正则提取选项，按正确率计分
+    comparison_group: Stanford HELM · MMLU-Pro · 1000 题 · 2048 tokens
+  - name: IFEval
+    score: 62.66
+    reported_by: third_party
+    source: https://storage.googleapis.com/crfm-helm-public/capabilities/benchmark_output/runs/v1.8.0/ifeval:num_output_tokens=2048,model=allenai_olmo-2-1124-13b-instruct/display_predictions.json
+    model_snapshot: allenai/olmo-2-1124-13b-instruct
+    evaluation:
+      benchmark_version: HELM Capabilities · IFEval 541 题（755bd85）
+      tools: false
+      reasoning_effort: 0-shot，直接作答，温度 0，top_p 1，最多 2048 token
+      harness: Stanford HELM Capabilities v1.15.0 · 每题 1 个回答，按逐题明细重算 prompt-level strict（全部指令通过的题数 / 541）
+    comparison_group: Stanford HELM · IFEval · 541 题 · 2048 tokens
 highlights:
-- 从 13B 基座出发，依次进行监督微调、偏好优化和可验证奖励强化学习
-- 2025 年 1 月 3 日模型卡说明已统一分词预处理并重新训练，原权重改名为 preview
+  - 从 13B 基座出发，依次进行监督微调、偏好优化和可验证奖励强化学习
+  - 2025 年 1 月 3 日模型卡说明已统一分词预处理并重新训练，原权重改名为 preview
 sources:
-- https://allenai.org/blog/olmo2
-- https://docs.allenai.org/release_notes/olmo-release-notes
-- https://huggingface.co/allenai/OLMo-2-1124-13B-Instruct
-- https://huggingface.co/allenai/OLMo-2-1124-13B-Instruct/blob/main/config.json
+  - https://allenai.org/blog/olmo2
+  - https://docs.allenai.org/release_notes/olmo-release-notes
+  - https://huggingface.co/allenai/OLMo-2-1124-13B-Instruct
+  - https://huggingface.co/allenai/OLMo-2-1124-13B-Instruct/blob/main/config.json
+  - https://storage.googleapis.com/crfm-helm-public/capabilities/benchmark_output/runs/v1.8.0/mmlu_pro:subset=all,use_chain_of_thought=true,use_few_shot=false,num_output_tokens=2048,model=allenai_olmo-2-1124-13b-instruct/stats.json
+  - https://storage.googleapis.com/crfm-helm-public/capabilities/benchmark_output/runs/v1.8.0/ifeval:num_output_tokens=2048,model=allenai_olmo-2-1124-13b-instruct/display_predictions.json
 verified_at: '2026-09-30'
 arch:
   type: dense

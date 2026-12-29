@@ -303,7 +303,7 @@
       layersLabel: a.layers ? "× " + a.layers + " 层" : "× ? 层",
       attnLabel,
       attnDetail,
-      ffnLabel: moe ? "MoE 前馈层" : "SwiGLU 前馈层",
+      ffnLabel: moe ? "MoE 前馈层" : "稠密前馈层",
       ffnDetail: moe ? "" : "d_model " + (a.d || "?"),
       vision: a.vision || null,
       visionLabel:

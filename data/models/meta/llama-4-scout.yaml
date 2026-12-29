@@ -51,6 +51,28 @@ benchmarks:
     score: 57.2
     reported_by: vendor
     source: https://github.com/meta-llama/llama-models/blob/main/models/llama4/MODEL_CARD.md
+  - name: MMLU-Pro
+    score: 74.2
+    reported_by: third_party
+    source: https://storage.googleapis.com/crfm-helm-public/capabilities/benchmark_output/runs/v1.2.0/mmlu_pro:subset=all,use_chain_of_thought=true,use_few_shot=false,model=meta_llama-4-scout-17b-16e-instruct/stats.json
+    model_snapshot: meta/llama-4-scout-17b-16e-instruct
+    evaluation:
+      benchmark_version: HELM Capabilities · MMLU-Pro test 固定 1,000 题（c29295d7）
+      tools: false
+      reasoning_effort: 0-shot，逐步推理，温度 1，top_p 1，最多 4096 token
+      harness: Stanford HELM Capabilities v1.15.0 · 同一提示，逐题 1 个回答，正则提取选项，按正确率计分
+    comparison_group: Stanford HELM · MMLU-Pro · 1000 题 · 4096 tokens
+  - name: IFEval
+    score: 72.64
+    reported_by: third_party
+    source: https://storage.googleapis.com/crfm-helm-public/capabilities/benchmark_output/runs/v1.2.0/ifeval:model=meta_llama-4-scout-17b-16e-instruct/display_predictions.json
+    model_snapshot: meta/llama-4-scout-17b-16e-instruct
+    evaluation:
+      benchmark_version: HELM Capabilities · IFEval 541 题（755bd85）
+      tools: false
+      reasoning_effort: 0-shot，直接作答，温度 0，top_p 1，最多 4096 token
+      harness: Stanford HELM Capabilities v1.15.0 · 每题 1 个回答，按逐题明细重算 prompt-level strict（全部指令通过的题数 / 541）
+    comparison_group: Stanford HELM · IFEval · 541 题 · 4096 tokens
 highlights:
   - MoE 架构：17B 激活、16 专家、109B 总参数
   - 上下文从 128K 提升到 10M
@@ -58,4 +80,6 @@ highlights:
 sources:
   - https://ai.meta.com/blog/llama-4-multimodal-intelligence/
   - https://github.com/meta-llama/llama-models/blob/main/models/llama4/MODEL_CARD.md
+  - https://storage.googleapis.com/crfm-helm-public/capabilities/benchmark_output/runs/v1.2.0/mmlu_pro:subset=all,use_chain_of_thought=true,use_few_shot=false,model=meta_llama-4-scout-17b-16e-instruct/stats.json
+  - https://storage.googleapis.com/crfm-helm-public/capabilities/benchmark_output/runs/v1.2.0/ifeval:model=meta_llama-4-scout-17b-16e-instruct/display_predictions.json
 verified_at: 2026-09-25

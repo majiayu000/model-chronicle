@@ -57,7 +57,11 @@ function page(model: Model) {
     ? `<section><h2>架构资料</h2><p>${sourceLink(model.arch.source, "架构来源")}</p><dl class="facts">${Object.entries(model.arch).filter(([key]) => key !== "source").map(([key, value]) => fact(key, value)).join("")}</dl></section>`
     : "";
   const benchmarks = model.benchmarks.length
-    ? `<section><h2>基准观测</h2><p class="muted">分数的测试条件可能不同；只有完整核实的同条件对照组才能比较。</p><ul>${model.benchmarks.map((b) => `<li><strong>${escape(b.name)}：${escape(b.score)}</strong><span>${sourceLink(b.source, "来源")}${b.comparison_group ? ` · 同条件组：${escape(b.comparison_group)}` : " · 尚未归入同条件组"}</span></li>`).join("")}</ul></section>`
+    ? `<section><h2>基准观测</h2><p class="muted">同名评测可能来自不同版本或不同设置。只在同一对照组内比较，分数不一定来自首发版。</p><ul>${model.benchmarks.map(b => {
+      const e = b.evaluation;
+      const details = [b.model_snapshot && `实测版本 ${b.model_snapshot}`, e?.benchmark_version, e?.tools == null ? null : e.tools ? "使用工具" : "不用工具", e?.reasoning_effort, e?.harness].filter(Boolean);
+      return `<li><strong>${escape(b.name)} · ${escape(b.score)}%</strong><span>${sourceLink(b.source, b.reported_by === "vendor" ? "厂商来源" : "第三方来源")} · ${b.comparison_group ? escape(b.comparison_group) : "未归入同条件组"}</span>${details.length ? `<details><summary>查看评测条件</summary><p>${escape(details.join(" · "))}</p></details>` : ""}</li>`;
+    }).join("")}</ul></section>`
     : "";
   const prices = model.price_history?.length
     ? `<section><h2>有来源的价格观测</h2><p class="muted">观测日期不等于价格生效日；最后一条也不代表今天仍按该价格计费。</p><ul>${model.price_history.map((p) => `<li><strong>${escape(p.observed_at)} · 输入 $${escape(p.input_per_mtok)} / 输出 $${escape(p.output_per_mtok)}</strong><span>${sourceLink(p.source, "来源")}${p.note ? ` · ${escape(p.note)}` : ""}</span></li>`).join("")}</ul></section>`
