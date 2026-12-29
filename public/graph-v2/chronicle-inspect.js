@@ -393,12 +393,9 @@
           ["上下文", m.ctxLabel],
           [
             "发布价 入/出",
-            m.specs.pricing.input_per_mtok == null
-              ? "—"
-              : "$" +
-                m.specs.pricing.input_per_mtok +
-                " / $" +
-                m.specs.pricing.output_per_mtok,
+            [m.specs.pricing.input_per_mtok, m.specs.pricing.output_per_mtok]
+              .map((price) => (price == null ? "—" : "$" + price))
+              .join(" / "),
           ],
         ].map(([k, v]) => ({ k, v })),
         prev: p
