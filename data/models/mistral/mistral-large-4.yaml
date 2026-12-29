@@ -32,11 +32,6 @@ price_history:
     output_per_mtok: 4.18
     source: https://s5labs.io/resources/insights/mistral-large-4-preview-weights-pending/
     note: S5 Labs 当日摘录的原厂标准价，排除首发促销和缓存输入
-  - observed_at: 2026-10-11
-    input_per_mtok: 1.36
-    output_per_mtok: 4.18
-    source: https://github.com/majiayu000/model-chronicle/blob/ed5c4a22004dc76ad2d65531795b479b4f3e3526/data/models/mistral/mistral-large-4.yaml
-    note: 当日目录留存的原厂标准价，预览促销价为输入 0.68、输出 2.09 美元
   - observed_at: 2026-10-29
     input_per_mtok: 0.7
     output_per_mtok: 2.1
@@ -104,7 +99,6 @@ sources:
   - https://docs.mistral.ai/studio/document-processing/document-qna
   - https://docs.mistral.ai/resources/release-notes/2026-10-29-mistral-large-4-reasoning-effort-update
   - https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/resolve/main/assets/technical_report.pdf
-  - https://github.com/majiayu000/model-chronicle/blob/ed5c4a22004dc76ad2d65531795b479b4f3e3526/data/models/mistral/mistral-large-4.yaml
   - https://www.vals.ai/benchmarks/terminal-bench-4
   - https://cognition.com/frontiercode
   - https://cognition.com/blog/frontier-code-2.0

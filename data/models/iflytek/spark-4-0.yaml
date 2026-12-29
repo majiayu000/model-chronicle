@@ -3,17 +3,18 @@ name: 讯飞星火 V4.0
 vendor: iflytek
 family: spark
 tier: flagship
-generation: '4.0'
+generation: "4.0"
 predecessor: spark-3-5
 open_weights: false
+reasoning: false
 dates:
-  announced: '2024-06-27'
-  ga: null
+  announced: 2024-06-27
+  ga: 2024-06-27
   deprecated: null
   retired: null
 specs:
   context_window: null
-  max_output: null
+  max_output: 32768
   modalities_in:
   - text
   modalities_out:
@@ -25,7 +26,11 @@ specs:
     output_per_mtok: null
 benchmarks: []
 highlights:
-- 星火通用认知大模型的独立发布版本
+- 在飞星一号算力平台上训练，发布时星火应用同步升级并开放个人空间
+- 开放平台将原 4.0 Ultra 列为非思考模型，单次最多输出 32,768 个 token
+- Ultra 后端已切换到 X1.5 快思考模式
 sources:
 - https://edu.iflytek.com/about-us/news/company-news/1095
-verified_at: '2026-09-30'
+- https://static.cninfo.com.cn/finalpage/2025-04-22/1223191180.PDF
+- https://www.xfyun.cn/doc/spark/HTTP%E8%B0%83%E7%94%A8%E6%96%87%E6%A1%A3.html
+verified_at: 2026-12-29

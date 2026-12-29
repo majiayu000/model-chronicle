@@ -53,9 +53,18 @@ benchmarks:
       benchmark_version: Terminal-Bench 4.0 · 全部 66 题 · 4.0 验证器
       tools: true
       harness: Vals AI · mini-swe-agent · 仅 Bash · Harbor / Daytona · 每题 8 小时，无步数或费用上限，全部测试通过才计分 · 3 轮 pass@1 取平均（avg@3） · temperature、top_p 未列数值
+  - name: Terminal-Bench 4.0
+    score: 44.4
+    reported_by: vendor
+    source: https://huggingface.co/tencent/Hy4
+    evaluation:
+      benchmark_version: Terminal-Bench 4.0
+      reasoning_effort: high
+      tools: true
+      harness: 腾讯自测，Claude Code，每次最多 500 轮、13 小时，使用 16 个 CPU 和 32 GB 内存，3 道依赖 GPU 的任务各配一张 H100
 highlights:
   - 8 月开放文本预览版，11 月正式版加入图像理解并扩大预训练和后训练规模
-  - 语言主干含 770B 参数，另有视觉编码器、适配器和推测解码模块
+  - 语言主干有 770B 参数，每个文本 token 激活 49B，视觉和推测解码模块另计
   - 12 月 24 日原型号更新，减少过度思考和 token 消耗
 sources:
   - https://www.tencent.com/tencent-launches-hy4-joining-the-ranks-of-the-worlds-leading-open-source-ai-models/
@@ -67,4 +76,4 @@ sources:
   - https://science.tencent.com/dayanAI4S/news/
   - https://indonesia.tencentcloud.com/document/product/1300/78937
   - https://www.vals.ai/benchmarks/terminal-bench-4
-verified_at: 2026-11-24
+verified_at: 2026-12-29

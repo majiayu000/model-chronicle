@@ -13,8 +13,8 @@ dates:
   deprecated: null
   retired: null
 specs:
-  context_window: 64000
-  max_output: 64000
+  context_window: 65536
+  max_output: 65536
   modalities_in:
     - text
   modalities_out:
@@ -37,6 +37,7 @@ highlights:
   - 以 Gemma 4 E2B 为基础，用 Bolt E4B 蒸馏训练，强化多轮工具调用
   - 总参数 5B、有效参数 2B，支持开关思考并单独设置推理预算
   - 面向端侧助手，模型卡列出的输入和输出均为文本
+  - 模型卡标称输入、输出各最多 64K，运行示例把总窗口设为 65,536，未采用底层配置中的 131,072
 sources:
   - https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-BF16
   - https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-BF16/blob/main/config.json

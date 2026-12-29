@@ -36,6 +36,7 @@ arch:
   shared: 1
   vision: adapter
   source: https://huggingface.co/tencent/Hy4-flash
+  attn: MLA
 benchmarks:
   - name: Terminal-Bench 4.0
     score: 15.152
@@ -46,6 +47,15 @@ benchmarks:
       benchmark_version: Terminal-Bench 4.0 · 全部 66 题 · 4.0 验证器
       tools: true
       harness: Vals AI · mini-swe-agent · 仅 Bash · Harbor / Daytona · 每题 8 小时，无步数或费用上限，全部测试通过才计分 · 3 轮 pass@1 取平均（avg@3） · temperature、top_p 未列数值
+  - name: Terminal-Bench 4.0
+    score: 19.2
+    reported_by: vendor
+    source: https://huggingface.co/tencent/Hy4-flash
+    evaluation:
+      benchmark_version: Terminal-Bench 4.0
+      reasoning_effort: high
+      tools: true
+      harness: 腾讯自测，Claude Code，每次最多 500 轮、13 小时，使用 16 个 CPU 和 32 GB 内存，3 道依赖 GPU 的任务各配一张 H100
 highlights:
   - 支持图像理解和百万 token 上下文，每个 token 激活约 12B 参数
   - 腾讯首发稿列总参数 224B，开放权重模型卡列 220B，两者均含约 64B Engram 参数
@@ -57,4 +67,6 @@ sources:
   - https://hy.tencent.com/research/hy4-flash
   - https://cloud.tencent.com/document/product/1823/130675
   - https://www.vals.ai/benchmarks/terminal-bench-4
-verified_at: 2026-11-24
+  - https://www.prnewswire.com/news-releases/tencent-launches-hy4-flash-to-power-high-speed-cost-efficient-ai-deployment-for-everyday-workflows-302941875.html
+  - https://developer.cloud.tencent.com/techpedia/2602
+verified_at: 2026-12-29

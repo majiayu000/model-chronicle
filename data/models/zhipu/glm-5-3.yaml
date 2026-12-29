@@ -41,6 +41,8 @@ arch:
   shared: 1
   total: 744
   active: 40
+  kv: 64
+  mtp: true
   source: https://huggingface.co/zai-org/GLM-5.3/raw/main/config.json
 benchmarks:
   - name: Terminal-Bench 4.0
@@ -63,6 +65,14 @@ benchmarks:
       tools: true
       reasoning_effort: high
       harness: Cognition · Devin CLI · 允许查询文档和报错，违规获取解答记零分 · 采用加权 Score，未核实逐型号重复次数
+  - name: GPQA Diamond
+    score: 88.1
+    reported_by: third_party
+    source: https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash
+    evaluation:
+      benchmark_version: GPQA Diamond（Pass@1）
+      reasoning_effort: Max
+      harness: DeepSeek 官方模型卡中的 GLM-5.3 对照列，未说明是否独立复测
 highlights:
   - 沿用 GLM-5.2 基座，通过扩展后训练提升代码与长程任务能力
   - 始终启用推理，支持 low、high、max 三档强度
@@ -80,4 +90,5 @@ sources:
   - https://www.vals.ai/benchmarks/terminal-bench-4
   - https://cognition.com/frontiercode
   - https://cognition.com/blog/frontier-code-2.0
-verified_at: 2026-09-30
+  - https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash
+verified_at: 2026-12-29

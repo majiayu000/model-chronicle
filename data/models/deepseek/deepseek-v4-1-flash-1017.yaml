@@ -24,8 +24,8 @@ specs:
   knowledge_cutoff: null
   params_b: null
   pricing:
-    input_per_mtok: null
-    output_per_mtok: null
+    input_per_mtok: 0.3
+    output_per_mtok: 1.2
 arch:
   type: moe
   layers: 40
@@ -36,6 +36,7 @@ arch:
   experts: 384
   topk: 6
   shared: 1
+  mtp: true
   source: https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017/raw/main/config.json
 benchmarks:
   - name: Terminal-Bench 4.0
@@ -66,8 +67,17 @@ benchmarks:
       tools: false
       reasoning_effort: none
       harness: ARC Prize · ARC-AGI Benchmarking · 直接预测输出网格，单轮评测，每题两次机会 · 逐型号输出上限未核实
+  - name: Terminal-Bench 4.0
+    score: 42.3
+    reported_by: vendor
+    source: https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017
+    evaluation:
+      benchmark_version: Terminal-Bench 4.0
+      tools: true
+      harness: DeepSeek 官方评测使用 Claude Code，与 Vals AI 的 mini-swe-agent 测试环境不同
 highlights:
   - 加强长程编程和自动化任务能力，并缩短输出与运行时间
+  - 10 月 17 日沿用 9 月 10 日的峰谷定价，发布价按高峰时段非缓存文本计，闲时减半
   - 11 月 13 日起，deepseek-flash 可接收并解析 PDF 等文件
   - 12 月 14 日起，网页、App 与 deepseek-flash API 升级至 1214 版
 sources:
@@ -82,4 +92,7 @@ sources:
   - https://cognition.com/blog/frontier-code-2.0
   - https://arcprize.org/results/deepseek-v4-1-flash-1017
   - https://arcprize.org/policy
-verified_at: 2026-11-24
+  - https://api-docs.deepseek.com/img/v4.1_260910_price_en.jpeg
+  - https://api-docs.deepseek.com/news/news261113/
+  - https://api-docs.deepseek.com/news/news261214/
+verified_at: 2026-12-29

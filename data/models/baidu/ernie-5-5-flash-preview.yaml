@@ -24,6 +24,12 @@ specs:
   pricing:
     input_per_mtok: null
     output_per_mtok: null
+price_history:
+  - observed_at: 2026-12-29
+    input_per_mtok: 0.28
+    output_per_mtok: 1.13
+    source: https://intl.cloud.baidu.com/en/doc/qianfan/s/Jm8r1826a-intl-en
+    note: 百度智能云国际站千帆在线推理，普通文本和深度思考的非缓存美元标价相同
 arch:
   type: moe
   total: 280
@@ -33,13 +39,27 @@ arch:
   topk: 10
   shared: 1
   source: https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview
-benchmarks: []
+  d: 4096
+  heads: 64
+  vocab: 201216
+  ctxTrain: 1048576
+benchmarks:
+  - name: Terminal-Bench 4.0
+    score: 46.5
+    reported_by: vendor
+    source: https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview
+    evaluation:
+      benchmark_version: Terminal-Bench 4.0
+      reasoning_effort: high
+      harness: 百度自测，模型卡说明优先使用基准的官方框架，否则文心使用 Claude Code，未单列本项运行限制
 highlights:
-  - ERNIE 5.5 Flash Base 的首个后训练型号，公开预览可通过千帆调用
-  - 用低精度专家权重与 DSpark 推测解码提升长程任务推理效率，已公开权重
+  - 基于 ERNIE 5.5 Flash Base 后训练的预览版，开放权重并提供千帆 API
+  - 中期训练将上下文从 128K 扩到 1M，采用低精度专家权重和 DSpark 推测解码
+  - 默认开启高强度思考，也可以关闭。千帆的输出上限包含思考和正文
 sources:
   - https://ernie.baidu.com/zh/
   - https://ernie.baidu.com/release/ernie-5-5-flash-preview
   - https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview
   - https://intl.cloud.baidu.com/en/doc/qianfan/s/7m95lyy43-intl-en
-verified_at: 2026-11-24
+  - https://intl.cloud.baidu.com/en/doc/qianfan/s/Jm8r1826a-intl-en
+verified_at: 2026-12-29

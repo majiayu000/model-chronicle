@@ -44,6 +44,8 @@ arch:
   shared: 1
   total: 744
   active: 40
+  kv: 64
+  mtp: true
   source: https://huggingface.co/zai-org/GLM-5.4/raw/main/config.json
 benchmarks:
   - name: Terminal-Bench 4.0
@@ -59,7 +61,7 @@ benchmarks:
     comparison_group: Vals AI · Terminal-Bench 4.0 · GLM-5.3 / 5.4 · max
 highlights:
   - 首个采用 Loop Transformer 的 GLM 旗舰模型，复用 28 层网络进行两轮计算
-  - 11 月 23 日面向 Coding Plan、ZCode 和 Z.ai Chat 上线，12 月 2 日国内通用 API 开放
+  - 11 月 23 日发布，GLM Coding Plan 用户可在 ZCode 使用，12 月 2 日国内通用 API 开放
   - 支持图像、视频和文件输入，最长输出 128K token
   - 已开放 MXFP8、FP8 和 BF16 权重，支持本地部署
 sources:
@@ -74,4 +76,4 @@ sources:
   - https://docs.bigmodel.cn/cn/guide/models/glm-5.4
   - https://docs.bigmodel.cn/api-reference/模型-api/对话补全
   - https://www.vals.ai/benchmarks/terminal-bench-4
-verified_at: 2026-11-24
+verified_at: 2026-12-29

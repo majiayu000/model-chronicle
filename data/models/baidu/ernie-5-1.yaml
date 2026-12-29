@@ -24,6 +24,12 @@ specs:
   pricing:
     input_per_mtok: null
     output_per_mtok: null
+price_history:
+  - observed_at: 2026-12-29
+    input_per_mtok: 0.56
+    output_per_mtok: 2.53
+    source: https://intl.cloud.baidu.com/en/doc/qianfan/s/Jm8r1826a-intl-en
+    note: 百度千帆国际推理服务，输入不超过 32K。超过 32K 至 128K 时输入 0.84、输出 3.10 美元 / 百万 token
 benchmarks: []
 highlights:
   - 4 月 30 日披露预览版成绩，5 月 9 日在文心一言和星河社区开放正式版
@@ -34,4 +40,5 @@ sources:
   - https://ernie.baidu.com/zh/research/posts/ernie-5.1-0508-release/
   - https://ai.baidu.com/ai-doc/AISTUDIO/rm344erns
   - https://cloud.baidu.com/doc/qianfan-api/s/5mwsodmx3?tab=guide
+  - https://intl.cloud.baidu.com/en/doc/qianfan/s/Jm8r1826a-intl-en
 verified_at: 2026-12-29

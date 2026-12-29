@@ -36,6 +36,7 @@ arch:
   shared: 1
   total: 321
   active: 38
+  vision: adapter
   source: https://huggingface.co/stepfun-ai/step3/raw/main/config.json
 benchmarks:
   - name: MMMU
@@ -57,7 +58,7 @@ benchmarks:
     evaluation:
       benchmark_version: GPQA Diamond
 highlights:
-  - 面向视觉语言推理，321B 总参数、每个 token 激活 38B
+  - 316B 语言主干配合 5B 视觉编码器，共 321B 参数，每个 token 激活约 38B
   - 国内开放平台于 2026 年 7 月 8 日下线 step-3，推荐迁移到 Step 3.7 Flash，权重仍可下载
 sources:
   - https://chat.stepfun.com/research/en/step3
@@ -65,4 +66,5 @@ sources:
   - https://platform.stepfun.com/docs/zh/guides/models/deprecations
   - https://huggingface.co/stepfun-ai/step3/raw/main/config.json
   - https://raw.githubusercontent.com/stepfun-ai/Step3/main/figures/step3_bmk.jpeg
-verified_at: 2026-09-30
+  - https://arxiv.org/html/2507.19427v1
+verified_at: 2026-12-29

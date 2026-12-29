@@ -3,12 +3,12 @@ name: 讯飞星火 V1.5
 vendor: iflytek
 family: spark
 tier: flagship
-generation: '1.5'
+generation: "1.5"
 predecessor: spark-1-0
 open_weights: false
 dates:
-  announced: '2023-06-09'
-  ga: '2023-06-09'
+  announced: 2023-06-09
+  ga: 2023-06-09
   deprecated: null
   retired: null
 specs:
@@ -25,7 +25,10 @@ specs:
     output_per_mtok: null
 benchmarks: []
 highlights:
-- 星火通用认知大模型的独立发布版本
+- 升级了开放式问答、多轮对话和数学解题，星火 App 和开发接口同步推出
+- 9 月 5 日，讯飞将 V1.5 和 V2.0 一起纳入全面开放的 API 套餐
 sources:
 - https://edu.iflytek.com/about-us/news/company-news/793
-verified_at: '2026-09-30'
+- https://static.cninfo.com.cn/finalpage/2023-10-19/1218099391.PDF
+- https://static.cninfo.com.cn/finalpage/2024-04-23/1219744478.PDF
+verified_at: 2026-12-29

@@ -6,14 +6,15 @@ tier: flagship
 generation: X2
 predecessor: spark-x1-5
 open_weights: false
+reasoning: true
 dates:
   announced: 2026-02
-  ga: null
+  ga: 2026-02
   deprecated: null
   retired: null
 specs:
-  context_window: null
-  max_output: null
+  context_window: 192000
+  max_output: 131072
   modalities_in:
   - text
   modalities_out:
@@ -25,8 +26,12 @@ specs:
     output_per_mtok: null
 benchmarks: []
 highlights:
-- 星火深度推理系列
+- 可动态调整思考模式，并支持函数调用。开放平台分别标注了 64K 输入和 128K 输出
+- 6 月 30 日，讯飞升级了 X2 的 300B 版本
+- 星辰 MaaS 的 Token Plan 曾提供 192K 上下文，现已将 xsparkx2 标为下线。讯飞开放平台另列有 X2 的独立接口
 sources:
 - https://static.cninfo.com.cn/finalpage/2026-08-21/1225485550.PDF
-verified_at: '2026-09-30'
-reasoning: true
+- https://www.xfyun.cn/doc/spark/X1http.html
+- https://www.xfyun.cn/doc/spark/X1ws.html
+- https://www.xfyun.cn/doc/spark/TokenPlan.html
+verified_at: 2026-12-29

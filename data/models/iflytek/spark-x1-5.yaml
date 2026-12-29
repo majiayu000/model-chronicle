@@ -6,14 +6,15 @@ tier: flagship
 generation: X1.5
 predecessor: spark-x1
 open_weights: false
+reasoning: true
 dates:
-  announced: '2025-11-06'
+  announced: 2025-11-06
   ga: null
   deprecated: null
   retired: null
 specs:
   context_window: null
-  max_output: null
+  max_output: 65535
   modalities_in:
   - text
   modalities_out:
@@ -23,10 +24,15 @@ specs:
   pricing:
     input_per_mtok: null
     output_per_mtok: null
+arch:
+  type: moe
+  source: https://edu.iflytek.com/about-us/news/company-news/2535
 benchmarks: []
 highlights:
-- 星火深度推理系列
+- 采用混合专家架构，支持动态调整思考模式
+- 开放平台将输入、输出分别标为 64K，HTTP 接口的 max_tokens 上限为 65,535
 sources:
 - https://edu.iflytek.com/about-us/news/company-news/2535
-verified_at: '2026-09-30'
-reasoning: true
+- https://www.xfyun.cn/doc/spark/X1http.html
+- https://www.xfyun.cn/doc/spark/X1ws.html
+verified_at: 2026-12-29

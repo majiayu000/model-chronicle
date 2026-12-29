@@ -3,11 +3,11 @@ name: 讯飞星火 V3.0
 vendor: iflytek
 family: spark
 tier: flagship
-generation: '3.0'
+generation: "3.0"
 predecessor: spark-2-0
 open_weights: false
 dates:
-  announced: '2023-10-24'
+  announced: 2023-10-24
   ga: null
   deprecated: null
   retired: null
@@ -25,7 +25,8 @@ specs:
     output_per_mtok: null
 benchmarks: []
 highlights:
-- 星火通用认知大模型的独立发布版本
+- 发布会上演示了多轮英语答疑，模型能围绕语法和文章主旨提问，引导学生逐步作答
 sources:
 - https://edu.iflytek.com/about-us/news/company-news/789.html
-verified_at: '2026-09-30'
+- https://static.cninfo.com.cn/finalpage/2024-04-23/1219744478.PDF
+verified_at: 2026-12-29

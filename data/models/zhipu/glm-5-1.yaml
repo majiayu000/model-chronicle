@@ -41,6 +41,8 @@ arch:
   shared: 1
   total: 744
   active: 40
+  kv: 64
+  mtp: true
   source: https://huggingface.co/zai-org/GLM-5.1/raw/main/config.json
 benchmarks:
   - name: GPQA Diamond
@@ -59,4 +61,6 @@ sources:
   - https://docs.z.ai/guides/llm/glm-5.1
   - https://huggingface.co/zai-org/GLM-5.1/raw/main/config.json
   - https://docs.z.ai/guides/overview/pricing
-verified_at: 2026-09-30
+  - https://www.zhipuai.cn/zh/research/157
+  - https://docs.bigmodel.cn/cn/update/new-releases
+verified_at: 2026-12-29

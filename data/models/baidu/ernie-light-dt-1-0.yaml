@@ -24,11 +24,20 @@ specs:
   pricing:
     input_per_mtok: null
     output_per_mtok: null
+price_history:
+  - observed_at: 2026-12-29
+    input_per_mtok: 1.13
+    output_per_mtok: 3.94
+    source: https://intl.cloud.baidu.com/en/doc/qianfan/s/Jm8r1826a-intl-en
+    note: 百度智能云国际站千帆深度思考模式，按量付费的非缓存文本美元标价
 benchmarks: []
 highlights:
-  - 千帆上线的轻量长上下文模型，采用 BSA 稀疏注意力和反馈式历史压缩
+  - 千帆轻量文本模型，通过 BSA 稀疏注意力和反馈式历史压缩减少长对话的缓存开销
+  - 支持开关思考模式，128K 输出上限包含思考和正文
 sources:
   - https://cloud.baidu.com/product/qianfan_home/model_3.html
   - https://intl.cloud.baidu.com/en/doc/qianfan/s/7m95lyy43-intl-en
   - https://cloud.baidu.com/product/qianfan.html
-verified_at: 2026-11-24
+  - https://ernie.baidu.com/zh/
+  - https://intl.cloud.baidu.com/en/doc/qianfan/s/Jm8r1826a-intl-en
+verified_at: 2026-12-29

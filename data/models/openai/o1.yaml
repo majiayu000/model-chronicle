@@ -24,8 +24,14 @@ specs:
   knowledge_cutoff: 2023-10
   params_b: null
   pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+price_history:
+  - observed_at: 2026-12-29
     input_per_mtok: 15
     output_per_mtok: 60
+    source: https://developers.openai.com/api/docs/models/o1
+    note: 原厂归档页在复核时列示的标准文本价，接口此前已下线，首发当天价格未核实
 benchmarks:
   - name: SWE-bench Verified
     score: 48.9

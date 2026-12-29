@@ -36,7 +36,7 @@ arch:
   type: moe
   total: 600
   active: 27
-  source: https://www.stepfun.com/step-5-preview
+  source: https://huggingface.co/stepfun-ai/Step-5-Preview
 benchmarks:
   - name: Terminal-Bench 4.0
     score: 31.818
@@ -50,7 +50,7 @@ benchmarks:
 highlights:
   - 9 月 20 日发布 Preview，12 月 1 日正式版以 step-5 开放调用
   - 沿用预览版的稀疏 MoE 架构，正式版提供五档推理强度
-  - 已公开的权重对应 Step 5 Preview，正式版另用 step-5 调用
+  - 公开权重对应 Step 5 Preview，权重卡标注最高 1M 输出，正式版 API 的输出上限为 64K
   - 12 月 18 日仅 Step Plan 停用预览 ID，按量付费的预览 API 不受影响
 sources:
   - https://www.stepfun.com/step-5-preview
@@ -63,4 +63,4 @@ sources:
   - https://huggingface.co/stepfun-ai/Step-5-Preview
   - https://platform.stepfun.ai/docs/en/guides/pricing/details
   - https://www.vals.ai/benchmarks/terminal-bench-4
-verified_at: 2026-09-30
+verified_at: 2026-12-29

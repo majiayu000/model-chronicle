@@ -43,8 +43,9 @@ arch:
   shared: 1
   total: 320
   active: 18
-  source: https://huggingface.co/zai-org/GLM-5.3-Flash/raw/main/config.json
   tokens: 30
+  mtp: true
+  source: https://huggingface.co/zai-org/GLM-5.3-Flash/raw/main/config.json
 benchmarks:
   - name: Terminal-Bench 4.0
     score: 37.374
@@ -94,4 +95,5 @@ sources:
   - https://cognition.com/blog/frontier-code-2.0
   - https://arcprize.org/results/zai-glm-5-3-flash
   - https://arcprize.org/policy
-verified_at: 2026-09-30
+  - https://docs.bigmodel.cn/cn/update/new-releases
+verified_at: 2026-12-29
