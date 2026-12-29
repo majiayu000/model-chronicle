@@ -1,5 +1,5 @@
 id: mistral-7b
-name: Mistral 7B
+name: Mistral 7B Base v0.1
 vendor: mistral
 family: mistral-7b
 tier: small
@@ -9,8 +9,8 @@ open_weights: true
 dates:
   announced: 2023-09-27
   ga: 2023-09-27
-  deprecated: 2024-11-30
-  retired: 2025-03-30
+  deprecated: null
+  retired: null
 specs:
   context_window: 8000
   max_output: null
@@ -47,7 +47,7 @@ benchmarks:
       harness: 原论文表 2，预训练模型，0-shot
 highlights:
   - 首版 0.1 采用分组查询注意力和滑动窗口注意力，支持 8K 上下文
-  - Mistral 已停用 7B 系列托管服务，Apache 2.0 权重仍可自行部署
+  - 这里记录预训练权重。同期的指令微调版本独立收录
 sources:
   - https://mistral.ai/news/announcing-mistral-7b/
   - https://huggingface.co/mistralai/Mistral-7B-v0.1

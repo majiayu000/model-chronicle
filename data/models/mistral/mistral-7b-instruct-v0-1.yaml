@@ -1,0 +1,45 @@
+id: mistral-7b-instruct-v0-1
+name: Mistral 7B Instruct v0.1
+vendor: mistral
+family: mistral-7b
+tier: small
+generation: v0.1
+predecessor: null
+open_weights: true
+dates:
+  announced: 2023-09-27
+  ga: 2023-09-27
+  deprecated: 2024-11-30
+  retired: 2025-03-30
+specs:
+  context_window: 8000
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 7.3
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  attn: GQA
+  layers: 32
+  d: 4096
+  heads: 32
+  kv: 8
+  vocab: 32000
+  source: https://huggingface.co/mistralai/Mistral-7B-Instruct-v0.1/raw/main/config.json
+benchmarks: []
+highlights:
+  - 基于 Mistral 7B v0.1 微调的首版指令权重，模型卡标示 8K 上下文
+  - 退役日按原厂版本页记录，开放权重仍可下载
+sources:
+  - https://docs.mistral.ai/models/mistral-7b-0-1
+  - https://mistral.ai/news/announcing-mistral-7b/
+  - https://huggingface.co/mistralai/Mistral-7B-Instruct-v0.1
+  - https://huggingface.co/mistralai/Mistral-7B-Instruct-v0.1/commits/main
+  - https://huggingface.co/mistralai/Mistral-7B-Instruct-v0.1/raw/main/config.json
+verified_at: 2026-12-29

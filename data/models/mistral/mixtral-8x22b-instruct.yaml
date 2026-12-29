@@ -4,7 +4,7 @@ vendor: mistral
 family: mixtral
 tier: mid
 generation: 8x22B
-predecessor: mixtral-8x7b
+predecessor: mixtral-8x7b-instruct
 open_weights: true
 dates:
   announced: 2024-04-17

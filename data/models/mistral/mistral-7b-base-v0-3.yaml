@@ -1,0 +1,44 @@
+id: mistral-7b-base-v0-3
+name: Mistral 7B Base v0.3
+vendor: mistral
+family: mistral-7b
+tier: small
+generation: v0.3
+predecessor: mistral-7b-base-v0-2
+open_weights: true
+dates:
+  announced: 2024-05-22
+  ga: 2024-05-22
+  deprecated: null
+  retired: null
+specs:
+  context_window: 32000
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 7
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  attn: GQA
+  layers: 32
+  d: 4096
+  heads: 32
+  kv: 8
+  vocab: 32768
+  source: https://huggingface.co/mistralai/Mistral-7B-v0.3/raw/main/config.json
+benchmarks: []
+highlights:
+  - 更新 v3 分词器和 32,768 词表，与指令版权重同日公开
+  - 本条只记录预训练基础版，函数调用见同版本指令模型
+sources:
+  - https://docs.mistral.ai/models/mistral-7b-0-3
+  - https://huggingface.co/mistralai/Mistral-7B-v0.3
+  - https://huggingface.co/mistralai/Mistral-7B-v0.3/commits/main
+  - https://huggingface.co/mistralai/Mistral-7B-v0.3/raw/main/config.json
+verified_at: 2026-12-29

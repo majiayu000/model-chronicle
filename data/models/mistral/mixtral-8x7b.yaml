@@ -1,5 +1,5 @@
 id: mixtral-8x7b
-name: Mixtral 8x7B
+name: Mixtral 8x7B Base
 vendor: mistral
 family: mixtral
 tier: mid
@@ -9,8 +9,8 @@ open_weights: true
 dates:
   announced: 2023-12-11
   ga: 2023-12-11
-  deprecated: 2024-11-30
-  retired: 2025-03-30
+  deprecated: null
+  retired: null
 specs:
   context_window: 32000
   max_output: null
@@ -50,11 +50,9 @@ benchmarks:
       harness: Mixtral 论文表 2，0-shot
 highlights:
   - 每个 token 从 8 个专家中选择 2 个，激活约 12.9B 参数
-  - 早期的 mistral-small 接口曾提供这款模型，后来改名为 open-mixtral-8x7b
+  - 与指令版同日开放的预训练权重。原厂聊天端点使用指令版
 sources:
   - https://mistral.ai/news/mixtral-of-experts/
-  - https://mistral.ai/news/la-plateforme/
-  - https://docs.mistral.ai/resources/release-notes/2024-02-26-mistral-large-and-mistral-small-api-endpoints
   - https://docs.mistral.ai/models/mixtral-8x7b-0-1
   - https://huggingface.co/mistralai/Mixtral-8x7B-v0.1/raw/main/config.json
   - https://arxiv.org/pdf/2401.04088
