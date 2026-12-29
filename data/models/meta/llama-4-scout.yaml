@@ -6,6 +6,24 @@ tier: small
 generation: "4"
 predecessor: llama-3-2-3b
 open_weights: true
+dates:
+  announced: 2025-04-05
+  ga: 2025-04-05
+  deprecated: null
+  retired: null
+specs:
+  context_window: 10485760
+  max_output: null
+  modalities_in:
+    - text
+    - image
+  modalities_out:
+    - text
+  knowledge_cutoff: 2024-08
+  params_b: 109
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
 arch:
   type: moe
   active: 17
@@ -19,38 +37,26 @@ arch:
   attn: GQA
   vision: early
   vocab: 202048
-  source: https://github.com/meta-llama/llama-models/blob/main/models/llama4/MODEL_CARD.md
-dates:
-  announced: 2025-04-05
-  ga: 2025-04-05
-  deprecated: null
-  retired: null
-specs:
-  context_window: 10000000
-  max_output: null
-  modalities_in:
-    - text
-    - image
-  modalities_out:
-    - text
-  knowledge_cutoff: 2024-08
-  params_b: 109
-  pricing:
-    input_per_mtok: null
-    output_per_mtok: null
+  source: https://github.com/meta-pytorch/torchtune/blob/main/torchtune/models/llama4/_model_builders.py
 benchmarks:
   - name: MMMU
     score: 69.4
     reported_by: vendor
     source: https://github.com/meta-llama/llama-models/blob/main/models/llama4/MODEL_CARD.md
+    evaluation:
+      harness: 指令微调版，0-shot，准确率
   - name: MMLU-Pro
     score: 74.3
     reported_by: vendor
     source: https://github.com/meta-llama/llama-models/blob/main/models/llama4/MODEL_CARD.md
+    evaluation:
+      harness: 指令微调版，0-shot，宏平均准确率
   - name: GPQA Diamond
     score: 57.2
     reported_by: vendor
     source: https://github.com/meta-llama/llama-models/blob/main/models/llama4/MODEL_CARD.md
+    evaluation:
+      harness: 指令微调版，0-shot，准确率
   - name: MMLU-Pro
     score: 74.2
     reported_by: third_party
@@ -73,13 +79,22 @@ benchmarks:
       reasoning_effort: 0-shot，直接作答，温度 0，top_p 1，最多 4096 token
       harness: Stanford HELM Capabilities v1.15.0 · 每题 1 个回答，按逐题明细重算 prompt-level strict（全部指令通过的题数 / 541）
     comparison_group: Stanford HELM · IFEval · 541 题 · 4096 tokens
+  - name: MMLU
+    score: 79.6
+    reported_by: vendor
+    source: https://github.com/meta-llama/llama-models/blob/main/models/llama4/MODEL_CARD.md
+    evaluation:
+      harness: 预训练版，5-shot，macro_avg/acc_char
 highlights:
-  - MoE 架构：17B 激活、16 专家、109B 总参数
-  - 上下文从 128K 提升到 10M
+  - 采用 MoE 架构，激活 17B 参数，16 个路由专家，共 109B 参数
+  - 采用多模态早期融合，指令版上下文为 10,485,760 token，基础版为 262,144 token
   - Int4 量化后可在单块 H100 上运行
 sources:
   - https://ai.meta.com/blog/llama-4-multimodal-intelligence/
   - https://github.com/meta-llama/llama-models/blob/main/models/llama4/MODEL_CARD.md
   - https://storage.googleapis.com/crfm-helm-public/capabilities/benchmark_output/runs/v1.2.0/mmlu_pro:subset=all,use_chain_of_thought=true,use_few_shot=false,model=meta_llama-4-scout-17b-16e-instruct/stats.json
   - https://storage.googleapis.com/crfm-helm-public/capabilities/benchmark_output/runs/v1.2.0/ifeval:model=meta_llama-4-scout-17b-16e-instruct/display_predictions.json
-verified_at: 2026-09-25
+  - https://github.com/meta-llama/llama-models/blob/main/models/sku_types.py
+  - https://github.com/meta-pytorch/torchtune/blob/main/torchtune/models/llama4/_model_builders.py
+  - https://github.com/meta-pytorch/torchtune/blob/main/torchtune/models/llama4/_component_builders.py
+verified_at: 2026-12-29

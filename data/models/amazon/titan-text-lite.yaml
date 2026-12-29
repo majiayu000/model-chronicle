@@ -12,7 +12,7 @@ dates:
   deprecated: null
   retired: null
 specs:
-  context_window: 4000
+  context_window: 4096
   max_output: 4096
   modalities_in:
   - text
@@ -21,12 +21,34 @@ specs:
   knowledge_cutoff: null
   params_b: null
   pricing:
-    input_per_mtok: null
-    output_per_mtok: null
+    input_per_mtok: 0.3
+    output_per_mtok: 0.4
+price_history:
+- observed_at: 2023-12-21
+  input_per_mtok: 0.3
+  output_per_mtok: 0.4
+  source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/20231221223942/us-east-1/index.json
+  note: Bedrock 美国东部（弗吉尼亚北部）标准按需文本价，由每千 token 报价换算。
+- observed_at: 2024-05-29
+  input_per_mtok: 0.15
+  output_per_mtok: 0.2
+  source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/20240529225846/us-east-1/index.json
+  note: Bedrock 美国东部（弗吉尼亚北部）标准按需文本价，由每千 token 报价换算。
+- observed_at: 2026-12-29
+  input_per_mtok: 0.15
+  output_per_mtok: 0.2
+  source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/20261229164034/us-east-1/index.json
+  note: Bedrock 美国东部（弗吉尼亚北部）标准按需文本价，由每千 token 报价换算。
 benchmarks: []
 highlights:
 - 面向英文摘要和文案撰写等任务，支持定制和微调
+- AWS 发布文章给出的上下文为 4,096 个 token，实际生成长度还受输入占用影响
 sources:
 - https://docs.aws.amazon.com/nova/latest/userguide/additional-resources.html
 - https://docs.aws.amazon.com/bedrock/latest/userguide/model-parameters-titan-text.html
-verified_at: '2026-09-26'
+- https://aws.amazon.com/about-aws/whats-new/2023/11/amazon-titan-models-express-lite-bedrock/
+- https://aws.amazon.com/blogs/aws/amazon-titan-image-generator-multimodal-embeddings-and-text-models-are-now-available-in-amazon-bedrock/
+- https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/20231221223942/us-east-1/index.json
+- https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/20240529225846/us-east-1/index.json
+- https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/20261229164034/us-east-1/index.json
+verified_at: '2026-12-29'

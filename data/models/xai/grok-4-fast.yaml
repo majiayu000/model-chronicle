@@ -17,6 +17,7 @@ specs:
   max_output: null
   modalities_in:
   - text
+  - image
   modalities_out:
   - text
   knowledge_cutoff: null
@@ -24,6 +25,12 @@ specs:
   pricing:
     input_per_mtok: 0.2
     output_per_mtok: 0.5
+price_history:
+- observed_at: 2025-09-19
+  input_per_mtok: 0.2
+  output_per_mtok: 0.5
+  source: https://x.ai/news/grok-4-fast
+  note: xAI API 发布时的非缓存文本价，适用于少于 12.8 万 token 的请求。
 benchmarks:
 - name: GPQA Diamond
   score: 85.7
@@ -40,9 +47,11 @@ benchmarks:
     harness: pass@1
 highlights:
 - 同一模型同时支持推理和非推理模式，窗口达 200 万 token
+- 可在 X 搜索中读取图像和视频，OpenRouter 的该模型端点支持直接提交图像
 - 发布价适用于低于 12.8 万 token 的请求，达到该门槛后输入和输出单价翻倍
 - 2026 年 5 月 15 日原模型从 xAI API 退役，推理和非推理端点分别转给 Grok 4.3 的 low 和 none 档，按新模型计费
 sources:
 - https://x.ai/news/grok-4-fast
 - https://docs.grok.com/developers/migration/may-15-retirement
-verified_at: '2026-09-26'
+- https://openrouter.ai/x-ai/grok-4-fast
+verified_at: '2026-12-29'

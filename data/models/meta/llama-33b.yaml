@@ -6,15 +6,6 @@ tier: mid
 generation: "1"
 predecessor: null
 open_weights: true
-arch:
-  type: dense
-  total: 33
-  layers: 60
-  d: 6656
-  heads: 52
-  kv: 52
-  attn: MHA
-  source: https://github.com/meta-llama/llama/blob/llama_v1/MODEL_CARD.md
 dates:
   announced: 2023-02-24
   ga: null
@@ -23,21 +14,48 @@ dates:
 specs:
   context_window: 2048
   max_output: null
-  modalities_in: [text]
-  modalities_out: [text]
+  modalities_in:
+    - text
+  modalities_out:
+    - text
   knowledge_cutoff: null
-  params_b: 33
+  params_b: 32.5
   pricing:
     input_per_mtok: null
     output_per_mtok: null
+arch:
+  type: dense
+  total: 32.5
+  layers: 60
+  d: 6656
+  heads: 52
+  kv: 52
+  attn: MHA
+  vocab: 32000
+  ctxTrain: 2048
+  source: https://arxiv.org/pdf/2302.13971
 benchmarks:
   - name: MMLU
     score: 57.8
     reported_by: vendor
     source: https://arxiv.org/abs/2302.13971
-highlights: []
+    evaluation:
+      harness: 基础版，5-shot，论文表 9
+  - name: HumanEval
+    score: 21.7
+    reported_by: vendor
+    source: https://arxiv.org/pdf/2302.13971
+    evaluation:
+      harness: 基础版，0-shot，温度 0.1，pass@1，论文表 8
+highlights:
+  - 论文列出约 32.5B 参数，使用 1.4 万亿 token 训练
+  - 2023 年 2 月 24 日公布，以非商业研究许可按申请开放权重
 sources:
   - https://ai.meta.com/blog/large-language-model-llama-meta-ai/
   - https://github.com/meta-llama/llama/blob/llama_v1/MODEL_CARD.md
   - https://arxiv.org/abs/2302.13971
-verified_at: 2026-09-25
+  - https://arxiv.org/pdf/2302.13971
+  - https://github.com/meta-llama/llama/blob/llama_v1/llama/model.py
+  - https://arxiv.org/pdf/2307.09288
+  - https://github.com/meta-pytorch/torchtune/blob/main/torchtune/models/llama2/_model_builders.py
+verified_at: 2026-12-29

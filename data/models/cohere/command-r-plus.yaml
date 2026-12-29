@@ -68,6 +68,12 @@ benchmarks:
       reasoning_effort: 0-shot，单次贪心生成，温度 0，最多 1,280 token
       harness: HF Open LLM Leaderboard v2 · lm-eval 8f1dc26 / Transformers 4.41.2 · FP16 · batch 2 · 模板 ed57ab85 · prompt-level strict · bed8fcd0
     comparison_group: HF v2 · IFEval · Command R / R+
+  - name: MMLU
+    score: 75.7
+    reported_by: third_party
+    source: https://huggingface.co/CohereLabs/c4ai-command-r-plus
+    evaluation:
+      harness: Cohere 权重卡引自 Hugging Face Open LLM Leaderboard 的 MMLU 结果
 highlights:
   - 面向企业的检索增强生成、多步工具使用和多语言任务
   - 2025 年 9 月 15 日弃用 command-r-plus-04-2024 和别名 command-r-plus，2024 年 8 月更新版不在此次范围内
@@ -78,4 +84,4 @@ sources:
   - https://docs.cohere.com/v2/docs/deprecations
   - https://cohere.com/pricing
   - https://huggingface.co/datasets/open-llm-leaderboard/results/raw/aa81ecc38fdc5708254b833923368970efdf5ef5/CohereForAI/c4ai-command-r-plus/results_2024-06-20T10-16-23.151914.json
-verified_at: '2026-09-26'
+verified_at: '2026-12-29'

@@ -12,8 +12,8 @@ dates:
   deprecated: null
   retired: null
 specs:
-  context_window: 32000
-  max_output: 32000
+  context_window: 32768
+  max_output: 32768
   modalities_in:
     - text
   modalities_out:
@@ -25,7 +25,12 @@ specs:
     output_per_mtok: null
 arch:
   type: dense
-  source: https://arxiv.org/html/2503.19786v1
+  layers: 26
+  d: 1152
+  heads: 4
+  kv: 1
+  vocab: 262144
+  source: https://github.com/google-deepmind/gemma/blob/main/gemma/gm/nn/_gemma.py
 benchmarks:
   - name: MMLU-Pro
     score: 14.7
@@ -39,11 +44,19 @@ benchmarks:
     source: https://gemma.ai/models/gemma-3/
     evaluation:
       harness: 指令微调版，0-shot
+  - name: GPQA Diamond
+    score: 19.2
+    reported_by: vendor
+    source: https://gemma.ai/models/gemma-3/
+    evaluation:
+      harness: 指令微调版，0-shot
 highlights:
-  - 首批 Gemma 3 中的纯文本型号，输入与输出合计最多 32K token
+  - 首批 Gemma 3 中的纯文本型号，输入与输出合计最多 32,768 token
   - 每五层局部注意力搭配一层全局注意力，减少长上下文的缓存占用
 sources:
   - https://blog.google/innovation-and-ai/technology/developers-tools/gemma-3/
   - https://gemma.ai/models/gemma-3/
   - https://arxiv.org/html/2503.19786v1
-verified_at: 2026-09-25
+  - https://github.com/google/gemma_pytorch/blob/main/gemma/config.py
+  - https://github.com/google-deepmind/gemma/blob/main/gemma/gm/nn/_gemma.py
+verified_at: 2026-12-29

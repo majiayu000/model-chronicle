@@ -17,6 +17,7 @@ specs:
   max_output: null
   modalities_in:
   - text
+  - image
   modalities_out:
   - text
   knowledge_cutoff: null
@@ -24,11 +25,20 @@ specs:
   pricing:
     input_per_mtok: 0.2
     output_per_mtok: 0.5
+price_history:
+- observed_at: 2025-11-19
+  input_per_mtok: 0.2
+  output_per_mtok: 0.5
+  source: https://x.ai/news/grok-4-1-fast
+  note: xAI API 发布时的标准文本价，推理与非推理端点同价。
 benchmarks: []
 highlights:
 - 通过多轮强化学习加强长上下文中的工具调用，支持 200 万 token
+- 200 万 token 为 xAI API 的窗口。Azure 托管的两个版本支持图像输入，输入上限为 128,000 个 token
 - 2026 年 5 月 15 日原模型从 xAI API 退役，推理和非推理端点分别转给 Grok 4.3 的 low 和 none 档，按新模型计费
 sources:
 - https://x.ai/news/grok-4-1-fast
 - https://docs.grok.com/developers/migration/may-15-retirement
-verified_at: '2026-09-26'
+- https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure?pivots=other
+- https://docs.grok.com/developers/release-notes
+verified_at: '2026-12-29'

@@ -19,6 +19,7 @@ specs:
     - image
     - video
     - audio
+    - pdf
   modalities_out:
     - text
   knowledge_cutoff: 2024-08
@@ -82,6 +83,7 @@ benchmarks:
     comparison_group: Stanford HELM · IFEval · 541 题 · 4096 tokens
 highlights:
   - 2 月 5 日公开预览，2 月 25 日转为正式版，面向高频低成本多模态任务
+  - Gemini API 型号页将知识截止日列为 2024 年 8 月，Gemini 2.5 技术报告的历史对照表列为 6 月
 sources:
   - https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-model-updates-february-2025/
   - https://ai.google.dev/gemini-api/docs/models/gemini-2.0-flash-lite
@@ -92,4 +94,8 @@ sources:
   - https://arxiv.org/html/2507.06261v2
   - https://storage.googleapis.com/crfm-helm-public/capabilities/benchmark_output/runs/v1.0.0/mmlu_pro:subset=all,use_chain_of_thought=true,use_few_shot=false,model=google_gemini-2.0-flash-lite-preview-02-05/stats.json
   - https://storage.googleapis.com/crfm-helm-public/capabilities/benchmark_output/runs/v1.0.0/ifeval:model=google_gemini-2.0-flash-lite-preview-02-05/display_predictions.json
-verified_at: 2026-09-25
+  - https://storage.googleapis.com/gweb-developer-goog-blog-assets/images/Gemini-family-pricing-comparison-2.0-flash-lite.original_ndNIfQR.png
+  - https://aistudio.google.com/docs/changelog
+  - https://aistudio.google.com/docs/deprecations
+  - https://services.google.com/fh/files/misc/2_vertex_ai_gemini_multimodal_prompting.pdf#page=2
+verified_at: 2026-12-29

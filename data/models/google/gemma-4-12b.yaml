@@ -13,7 +13,7 @@ dates:
   deprecated: null
   retired: null
 specs:
-  context_window: 256000
+  context_window: 262144
   max_output: null
   modalities_in:
     - text
@@ -30,21 +30,30 @@ specs:
 arch:
   type: dense
   layers: 48
+  d: 3840
+  heads: 16
+  vocab: 262144
   source: https://gemma.ai/models/gemma-4/model-card/
 benchmarks:
   - name: MMLU-Pro
     score: 77.2
     reported_by: vendor
     source: https://gemma.ai/models/gemma-4/model-card/
+    evaluation:
+      harness: 指令微调版，Gemma 4 模型卡
   - name: GPQA Diamond
     score: 78.8
     reported_by: vendor
     source: https://gemma.ai/models/gemma-4/model-card/
+    evaluation:
+      harness: 指令微调版，Gemma 4 模型卡
 highlights:
   - 取消独立图像和音频编码器，通过线性层直接映射图块和音频波形
   - 支持切换思考模式，可按帧理解视频，也可直接转写或翻译音频
+  - 局部注意力配有 8 个键值头，全局注意力则使用 1 个
 sources:
   - https://blog.google/innovation-and-ai/technology/developers-tools/introducing-gemma-4-12b/
   - https://ai.google.dev/gemma/docs/core/model_card_4
   - https://gemma.ai/models/gemma-4/model-card/
-verified_at: 2026-09-25
+  - https://huggingface.co/google/gemma-4-12B-it/raw/main/config.json
+verified_at: 2026-12-29

@@ -12,7 +12,7 @@ dates:
   deprecated: null
   retired: null
 specs:
-  context_window: 128000
+  context_window: 131072
   max_output: null
   modalities_in:
     - text
@@ -31,7 +31,7 @@ arch:
   kv: 8
   attn: GQA
   vocab: 128256
-  source: https://github.com/meta-llama/llama-models/blob/main/models/llama3_2/MODEL_CARD.md
+  source: https://github.com/meta-llama/llama-models/blob/main/models/sku_list.py
 benchmarks:
   - name: MMLU
     score: 63.4
@@ -74,9 +74,12 @@ benchmarks:
     comparison_group: HF v2 · IFEval · Llama 3.2 基座
 highlights:
   - 面向端侧与移动设备的轻量文本模型
-  - 支持 128K 上下文，首发适配高通与联发科硬件
+  - 支持 131,072 token 上下文，首发适配高通与联发科硬件
 sources:
   - https://ai.meta.com/blog/llama-3-2-connect-2024-vision-edge-mobile-devices/
   - https://github.com/meta-llama/llama-models/blob/main/models/llama3_2/MODEL_CARD.md
   - https://huggingface.co/datasets/open-llm-leaderboard/results/raw/aa81ecc38fdc5708254b833923368970efdf5ef5/meta-llama/Llama-3.2-3B/results_2024-09-23T09-55-05.332092.json
-verified_at: 2026-09-25
+  - https://github.com/meta-llama/llama-models/blob/main/models/sku_list.py
+  - https://github.com/meta-llama/llama-models/blob/main/models/sku_types.py
+  - https://github.com/meta-pytorch/torchtune/blob/main/torchtune/models/llama3_2/_model_builders.py
+verified_at: 2026-12-29

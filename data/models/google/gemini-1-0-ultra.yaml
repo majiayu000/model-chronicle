@@ -49,8 +49,9 @@ benchmarks:
 highlights:
   - 与 Pro、Nano 同日公布，是首代 Gemini 的最高档
   - 2024 年 2 月 8 日随 Gemini Advanced 对用户开放
+  - 首代技术报告验证了 32,768 token 的上下文，模型采用文本、图像、音频和视频联合训练
 sources:
   - https://blog.google/products-and-platforms/products/gemini/bard-gemini-advanced-app/
   - https://blog.google/innovation-and-ai/technology/ai/google-gemini-ai/
   - https://arxiv.org/html/2312.11805v2
-verified_at: 2026-09-25
+verified_at: 2026-12-29

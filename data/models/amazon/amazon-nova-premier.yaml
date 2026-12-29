@@ -24,8 +24,14 @@ specs:
   knowledge_cutoff: null
   params_b: null
   pricing:
-    input_per_mtok: null
-    output_per_mtok: null
+    input_per_mtok: 2.5
+    output_per_mtok: 12.5
+price_history:
+  - observed_at: 2025-05-02
+    input_per_mtok: 2.5
+    output_per_mtok: 12.5
+    source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/20250502183321/us-east-1/index.json
+    note: Bedrock 美国东部（弗吉尼亚北部）标准按需文本价，由每千 token 报价换算。
 benchmarks:
   - name: MMLU
     score: 87.4
@@ -85,9 +91,16 @@ benchmarks:
       reasoning_effort: 0-shot，直接作答，温度 0，top_p 1，最多 4096 token
       harness: Stanford HELM Capabilities v1.15.0 · 每题 1 个回答，按逐题明细重算 prompt-level strict（全部指令通过的题数 / 541）
     comparison_group: Stanford HELM · IFEval · 541 题 · 4096 tokens
+  - name: IFEval
+    score: 91.5
+    reported_by: vendor
+    source: https://cdn.amazon.science/e5/e6/ccc5378c42dca467d1abe1628ec9/amazon-nova-premier-technical-report-and-model-card.pdf
+    evaluation:
+      harness: Amazon 技术报告表 1，按指令级宽松准确率计分
 highlights:
   - 上下文达 100 万 token，可结合视频、图像和 PDF 分析复杂资料
   - AWS 建议评估迁往启用扩展思考的 Nova 2 Lite，尤其适用于智能体和工具调用
+  - 2025 年 4 月 30 日正式开放，发布价按美国东部（弗吉尼亚北部）的标准按需费率计算
 sources:
   - https://docs.aws.amazon.com/nova/latest/userguide/additional-resources.html
   - https://docs.aws.amazon.com/nova/latest/userguide/what-is-nova.html
@@ -97,4 +110,6 @@ sources:
   - https://cdn.amazon.science/c5/3d/84514a224666b5be6de4b43ef4aa/nova-2-0-technical-report2.pdf
   - https://storage.googleapis.com/crfm-helm-public/capabilities/benchmark_output/runs/v1.12.0/mmlu_pro:subset=all,use_chain_of_thought=true,use_few_shot=false,model=amazon_nova-premier-v1:0/stats.json
   - https://storage.googleapis.com/crfm-helm-public/capabilities/benchmark_output/runs/v1.12.0/ifeval:model=amazon_nova-premier-v1:0/display_predictions.json
+  - https://aws.amazon.com/about-aws/whats-new/2025/04/amazon-nova-premier-complex-tasks-model-distillation/
+  - https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/20250502183321/us-east-1/index.json
 verified_at: '2026-09-26'

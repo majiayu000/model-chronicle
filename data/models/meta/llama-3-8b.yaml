@@ -6,15 +6,6 @@ tier: small
 generation: "3"
 predecessor: llama-2-7b
 open_weights: true
-arch:
-  type: dense
-  layers: 32
-  d: 4096
-  heads: 32
-  kv: 8
-  attn: GQA
-  vocab: 128256
-  source: https://github.com/meta-llama/llama3/blob/main/MODEL_CARD.md
 dates:
   announced: 2024-04-18
   ga: 2024-04-18
@@ -32,15 +23,28 @@ specs:
   pricing:
     input_per_mtok: null
     output_per_mtok: null
+arch:
+  type: dense
+  layers: 32
+  d: 4096
+  heads: 32
+  kv: 8
+  attn: GQA
+  vocab: 128256
+  source: https://github.com/meta-llama/llama-models/blob/main/models/sku_list.py
 benchmarks:
   - name: MMLU
     score: 68.4
     reported_by: vendor
     source: https://github.com/meta-llama/llama3/blob/main/MODEL_CARD.md
+    evaluation:
+      harness: 指令微调版，5-shot
   - name: HumanEval
     score: 62.2
     reported_by: vendor
     source: https://github.com/meta-llama/llama3/blob/main/MODEL_CARD.md
+    evaluation:
+      harness: 指令微调版，0-shot
 highlights:
   - 预训练数据超 15T token，是 Llama 2 的七倍
   - 128K 词表分词器，全尺寸使用 GQA
@@ -48,4 +52,6 @@ highlights:
 sources:
   - https://ai.meta.com/blog/meta-llama-3/
   - https://github.com/meta-llama/llama3/blob/main/MODEL_CARD.md
-verified_at: 2026-09-25
+  - https://github.com/meta-llama/llama-models/blob/main/models/sku_list.py
+  - https://github.com/meta-llama/llama-models/blob/main/models/sku_types.py
+verified_at: 2026-12-29

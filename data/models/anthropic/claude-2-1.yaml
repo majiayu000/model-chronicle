@@ -30,13 +30,24 @@ price_history:
     output_per_mtok: 24
     source: https://assets.claude.com/1b1ea2c43d8dd058f6a331a8097e05ea40d626c6.pdf
     note: Claude 2.1 发布公告所附的标准 API 价格
-benchmarks: []
+benchmarks:
+  - name: Multilingual MMLU
+    score: 63.4
+    reported_by: vendor
+    source: https://www.anthropic.com/claude-3-model-card
+    evaluation:
+      benchmark_version: Multilingual MMLU（Okapi 译本）
+      reasoning_effort: 5-shot
+      harness: Claude 3 模型卡表 5 的多语言总分，未披露加权方式。图 10 展示 Claude 3 的阿拉伯语、德语、西班牙语、法语、意大利语、荷兰语、俄语、乌克兰语、越南语和简体中文成绩
 highlights:
   - 将单次上下文从 100K 扩展至 200K token
   - 加入系统提示词，并开放工具调用测试
+  - 在 Claude 2.0 的基础模型上改进了长文检索和事实问答
 sources:
   - https://www.anthropic.com/news/claude-2-1
   - https://platform.claude.com/docs/en/about-claude/model-deprecations
   - https://assets.claude.com/1b1ea2c43d8dd058f6a331a8097e05ea40d626c6.pdf
   - https://assets.claude.com/5c49cc247484cecf107c699baf29250302e5da70.pdf
-verified_at: 2026-09-25
+  - https://www.anthropic.com/claude-3-model-card
+  - https://arxiv.org/abs/2307.16039
+verified_at: 2026-12-29

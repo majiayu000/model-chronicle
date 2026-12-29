@@ -32,6 +32,11 @@ price_history:
     output_per_mtok: 5
     source: https://www.anthropic.com/news/claude-haiku-4-5
     note: Claude API 标准文本发布价
+  - observed_at: 2026-05-27
+    input_per_mtok: 1
+    output_per_mtok: 5
+    source: https://www-cdn.anthropic.com/files/4zrzovbb/website/3684c2faafb97418665782cea0001f439f74b1d2.pdf
+    note: Claude API 全球标准价，取非缓存输入和普通输出，上下文不超过 200K
   - observed_at: 2026-12-29
     input_per_mtok: 1
     output_per_mtok: 5
@@ -72,6 +77,14 @@ benchmarks:
       tools: false
       reasoning_effort: 128K 思考预算
       harness: 10 次独立运行，每次以 16 次试验估计 pass@1
+  - name: MMMLU
+    score: 83
+    reported_by: vendor
+    source: https://www.anthropic.com/news/claude-haiku-4-5
+    evaluation:
+      benchmark_version: MMMLU（14 种非英语，与 Okapi 多语言 MMLU 分列）
+      reasoning_effort: 128K 思考预算
+      harness: 覆盖 14 种非英语，10 次运行取均值
   - name: SWE-bench Verified
     score: 66.6
     reported_by: third_party
@@ -95,4 +108,5 @@ sources:
   - https://platform.claude.com/docs/en/release-notes/overview
   - https://platform.claude.com/docs/en/about-claude/pricing
   - https://github.com/SWE-bench/experiments/blob/40f164d5b8f1d249bf95a6df8b74b577fd8e519d/evaluation/verified/20260217_mini-v2.0.0_claude-4-5-haiku-high/metadata.yaml
-verified_at: 2026-09-25
+  - https://www-cdn.anthropic.com/files/4zrzovbb/website/3684c2faafb97418665782cea0001f439f74b1d2.pdf
+verified_at: 2026-12-29

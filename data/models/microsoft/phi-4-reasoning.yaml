@@ -14,7 +14,7 @@ dates:
   retired: null
 specs:
   context_window: 32768
-  max_output: null
+  max_output: 32768
   modalities_in:
     - text
   modalities_out:
@@ -24,6 +24,12 @@ specs:
   pricing:
     input_per_mtok: null
     output_per_mtok: null
+price_history:
+  - observed_at: 2026-12-29
+    input_per_mtok: 0.125
+    output_per_mtok: 0.5
+    source: https://prices.azure.com/api/retail/prices?%24filter=productName+eq+%27Azure+Phi+Models%27+and+armRegionName+eq+%27eastus%27+and+priceType+eq+%27Consumption%27
+    note: Azure 美国东部标准按量文本价，每千 token 输入 0.000125 美元、输出 0.0005 美元，折算为每百万。
 arch:
   type: dense
   source: https://huggingface.co/microsoft/Phi-4-reasoning/blob/main/config.json
@@ -49,11 +55,18 @@ benchmarks:
     score: 74.3
     reported_by: vendor
     source: https://huggingface.co/microsoft/Phi-4-reasoning
+    evaluation:
+      harness: 微软技术报告表 2，温度 0.8，5 次生成的 pass@1 均值
 highlights:
-  - 从 Phi-4 出发，用监督微调训练模型在作答前展开推理
+  - 从 Phi-4 出发，用 160 亿个 token 进行监督微调，训练模型在作答前展开推理
   - 14B 参数，支持 32K 上下文
+  - 微软计划于 2027 年 1 月 17 日停用 Foundry 上的该托管版本，仍可使用公开权重自行部署
 sources:
   - https://azure.microsoft.com/en-us/blog/one-year-of-phi-small-language-models-making-big-leaps-in-ai/
   - https://huggingface.co/microsoft/Phi-4-reasoning
   - https://huggingface.co/microsoft/Phi-4-reasoning/blob/main/config.json
-verified_at: 2026-09-26
+  - https://arxiv.org/pdf/2504.21318
+  - https://learn.microsoft.com/en-us/azure/machine-learning/concept-models-featured?view=azureml-api-2
+  - https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+  - https://prices.azure.com/api/retail/prices?%24filter=productName+eq+%27Azure+Phi+Models%27+and+armRegionName+eq+%27eastus%27+and+priceType+eq+%27Consumption%27
+verified_at: 2026-12-29

@@ -34,6 +34,11 @@ price_history:
     output_per_mtok: 2.5
     source: https://developers.googleblog.com/gemini-2-5-thinking-model-updates/
     note: 稳定版标准文本 API 价格；不回填早期预览版的分档发布价
+  - observed_at: 2026-03-03
+    input_per_mtok: 0.3
+    output_per_mtok: 2.5
+    source: https://deepmind.google/models/model-cards/gemini-3-1-flash-lite/
+    note: Gemini 3.1 Flash-Lite 模型卡中 2.5 Flash 的标准文本对照价，未使用缓存
 arch:
   type: moe
   source: https://arxiv.org/html/2507.06261v2
@@ -77,4 +82,5 @@ sources:
   - https://aistudio.google.com/docs/models/gemini-2.5-flash
   - https://arxiv.org/html/2507.06261v2
   - https://docs.cloud.google.com/gemini/platform/models/gemini/2-5-flash
-verified_at: 2026-09-25
+  - https://deepmind.google/models/model-cards/gemini-3-1-flash-lite/
+verified_at: 2026-12-29

@@ -51,8 +51,17 @@ benchmarks:
       benchmark_version: MMLU
       reasoning_effort: 5-shot CoT
       harness: 温度为 1
+  - name: Multilingual MMLU
+    score: 63.1
+    reported_by: vendor
+    source: https://www.anthropic.com/claude-3-model-card
+    evaluation:
+      benchmark_version: Multilingual MMLU（Okapi 译本）
+      reasoning_effort: 5-shot
+      harness: Claude 3 模型卡表 5 的多语言总分，未披露加权方式。图 10 展示 Claude 3 的阿拉伯语、德语、西班牙语、法语、意大利语、荷兰语、俄语、乌克兰语、越南语和简体中文成绩
 highlights:
   - 首发提供 100K 上下文，支持更长的文本输出
+  - 模型卡将训练数据截止时间写为 2023 年初，未注明月份
   - 在美国和英国开放 claude.ai 公测，同期提供企业 API
 sources:
   - https://www.anthropic.com/news/claude-2
@@ -62,4 +71,6 @@ sources:
   - https://assets.claude.com/90df03aed08b794ab03c5a7bf28b2ad9cf26cf3c.pdf
   - https://www.anthropic.com/news/claude-2-1
   - https://assets.claude.com/1b1ea2c43d8dd058f6a331a8097e05ea40d626c6.pdf
-verified_at: 2026-09-25
+  - https://www.anthropic.com/claude-3-model-card
+  - https://arxiv.org/abs/2307.16039
+verified_at: 2026-12-29

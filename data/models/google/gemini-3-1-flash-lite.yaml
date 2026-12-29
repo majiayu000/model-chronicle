@@ -28,6 +28,12 @@ specs:
   pricing:
     input_per_mtok: 0.25
     output_per_mtok: 1.5
+price_history:
+  - observed_at: 2026-07-21
+    input_per_mtok: 0.25
+    output_per_mtok: 1.5
+    source: https://deepmind.google/models/model-cards/gemini-3-5-flash-lite/
+    note: Gemini 3.5 Flash-Lite 模型卡中的 3.1 Flash-Lite 非缓存标准文本价
 benchmarks:
   - name: GPQA Diamond
     score: 86.9
@@ -46,4 +52,5 @@ sources:
   - https://aistudio.google.com/docs/deprecations
   - https://aistudio.google.com/docs/models/gemini-3.1-flash-lite
   - https://deepmind.google/models/model-cards/gemini-3-1-flash-lite/
-verified_at: 2026-09-25
+  - https://deepmind.google/models/model-cards/gemini-3-5-flash-lite/
+verified_at: 2026-12-29

@@ -8,7 +8,7 @@ predecessor: null
 open_weights: true
 dates:
   announced: '2024-03-11'
-  ga: '2024-03-24'
+  ga: '2024-03'
   deprecated: '2025-09-15'
   retired: null
 specs:
@@ -70,7 +70,7 @@ benchmarks:
     comparison_group: HF v2 · IFEval · Command R / R+
 highlights:
   - 面向检索增强生成和工具调用，支持 12.8 万 token 上下文
-  - 3 月 11 日列入官方新闻室，3 月 24 日的开发者日志明确开放模型权重
+  - 3 月 11 日的新闻室记录与权重仓库讨论均早于 3 月 24 日开发者日志，首次开放时间按月记录
   - 2025 年 9 月 15 日弃用 command-r-03-2024 和别名 command-r，原厂建议迁往 command-r-08-2024
 sources:
   - https://docs.cohere.com/changelog/command-r-retrieval-augmented-generation-at-production-scale
@@ -81,4 +81,6 @@ sources:
   - https://cohere.com/blog/command-r-plus-microsoft-azure
   - https://cohere.com/pricing
   - https://huggingface.co/datasets/open-llm-leaderboard/results/raw/aa81ecc38fdc5708254b833923368970efdf5ef5/CohereForAI/c4ai-command-r-v01/results_2024-06-17T20-00-09.158840.json
-verified_at: '2026-09-26'
+  - https://huggingface.co/CohereLabs/c4ai-command-r-v01/discussions/4
+  - https://huggingface.co/CohereLabs/c4ai-command-r-v01/discussions/5
+verified_at: '2026-12-29'

@@ -23,7 +23,7 @@ specs:
     - pdf
   modalities_out:
     - text
-  knowledge_cutoff: null
+  knowledge_cutoff: 2026-03
   params_b: null
   pricing:
     input_per_mtok: null
@@ -32,9 +32,11 @@ benchmarks: []
 highlights:
   - 基于 3.7 Flash，加强多步推理与软件工程能力，12 月 1 日起承接 2.5 Pro 的 API 请求
   - 首发限时优惠为每百万输入和输出 token 分别 0.75 和 3.75 美元，公告定于 2026 年 12 月 31 日结束
+  - 模型卡将知识截止日标为 2026 年 3 月，部分领域的知识仍只到 2025 年 1 月
 sources:
   - https://blog.google/innovation-and-ai/models-and-research/gemini-models/3-8-flash-and-3-8-flash-cyber/
   - https://ai.google.dev/gemini-api/docs/models/gemini-3.8-flash
   - https://aistudio.google.com/docs/deprecations
   - https://deepmind.google/models/model-cards/gemini-3-8-flash/
-verified_at: 2026-09-25
+  - https://aistudio.google.com/docs/changelog
+verified_at: 2026-12-29

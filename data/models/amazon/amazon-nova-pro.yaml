@@ -7,8 +7,8 @@ generation: Pro
 predecessor: null
 open_weights: false
 dates:
-  announced: '2024-12-02'
-  ga: '2024-12-02'
+  announced: '2024-12-03'
+  ga: '2024-12-03'
   deprecated: null
   retired: null
 specs:
@@ -24,8 +24,19 @@ specs:
   knowledge_cutoff: 2024-10
   params_b: null
   pricing:
-    input_per_mtok: null
-    output_per_mtok: null
+    input_per_mtok: 0.8
+    output_per_mtok: 3.2
+price_history:
+  - observed_at: 2025-01-09
+    input_per_mtok: 0.8
+    output_per_mtok: 3.2
+    source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/20250109155921/us-east-1/index.json
+    note: Bedrock 美国东部（弗吉尼亚北部）标准按需文本价，由每千 token 报价换算。
+  - observed_at: 2026-12-29
+    input_per_mtok: 0.8
+    output_per_mtok: 3.2
+    source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/20261229164034/us-east-1/index.json
+    note: Bedrock 美国东部（弗吉尼亚北部）标准按需文本价，由每千 token 报价换算。
 benchmarks:
   - name: MMLU
     score: 85.9
@@ -85,8 +96,16 @@ benchmarks:
       reasoning_effort: 0-shot，直接作答，温度 0，top_p 1，最多 4096 token
       harness: Stanford HELM Capabilities v1.15.0 · 每题 1 个回答，按逐题明细重算 prompt-level strict（全部指令通过的题数 / 541）
     comparison_group: Stanford HELM · IFEval · 541 题 · 4096 tokens
+  - name: IFEval
+    score: 92.1
+    reported_by: vendor
+    source: https://arxiv.org/html/2506.12103v1
+    evaluation:
+      harness: Amazon 技术报告表 1，按指令级宽松准确率计分
 highlights:
   - 面向复杂多模态与代码任务
+  - 按亚马逊 12 月 3 日的公开发布和可用公告记载。Nova 目录列 12 月 2 日，Bedrock 模型卡列 12 月 5 日
+  - 模型卡标注 10K 输出上限，Nova 请求参数文档另将 maxTokens 限为 5K
 sources:
   - https://docs.aws.amazon.com/nova/latest/userguide/additional-resources.html
   - https://docs.aws.amazon.com/nova/latest/userguide/what-is-nova.html
@@ -96,4 +115,9 @@ sources:
   - https://cdn.amazon.science/c5/3d/84514a224666b5be6de4b43ef4aa/nova-2-0-technical-report2.pdf
   - https://storage.googleapis.com/crfm-helm-public/capabilities/benchmark_output/runs/v1.0.0/mmlu_pro:subset=all,use_chain_of_thought=true,use_few_shot=false,model=amazon_nova-pro-v1:0/stats.json
   - https://storage.googleapis.com/crfm-helm-public/capabilities/benchmark_output/runs/v1.0.0/ifeval:model=amazon_nova-pro-v1:0/display_predictions.json
-verified_at: '2026-09-26'
+  - https://www.aboutamazon.com/news/aws/amazon-nova-artificial-intelligence-bedrock-aws
+  - https://aws.amazon.com/blogs/aws/introducing-amazon-nova-frontier-intelligence-and-industry-leading-price-performance/
+  - https://docs.aws.amazon.com/nova/latest/userguide/complete-request-schema.html
+  - https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/20250109155921/us-east-1/index.json
+  - https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/20261229164034/us-east-1/index.json
+verified_at: '2026-12-29'

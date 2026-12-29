@@ -38,6 +38,8 @@ arch:
   total: 31.6
   active: 3.2
   tokens: 25
+  attn: GQA
+  ctxTrain: 524288
 benchmarks:
   - name: MMLU-Pro
     score: 78.3
@@ -52,11 +54,27 @@ benchmarks:
     evaluation:
       harness: NeMo Evaluator SDK / NeMo Skills
       tools: false
+  - name: GPQA Diamond
+    score: 73
+    reported_by: vendor
+    source: https://huggingface.co/nvidia/Nemotron-Cascade-2-30B-A3B
+    evaluation:
+      harness: NVIDIA Cascade 2 对照表，Nemotron 3 Nano 列
+  - name: SWE-bench Verified
+    score: 38.8
+    reported_by: vendor
+    source: https://huggingface.co/nvidia/Nemotron-Cascade-2-30B-A3B
+    evaluation:
+      harness: OpenHands，NVIDIA Cascade 2 对照表的 Nemotron 3 Nano 列
 highlights:
-  - 总参数 31.6B，每个 token 激活 3.2B，默认配置 256K，最长支持 100 万 token
+  - 总参数 31.6B，每个 token 激活 3.2B 参数（不含嵌入层），计入嵌入层为 3.6B
   - AIME 2025 主结果不调用工具，允许使用工具时为 99.2
+  - 长上下文训练混用 512K 和 4K 序列，推理默认 256K，最长支持 100 万个 token
 sources:
   - https://research.nvidia.com/labs/nemotron/Nemotron-3/
   - https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16
   - https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16/blob/main/config.json
-verified_at: 2026-09-26
+  - https://nvidianews.nvidia.com/news/nvidia-debuts-nemotron-3-family-of-open-models/
+  - https://arxiv.org/pdf/2512.20848
+  - https://huggingface.co/nvidia/Nemotron-Cascade-2-30B-A3B
+verified_at: 2026-12-29

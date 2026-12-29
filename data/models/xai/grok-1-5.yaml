@@ -38,6 +38,7 @@ benchmarks:
     harness: 0-shot，pass@1
 highlights:
 - 上下文扩展到 128K，并加强代码与数学推理
+- 发布公告称将向早期测试者和既有用户开放，未列出正式开放日期
 sources:
 - https://x.ai/news/grok-1.5
-verified_at: '2026-09-26'
+verified_at: '2026-12-29'

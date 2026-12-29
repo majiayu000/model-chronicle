@@ -81,9 +81,10 @@ benchmarks:
 highlights:
   - 首代轻量尺寸，采用多查询注意力，以约 2 万亿 token 预训练
   - 提供预训练和指令微调权重，输入输出均为文本
+  - 技术报告表 2 分列 524,550,144 个嵌入参数和 1,981,884,416 个非嵌入参数
 sources:
   - https://blog.google/innovation-and-ai/technology/developers-tools/gemma-open-models/
   - https://gemma.ai/models/gemma-1/
   - https://arxiv.org/html/2403.08295v1
   - https://huggingface.co/datasets/open-llm-leaderboard/results/raw/aa81ecc38fdc5708254b833923368970efdf5ef5/google/gemma-2b/results_2024-06-16T17-00-40.486001.json
-verified_at: 2026-09-25
+verified_at: 2026-12-29

@@ -23,7 +23,7 @@ specs:
     - pdf
   modalities_out:
     - text
-  knowledge_cutoff: null
+  knowledge_cutoff: 2025-01
   params_b: null
   pricing:
     input_per_mtok: 0.5
@@ -45,4 +45,5 @@ sources:
   - https://ai.google.dev/gemini-api/docs/models/gemini-3-flash-preview
   - https://aistudio.google.com/docs/deprecations
   - https://deepmind.google/models/model-cards/gemini-3-flash/
-verified_at: 2026-09-25
+  - https://docs.cloud.google.com/gemini/platform/models/start/get-started-with-gemini-3
+verified_at: 2026-12-29

@@ -26,13 +26,25 @@ specs:
   pricing:
     input_per_mtok: 2
     output_per_mtok: 6
+price_history:
+- observed_at: 2026-08-12
+  input_per_mtok: 2
+  output_per_mtok: 6
+  source: https://docs.grok.com/developers/release-notes
+  note: xAI API 发布时的标准文本价，提示少于 20 万 token，未使用缓存。
+- observed_at: 2026-12-29
+  input_per_mtok: 2
+  output_per_mtok: 6
+  source: https://docs.grok.com/developers/models/grok-4.6
+  note: API 模型卡的实时标准文本价，提示少于 20 万 token，未使用缓存。
 benchmarks: []
 highlights:
 - 支持四档推理强度，默认 high，文本输出未单列上限
 - 提示超过 20 万 token 时，发布价升至每百万输入 4 美元、输出 12 美元
+- PDF 通过 Files API 交给模型调用文档检索工具处理
 sources:
 - https://x.ai/news/grok-4-6
 - https://docs.grok.com/developers/release-notes
 - https://docs.grok.com/developers/models/grok-4.6
 - https://docs.grok.com/developers/files
-verified_at: '2026-09-26'
+verified_at: '2026-12-29'

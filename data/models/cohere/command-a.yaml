@@ -24,14 +24,54 @@ specs:
     input_per_mtok: 2.5
     output_per_mtok: 10
 price_history:
+- observed_at: 2025-03-13
+  input_per_mtok: 2.5
+  output_per_mtok: 10
+  source: https://cohere.com/blog/command-a
+  note: Cohere 发布公告列出的标准文本价。
 - observed_at: 2026-12-29
   input_per_mtok: 2.5
   output_per_mtok: 10
   source: https://docs.cohere.com/v2/docs/command-a
   note: Cohere 模型文档列出的标准文本价。
-benchmarks: []
+arch:
+  type: dense
+  total: 111
+  attn: GQA
+  source: https://arxiv.org/pdf/2504.00698
+benchmarks:
+- name: MMLU
+  score: 85.5
+  reported_by: vendor
+  source: https://arxiv.org/pdf/2504.00698
+  evaluation:
+    harness: Command A 技术报告表 3，5-shot CoT
+- name: MMLU-Pro
+  score: 69.6
+  reported_by: vendor
+  source: https://arxiv.org/pdf/2504.00698
+  evaluation:
+    harness: Command A 技术报告表 3，5-shot CoT
+- name: GPQA Diamond
+  score: 50.8
+  reported_by: vendor
+  source: https://arxiv.org/pdf/2504.00698
+  evaluation:
+    harness: Command A 技术报告表 3 与表 15，0-shot CoT，限 Diamond 子集
+- name: IFEval
+  score: 90.9
+  reported_by: vendor
+  source: https://arxiv.org/pdf/2504.00698
+  evaluation:
+    harness: Command A 技术报告表 3，取提示级和指令级严格准确率的均值
+- name: AIME 2024
+  score: 23.3
+  reported_by: vendor
+  source: https://arxiv.org/pdf/2504.00698
+  evaluation:
+    harness: Command A 技术报告表 15，2024 年美国数学邀请赛
 highlights:
-- 111B 参数、256K 上下文，可在两张 GPU 上运行
+- 111B 参数、256K 上下文，可在两张 A100 或 H100 上运行
 - 每三层滑动窗口注意力后接一层全局注意力，开放权重默认配置为 128K
 sources:
 - https://docs.cohere.com/changelog/command-a
@@ -39,4 +79,6 @@ sources:
 - https://cohere.com/blog/command-a
 - https://huggingface.co/CohereLabs/c4ai-command-a-03-2025
 - https://docs.cohere.com/v2/docs/command-a
-verified_at: '2026-09-26'
+- https://docs.cohere.com/v2/docs/models
+- https://arxiv.org/pdf/2504.00698
+verified_at: '2026-12-29'

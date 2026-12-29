@@ -29,6 +29,11 @@ specs:
     input_per_mtok: null
     output_per_mtok: null
 price_history:
+  - observed_at: 2026-07-21
+    input_per_mtok: 2
+    output_per_mtok: 12
+    source: https://deepmind.google/models/model-cards/gemini-3-6-flash/
+    note: Gemini 3.6 Flash 模型卡的 3.1 Pro 对照价，非缓存基础档
   - observed_at: 2026-12-29
     input_per_mtok: 2
     output_per_mtok: 12
@@ -51,10 +56,13 @@ benchmarks:
       harness: 单次尝试
 highlights:
   - 基于 3 Pro 改进复杂推理能力，Gemini API 首发为预览版
+  - 在低、高两档之间新增中等思考强度，另有侧重调用自定义工具的预览端点
 sources:
   - https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-1-pro/
   - https://ai.google.dev/gemini-api/docs/models/gemini-3.1-pro-preview
   - https://aistudio.google.com/docs/deprecations
   - https://deepmind.google/models/model-cards/gemini-3-1-pro/
   - https://aistudio.google.com/docs/models/gemini-3.1-pro-preview
-verified_at: 2026-09-25
+  - https://deepmind.google/models/model-cards/gemini-3-6-flash/
+  - https://docs.cloud.google.com/gemini/platform/models/gemini/3-1-pro
+verified_at: 2026-12-29

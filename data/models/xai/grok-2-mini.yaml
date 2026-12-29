@@ -51,6 +51,7 @@ benchmarks:
     harness: 0-shot CoT
 highlights:
 - 与 Grok-2 同期在 X 开启公测，在回答质量与响应速度之间取舍
+- 发布报告列出 MMMU、MathVista 和 DocVQA 的图像理解成绩，未单列正式 API 开放日
 sources:
 - https://x.ai/news/grok-2
-verified_at: '2026-09-26'
+verified_at: '2026-12-29'

@@ -13,7 +13,7 @@ dates:
   retired: 2026-04-20
 specs:
   context_window: 200000
-  max_output: null
+  max_output: 4096
   modalities_in:
     - text
     - image
@@ -24,6 +24,17 @@ specs:
   pricing:
     input_per_mtok: 0.25
     output_per_mtok: 1.25
+price_history:
+  - observed_at: 2024-03-04
+    input_per_mtok: 0.25
+    output_per_mtok: 1.25
+    source: https://www.anthropic.com/news/claude-3-family
+    note: Claude 3 系列公告列出的标准文本价，Haiku 于 3 月 13 日开放
+  - observed_at: 2024-08-14
+    input_per_mtok: 0.25
+    output_per_mtok: 1.25
+    source: https://github.com/anthropics/courses/blob/d2a7a9130c1b54e2eea1e8dbc13ffaec6234b3a8/anthropic_api_fundamentals/03_models.ipynb
+    note: Anthropic 官方课程当日版本所列的 Messages API 标准文本价
 benchmarks:
   - name: SWE-bench Verified
     score: 7.2
@@ -75,6 +86,22 @@ benchmarks:
     source: https://www.anthropic.com/claude-3-model-card
     evaluation:
       benchmark_version: MMMU validation
+      harness: Claude 3 模型卡表 3，温度为 0
+  - name: Multilingual MMLU
+    score: 65.2
+    reported_by: vendor
+    source: https://www.anthropic.com/claude-3-model-card
+    evaluation:
+      benchmark_version: Multilingual MMLU（Okapi 译本）
+      reasoning_effort: 5-shot
+      harness: Claude 3 模型卡表 5 的多语言总分，未披露加权方式。图 10 展示 Claude 3 的阿拉伯语、德语、西班牙语、法语、意大利语、荷兰语、俄语、乌克兰语、越南语和简体中文成绩
+  - name: IFEval
+    score: 77.2
+    reported_by: vendor
+    source: https://assets.anthropic.com/m/1cd9d098ac3e6467/original/Claude-3-Model-Card-October-Addendum.pdf
+    evaluation:
+      benchmark_version: IFEval
+      harness: Claude 3 模型卡 10 月附录表 8，未注明逐题或逐指令计分，也未区分严格和宽松口径
 highlights:
   - 3 月 4 日随 Claude 3 系列公布，3 月 13 日开放 API
   - 适合需要快速响应的客服、文档分析和图像处理
@@ -84,4 +111,6 @@ sources:
   - https://www.anthropic.com/news/claude-3-family
   - https://www.anthropic.com/claude-3-model-card
   - https://assets.anthropic.com/m/1cd9d098ac3e6467/original/Claude-3-Model-Card-October-Addendum.pdf
-verified_at: 2026-09-25
+  - https://github.com/anthropics/courses/blob/d2a7a9130c1b54e2eea1e8dbc13ffaec6234b3a8/anthropic_api_fundamentals/03_models.ipynb
+  - https://arxiv.org/abs/2307.16039
+verified_at: 2026-12-29

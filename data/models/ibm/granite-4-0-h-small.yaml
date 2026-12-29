@@ -7,7 +7,7 @@ generation: "4.0"
 predecessor: null
 open_weights: true
 dates:
-  announced: 2025-10-02
+  announced: 2025-05-02
   ga: 2025-10-02
   deprecated: null
   retired: null
@@ -23,6 +23,12 @@ specs:
   pricing:
     input_per_mtok: null
     output_per_mtok: null
+price_history:
+  - observed_at: 2026-12-29
+    input_per_mtok: 0.0636
+    output_per_mtok: 0.265
+    source: https://www.ibm.com/docs/en/SSYOK8/wsj/analyze-data/fm-models.html
+    note: IBM watsonx.ai 多租户按量推理，表 2a 每千 token 输入 0.0000636 美元、输出 0.000265 美元，折算为每百万。
 arch:
   type: moe
   source: https://huggingface.co/ibm-granite/granite-4.0-h-small/blob/main/config.json
@@ -35,6 +41,7 @@ arch:
   vocab: 100352
   total: 32
   active: 9
+  attn: GQA
 benchmarks:
   - name: MMLU
     score: 78.44
@@ -57,8 +64,14 @@ benchmarks:
 highlights:
   - 混合 Mamba-2 和 Transformer 的稀疏专家模型，总参数 32B，每个 token 激活 9B 参数
   - 支持 128K 上下文，可用于文本生成与工具调用
+  - IBM 在 2025 年 5 月预告 Small，当时仅开放 Tiny 预览版，10 月 2 日正式发布 H-Small
 sources:
   - https://www.ibm.com/new/announcements/ibm-granite-4-0-hyper-efficient-high-performance-hybrid-models
   - https://huggingface.co/ibm-granite/granite-4.0-h-small
   - https://huggingface.co/ibm-granite/granite-4.0-h-small/blob/main/config.json
-verified_at: 2026-09-26
+  - https://www.ibm.com/new/announcements/ibm-granite-4-0-tiny-preview-sneak-peek
+  - https://newsroom.ibm.com/index.php?item=2245&s=34141
+  - https://www.ibm.com/granite/docs/models/granite4-0
+  - https://www.ibm.com/docs/en/watsonx/saas?topic=watsonx-whats-new
+  - https://www.ibm.com/docs/en/SSYOK8/wsj/analyze-data/fm-models.html
+verified_at: 2026-12-29

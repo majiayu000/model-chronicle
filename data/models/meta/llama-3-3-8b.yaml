@@ -14,8 +14,10 @@ dates:
 specs:
   context_window: null
   max_output: null
-  modalities_in: [text]
-  modalities_out: [text]
+  modalities_in:
+    - text
+  modalities_out:
+    - text
   knowledge_cutoff: null
   params_b: 8
   pricing:

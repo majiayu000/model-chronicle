@@ -7,21 +7,22 @@ generation: "1.5"
 predecessor: gemini-1-0-pro
 open_weights: false
 dates:
-  announced: 2024-05-14
+  announced: 2024-05-10
   ga: 2024-05-23
   deprecated: null
   retired: 2025-09-29
 specs:
-  context_window: 1000000
-  max_output: null
+  context_window: 1048576
+  max_output: 8192
   modalities_in:
     - text
     - image
     - audio
     - video
+    - pdf
   modalities_out:
     - text
-  knowledge_cutoff: null
+  knowledge_cutoff: 2023-11
   params_b: null
   pricing:
     input_per_mtok: null
@@ -31,7 +32,12 @@ price_history:
     input_per_mtok: 0.075
     output_per_mtok: 0.3
     source: https://developers.googleblog.com/en/gemini-15-flash-updates-google-ai-studio-gemini-api/
-    note: 8 月 8 日公告明确此价格于 8 月 12 日生效，适用于低于 128K token 的提示
+    note: 8 月 8 日公告附图标明，8 月 12 日生效的标准价适用于不超过 128K token 的提示
+  - observed_at: 2025-02-05
+    input_per_mtok: 0.075
+    output_per_mtok: 0.3
+    source: https://developers.googleblog.com/en/gemini-2-family-expands/
+    note: Gemini 2.0 发布价格表中列出的 1.5 Flash 对照价，提示不超过 128K token
 arch:
   type: dense
   source: https://arxiv.org/html/2403.05530v5
@@ -102,8 +108,10 @@ benchmarks:
       harness: Stanford HELM Capabilities v1.15.0 · 每题 1 个回答，按逐题明细重算 prompt-level strict（全部指令通过的题数 / 541）
     comparison_group: Stanford HELM · IFEval · 541 题 · 4096 tokens
 highlights:
+  - Gemini API 于 5 月 10 日开放预览，5 月 14 日在 Google I/O 公开介绍，5 月 23 日转为正式版
   - 由 1.5 Pro 在线蒸馏得到的稠密模型，面向低延迟、高频的多模态处理
   - 2024 年 8 月 12 日降低标准文本输入和输出单价
+  - Gemini API 于 2025 年 9 月 29 日停用此型号，Vertex AI 的 002 版于同年 9 月 24 日下线
 sources:
   - https://blog.google/innovation-and-ai/products/google-gemini-update-flash-ai-assistant-io-2024/
   - https://ai.google.dev/gemini-api/docs/changelog
@@ -114,4 +122,10 @@ sources:
   - https://arxiv.org/html/2507.06261v2
   - https://storage.googleapis.com/crfm-helm-public/capabilities/benchmark_output/runs/v1.0.0/mmlu_pro:subset=all,use_chain_of_thought=true,use_few_shot=false,model=google_gemini-1.5-flash-002/stats.json
   - https://storage.googleapis.com/crfm-helm-public/capabilities/benchmark_output/runs/v1.0.0/ifeval:model=google_gemini-1.5-flash-002/display_predictions.json
-verified_at: 2026-09-25
+  - https://aistudio.google.com/docs/changelog
+  - https://services.google.com/fh/files/misc/2_vertex_ai_gemini_multimodal_prompting.pdf#page=2
+  - https://docs.cloud.google.com/gemini/platform/models/model-versions
+  - https://storage.googleapis.com/gweb-developer-goog-blog-assets/images/Gemma_BlogGraphs_01_202408808_v3.original.png
+  - https://developers.googleblog.com/en/gemini-2-family-expands/
+  - https://storage.googleapis.com/gweb-developer-goog-blog-assets/images/Gemini-family-pricing-comparison-2.0-flash-lite.original_ndNIfQR.png
+verified_at: 2026-12-29

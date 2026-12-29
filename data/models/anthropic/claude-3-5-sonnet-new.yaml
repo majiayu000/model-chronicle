@@ -25,6 +25,12 @@ specs:
   pricing:
     input_per_mtok: 3
     output_per_mtok: 15
+price_history:
+  - observed_at: 2024-10-22
+    input_per_mtok: 3
+    output_per_mtok: 15
+    source: https://www.anthropic.com/news/3-5-models-and-computer-use
+    note: 升级公告确认沿用原版 Sonnet 3.5 的标准价格，金额见原版发布页
 benchmarks:
   - name: SWE-bench Verified
     score: 49
@@ -77,6 +83,13 @@ benchmarks:
     evaluation:
       benchmark_version: MMMU validation
       reasoning_effort: 0-shot CoT
+  - name: IFEval
+    score: 90.2
+    reported_by: vendor
+    source: https://assets.anthropic.com/m/1cd9d098ac3e6467/original/Claude-3-Model-Card-October-Addendum.pdf
+    evaluation:
+      benchmark_version: IFEval
+      harness: Claude 3 模型卡 10 月附录表 7，未注明逐题或逐指令计分，也未区分严格和宽松口径
   - name: MMLU-Pro
     score: 77.7
     reported_by: third_party
@@ -109,4 +122,7 @@ sources:
   - https://platform.claude.com/docs/en/release-notes/overview
   - https://storage.googleapis.com/crfm-helm-public/capabilities/benchmark_output/runs/v1.0.0/mmlu_pro:subset=all,use_chain_of_thought=true,use_few_shot=false,model=anthropic_claude-3-5-sonnet-20241022/stats.json
   - https://storage.googleapis.com/crfm-helm-public/capabilities/benchmark_output/runs/v1.0.0/ifeval:model=anthropic_claude-3-5-sonnet-20241022/display_predictions.json
-verified_at: 2026-09-25
+  - https://www.anthropic.com/news/claude-3-5-sonnet
+  - https://docs.cloud.google.com/gemini/platform/models/deprecations/partner-models
+  - https://www-cdn.anthropic.com/files/4zrzovbb/website/3684c2faafb97418665782cea0001f439f74b1d2.pdf
+verified_at: 2026-12-29

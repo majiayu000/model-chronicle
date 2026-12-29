@@ -50,10 +50,11 @@ benchmarks:
 highlights:
 - 初代 Grok 使用 8 个专家，每个 token 选择其中 2 个
 - 2024 年 3 月 17 日开放预训练基础权重，未针对对话微调
+- 初代产品模型卡称互联网训练资料截至 2023 年第三季度，另含人工提供的训练数据
 sources:
 - https://x.ai/news/grok
 - https://x.ai/news/grok-1.5
 - https://x.ai/news/grok/model-card
 - https://x.ai/news/grok-os
 - https://github.com/xai-org/grok-1
-verified_at: '2026-09-26'
+verified_at: '2026-12-29'

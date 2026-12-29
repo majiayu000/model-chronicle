@@ -46,6 +46,18 @@ benchmarks:
     source: https://gemma.ai/models/gemma-2/
     evaluation:
       harness: 预训练版，pass@1
+  - name: MMLU-Pro
+    score: 56.9
+    reported_by: vendor
+    source: https://arxiv.org/html/2503.19786v1
+    evaluation:
+      harness: 指令微调版，0-shot，Gemma 3 论文表 6
+  - name: GPQA Diamond
+    score: 34.3
+    reported_by: vendor
+    source: https://arxiv.org/html/2503.19786v1
+    evaluation:
+      harness: 指令微调版，0-shot，Gemma 3 论文表 6
 highlights:
   - 第二代最大尺寸，以 13 万亿 token 从头训练
   - 以分组查询注意力交替处理 4,096 token 局部窗口和 8,192 token 全局窗口
@@ -53,4 +65,5 @@ sources:
   - https://blog.google/innovation-and-ai/technology/developers-tools/google-gemma-2/
   - https://gemma.ai/models/gemma-2/
   - https://arxiv.org/html/2408.00118v1
-verified_at: 2026-09-25
+  - https://arxiv.org/html/2503.19786v1
+verified_at: 2026-12-29

@@ -12,7 +12,7 @@ dates:
   deprecated: null
   retired: null
 specs:
-  context_window: null
+  context_window: 131072
   max_output: null
   modalities_in:
   - text
@@ -30,6 +30,16 @@ price_history:
   output_per_mtok: 10
   source: https://x.ai/news/grok-1212
   note: 12 月更新版的 API 价格，涵盖 grok-2-1212 和 grok-2-vision-1212。
+arch:
+  type: moe
+  experts: 8
+  topk: 2
+  layers: 64
+  d: 8192
+  heads: 64
+  kv: 8
+  vocab: 131072
+  source: https://huggingface.co/xai-org/grok-2/blob/main/config.json
 benchmarks:
 - name: MMLU
   score: 87.5
@@ -57,9 +67,11 @@ benchmarks:
     harness: 0-shot CoT
 highlights:
 - 8 月在 X 开启公测，12 月 12 日开始向全体用户免费开放更新版
-- xAI 另以 Grok 2 社区许可开放权重
+- xAI 以社区许可开放后训练权重，131,072 个位置和专家配置来自该权重的配置文件
+- 图像理解见发布评测，12 月 API 另设 grok-2-vision-1212 视觉端点
 sources:
 - https://x.ai/news/grok-2
 - https://x.ai/news/grok-1212
 - https://huggingface.co/xai-org/grok-2
-verified_at: '2026-09-26'
+- https://huggingface.co/xai-org/grok-2/blob/main/config.json
+verified_at: '2026-12-29'

@@ -76,8 +76,9 @@ benchmarks:
       reasoning_effort: Non-Thinking
       harness: DeepSeek 内部代码智能体框架
 highlights:
-  - 8 月 21 日发布，两种模式均可使用 128K 上下文，支持工具调用
-  - 首发沿用原价，9 月 5 日 16:00 UTC 起每百万 token 非缓存输入 0.56 美元、输出 1.68 美元，取消夜间优惠
+  - "V3.1 于 2025-08-21 发布，API 当时沿用原价格政策；2025-09-05 16:00 UTC 起执行新版价格，同时取消夜间优惠。"
+  - 新价格为每百万 token 非缓存输入 0.56 美元、输出 1.68 美元
+  - 思考和非思考模式均可使用 128K 上下文，支持工具调用
   - 9 月 22 日起，网页、App 与 API 升级至 V3.1-Terminus
 sources:
   - https://api-docs.deepseek.com/news/news250821/
