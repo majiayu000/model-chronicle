@@ -33,6 +33,9 @@ export function buildDiscovery(models: Model[], out: string, layout: Layout) {
     writeFileSync(join(out, `${slug}.html`), layout(`${title}｜模型编年史`, description, url, `<p class="eyebrow">MODEL CHRONICLE / EXPLORE</p><h1>${e(title)}</h1><p class="lead">${e(description)}</p>${body}`));
     urls.push({ url, date });
   };
+  // Preserve the first-match behavior of Array.find while indexing IDs once.
+  const byId = new Map<string, Model>();
+  for (const model of models) if (!byId.has(model.id)) byId.set(model.id, model);
   const chronologicallyDescending = descending(models);
   const vendors = VENDORS.filter(v => models.some(m => m.vendor === v));
   for (const vendor of vendors) {
@@ -41,17 +44,17 @@ export function buildDiscovery(models: Model[], out: string, layout: Layout) {
     write(`vendor-${vendor}`, `${vendorName(vendor)} 模型发布时间线`, `已收录 ${items.length} 个型号，按正式可用或宣布日期排列。每条记录可追溯到来源，收录不代表厂商全部产品。`, `<nav class="actions">${families.map(f => `<a href="./family-${vendor}-${f}.html">${e(f)} 系列</a>`).join("")}</nav>${list(items)}`);
     for (const family of families) {
       const familyModels = items.filter(m => m.family === family);
-      write(`family-${vendor}-${family}`, `${vendorName(vendor)} · ${family} 系列演进`, `查看 ${familyModels.length} 个已收录型号的发布时间、关键变化和已有继任关系。不同档位不自动视为前后代。`, `<p><a href="./vendor-${vendor}.html">返回厂商全部型号</a></p>${list(familyModels)}<section><h2>已记录的继任关系</h2><ul>${familyModels.filter(m => m.predecessor).map(m => { const previous = models.find(p => p.id === m.predecessor)!; return `<li>${modelLink(previous)} → ${modelLink(m)} · ${formatGap(gapBetween(releaseDate(previous), releaseDate(m)))}</li>`; }).join("") || "<li>尚无已核实的继任关系。</li>"}</ul></section>`);
+      write(`family-${vendor}-${family}`, `${vendorName(vendor)} · ${family} 系列演进`, `查看 ${familyModels.length} 个已收录型号的发布时间、关键变化和已有继任关系。不同档位不自动视为前后代。`, `<p><a href="./vendor-${vendor}.html">返回厂商全部型号</a></p>${list(familyModels)}<section><h2>已记录的继任关系</h2><ul>${familyModels.filter(m => m.predecessor).map(m => { const previous = byId.get(m.predecessor!)!; return `<li>${modelLink(previous)} → ${modelLink(m)} · ${formatGap(gapBetween(releaseDate(previous), releaseDate(m)))}</li>`; }).join("") || "<li>尚无已核实的继任关系。</li>"}</ul></section>`);
     }
   }
-  const pairs = chronologicallyDescending.filter(m => m.predecessor && m.highlights.length && m.specs.context_window != null && models.find(p => p.id === m.predecessor)?.specs.context_window != null);
+  const pairs = chronologicallyDescending.filter(m => m.predecessor && m.highlights.length && m.specs.context_window != null && byId.get(m.predecessor!)?.specs.context_window != null);
   const selected: Model[] = [];
   for (const m of pairs) if (!selected.some(p => p.vendor === m.vendor) && selected.length < 6) selected.push(m);
   for (const m of selected) {
-    const previous = models.find(p => p.id === m.predecessor)!;
+    const previous = byId.get(m.predecessor!)!;
     write(`compare-${previous.id}-vs-${m.id}`, `${previous.name} 与 ${m.name}：代际变化`, `两代发布间隔 ${formatGap(gapBetween(releaseDate(previous), releaseDate(m)))}。对照已核实规格与发布价，不依据不同条件的基准判断胜负。`, `${generationTable([previous, m])}<section><h2>${e(m.name)} 的关键变化</h2><ul>${m.highlights.map(h => `<li>${e(h)}</li>`).join("")}</ul></section><section><h2>来源与进一步比较</h2><p>${modelLink(previous)} · ${source(previous)} / ${modelLink(m)} · ${source(m)}</p><a href="../#/compare?cmp=${previous.id},${m.id}">在交互对比中打开</a></section>`);
   }
-  write("comparisons", "精选代际对比", "优先选择有前代关系、上下文资料和关键变化说明的型号。发布价格不是当前报价。", `<ul>${selected.map(m => { const p = models.find(p => p.id === m.predecessor)!; return `<li><a href="./compare-${p.id}-vs-${m.id}.html">${e(p.name)} → ${e(m.name)}</a></li>`; }).join("")}</ul><p><a href="../#/compare">自行选择最多四个型号对比</a></p>`);
+  write("comparisons", "精选代际对比", "优先选择有前代关系、上下文资料和关键变化说明的型号。发布价格不是当前报价。", `<ul>${selected.map(m => { const p = byId.get(m.predecessor!)!; return `<li><a href="./compare-${p.id}-vs-${m.id}.html">${e(p.name)} → ${e(m.name)}</a></li>`; }).join("")}</ul><p><a href="../#/compare">自行选择最多四个型号对比</a></p>`);
   const cutoff = new Date(Date.parse(today) - 29 * 864e5).toISOString().slice(0, 10);
   const recent = chronologicallyDescending.filter(m => releaseDate(m).length === 10 && releaseDate(m) >= cutoff && releaseDate(m) <= today);
   const monthOnly = chronologicallyDescending.filter(m => releaseDate(m).length === 7 && releaseDate(m) >= cutoff.slice(0, 7) && releaseDate(m) <= today.slice(0, 7));
