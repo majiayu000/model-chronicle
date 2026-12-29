@@ -1,0 +1,32 @@
+id: nemotron-4-super
+name: Nemotron 4 Super
+vendor: nvidia
+family: nemotron
+tier: mid
+generation: 4 Super
+predecessor: null
+open_weights: false
+dates:
+  announced: 2026-12-01
+  ga: null
+  deprecated: null
+  retired: null
+specs:
+  context_window: null
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+  - NVIDIA 预告的 Nemotron 4 系列首款模型，面向长时间运行的编程与企业知识工作智能体
+  - 公告预计 2027 年初推出，尚未确认公开日期或权重下载。与 2024 年推出的 Nemotron-4 340B 分开记录
+sources:
+  - https://nvidianews.nvidia.com/news/nvidia-open-models-advance-frontier-for-enterprises-and-industries
+verified_at: 2026-12-29

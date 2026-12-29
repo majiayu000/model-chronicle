@@ -8,7 +8,7 @@ predecessor: qwen3-5-27b
 open_weights: true
 reasoning: true
 dates:
-  announced: 2026-04-21
+  announced: 2026-04-22
   ga: 2026-04-22
   deprecated: null
   retired: null
