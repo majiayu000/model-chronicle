@@ -26,6 +26,12 @@ specs:
   pricing:
     input_per_mtok: null
     output_per_mtok: null
+price_history:
+  - observed_at: 2026-12-29
+    input_per_mtok: 0.95
+    output_per_mtok: 4
+    source: https://platform.kimi.ai/docs/pricing/chat
+    note: 国际站按量 API 非缓存输入价，模型仅向存量用户开放
 arch:
   type: moe
   total: 1000
@@ -39,6 +45,7 @@ arch:
   attn: MLA
   vocab: 163840
   source: https://huggingface.co/moonshotai/Kimi-K2.6/raw/main/config.json
+  vision: early
 benchmarks:
   - name: SWE-bench Verified
     score: 80.2
@@ -47,17 +54,25 @@ benchmarks:
     evaluation:
       tools: true
       reasoning_effort: 开启思考
-      harness: 基于 SWE-agent 改写的内部框架，10 次平均
+      harness: 基于 SWE-agent 改写的内部框架，10 次平均，temperature 1.0，top_p 1.0
   - name: GPQA Diamond
     score: 90.5
     reported_by: vendor
     source: https://huggingface.co/moonshotai/Kimi-K2.6
     evaluation:
       reasoning_effort: 开启思考，最多生成 98,304 token
+      harness: temperature 1.0，top_p 1.0
+  - name: AIME 2025
+    score: 98.4
+    reported_by: vendor
+    source: https://www.kimi.com/en/blog/kimi-vendor-verifier
+    evaluation:
+      reasoning_effort: 开启思考，最多生成 98,304 token
+      harness: Kimi API，32 次平均，temperature 1.0，top_p 0.95
 highlights:
   - 支持长程编程和多智能体协作，可选择是否保留多轮对话中的思考内容
   - 官方 API 可接收图像及实验性视频输入
-  - API 已停止向新用户开放，官方预计 2026 年 12 月底下线，老用户仍可使用
+  - API 仅限 2026 年 11 月 1 日前注册的用户继续使用，官方预计 12 月底下线
 sources:
   - https://www.kimi.com/en/blog/
   - https://www.kimi.com/en/blog/kimi-k2-6
@@ -66,4 +81,7 @@ sources:
   - https://platform.kimi.com/docs/models
   - https://platform.kimi.com/docs/changelog
   - https://huggingface.co/moonshotai/Kimi-K2.6/raw/main/config.json
-verified_at: 2026-09-26
+  - https://platform.kimi.ai/docs/pricing/chat
+  - https://www.kimi.com/en/blog/kimi-vendor-verifier
+  - https://arxiv.org/html/2602.02276v1
+verified_at: 2026-12-29

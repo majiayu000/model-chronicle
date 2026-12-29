@@ -14,7 +14,7 @@ dates:
   retired: null
 specs:
   context_window: 1000000
-  max_output: 384000
+  max_output: 393216
   modalities_in:
     - text
   modalities_out:
@@ -25,6 +25,11 @@ specs:
     input_per_mtok: null
     output_per_mtok: null
 price_history:
+  - observed_at: 2026-04-24
+    input_per_mtok: 1.74
+    output_per_mtok: 3.48
+    source: https://api-docs.deepseek.com/img/v4-price-en.png
+    note: 4 月 24 日 V4-Pro 预览版发布公告中的原厂非缓存美元价，正式版另有峰谷定价
   - observed_at: 2026-12-29
     input_per_mtok: 1.32
     output_per_mtok: 3.96
@@ -43,7 +48,38 @@ arch:
   total: 1600
   active: 49
   source: https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro-0813/raw/main/config.json
-benchmarks: []
+  tokens: 33
+  mtp: true
+benchmarks:
+  - name: MMLU
+    score: 90.1
+    reported_by: vendor
+    source: https://arxiv.org/html/2606.19348v1
+    evaluation:
+      benchmark_version: MMLU（Base，5-shot，EM）
+      harness: V4 技术报告表 1，V4-Pro-Base 列
+  - name: MMLU-Pro
+    score: 73.5
+    reported_by: vendor
+    source: https://arxiv.org/html/2606.19348v1
+    evaluation:
+      benchmark_version: MMLU-Pro（Base，5-shot，EM）
+      harness: V4 技术报告表 1，V4-Pro-Base 列
+  - name: HumanEval
+    score: 76.8
+    reported_by: vendor
+    source: https://arxiv.org/html/2606.19348v1
+    evaluation:
+      benchmark_version: HumanEval（Base，0-shot，Pass@1）
+      harness: V4 技术报告表 1，V4-Pro-Base 列
+  - name: GPQA Diamond
+    score: 92.4
+    reported_by: vendor
+    source: https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/raw/main/README.md
+    evaluation:
+      benchmark_version: GPQA Diamond（Instruct，Pass@1）
+      reasoning_effort: Max
+      harness: V4.1 Flash 模型卡中的 DS-V4-Pro 对照列
 highlights:
   - 4 月 24 日发布预览版，8 月 13 日正式版同步登陆 App、网页与 API
   - 正式版加入 DSpark 推测解码模块，支持 low、high、max 三档推理强度
@@ -57,4 +93,10 @@ sources:
   - https://api-docs.deepseek.com/quick_start/pricing/
   - https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro-0813/raw/main/config.json
   - https://api-docs.deepseek.com/news/news260910/
-verified_at: 2026-09-25
+  - https://arxiv.org/html/2606.19348v1
+  - https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/raw/main/README.md
+  - https://api-docs.deepseek.com/img/v4-spec-en.png
+  - https://api-docs.deepseek.com/img/v4_260813_price_en.png
+  - https://api-docs.deepseek.com/img/v4-price-en.png
+  - https://api-docs.deepseek.com/api/create-chat-completion/
+verified_at: 2026-12-29

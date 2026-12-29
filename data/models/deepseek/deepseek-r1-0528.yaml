@@ -37,6 +37,7 @@ arch:
   active: 37
   attn: MLA
   source: https://huggingface.co/deepseek-ai/DeepSeek-R1-0528/raw/main/config.json
+  mtp: true
 benchmarks:
   - name: MMLU-Pro
     score: 85
@@ -73,12 +74,30 @@ benchmarks:
     evaluation:
       benchmark_version: SWE Verified（Resolved）
       harness: 评测最多生成 64K token，采样题每题生成 16 个回答以估计 Pass@1
+  - name: MMLU
+    score: 89.9
+    reported_by: third_party
+    source: https://arxiv.org/html/2508.06471v1
+    evaluation:
+      benchmark_version: MMLU（EM）
+      harness: 智谱 GLM-4.5 技术报告表 6，DeepSeek R1 0528 对照列
+  - name: IFEval
+    score: 80
+    reported_by: third_party
+    source: https://arxiv.org/html/2508.06471v1
+    evaluation:
+      benchmark_version: IFEval（Prompt Strict）
+      harness: 智谱 GLM-4.5 技术报告表 6，DeepSeek R1 0528 对照列
 highlights:
   - 在复杂推理任务中使用更长的思考过程，改进前端代码生成
   - 支持 JSON 输出和函数调用，API 调用方式不变
+  - 8 月 21 日起，deepseek-reasoner 由 V3.1 的思考模式响应
 sources:
   - https://api-docs.deepseek.com/news/news250528/
   - https://github.com/deepseek-ai/DeepSeek-R1
   - https://huggingface.co/deepseek-ai/DeepSeek-R1-0528
   - https://huggingface.co/deepseek-ai/DeepSeek-R1-0528/raw/main/config.json
+  - https://api-docs.deepseek.com/updates/
+  - https://api-docs.deepseek.com/news/news250821/
+  - https://arxiv.org/html/2508.06471v1
 verified_at: 2026-09-25

@@ -33,10 +33,17 @@ benchmarks:
     score: 80.4
     reported_by: vendor
     source: https://www.alibabacloud.com/blog/qwen3-7-the-agent-frontier_603154
+    evaluation:
+      tools: true
+      harness: Qwen 内部智能体，使用 Bash 和文件编辑工具，200K 上下文，temperature=1.0，top_p=0.95
   - name: GPQA Diamond
     score: 92.4
     reported_by: vendor
     source: https://www.alibabacloud.com/blog/qwen3-7-the-agent-frontier_603154
+  - name: MMLU-Pro
+    score: 89.6
+    reported_by: vendor
+    source: https://qwen.ai/blog?id=qwen3.7
 highlights:
   - 百炼北京 5 月 20 日预览，21 日正式上架。默认 API 提供纯文本输入
   - 另有 6 月 9 日上架的 qwen3.7-max-2026-06-08 快照，增加视觉理解
@@ -45,4 +52,4 @@ sources:
   - https://help.aliyun.com/zh/model-studio/newly-released-models
   - https://www.alibabacloud.com/help/en/model-studio/qwen3-7-max
   - https://www.alibabacloud.com/blog/qwen3-7-the-agent-frontier_603154
-verified_at: 2026-09-25
+verified_at: 2026-12-29

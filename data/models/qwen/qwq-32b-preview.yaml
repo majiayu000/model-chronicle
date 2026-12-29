@@ -10,7 +10,7 @@ reasoning: true
 dates:
   announced: 2024-11-28
   ga: null
-  deprecated: null
+  deprecated: 2026-04-13
   retired: 2026-05-13
 specs:
   context_window: 32768
@@ -29,6 +29,7 @@ arch:
   heads: 40
   kv: 8
   attn: GQA
+  d: 5120
   source: https://huggingface.co/Qwen/QwQ-32B-Preview
 benchmarks: []
 highlights:
@@ -38,4 +39,6 @@ sources:
   - https://qwenlm.github.io/blog/qwq-32b-preview/
   - https://huggingface.co/Qwen/QwQ-32B-Preview
   - https://help.aliyun.com/zh/model-studio/model-depreciation
-verified_at: 2026-09-25
+  - https://www.aliyun.com/notice/118178
+  - https://huggingface.co/Qwen/QwQ-32B-Preview/blob/main/config.json
+verified_at: 2026-12-29

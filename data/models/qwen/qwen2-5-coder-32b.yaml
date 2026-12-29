@@ -9,7 +9,7 @@ open_weights: true
 dates:
   announced: 2024-11-12
   ga: 2024-11-12
-  deprecated: null
+  deprecated: 2026-04-13
   retired: 2026-05-13
 specs:
   context_window: 131072
@@ -28,8 +28,27 @@ arch:
   heads: 40
   kv: 8
   attn: GQA
+  d: 5120
   source: https://huggingface.co/Qwen/Qwen2.5-Coder-32B-Instruct
-benchmarks: []
+benchmarks:
+  - name: HumanEval
+    score: 92.7
+    reported_by: vendor
+    source: https://arxiv.org/pdf/2409.12186
+    evaluation:
+      harness: 指令模型，Qwen2.5-Coder 技术报告表 16
+  - name: MMLU
+    score: 77.6
+    reported_by: vendor
+    source: https://arxiv.org/pdf/2409.12186
+    evaluation:
+      harness: 指令模型，Qwen2.5-Coder 技术报告表 20
+  - name: MMLU-Pro
+    score: 62.3
+    reported_by: vendor
+    source: https://arxiv.org/pdf/2409.12186
+    evaluation:
+      harness: 指令模型，Qwen2.5-Coder 技术报告表 20
 highlights:
   - 11 月新增的编程模型尺寸，支持代码修复和补全，可借助 YaRN 处理 128K 上下文
   - 百炼已停用 qwen2.5-coder-32b-instruct 接口，公开权重仍可下载
@@ -37,4 +56,7 @@ sources:
   - https://qwenlm.github.io/blog/qwen2.5-coder-family/
   - https://huggingface.co/Qwen/Qwen2.5-Coder-32B-Instruct
   - https://help.aliyun.com/zh/model-studio/model-depreciation
-verified_at: 2026-09-25
+  - https://www.aliyun.com/notice/118178
+  - https://huggingface.co/Qwen/Qwen2.5-Coder-32B-Instruct/blob/main/config.json
+  - https://arxiv.org/pdf/2409.12186
+verified_at: 2026-12-29

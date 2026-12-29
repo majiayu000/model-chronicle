@@ -28,11 +28,32 @@ price_history:
     output_per_mtok: 3
     source: https://www.alibabacloud.com/help/en/model-studio/qwen3-6-plus
     note: 百炼新加坡国际部署，qwen3.6-plus 标准非缓存文本价，单次输入不超过 256K
-benchmarks: []
+benchmarks:
+  - name: SWE-bench Verified
+    score: 78.8
+    reported_by: vendor
+    source: https://qwen.ai/blog?id=qwen3.7
+    evaluation:
+      tools: true
+      harness: Qwen 内部智能体，使用 Bash 和文件编辑工具，200K 上下文，temperature=1.0，top_p=0.95
+  - name: GPQA Diamond
+    score: 90.4
+    reported_by: vendor
+    source: https://qwen.ai/blog?id=qwen3.7
+    evaluation:
+      harness: Qwen3.7 官方评测表中的 Qwen3.6-Plus 对照列
+  - name: MMLU-Pro
+    score: 88.5
+    reported_by: vendor
+    source: https://qwen.ai/blog?id=qwen3.7
+    evaluation:
+      harness: Qwen3.7 官方评测表中的 Qwen3.6-Plus 对照列
 highlights:
-  - 百炼 4 月 1 日上架，4 月 2 日发布新闻稿。支持图文识别、物体定位与前端编程
+  - 百炼北京 4 月 1 日上架，4 月 2 日发布新闻稿并载入 Qwen Cloud 更新日志。支持图文识别、物体定位与前端编程
 sources:
   - https://www.alibabacloud.com/en/press-room/alibaba-unveils-qwen3-6-plus-to-accelerate-agentic
   - https://www.alibabacloud.com/help/en/model-studio/qwen3-6-plus
   - https://help.aliyun.com/zh/model-studio/newly-released-models
-verified_at: 2026-09-25
+  - https://docs.qwencloud.com/changelog/models
+  - https://qwen.ai/blog?id=qwen3.7
+verified_at: 2026-12-29

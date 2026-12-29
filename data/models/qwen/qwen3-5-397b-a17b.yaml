@@ -10,7 +10,7 @@ reasoning: true
 dates:
   announced: 2026-02-15
   ga: 2026-02-15
-  deprecated: null
+  deprecated: 2026-10-19
   retired: null
 specs:
   context_window: 262144
@@ -58,6 +58,12 @@ benchmarks:
     score: 88.4
     reported_by: vendor
     source: https://huggingface.co/Qwen/Qwen3.6-27B
+  - name: MMLU
+    score: 88.61
+    reported_by: vendor
+    source: https://qwen.ai/blog?id=qwen3.5
+    evaluation:
+      harness: 基础模型，Qwen3.5 发布文章预训练表
 highlights:
   - 百炼北京 2 月 15 日上架，官方仓库 2 月 16 日公布开放权重
   - 托管版 Qwen3.5-Plus 默认提供百万 token 窗口和内置工具，开放权重原生窗口为 262,144
@@ -72,4 +78,5 @@ sources:
   - https://www.alibabacloud.com/help/en/model-studio/qwen3-5-397b-a17b
   - https://huggingface.co/Qwen/Qwen3.6-27B
   - https://help.aliyun.com/zh/model-studio/model-depreciation
-verified_at: 2026-09-25
+  - https://www.aliyun.com/notice/118728
+verified_at: 2026-12-29

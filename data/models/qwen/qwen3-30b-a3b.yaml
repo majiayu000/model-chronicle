@@ -10,7 +10,7 @@ reasoning: true
 dates:
   announced: 2025-04-29
   ga: 2025-04-29
-  deprecated: null
+  deprecated: 2026-06-08
   retired: 2026-10-10
 specs:
   context_window: 32768
@@ -32,8 +32,42 @@ arch:
   active: 3.3
   experts: 128
   topk: 8
+  d: 2048
   source: https://huggingface.co/Qwen/Qwen3-30B-A3B
-benchmarks: []
+benchmarks:
+  - name: MMLU
+    score: 81.38
+    reported_by: vendor
+    source: https://arxiv.org/pdf/2505.09388
+    evaluation:
+      harness: 基础模型，5-shot，技术报告表 5
+  - name: MMLU-Pro
+    score: 61.49
+    reported_by: vendor
+    source: https://arxiv.org/pdf/2505.09388
+    evaluation:
+      harness: 基础模型，5-shot，采用思维链提示，技术报告表 5
+  - name: GPQA Diamond
+    score: 65.8
+    reported_by: vendor
+    source: https://arxiv.org/pdf/2505.09388
+    evaluation:
+      reasoning_effort: 思考模式
+      harness: 每题采样 10 次取平均准确率，技术报告表 15
+  - name: AIME 2024
+    score: 80.4
+    reported_by: vendor
+    source: https://arxiv.org/pdf/2505.09388
+    evaluation:
+      reasoning_effort: 思考模式
+      harness: 两卷共 30 题，每题采样 64 次取平均准确率，技术报告表 15
+  - name: AIME 2025
+    score: 70.9
+    reported_by: vendor
+    source: https://arxiv.org/pdf/2505.09388
+    evaluation:
+      reasoning_effort: 思考模式
+      harness: 两卷共 30 题，每题采样 64 次取平均准确率，技术报告表 15
 highlights:
   - 同一套权重可切换思考与非思考模式
   - 原生窗口为 32,768 token，启用 YaRN 后可扩展至 131,072 token
@@ -43,4 +77,9 @@ sources:
   - https://huggingface.co/Qwen/Qwen3-30B-A3B
   - https://help.aliyun.com/zh/model-studio/model-depreciation
   - https://www.alibabacloud.com/help/en/model-studio/model-depreciation
-verified_at: 2026-09-25
+  - https://www.aliyun.com/notice/118345
+  - https://www.aliyun.com/notice/118420
+  - https://huggingface.co/Qwen/Qwen3-30B-A3B/blob/main/config.json
+  - https://help.aliyun.com/zh/model-studio/newly-released-models
+  - https://arxiv.org/pdf/2505.09388
+verified_at: 2026-12-29

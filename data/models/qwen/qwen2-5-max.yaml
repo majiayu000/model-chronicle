@@ -9,11 +9,11 @@ open_weights: false
 dates:
   announced: 2025-01-28
   ga: 2025-01-28
-  deprecated: null
+  deprecated: 2026-11-30
   retired: null
 specs:
-  context_window: null
-  max_output: null
+  context_window: 32768
+  max_output: 8192
   modalities_in: [text]
   modalities_out: [text]
   knowledge_cutoff: null
@@ -21,14 +21,48 @@ specs:
   pricing:
     input_per_mtok: null
     output_per_mtok: null
+price_history:
+  - observed_at: 2026-12-29
+    input_per_mtok: 1.6
+    output_per_mtok: 6.4
+    source: https://www.alibabacloud.com/help/en/model-studio/qwen-max
+    note: 百炼新加坡国际部署，qwen-max 标准非缓存文本价，适用于通用接口
 arch:
   type: moe
   source: https://qwenlm.github.io/blog/qwen2.5-max/
-benchmarks: []
+benchmarks:
+  - name: MMLU-Pro
+    score: 76.1
+    reported_by: vendor
+    source: https://qwenlm.github.io/blog/qwen2.5-max/
+    evaluation:
+      harness: 指令模型，发布公告第一张评测图
+  - name: GPQA Diamond
+    score: 60.1
+    reported_by: vendor
+    source: https://qwenlm.github.io/blog/qwen2.5-max/
+    evaluation:
+      harness: 指令模型，发布公告第一张评测图
+  - name: MMLU
+    score: 87.9
+    reported_by: vendor
+    source: https://qwenlm.github.io/blog/qwen2.5-max/
+    evaluation:
+      harness: 基础模型，发布公告第二张评测图
+  - name: HumanEval
+    score: 73.2
+    reported_by: vendor
+    source: https://qwenlm.github.io/blog/qwen2.5-max/
+    evaluation:
+      harness: 基础模型，发布公告第二张评测图
 highlights:
   - 大规模 MoE 模型，经超过 20 万亿 token 预训练
-  - 首发 API 标识 qwen-max-2025-01-25 已于 2026 年 5 月 13 日停用，通用 qwen-max 另有版本
+  - 首发快照 qwen-max-2025-01-25 已于 2026 年 5 月 13 日停用。百炼将通用接口 qwen-max 标为功能等效版本
+  - 通用接口支持 32,768 token 上下文和 8,192 token 输出，百炼计划于 2027 年 3 月 1 日停用该接口
 sources:
   - https://qwenlm.github.io/blog/qwen2.5-max/
   - https://help.aliyun.com/zh/model-studio/model-depreciation
-verified_at: 2026-09-25
+  - https://www.aliyun.com/notice/118917
+  - https://www.alibabacloud.com/help/en/model-studio/qwen-max
+  - https://www.aliyun.com/notice/118178
+verified_at: 2026-12-29

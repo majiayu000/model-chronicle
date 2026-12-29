@@ -36,6 +36,7 @@ arch:
   total: 16
   active: 2.4
   source: https://huggingface.co/deepseek-ai/DeepSeek-V2-Lite-Chat/raw/main/config.json
+  attn: MLA
 benchmarks:
   - name: MMLU
     score: 58.3

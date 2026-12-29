@@ -32,15 +32,16 @@ arch:
   type: moe
   total: 2400
   active: 95
-  source: https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B
+  source: https://qwen.ai/blog?id=qwen3.8
 benchmarks:
   - name: GPQA Diamond
     score: 92.6
     reported_by: vendor
     source: https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B
 highlights:
-  - 7 月 19 日 Qoder 已提供预览，8 月 2 日百炼上架正式版，8 月 5 日起百炼预览 ID 自动转至正式版
+  - 7 月 19 日 Qoder 已提供预览。百炼 8 月 2 日上架正式版，Qwen 官方博客和 Qwen Cloud 于 8 月 3 日公布
   - Max 提供图像、视频输入和非思考模式。8 月公开的 2.4T-A95B 权重只接受文本且必须思考
+  - 8 月 5 日起，百炼将原预览 ID 的请求自动转至正式版
 sources:
   - https://www.alibabacloud.com/blog/alibaba-unveils-qwen3-8-27b_603463
   - https://qwen.ai/blog?id=qwen3.8
@@ -50,4 +51,4 @@ sources:
   - https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B
   - https://www.alibabacloud.com/help/en/model-studio/qwen3-8-max
   - https://docs.qwencloud.com/changelog/models
-verified_at: 2026-09-25
+verified_at: 2026-12-29

@@ -51,6 +51,7 @@ arch:
   vocab: 200064
   source: https://huggingface.co/MiniMaxAI/MiniMax-M3/raw/main/config.json
   mtp: true
+  vision: early
 benchmarks:
   - name: SWE-bench Verified
     score: 80.5
@@ -61,7 +62,7 @@ benchmarks:
       harness: Claude Code，替换默认系统提示，4 次平均
 highlights:
   - 支持图像与视频输入，用户可按任务切换思考模式
-  - API 支持 100 万 token 上下文，默认输出上限为 64K，可提高到 512K
+  - API 上下文为 100 万 token，默认最多输出 64K，可提高至 512K。开放权重配置的最大位置数为 1,048,576
   - 发布标价对应输入不超过 512K 的标准档，首周该档五折，超出 512K 的长输入另计
 sources:
   - https://www.minimax.io/blog/minimax-m3
@@ -73,4 +74,4 @@ sources:
   - https://platform.minimax.io/docs/pricing/overview
   - https://huggingface.co/MiniMaxAI/MiniMax-M3/resolve/main/figures/benchmark.jpeg
   - https://filecdn.minimax.chat/public/20260601-101138-1780280144441.jpeg
-verified_at: 2026-09-26
+verified_at: 2026-12-29

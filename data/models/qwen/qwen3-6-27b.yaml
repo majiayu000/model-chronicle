@@ -50,12 +50,15 @@ benchmarks:
     score: 77.2
     reported_by: vendor
     source: https://huggingface.co/Qwen/Qwen3.6-27B
+    evaluation:
+      tools: true
+      harness: Qwen 内部智能体，使用 Bash 和文件编辑工具，200K 上下文，temperature=1.0，top_p=0.95
   - name: MMMU
     score: 82.9
     reported_by: vendor
     source: https://huggingface.co/Qwen/Qwen3.6-27B
 highlights:
-  - 4 月 22 日开放权重，百炼北京同日上架，支持图像和视频输入
+  - 4 月 22 日中英文公告发布并开放权重，百炼北京同日上架，支持图像和视频输入
   - Qwen Cloud 更新日志将同名服务上线记在 4 月 23 日
 sources:
   - https://qwen.ai/blog?id=qwen3.6-27b
@@ -64,4 +67,4 @@ sources:
   - https://github.com/QwenLM/Qwen3.8
   - https://www.alibabacloud.com/help/en/model-studio/qwen3-6-27b
   - https://docs.qwencloud.com/changelog/models
-verified_at: 2026-09-25
+verified_at: 2026-12-29

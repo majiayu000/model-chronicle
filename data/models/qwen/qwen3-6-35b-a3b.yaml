@@ -50,6 +50,9 @@ benchmarks:
     score: 73.4
     reported_by: vendor
     source: https://huggingface.co/Qwen/Qwen3.6-35B-A3B
+    evaluation:
+      tools: true
+      harness: Qwen 内部智能体，使用 Bash 和文件编辑工具，200K 上下文，temperature=1.0，top_p=0.95
   - name: MMMU
     score: 81.7
     reported_by: vendor
@@ -61,7 +64,7 @@ benchmarks:
 highlights:
   - 百炼同时提供 qwen3.6-35b-a3b 和托管版 Qwen3.6-Flash，前者窗口为 262,144 token，后者为 1,000,000
   - 支持保留历史消息的思考过程，可用于多轮编程和工具调用
-  - 百炼列入 2027 年 3 月 1 日计划停用清单的是 Qwen3.6-Flash，未列出同名 35B 接口
+  - 百炼 2027 年 3 月 1 日的停服计划仅涉及 Qwen3.6-Flash 的美东弗吉尼亚美国部署，未列出同名 35B 接口
 sources:
   - https://github.com/QwenLM/Qwen3.8/blob/main/README.md
   - https://huggingface.co/Qwen/Qwen3.6-35B-A3B
@@ -71,4 +74,6 @@ sources:
   - https://www.alibabacloud.com/help/en/model-studio/qwen3-6-35b-a3b
   - https://huggingface.co/Qwen/Qwen3.6-27B
   - https://help.aliyun.com/zh/model-studio/model-depreciation
-verified_at: 2026-09-25
+  - https://www.aliyun.com/notice/118917
+  - https://docs.qwencloud.com/changelog/models
+verified_at: 2026-12-29

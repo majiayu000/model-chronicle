@@ -35,8 +35,8 @@ arch:
   d: 5120
   heads: 24
   kv: 4
-  source: https://huggingface.co/Qwen/Qwen3.8-27B
   mtp: true
+  source: https://huggingface.co/Qwen/Qwen3.8-27B
 benchmarks:
   - name: GPQA Diamond
     score: 89.2
@@ -66,4 +66,4 @@ sources:
   - https://www.alibabacloud.com/help/en/model-studio/qwen3-8-27b
   - https://github.com/QwenLM/Qwen4/blob/main/tech_report.pdf
   - https://docs.qwencloud.com/changelog/models
-verified_at: 2026-09-25
+verified_at: 2026-12-29

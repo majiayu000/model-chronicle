@@ -46,7 +46,8 @@ benchmarks:
     source: https://huggingface.co/Qwen/Qwen3.5-4B
 highlights:
   - 图像和视频可直接作为输入，使用线性注意力和门控注意力，原生窗口为 262,144 token
+  - 默认开启思考模式，按模型卡额外配置后，上下文可扩展到 1,010,000 token
 sources:
   - https://github.com/QwenLM/Qwen3.8/blob/main/README.md
   - https://huggingface.co/Qwen/Qwen3.5-4B
-verified_at: 2026-09-25
+verified_at: 2026-12-29

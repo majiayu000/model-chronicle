@@ -24,6 +24,12 @@ specs:
   pricing:
     input_per_mtok: null
     output_per_mtok: null
+price_history:
+  - observed_at: 2026-04-24
+    input_per_mtok: 0.14
+    output_per_mtok: 0.28
+    source: https://api-docs.deepseek.com/img/v4-price-en.png
+    note: 4 月 24 日 V4-Flash 预览版发布公告中的原厂非缓存美元价，正式版另有峰谷定价
 arch:
   type: moe
   layers: 43
@@ -37,11 +43,43 @@ arch:
   total: 284
   active: 13
   source: https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-0731/raw/main/config.json
-benchmarks: []
+  tokens: 32
+  mtp: true
+benchmarks:
+  - name: MMLU
+    score: 88.7
+    reported_by: vendor
+    source: https://arxiv.org/html/2606.19348v1
+    evaluation:
+      benchmark_version: MMLU（Base，5-shot，EM）
+      harness: V4 技术报告表 1，V4-Flash-Base 列
+  - name: MMLU-Pro
+    score: 68.3
+    reported_by: vendor
+    source: https://arxiv.org/html/2606.19348v1
+    evaluation:
+      benchmark_version: MMLU-Pro（Base，5-shot，EM）
+      harness: V4 技术报告表 1，V4-Flash-Base 列
+  - name: HumanEval
+    score: 69.5
+    reported_by: vendor
+    source: https://arxiv.org/html/2606.19348v1
+    evaluation:
+      benchmark_version: HumanEval（Base，0-shot，Pass@1）
+      harness: V4 技术报告表 1，V4-Flash-Base 列
+  - name: GPQA Diamond
+    score: 89.9
+    reported_by: vendor
+    source: https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/raw/main/README.md
+    evaluation:
+      benchmark_version: GPQA Diamond（Instruct，Pass@1）
+      reasoning_effort: Max
+      harness: V4.1 Flash 模型卡中的 DS-V4-Flash 对照列
 highlights:
   - 4 月 24 日开启预览，7 月 31 日正式版 0731 在 API 公测，模型卡确认取代预览版
   - 0731 重新进行了后训练，支持 Responses API，8 月 13 日官方确认全系列正式上线
   - 9 月 10 日原模型下线，旧调用名转至 V4.1-Flash，12 月已由 1214 版响应
+  - 8 月 16 日 16:00 UTC 起，峰时每百万 token 非缓存输入 0.44 美元、输出 1.32 美元，闲时半价
 sources:
   - https://api-docs.deepseek.com/news/news260424/
   - https://api-docs.deepseek.com/zh-cn/updates/
@@ -50,4 +88,9 @@ sources:
   - https://api-docs.deepseek.com/news/news260910/
   - https://api-docs.deepseek.com/quick_start/pricing/
   - https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-0731/raw/main/config.json
-verified_at: 2026-09-25
+  - https://arxiv.org/html/2606.19348v1
+  - https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/raw/main/README.md
+  - https://api-docs.deepseek.com/img/v4-spec-en.png
+  - https://api-docs.deepseek.com/img/v4_260813_price_en.png
+  - https://api-docs.deepseek.com/img/v4-price-en.png
+verified_at: 2026-12-29

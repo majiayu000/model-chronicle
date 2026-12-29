@@ -9,7 +9,7 @@ open_weights: true
 dates:
   announced: 2024-06-07
   ga: 2024-06-07
-  deprecated: null
+  deprecated: 2025-12-25
   retired: 2026-03-30
 specs:
   context_window: 131072
@@ -27,6 +27,9 @@ arch:
   d: 8192
   heads: 64
   kv: 8
+  total: 72.71
+  attn: GQA
+  ctxTrain: 32768
   source: https://huggingface.co/Qwen/Qwen2-72B-Instruct/blob/main/config.json
 benchmarks:
   - name: MMLU
@@ -55,4 +58,5 @@ sources:
   - https://huggingface.co/Qwen/Qwen2-72B-Instruct
   - https://huggingface.co/Qwen/Qwen2-72B-Instruct/blob/main/config.json
   - https://help.aliyun.com/zh/model-studio/model-depreciation
-verified_at: 2026-09-25
+  - https://www.aliyun.com/notice/117824
+verified_at: 2026-12-29

@@ -43,6 +43,7 @@ arch:
   total: 355
   active: 32
   source: https://huggingface.co/zai-org/GLM-4.7/raw/main/config.json
+  mtp: true
 benchmarks:
   - name: MMLU-Pro
     score: 84.3
@@ -79,4 +80,6 @@ sources:
   - https://docs.z.ai/guides/llm/glm-4.7
   - https://huggingface.co/zai-org/GLM-4.7/raw/main/config.json
   - https://docs.z.ai/guides/overview/pricing
-verified_at: 2026-09-26
+  - https://docs.bigmodel.cn/cn/update/new-releases
+  - https://docs.z.ai/release-notes/new-released
+verified_at: 2026-12-29

@@ -24,6 +24,12 @@ specs:
   pricing:
     input_per_mtok: 0.3
     output_per_mtok: 1.2
+price_history:
+  - observed_at: 2025-10-27
+    input_per_mtok: 0.3
+    output_per_mtok: 1.2
+    source: https://www.minimax.io/news/minimax-m2
+    note: 首发按量 API 标准价，不含截至 11 月 7 日零时（UTC）的限时免费活动
 arch:
   type: moe
   layers: 62
@@ -52,14 +58,20 @@ benchmarks:
     score: 78
     reported_by: vendor
     source: https://huggingface.co/MiniMaxAI/MiniMax-M2
+    evaluation:
+      harness: 官方按 Artificial Analysis Intelligence Index 方法评测
   - name: MMLU-Pro
     score: 82
     reported_by: vendor
     source: https://huggingface.co/MiniMaxAI/MiniMax-M2
+    evaluation:
+      harness: 官方按 Artificial Analysis Intelligence Index 方法评测
   - name: GPQA Diamond
     score: 78
     reported_by: vendor
     source: https://huggingface.co/MiniMaxAI/MiniMax-M2
+    evaluation:
+      harness: 官方按 Artificial Analysis Intelligence Index 方法评测
 highlights:
   - 面向代码与智能体任务，开放模型权重
   - 发布时公布标准按量价格，另有截至 11 月 7 日零时（UTC）的免费调用活动
@@ -71,4 +83,4 @@ sources:
   - https://platform.minimax.io/docs/release-notes/models
   - https://platform.minimax.io/docs/faq/models
   - https://arxiv.org/html/2605.26494v1
-verified_at: 2026-09-26
+verified_at: 2026-12-29

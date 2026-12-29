@@ -13,7 +13,7 @@ dates:
   retired: null
 specs:
   context_window: 128000
-  max_output: null
+  max_output: 8192
   modalities_in:
     - text
   modalities_out:
@@ -23,6 +23,12 @@ specs:
   pricing:
     input_per_mtok: null
     output_per_mtok: null
+price_history:
+  - observed_at: 2024-08-02
+    input_per_mtok: 0.14
+    output_per_mtok: 0.28
+    source: https://cdn.deepseek.com/api-docs/kv_cache_price_en.JPEG
+    note: 原厂 8 月 2 日全平台缓存公告，deepseek-coder 当时对应 Coder-V2-0724，按缓存未命中计价
 arch:
   type: moe
   layers: 60
@@ -52,8 +58,14 @@ highlights:
   - 在 DeepSeek-V2 中间检查点上继续预训练 6 万亿 token
   - 支持的编程语言从 86 种增至 338 种，上下文从 16K 扩至 128K
   - 9 月 5 日起，原 deepseek-coder 调用名改由 V2.5 响应
+  - 2024 年 7 月 25 日，deepseek-coder 的 Beta 接口将最长输出提高至 8,192 token，默认 4,096
 sources:
   - https://github.com/deepseek-ai/DeepSeek-Coder-V2
   - https://api-docs.deepseek.com/updates/
   - https://huggingface.co/deepseek-ai/DeepSeek-Coder-V2-Instruct/raw/main/config.json
-verified_at: 2026-09-25
+  - https://api-docs.deepseek.com/news/news0725/
+  - https://api-docs.deepseek.com/news/news0802/
+  - https://cdn.deepseek.com/api-docs/version_history_en.png
+  - https://cdn.deepseek.com/api-docs/kv_cache_price_en.JPEG
+  - https://github.com/deepseek-ai/DeepSeek-Coder-V2/blob/c84bfab8c9b6f5472fd9fb45d453a695fccae158/README.md
+verified_at: 2026-12-29

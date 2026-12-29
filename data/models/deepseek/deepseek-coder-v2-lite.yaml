@@ -8,8 +8,8 @@ predecessor: deepseek-coder-1-3b
 open_weights: true
 reasoning: false
 dates:
-  announced: 2024-06
-  ga: 2024-06
+  announced: 2024-06-17
+  ga: 2024-06-17
   deprecated: null
   retired: null
 specs:
@@ -55,4 +55,5 @@ highlights:
 sources:
   - https://github.com/deepseek-ai/DeepSeek-Coder-V2
   - https://huggingface.co/deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct/raw/main/config.json
+  - https://github.com/deepseek-ai/DeepSeek-Coder-V2/blob/c84bfab8c9b6f5472fd9fb45d453a695fccae158/README.md
 verified_at: 2026-09-25

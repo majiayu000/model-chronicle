@@ -43,6 +43,9 @@ arch:
   total: 106
   active: 12
   source: https://huggingface.co/zai-org/GLM-4.5-Air/raw/main/config.json
+  mtp: true
+  attn: GQA
+  tokens: 15
 benchmarks:
   - name: MMLU-Pro
     score: 81.4
@@ -64,8 +67,31 @@ benchmarks:
     evaluation:
       benchmark_version: SWE-bench Verified（500 题）
       harness: OpenHands 0.34.0，最多 100 轮，128K 上下文，温度 0.6、top_p 1.0
+  - name: MMLU
+    score: 87.4
+    reported_by: vendor
+    source: https://arxiv.org/html/2508.06471v1
+    evaluation:
+      benchmark_version: MMLU（EM）
+      harness: GLM-4.5 技术报告表 6，对话模型评测
+  - name: IFEval
+    score: 86.3
+    reported_by: vendor
+    source: https://arxiv.org/html/2508.06471v1
+    evaluation:
+      benchmark_version: IFEval（Prompt Strict）
+      harness: GLM-4.5 技术报告表 6，按整条提示严格计分
+  - name: GPQA Diamond
+    score: 75
+    reported_by: vendor
+    source: https://arxiv.org/html/2508.06471v1
+    evaluation:
+      benchmark_version: GPQA Diamond（Avg@8）
+      harness: 论文表 4 的 GPQA 项。同期官方评测入口加载 Diamond 子集，每题采样 8 次，使用语言模型判分
 highlights:
   - GLM-4.5 系列的轻量 MoE 型号
+  - 通用语料预训练阶段使用 15 万亿 token，随后继续训练代码、推理与智能体任务
+  - 使用分组查询注意力和一层多 token 预测，支持推测解码
 sources:
   - https://z.ai/blog/glm-4.5
   - https://huggingface.co/zai-org/GLM-4.5-Air
@@ -74,4 +100,8 @@ sources:
   - https://huggingface.co/zai-org/GLM-4.5-Air/raw/main/config.json
   - https://docs.z.ai/guides/overview/pricing
   - https://arxiv.org/html/2508.06471v1
-verified_at: 2026-09-26
+  - https://docs.bigmodel.cn/cn/update/new-releases
+  - https://github.com/zai-org/glm-simple-evals/blob/db7fdc8d52b840ff724cbb9f8dfb8e8592a5f4ea/evaluate.py#L204-L211
+  - https://github.com/zai-org/glm-simple-evals/blob/db7fdc8d52b840ff724cbb9f8dfb8e8592a5f4ea/evals/gpqa_eval.py#L110-L120
+  - https://huggingface.co/datasets/zai-org/glm-simple-evals-dataset/tree/main/gpqa
+verified_at: 2026-12-29

@@ -39,6 +39,8 @@ arch:
   attn: MLA
   vocab: 163840
   source: https://huggingface.co/moonshotai/Kimi-K2.5/raw/main/config.json
+  vision: early
+  ctxTrain: 262144
 benchmarks:
   - name: AIME 2025
     score: 96.1
@@ -46,14 +48,14 @@ benchmarks:
     source: https://huggingface.co/moonshotai/Kimi-K2.5
     evaluation:
       reasoning_effort: 开启思考，最多生成 96K token
-      harness: 32 次平均
+      harness: 32 次平均，temperature 1.0，top_p 0.95
   - name: GPQA Diamond
     score: 87.6
     reported_by: vendor
     source: https://huggingface.co/moonshotai/Kimi-K2.5
     evaluation:
       reasoning_effort: 开启思考，最多生成 96K token
-      harness: 8 次平均
+      harness: 8 次平均，temperature 1.0，top_p 0.95
   - name: MMLU-Pro
     score: 87.1
     reported_by: vendor
@@ -66,7 +68,7 @@ benchmarks:
     source: https://huggingface.co/moonshotai/Kimi-K2.5
     evaluation:
       tools: true
-      reasoning_effort: 开启思考
+      reasoning_effort: 关闭思考，按 SWE-bench 专项说明记录
       harness: 内部框架，使用 Bash 与文件操作工具，5 次平均
   - name: SWE-bench Verified
     score: 70.8
@@ -80,7 +82,7 @@ benchmarks:
       harness: mini-SWE-agent 2.0.0 · OpenRouter · Docker 内仅 Bash，单次尝试，最多 250 步或 3 美元，单次命令限时 60 秒
     comparison_group: SWE-bench Verified · mini-SWE-agent 2.0.0 · OpenRouter high
 highlights:
-  - 在 K2 基础上联合训练视觉与文本，支持即时回答和思考模式
+  - 在 K2 基础上追加约 15 万亿图文 token 联合训练，支持即时回答和思考模式
   - 官方 API 可接收图像及实验性视频输入
   - 7 月停止向新用户开放，2026 年 8 月国内外 API 均已下线，调用返回 404
 sources:
@@ -90,4 +92,6 @@ sources:
   - https://platform.kimi.com/docs/changelog
   - https://huggingface.co/moonshotai/Kimi-K2.5/raw/main/config.json
   - https://github.com/SWE-bench/experiments/blob/40f164d5b8f1d249bf95a6df8b74b577fd8e519d/evaluation/verified/20260217_mini-v2.0.0_kimi-k2-5-high/metadata.yaml
-verified_at: 2026-09-26
+  - https://www.kimi.com/en/blog/kimi-k2-5
+  - https://arxiv.org/html/2602.02276v1
+verified_at: 2026-12-29

@@ -91,13 +91,27 @@ benchmarks:
       reasoning_effort: 0-shot，直接作答，温度 0，top_p 1，最多 4096 token
       harness: Stanford HELM Capabilities v1.15.0 · 每题 1 个回答，按逐题明细重算 prompt-level strict（全部指令通过的题数 / 541）
     comparison_group: Stanford HELM · IFEval · 541 题 · 4096 tokens
+  - name: HumanEval
+    score: 65.2
+    reported_by: vendor
+    source: https://github.com/deepseek-ai/DeepSeek-V3
+    evaluation:
+      benchmark_version: HumanEval（Base，0-shot，Pass@1）
+  - name: IFEval
+    score: 86.1
+    reported_by: vendor
+    source: https://github.com/deepseek-ai/DeepSeek-V3
+    evaluation:
+      benchmark_version: IFEval（Chat，Prompt Strict）
 highlights:
   - 使用 14.8 万亿 token 预训练，引入多 token 预测和无辅助损失的负载均衡策略
-  - 首发沿用 V2 价格，公告列出 2025 年 2 月 8 日起的标准价，每百万 token 非缓存输入 0.27 美元、输出 1.10 美元
+  - 首发促销期每百万 token 非缓存输入 0.14 美元、输出 0.28 美元，公告另列促销结束后的 0.27 和 1.10 美元
+  - 公告价目表将促销结束时间标为 2025 年 2 月 8 日 16:00 UTC
 sources:
   - https://api-docs.deepseek.com/news/news1226/
   - https://github.com/deepseek-ai/DeepSeek-V3
   - https://huggingface.co/deepseek-ai/DeepSeek-V3/raw/main/config.json
   - https://storage.googleapis.com/crfm-helm-public/capabilities/benchmark_output/runs/v1.0.0/mmlu_pro:subset=all,use_chain_of_thought=true,use_few_shot=false,model=deepseek-ai_deepseek-v3/stats.json
   - https://storage.googleapis.com/crfm-helm-public/capabilities/benchmark_output/runs/v1.0.0/ifeval:model=deepseek-ai_deepseek-v3/display_predictions.json
-verified_at: 2026-09-25
+  - https://cdn.deepseek.com/api-docs/ds_v3_price_2_en.jpeg
+verified_at: 2026-12-29

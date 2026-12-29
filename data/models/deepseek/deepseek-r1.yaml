@@ -37,6 +37,7 @@ arch:
   active: 37
   attn: MLA
   source: https://huggingface.co/deepseek-ai/DeepSeek-R1/raw/main/config.json
+  mtp: true
 benchmarks:
   - name: MMLU
     score: 90.8
@@ -79,10 +80,18 @@ benchmarks:
     source: https://huggingface.co/deepseek-ai/DeepSeek-R1-0528
     evaluation:
       benchmark_version: AIME 2025（Pass@1）
+  - name: IFEval
+    score: 83.3
+    reported_by: vendor
+    source: https://github.com/deepseek-ai/DeepSeek-R1
+    evaluation:
+      benchmark_version: IFEval（Prompt Strict）
+      harness: 原厂 R1 评测表，生成长度上限 32,768 token
 highlights:
   - 在 V3-Base 上结合两阶段监督微调和两阶段强化学习
   - 开放模型权重，同日发布 R1-Zero 和六款蒸馏模型
   - API 首发使用 deepseek-reasoner，非缓存输入和输出分别为每百万 token 0.55、2.19 美元
+  - 5 月 28 日，deepseek-reasoner 更新至 R1-0528
 sources:
   - https://api-docs.deepseek.com/news/news250120/
   - https://github.com/deepseek-ai/DeepSeek-R1
@@ -90,4 +99,6 @@ sources:
   - https://arxiv.org/html/2501.12948v1
   - https://huggingface.co/deepseek-ai/DeepSeek-R1/raw/main/config.json
   - https://huggingface.co/deepseek-ai/DeepSeek-R1-0528
-verified_at: 2026-09-25
+  - https://github.com/deepseek-ai/DeepSeek-V3
+  - https://api-docs.deepseek.com/updates/
+verified_at: 2026-12-29

@@ -22,14 +22,25 @@ specs:
   modalities_out:
     - text
   knowledge_cutoff: null
-  params_b: 2800
+  params_b: 2780
   pricing:
     input_per_mtok: 3
     output_per_mtok: 15
+price_history:
+  - observed_at: 2026-07-16
+    input_per_mtok: 3
+    output_per_mtok: 15
+    source: https://www.kimi.com/en/blog/kimi-k3
+    note: 首发按量 API 标准价，缓存未命中
+  - observed_at: 2026-12-29
+    input_per_mtok: 3
+    output_per_mtok: 15
+    source: https://platform.kimi.ai/docs/pricing/chat
+    note: 国际站按量 API 非缓存输入价，缓存写入另计
 arch:
   type: moe
-  total: 2800
-  active: 104
+  total: 2780
+  active: 104.2
   layers: 93
   d: 7168
   heads: 96
@@ -37,7 +48,9 @@ arch:
   topk: 16
   shared: 2
   vocab: 163840
-  source: https://huggingface.co/moonshotai/Kimi-K3
+  vision: early
+  ctxTrain: 1048576
+  source: https://raw.githubusercontent.com/MoonshotAI/Kimi-K3/main/k3_tech_report.pdf
 benchmarks:
   - name: GPQA Diamond
     score: 93.5
@@ -47,9 +60,10 @@ benchmarks:
       reasoning_effort: max
       harness: temperature 1.0，top_p 0.95
 highlights:
-  - K3 采用 Kimi Delta Attention 和注意力残差，支持文本、图像及视频输入
+  - 主干包含 69 层 Kimi Delta Attention 和 24 层 MLA，文本、图像及视频共用主干
   - 7 月 16 日开放产品和 API，7 月 27 日公开模型权重及技术报告
-  - API 最大输出可设为 1,048,576 token，实际可用长度需扣除输入
+  - API 默认输出上限为 131,072 token，最高可设为 1,048,576，实际可用长度需扣除输入
+  - 技术报告列出 2.78 万亿总参数、1,042 亿激活参数，模型卡取整为 2.8 万亿和 1,040 亿
 sources:
   - https://www.kimi.com/en/blog/
   - https://www.kimi.com/en/blog/kimi-k3
@@ -59,4 +73,6 @@ sources:
   - https://platform.kimi.com/docs/pricing/chat
   - https://platform.kimi.com/docs/api/models-overview
   - https://platform.kimi.ai/docs/api/chat
-verified_at: 2026-09-26
+  - https://raw.githubusercontent.com/MoonshotAI/Kimi-K3/main/k3_tech_report.pdf
+  - https://platform.kimi.ai/docs/pricing/chat
+verified_at: 2026-12-29
