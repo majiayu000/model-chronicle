@@ -1,0 +1,32 @@
+id: sensechat-2-0
+name: SenseChat 2.0
+vendor: sensetime
+family: sensenova
+tier: flagship
+generation: "2.0"
+predecessor: sensechat-1-0
+open_weights: false
+dates:
+  announced: 2023-07-07
+  ga: null
+  deprecated: null
+  retired: null
+specs:
+  context_window: null
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+  - 扩展文本输入长度，推出分别适配移动设备和云端的不同参数版本。
+sources:
+  - https://www.sensetime.com/cn/news/51166894
+  - https://sensetime.com/en/news/51167237
+verified_at: 2026-12-29

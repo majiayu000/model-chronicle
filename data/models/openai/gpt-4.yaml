@@ -19,15 +19,35 @@ specs:
     - image
   modalities_out:
     - text
-  knowledge_cutoff: null
+  knowledge_cutoff: 2021-09
   params_b: null
   pricing:
     input_per_mtok: 30
     output_per_mtok: 60
-benchmarks: []
-highlights: []
+benchmarks:
+  - name: MMLU
+    score: 86.4
+    reported_by: vendor
+    source: https://cdn.openai.com/papers/gpt-4.pdf
+    evaluation:
+      benchmark_version: MMLU
+      harness: 5-shot
+  - name: HumanEval
+    score: 67
+    reported_by: vendor
+    source: https://cdn.openai.com/papers/gpt-4.pdf
+    evaluation:
+      benchmark_version: HumanEval
+      harness: 0-shot
+highlights:
+  - 官方首发报告给出图文输入和文本输出，早期 gpt-4 API 先提供纯文本，图像输入限量测试
+  - 知识截止采用首发报告中的主要训练数据日期，API 从候补制逐步开放，7 月 6 日宣布正式可用
+  - API 停用时，官方建议改用 GPT-5.6 Sol
 sources:
   - https://openai.com/index/gpt-4-research/
   - https://developers.openai.com/api/docs/models/gpt-4
   - https://developers.openai.com/api/docs/deprecations
+  - https://cdn.openai.com/papers/gpt-4.pdf
+  - https://openai.com/index/gpt-4-api-general-availability/
+  - https://community.openai.com/t/gpt-4-api-general-availability-and-deprecation-of-older-models-in-the-completions-api/289518
 verified_at: 2026-09-25

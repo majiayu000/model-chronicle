@@ -1,19 +1,19 @@
 id: seed-1-5-pro
-name: Seed1.5 / Doubao-1.5-pro
+name: Doubao 1.5 Pro（Seed1.5）
 vendor: bytedance
 family: seed
 tier: flagship
-generation: '1.5'
-predecessor: null
+generation: "1.5"
+predecessor: doubao-pro
 open_weights: false
 dates:
-  announced: '2025-01-22'
-  ga: '2025-01-22'
-  deprecated: null
-  retired: null
+  announced: 2025-01-22
+  ga: 2025-01-22
+  deprecated: 2026-07-03
+  retired: 2026-09-21
 specs:
-  context_window: null
-  max_output: null
+  context_window: 262144
+  max_output: 12288
   modalities_in:
   - text
   modalities_out:
@@ -23,10 +23,18 @@ specs:
   pricing:
     input_per_mtok: null
     output_per_mtok: null
+arch:
+  type: moe
+  source: https://seed.bytedance.com/zh/special/doubao_1_5_pro
 benchmarks: []
 highlights:
-- 豆包 1.5 Pro 在火山方舟正式上线
+- 使用稀疏混合专家架构，方舟同步提供 32K 和 256K 版本，后者最多输出 12K token
+- 方舟于 2025 年 11 月 27 日将 256K 版转至 Seed 1.6，2026 年 9 月 21 日将 32K 版转至 Seed 2.0 Lite
 sources:
 - https://seed.bytedance.com/en/model_cards
 - https://developer.volcengine.com/articles/7462939272262189083
-verified_at: '2026-09-26'
+- https://seed.bytedance.com/zh/special/doubao_1_5_pro
+- https://docs.volcengine.com/docs/ark/model-release-announcement-2025?lang=zh
+- https://docs.volcengine.com/docs/ark/model-deprecation-notice?lang=zh
+- https://docs.volcengine.com/docs/ark/model-deprecation-announcement-2025?lang=zh
+verified_at: 2026-09-26

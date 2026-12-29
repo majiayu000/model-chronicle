@@ -12,7 +12,7 @@ dates:
   deprecated: null
   retired: null
 specs:
-  context_window: null
+  context_window: 65536
   max_output: null
   modalities_in:
   - text
@@ -23,10 +23,32 @@ specs:
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
+benchmarks:
+- name: MMLU
+  score: 77.8
+  reported_by: vendor
+  source: https://huggingface.co/allenai/Olmo-3-7B-Think
+- name: AIME 2024
+  score: 71.6
+  reported_by: vendor
+  source: https://huggingface.co/allenai/Olmo-3-7B-Think
+- name: AIME 2025
+  score: 64.6
+  reported_by: vendor
+  source: https://huggingface.co/allenai/Olmo-3-7B-Think
 highlights:
-- 公开训练数据、权重与推理训练流程
+- 使用长思维链解决数学和编程问题，公开从监督微调到强化学习的权重
 sources:
 - https://allenai.org/blog/olmo3
+- https://huggingface.co/allenai/Olmo-3-7B-Think
+- https://huggingface.co/allenai/Olmo-3-7B-Think/blob/main/config.json
 verified_at: '2026-09-30'
 reasoning: true
+arch:
+  type: dense
+  source: https://huggingface.co/allenai/Olmo-3-7B-Think/blob/main/config.json
+  layers: 32
+  d: 4096
+  heads: 32
+  kv: 32
+  vocab: 100278

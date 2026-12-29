@@ -1,0 +1,48 @@
+id: olmo-1-7-7b
+name: OLMo 1.7 7B
+vendor: allenai
+family: olmo
+tier: small
+generation: '1.7'
+predecessor: olmo-7b
+open_weights: true
+dates:
+  announced: '2024-04-17'
+  ga: '2024-04-17'
+  deprecated: null
+  retired: null
+specs:
+  context_window: 4096
+  max_output: null
+  modalities_in:
+  - text
+  modalities_out:
+  - text
+  knowledge_cutoff: null
+  params_b: 7
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks:
+- name: MMLU
+  score: 52
+  reported_by: vendor
+  source: https://huggingface.co/allenai/OLMo-1.7-7B
+  evaluation:
+    harness: 5-shot，多项选择
+highlights:
+- 改用 Dolma 1.7 数据集和分阶段训练，将窗口从 2K 扩展到 4K
+- 官方后来将该版本命名为 Olmo 7B April 2024
+sources:
+- https://docs.allenai.org/release_notes/olmo-release-notes
+- https://allenai.org/blog/olmo-1-7-7b-a-24-point-improvement-on-mmlu-92b43f7d269d
+- https://huggingface.co/allenai/OLMo-1.7-7B
+- https://huggingface.co/allenai/OLMo-1.7-7B/blob/main/config.json
+verified_at: '2026-12-29'
+arch:
+  type: dense
+  source: https://huggingface.co/allenai/OLMo-1.7-7B/blob/main/config.json
+  layers: 32
+  d: 4096
+  heads: 32
+  vocab: 50280

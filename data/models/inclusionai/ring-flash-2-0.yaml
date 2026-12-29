@@ -1,0 +1,42 @@
+id: ring-flash-2-0
+name: Ring-flash-2.0
+vendor: inclusionai
+family: ring
+tier: mid
+generation: 2.0 Flash
+predecessor: null
+open_weights: true
+reasoning: true
+dates:
+  announced: 2025-09
+  ga: 2025-09
+  deprecated: null
+  retired: null
+specs:
+  context_window: 32768
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 100
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  active: 6.1
+  mtp: true
+  total: 100
+  source: https://huggingface.co/inclusionAI/Ring-flash-2.0
+benchmarks: []
+highlights:
+  - 基于 Ling-flash-2.0 的基础权重训练，采用两阶段强化学习改进数学和代码推理。
+  - 配置文件列出的窗口为 32K，部署时另支持 YaRN 扩展。
+sources:
+  - https://huggingface.co/inclusionAI/Ring-flash-2.0
+  - https://huggingface.co/inclusionAI/Ring-flash-2.0/commits/main
+  - https://github.com/inclusionAI/Ring-V2/blob/main/README.md
+  - https://huggingface.co/inclusionAI/Ring-flash-2.0/blob/main/config.json
+verified_at: 2026-12-29

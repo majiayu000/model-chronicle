@@ -1,0 +1,63 @@
+id: minimax-m4
+name: MiniMax M4
+vendor: minimax
+family: minimax-m
+tier: flagship
+generation: M4
+predecessor: minimax-m3
+open_weights: false
+reasoning: true
+dates:
+  announced: 2026-12-03
+  ga: 2026-12-03
+  deprecated: null
+  retired: null
+specs:
+  context_window: 1000000
+  max_output: null
+  modalities_in:
+    - text
+    - image
+    - video
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 2740
+  pricing:
+    input_per_mtok: 0.8
+    output_per_mtok: 3.1
+price_history:
+  - observed_at: 2026-12-29
+    input_per_mtok: 0.8
+    output_per_mtok: 3.1
+    source: https://platform.minimax.io/docs/pricing/overview
+    note: 标准按量 API，非缓存输入，不含美国合作伙伴托管与 Highspeed 版本
+arch:
+  type: moe
+  total: 2740
+  active: 66
+  layers: 68
+  d: 7168
+  heads: 128
+  kv: 1
+  experts: 384
+  topk: 4
+  shared: 1
+  vision: early
+  source: https://raw.githubusercontent.com/MiniMax-AI/MiniMax-M4/main/docs/MiniMax_M4_Technical_Report.pdf
+benchmarks: []
+highlights:
+  - 68 层均采用 MSA2 稀疏注意力，单个 token 激活约 660 亿参数
+  - 支持图像、视频和百万 token 上下文，推理始终开启，API 最大输出为 256K
+  - 12 月 3 日列入 API 发布日志，官方调用指南仍将权重列为后续开放项
+  - Highspeed 提升输出速度，沿用同一模型能力
+sources:
+  - https://platform.minimax.io/docs/release-notes/models
+  - https://www.minimax.io/blog/m4
+  - https://platform.minimax.io/docs/guides/text-generation
+  - https://platform.minimax.io/docs/guides/text-models-matrix
+  - https://github.com/MiniMax-AI/MiniMax-M4
+  - https://www.minimax.io/blog/m4-rl-mopd
+  - https://raw.githubusercontent.com/MiniMax-AI/MiniMax-M4/main/docs/MiniMax_M4_Technical_Report.pdf
+  - https://platform.minimax.io/docs/pricing/overview
+verified_at: 2026-12-29

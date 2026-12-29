@@ -1,0 +1,55 @@
+id: falcon-3-3b-base
+name: Falcon3-3B-Base
+vendor: tii
+family: falcon
+tier: small
+generation: 3 Base
+predecessor: null
+open_weights: true
+dates:
+  announced: '2024-12-17'
+  ga: '2024-12-17'
+  deprecated: null
+  retired: null
+specs:
+  context_window: 8192
+  max_output: null
+  modalities_in:
+  - text
+  modalities_out:
+  - text
+  knowledge_cutoff: null
+  params_b: 3
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks:
+- name: MMLU
+  score: 55.5
+  reported_by: vendor
+  source: https://huggingface.co/tiiuae/Falcon3-3B-Base
+  evaluation:
+    harness: lm-evaluation-harness，5-shot，原始分数
+- name: MMLU-Pro
+  score: 28.8
+  reported_by: vendor
+  source: https://huggingface.co/tiiuae/Falcon3-3B-Base
+  evaluation:
+    harness: lm-evaluation-harness，5-shot，原始分数
+highlights:
+- 由 7B 基座剪枝和蒸馏得到，模型卡标注支持 8K 上下文
+- 支持英语、法语、西班牙语和葡萄牙语
+sources:
+- https://www.tii.ae/news/falcon-3-uaes-technology-innovation-institute-launches-worlds-most-powerful-small-ai-models
+- https://huggingface.co/blog/falcon3
+- https://huggingface.co/tiiuae/Falcon3-3B-Base
+- https://huggingface.co/tiiuae/Falcon3-3B-Base/blob/main/config.json
+verified_at: '2026-12-29'
+arch:
+  type: dense
+  source: https://huggingface.co/tiiuae/Falcon3-3B-Base/blob/main/config.json
+  layers: 22
+  d: 3072
+  heads: 12
+  kv: 4
+  vocab: 131072

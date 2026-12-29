@@ -1,0 +1,58 @@
+id: codestral-22b
+name: Codestral 22B
+vendor: mistral
+family: codestral
+tier: mid
+generation: "24.05"
+predecessor: null
+open_weights: true
+dates:
+  announced: 2024-05-29
+  ga: 2024-05-29
+  deprecated: 2024-12-02
+  retired: 2025-06-16
+specs:
+  context_window: 32000
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 22
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+price_history:
+  - observed_at: 2024-09-17
+    input_per_mtok: 0.2
+    output_per_mtok: 0.6
+    source: https://mistral.ai/news/september-24-release/
+    note: La Plateforme 在 9 月公告中公布的标准文本价
+arch:
+  type: dense
+  layers: 56
+  d: 6144
+  heads: 48
+  kv: 8
+  vocab: 32768
+  source: https://huggingface.co/mistralai/Codestral-22B-v0.1/raw/main/config.json
+benchmarks:
+  - name: HumanEval
+    score: 81.1
+    reported_by: vendor
+    source: https://mistral.ai/news/codestral-2501/
+    evaluation:
+      harness: Python，Codestral 25.01 公告对原版的复评
+highlights:
+  - Mistral 首款代码生成模型，支持 80 多种编程语言，可补全代码中间缺失的内容
+  - 22B 权重按非生产许可开放，发布当天即可使用按量计费的通用 API
+sources:
+  - https://mistral.ai/news/codestral/
+  - https://docs.mistral.ai/resources/release-notes/2024-05-29-codestral-2405-release
+  - https://huggingface.co/mistralai/Codestral-22B-v0.1
+  - https://docs.mistral.ai/models/codestral-24-05
+  - https://huggingface.co/mistralai/Codestral-22B-v0.1/raw/main/config.json
+  - https://mistral.ai/news/codestral-2501/
+  - https://mistral.ai/news/september-24-release/
+verified_at: 2026-12-29

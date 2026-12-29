@@ -4,16 +4,16 @@ vendor: cohere
 family: command
 tier: flagship
 generation: R+
-predecessor: null
+predecessor: command
 open_weights: true
 dates:
   announced: '2024-04-04'
   ga: '2024-04-04'
-  deprecated: null
+  deprecated: '2025-09-15'
   retired: null
 specs:
   context_window: 128000
-  max_output: null
+  max_output: 4000
   modalities_in:
   - text
   modalities_out:
@@ -21,12 +21,27 @@ specs:
   knowledge_cutoff: null
   params_b: 104
   pricing:
-    input_per_mtok: null
-    output_per_mtok: null
+    input_per_mtok: 3
+    output_per_mtok: 15
+price_history:
+- observed_at: 2024-04-04
+  input_per_mtok: 3
+  output_per_mtok: 15
+  source: https://cohere.com/blog/command-r-plus-microsoft-azure
+  note: Cohere API 发布价。
+- observed_at: 2026-12-29
+  input_per_mtok: 3
+  output_per_mtok: 15
+  source: https://cohere.com/pricing
+  note: Cohere 价格页仍列出的历史型号单价，原 API 已弃用。
 benchmarks: []
 highlights:
-- 面向企业检索增强生成任务的高能力型号
+- 面向企业的检索增强生成、多步工具使用和多语言任务
+- 2025 年 9 月 15 日弃用 command-r-plus-04-2024 和别名 command-r-plus，2024 年 8 月更新版不在此次范围内
 sources:
 - https://cohere.com/blog/command-r-plus-microsoft-azure
 - https://huggingface.co/CohereLabs/c4ai-command-r-plus
+- https://docs.cohere.com/v2/docs/models
+- https://docs.cohere.com/v2/docs/deprecations
+- https://cohere.com/pricing
 verified_at: '2026-09-26'

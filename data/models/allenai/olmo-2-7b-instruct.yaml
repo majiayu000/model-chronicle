@@ -4,7 +4,7 @@ vendor: allenai
 family: olmo
 tier: small
 generation: '2'
-predecessor: null
+predecessor: olmo-7b-instruct
 open_weights: true
 dates:
   announced: '2024-11-26'
@@ -12,7 +12,7 @@ dates:
   deprecated: null
   retired: null
 specs:
-  context_window: null
+  context_window: 4096
   max_output: null
   modalities_in:
   - text
@@ -23,9 +23,27 @@ specs:
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
+benchmarks:
+- name: MMLU
+  score: 61.3
+  reported_by: vendor
+  source: https://huggingface.co/allenai/OLMo-2-1124-7B-Instruct
+  evaluation:
+    harness: OLMES，2025 年 1 月更新的同名权重
 highlights:
-- 开放权重的 OLMo 2 指令模型
+- 从 7B 基座出发，依次进行监督微调、偏好优化和可验证奖励强化学习
+- 2025 年 1 月 3 日模型卡说明已统一分词预处理并重新训练，原权重改名为 preview
 sources:
 - https://allenai.org/blog/olmo2
+- https://docs.allenai.org/release_notes/olmo-release-notes
+- https://huggingface.co/allenai/OLMo-2-1124-7B-Instruct
+- https://huggingface.co/allenai/OLMo-2-1124-7B-Instruct/blob/main/config.json
 verified_at: '2026-09-30'
+arch:
+  type: dense
+  source: https://huggingface.co/allenai/OLMo-2-1124-7B-Instruct/blob/main/config.json
+  layers: 32
+  d: 4096
+  heads: 32
+  kv: 32
+  vocab: 100352

@@ -1,0 +1,35 @@
+id: moonshot-v1-vision-preview
+name: Moonshot v1 Vision Preview
+vendor: moonshot
+family: moonshot-v1
+tier: flagship
+generation: v1 Vision
+predecessor: null
+open_weights: false
+dates:
+  announced: 2025-01-13
+  ga: null
+  deprecated: null
+  retired: 2026-08
+specs:
+  context_window: null
+  max_output: null
+  modalities_in:
+    - text
+    - image
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+  - Moonshot v1 系列的视觉预览模型，提供 8K、32K 与 128K 三档上下文
+  - 7 月停止向新用户开放，2026 年 8 月国内外 API 均已下线，调用返回 404
+sources:
+  - https://platform.kimi.com/blog/posts/changelog
+  - https://platform.kimi.com/docs/models
+  - https://platform.kimi.com/docs/changelog
+verified_at: 2026-12-29

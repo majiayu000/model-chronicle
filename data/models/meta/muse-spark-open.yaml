@@ -4,7 +4,7 @@ vendor: meta
 family: muse-spark
 tier: flagship
 generation: Open
-predecessor: null
+predecessor: muse-spark-1-3
 open_weights: true
 reasoning: true
 dates:
@@ -18,6 +18,8 @@ specs:
   modalities_in:
     - text
     - image
+    - video
+    - audio
   modalities_out:
     - text
   knowledge_cutoff: null
@@ -29,10 +31,26 @@ arch:
   type: moe
   total: 816
   active: 42
+  experts: 256
+  topk: 8
+  layers: 62
+  d: 8192
+  heads: 128
+  kv: 16
+  attn: GQA
+  vocab: 202048
   source: https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B
-benchmarks: []
+benchmarks:
+  - name: GPQA Diamond
+    score: 89
+    reported_by: vendor
+    source: https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B
+    evaluation:
+      reasoning_effort: xhigh
+      harness: temperature = 1.0，top_p = 1.0，禁用 top_k
 highlights:
-  - 公开权重的多模态 MoE，面向长程软件工程与多步代理任务
+  - 开放权重的多模态 MoE，每个 token 从 256 个专家中选择 8 个，激活约 42B 参数
+  - 针对独立部署追加安全后训练，支持文字、图像、视频和音频输入
 sources:
   - https://research.meta.ai/blog/muse-spark-open
   - https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B

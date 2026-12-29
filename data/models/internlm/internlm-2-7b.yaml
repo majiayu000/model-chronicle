@@ -1,0 +1,55 @@
+id: internlm-2-7b
+name: InternLM2-7B
+vendor: internlm
+family: internlm
+tier: small
+generation: 2 Base
+predecessor: internlm-7b
+open_weights: true
+dates:
+  announced: '2024-01-17'
+  ga: '2024-01-17'
+  deprecated: null
+  retired: null
+specs:
+  context_window: 32768
+  max_output: null
+  modalities_in:
+  - text
+  modalities_out:
+  - text
+  knowledge_cutoff: null
+  params_b: 7
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks:
+- name: MMLU
+  score: 65.8
+  reported_by: vendor
+  source: https://huggingface.co/internlm/internlm2-7b
+  evaluation:
+    harness: OpenCompass
+- name: HumanEval
+  score: 43.3
+  reported_by: vendor
+  source: https://huggingface.co/internlm/internlm2-7b
+  evaluation:
+    harness: OpenCompass
+highlights:
+- 二代基座增加长文本训练，提升数学、推理和代码能力
+- 训练窗口扩展至 32K，位置编码外推后可处理 200K 上下文
+sources:
+- https://github.com/InternLM/InternLM
+- https://arxiv.org/html/2403.17297v1
+- https://huggingface.co/internlm/internlm2-7b
+- https://huggingface.co/internlm/internlm2-7b/blob/main/config.json
+verified_at: '2026-12-29'
+arch:
+  type: dense
+  source: https://huggingface.co/internlm/internlm2-7b/blob/main/config.json
+  layers: 32
+  d: 4096
+  heads: 32
+  kv: 8
+  vocab: 92544

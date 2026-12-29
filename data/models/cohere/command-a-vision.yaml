@@ -1,0 +1,37 @@
+id: command-a-vision
+name: Command A Vision
+vendor: cohere
+family: command-a
+tier: flagship
+generation: A Vision
+predecessor: null
+open_weights: true
+dates:
+  announced: 2025-07-31
+  ga: 2025-07-31
+  deprecated: null
+  retired: null
+specs:
+  context_window: 128000
+  max_output: 8000
+  modalities_in:
+    - text
+    - image
+  modalities_out:
+    - text
+  knowledge_cutoff: 2024-06
+  params_b: 112
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+  - 每次请求最多可附 20 张图，支持图表理解、文档问答和文字识别
+  - Chat API 支持 128K 上下文，开放权重的默认配置为 32K
+  - 此版支持图像输入和文本输出，暂不支持工具调用
+sources:
+  - https://docs.cohere.com/changelog/2025-07-31-command-a-vision
+  - https://huggingface.co/CohereLabs/command-a-vision-07-2025
+  - https://docs.cohere.com/v2/docs/command-a-vision
+  - https://docs.cohere.com/v2/docs/models
+verified_at: 2026-12-29

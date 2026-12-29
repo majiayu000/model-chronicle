@@ -1,0 +1,44 @@
+id: glm-4-9b-0414
+name: GLM-4-9B-0414
+vendor: zhipu
+family: glm
+tier: small
+generation: 4-0414
+predecessor: glm-4-9b
+open_weights: true
+dates:
+  announced: 2025-04-14
+  ga: 2025-04-14
+  deprecated: null
+  retired: null
+specs:
+  context_window: 32000
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 9
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  layers: 40
+  d: 4096
+  heads: 32
+  kv: 2
+  vocab: 151552
+  total: 9
+  ctxTrain: 32000
+  source: https://huggingface.co/zai-org/GLM-4-9B-0414/raw/main/config.json
+benchmarks: []
+highlights:
+  - 随新一代 0414 系列发布，主要针对翻译等大批量任务优化
+  - 按 32K 原生上下文训练，可用 YaRN 扩展至 128K
+sources:
+  - https://github.com/zai-org/GLM-4
+  - https://huggingface.co/zai-org/GLM-4-9B-0414
+  - https://huggingface.co/zai-org/GLM-4-9B-0414/raw/main/config.json
+verified_at: 2026-12-29

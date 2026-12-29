@@ -18,6 +18,7 @@ specs:
   modalities_in:
     - text
     - image
+    - pdf
   modalities_out:
     - text
   knowledge_cutoff: 2026-06
@@ -25,11 +26,37 @@ specs:
   pricing:
     input_per_mtok: 8
     output_per_mtok: 40
-benchmarks: []
+price_history:
+  - observed_at: 2026-11-09
+    input_per_mtok: 8
+    output_per_mtok: 40
+    source: https://www.anthropic.com/claude-fable-and-mythos-5-2
+    note: Claude API 标准文本发布价
+  - observed_at: 2026-12-29
+    input_per_mtok: 8
+    output_per_mtok: 40
+    source: https://platform.claude.com/docs/en/about-claude/pricing
+    note: Claude API 标准非缓存文本价
+benchmarks:
+  - name: FrontierCode 2.0 Main
+    score: 50.2
+    reported_by: third_party
+    source: https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card
+    evaluation:
+      benchmark_version: FrontierCode 2.0 Main，132 题
+      tools: true
+      reasoning_effort: 自适应思考，xhigh
+      harness: Cognition 在 Claude Code 中运行，2026 年 11 月重新计分，每题 mean@5
 highlights:
   - 常开自适应思考，面向复杂推理与长程任务
   - 官方报告输出速度较 Fable 5.1 最多提升 30%，标准 API 单价下调
 sources:
   - https://www.anthropic.com/claude-fable-and-mythos-5-2
   - https://platform.claude.com/docs/en/models/fable-5-2/overview
+  - https://platform.claude.com/docs/en/about-claude/model-deprecations
+  - https://platform.claude.com/docs/en/build-with-claude/pdf-support
+  - https://platform.claude.com/docs/en/release-notes/overview
+  - https://platform.claude.com/docs/en/about-claude/pricing
+  - https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card
+  - https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6
 verified_at: 2026-11-24

@@ -1,0 +1,31 @@
+id: sensenova-5-5
+name: SenseNova 5.5
+vendor: sensetime
+family: sensenova
+tier: flagship
+generation: "5.5"
+predecessor: sensenova-5-0
+open_weights: false
+dates:
+  announced: 2024-07-05
+  ga: null
+  deprecated: null
+  retired: null
+specs:
+  context_window: null
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 600
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+  - 沿用 6000 亿参数的基座规模，用合成的高阶思维链数据加强数理逻辑、英文和指令遵循能力。
+sources:
+  - https://www.sensetime.com/cn/news/51168272
+verified_at: 2026-12-29

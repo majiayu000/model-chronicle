@@ -1,0 +1,31 @@
+id: ernie-speed
+name: ERNIE Speed
+vendor: baidu
+family: ernie
+tier: mid
+generation: Speed
+predecessor: null
+open_weights: false
+dates:
+  announced: null
+  ga: 2024-02-01
+  deprecated: null
+  retired: null
+specs:
+  context_window: 128000
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+  - 千帆先上线 8K 版本，3 月增加 128K 版本，可用于通用问答和场景微调
+sources:
+  - https://ai.baidu.com/ai-doc/WENXINWORKSHOP/flxu4ej5u
+verified_at: 2026-12-29

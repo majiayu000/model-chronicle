@@ -13,7 +13,7 @@ dates:
   deprecated: null
   retired: null
 specs:
-  context_window: null
+  context_window: 128000
   max_output: null
   modalities_in:
     - text
@@ -24,8 +24,57 @@ specs:
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
-highlights: []
+arch:
+  type: moe
+  layers: 61
+  d: 7168
+  heads: 128
+  vocab: 129280
+  experts: 256
+  topk: 8
+  shared: 1
+  source: https://huggingface.co/deepseek-ai/DeepSeek-V3.2/raw/main/config.json
+benchmarks:
+  - name: MMLU-Pro
+    score: 85
+    reported_by: vendor
+    source: https://arxiv.org/html/2512.02556v1
+    evaluation:
+      benchmark_version: MMLU-Pro（EM）
+      reasoning_effort: Thinking
+      harness: 技术报告表 2，温度 1.0，128K 上下文
+  - name: GPQA Diamond
+    score: 82.4
+    reported_by: vendor
+    source: https://arxiv.org/html/2512.02556v1
+    evaluation:
+      benchmark_version: GPQA Diamond（Pass@1）
+      reasoning_effort: Thinking
+      harness: 技术报告表 2，温度 1.0，128K 上下文
+  - name: AIME 2025
+    score: 93.1
+    reported_by: vendor
+    source: https://arxiv.org/html/2512.02556v1
+    evaluation:
+      benchmark_version: AIME 2025（Pass@1）
+      reasoning_effort: Thinking
+      harness: 技术报告表 2，温度 1.0，128K 上下文
+  - name: SWE-bench Verified
+    score: 73.1
+    reported_by: vendor
+    source: https://arxiv.org/html/2512.02556v1
+    evaluation:
+      benchmark_version: SWE Verified（Resolved）
+      reasoning_effort: Thinking
+      harness: 技术报告表 2，温度 1.0，128K 上下文
+      tools: true
+highlights:
+  - 正式接替 V3.2-Exp，采用 DeepSeek 稀疏注意力降低长上下文的计算开销
+  - 推理过程可以穿插工具调用，也支持非思考模式调用工具
 sources:
   - https://api-docs.deepseek.com/news/news251201/
+  - https://api-docs.deepseek.com/zh-cn/updates/
+  - https://huggingface.co/deepseek-ai/DeepSeek-V3.2
+  - https://huggingface.co/deepseek-ai/DeepSeek-V3.2/raw/main/config.json
+  - https://arxiv.org/html/2512.02556v1
 verified_at: 2026-09-25

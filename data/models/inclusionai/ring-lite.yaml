@@ -1,0 +1,64 @@
+id: ring-lite
+name: Ring-lite
+vendor: inclusionai
+family: ring
+tier: small
+generation: Lite
+predecessor: null
+open_weights: true
+reasoning: true
+dates:
+  announced: 2025-06
+  ga: 2025-06
+  deprecated: null
+  retired: null
+specs:
+  context_window: 131072
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 16.8
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  active: 2.75
+  total: 16.8
+  source: https://huggingface.co/inclusionAI/Ring-lite
+benchmarks:
+  - name: AIME 2024
+    score: 76.6
+    reported_by: vendor
+    source: https://huggingface.co/inclusionAI/Ring-lite
+    evaluation:
+      harness: Ring-lite-0616
+  - name: AIME 2025
+    score: 69.1
+    reported_by: vendor
+    source: https://huggingface.co/inclusionAI/Ring-lite
+    evaluation:
+      harness: Ring-lite-0616
+  - name: GPQA Diamond
+    score: 61.1
+    reported_by: vendor
+    source: https://huggingface.co/inclusionAI/Ring-lite
+    evaluation:
+      harness: Ring-lite-0616
+  - name: MMLU-Pro
+    score: 60
+    reported_by: vendor
+    source: https://huggingface.co/inclusionAI/Ring-lite
+    evaluation:
+      harness: Ring-lite-0616
+highlights:
+  - 基于 Ling-lite-1.5 进一步训练，支持开启或关闭思考。
+  - 官方提供多个更新版本，表中记录 0616 的测量。
+sources:
+  - https://huggingface.co/inclusionAI/Ring-lite
+  - https://huggingface.co/inclusionAI/Ring-lite/commits/main
+  - https://github.com/inclusionAI/Ring
+verified_at: 2026-12-29

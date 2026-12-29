@@ -8,27 +8,31 @@ predecessor: qwen3-5-397b-a17b
 open_weights: false
 reasoning: true
 dates:
-  announced: 2026-04-02
-  ga: 2026-04-02
+  announced: 2026-04-01
+  ga: 2026-04-01
   deprecated: null
   retired: null
 specs:
   context_window: 1000000
-  max_output: null
-  modalities_in:
-    - text
-    - image
-    - video
-  modalities_out:
-    - text
+  max_output: 65536
+  modalities_in: [text, image, video]
+  modalities_out: [text]
   knowledge_cutoff: null
   params_b: null
   pricing:
     input_per_mtok: null
     output_per_mtok: null
+price_history:
+  - observed_at: 2026-12-29
+    input_per_mtok: 0.5
+    output_per_mtok: 3
+    source: https://www.alibabacloud.com/help/en/model-studio/qwen3-6-plus
+    note: 百炼新加坡国际部署，qwen3.6-plus 标准非缓存文本价，单次输入不超过 256K
 benchmarks: []
-highlights: []
+highlights:
+  - 百炼 4 月 1 日上架，4 月 2 日发布新闻稿。支持图文识别、物体定位与前端编程
 sources:
   - https://www.alibabacloud.com/en/press-room/alibaba-unveils-qwen3-6-plus-to-accelerate-agentic
   - https://www.alibabacloud.com/help/en/model-studio/qwen3-6-plus
+  - https://help.aliyun.com/zh/model-studio/newly-released-models
 verified_at: 2026-09-25

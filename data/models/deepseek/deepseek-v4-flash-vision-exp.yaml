@@ -1,0 +1,51 @@
+id: deepseek-v4-flash-vision-exp
+name: DeepSeek-V4-Flash-Vision-Exp
+vendor: deepseek
+family: deepseek-v
+tier: mid
+generation: 4 Vision Exp
+predecessor: deepseek-v4-flash
+open_weights: true
+reasoning: true
+dates:
+  announced: 2026-08-21
+  ga: null
+  deprecated: null
+  retired: 2026-09-10
+specs:
+  context_window: null
+  max_output: null
+  modalities_in:
+    - text
+    - image
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  layers: 43
+  d: 4096
+  heads: 64
+  kv: 1
+  vocab: 129280
+  experts: 256
+  topk: 6
+  shared: 1
+  source: https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-Vision-Exp/raw/main/config.json
+benchmarks: []
+highlights:
+  - V4 系列首个视觉理解实验模型，在 Flash 架构上加入视觉模块并继续训练
+  - 支持图文混合输入，可用图片地址、Base64 或已上传的文件 ID
+  - 9 月 10 日实验模型下线，旧调用名转至 V4.1-Flash，12 月已由 1214 版响应
+sources:
+  - https://api-docs.deepseek.com/news/news260821/
+  - https://api-docs.deepseek.com/zh-cn/updates/
+  - https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-Vision-Exp
+  - https://api-docs.deepseek.com/news/news260910/
+  - https://api-docs.deepseek.com/quick_start/pricing/
+  - https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-Vision-Exp/raw/main/config.json
+verified_at: 2026-12-29

@@ -4,7 +4,7 @@ vendor: ai21
 family: jamba
 tier: small
 generation: '2'
-predecessor: jamba-1-6-mini
+predecessor: jamba-1-7-mini
 open_weights: true
 dates:
   announced: '2026-01-08'
@@ -13,7 +13,7 @@ dates:
   retired: null
 specs:
   context_window: 256000
-  max_output: null
+  max_output: 4096
   modalities_in:
   - text
   modalities_out:
@@ -23,9 +23,33 @@ specs:
   pricing:
     input_per_mtok: null
     output_per_mtok: null
+price_history:
+- observed_at: 2026-12-29
+  input_per_mtok: 0.2
+  output_per_mtok: 0.4
+  source: https://www.ai21.com/pricing/
+  note: AI21 Studio 标准文本价。模型文档当日将 jamba-mini 指向此版本。
+arch:
+  type: moe
+  total: 52
+  active: 12
+  experts: 16
+  topk: 2
+  layers: 32
+  d: 4096
+  heads: 32
+  kv: 8
+  vocab: 65536
+  source: https://huggingface.co/ai21labs/AI21-Jamba2-Mini
 benchmarks: []
 highlights:
-- Apache 2.0 开放权重，面向企业指令跟随与有据回答
+- 共 520 亿参数，激活 120 亿，支持长文档检索和基于资料作答
+- 以 Apache 2.0 许可开放权重，AI21 Studio 的 jamba-mini 别名已指向此版
 sources:
 - https://www.ai21.com/blog/introducing-jamba2/
+- https://huggingface.co/ai21labs/AI21-Jamba2-Mini
+- https://huggingface.co/ai21labs/AI21-Jamba2-Mini/blob/main/config.json
+- https://docs.ai21.com/docs/jamba-foundation-models
+- https://docs.ai21.com/reference/jamba-1-6-api-ref
+- https://www.ai21.com/pricing/
 verified_at: '2026-09-30'

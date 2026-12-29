@@ -1,0 +1,41 @@
+id: olmo-2-1b-base
+name: OLMo 2 1B Base
+vendor: allenai
+family: olmo
+tier: small
+generation: 2 Base
+predecessor: olmo-1b
+open_weights: true
+dates:
+  announced: '2025-05-01'
+  ga: '2025-05-01'
+  deprecated: null
+  retired: null
+specs:
+  context_window: 4096
+  max_output: null
+  modalities_in:
+  - text
+  modalities_out:
+  - text
+  knowledge_cutoff: null
+  params_b: 1
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+- 预训练使用 4 万亿个 token，公开权重和各阶段训练检查点
+sources:
+- https://docs.allenai.org/release_notes/olmo-release-notes
+- https://huggingface.co/allenai/OLMo-2-0425-1B
+- https://huggingface.co/allenai/OLMo-2-0425-1B/blob/main/config.json
+verified_at: '2026-12-29'
+arch:
+  type: dense
+  source: https://huggingface.co/allenai/OLMo-2-0425-1B/blob/main/config.json
+  layers: 16
+  d: 2048
+  heads: 16
+  kv: 16
+  vocab: 100352

@@ -1,0 +1,64 @@
+id: deepseek-v3-2-speciale
+name: DeepSeek-V3.2-Speciale
+vendor: deepseek
+family: deepseek-speciale
+tier: flagship
+generation: 3.2 Speciale
+predecessor: null
+open_weights: true
+reasoning: true
+dates:
+  announced: 2025-12-01
+  ga: null
+  deprecated: null
+  retired: 2025-12-15
+specs:
+  context_window: null
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  layers: 61
+  d: 7168
+  heads: 128
+  vocab: 129280
+  experts: 256
+  topk: 8
+  shared: 1
+  source: https://huggingface.co/deepseek-ai/DeepSeek-V3.2-Speciale/raw/main/config.json
+benchmarks:
+  - name: GPQA Diamond
+    score: 85.7
+    reported_by: vendor
+    source: https://arxiv.org/html/2512.02556v1
+    evaluation:
+      benchmark_version: GPQA Diamond（Pass@1）
+      reasoning_effort: Speciale
+      harness: 技术报告表 3
+  - name: AIME 2025
+    score: 96
+    reported_by: vendor
+    source: https://arxiv.org/html/2512.02556v1
+    evaluation:
+      benchmark_version: AIME 2025（Pass@1）
+      reasoning_effort: Speciale
+      harness: 技术报告表 3
+highlights:
+  - 与 V3.2 同日发布，使用更长的推理过程处理复杂问题
+  - 临时 API 仅开放思考模式，不支持工具调用，默认最大输出为 128K
+  - 官方临时 API 于 12 月 15 日 15:59 UTC 到期，模型权重仍可下载
+sources:
+  - https://api-docs.deepseek.com/news/news251201/
+  - https://api-docs.deepseek.com/zh-cn/updates/
+  - https://huggingface.co/deepseek-ai/DeepSeek-V3.2-Speciale
+  - https://huggingface.co/deepseek-ai/DeepSeek-V3.2-Speciale/raw/main/config.json
+  - https://arxiv.org/html/2512.02556v1
+verified_at: 2026-12-29

@@ -1,0 +1,58 @@
+id: qwen2-0-5b
+name: Qwen2-0.5B
+vendor: qwen
+family: qwen
+tier: small
+generation: "2"
+predecessor: qwen1-5-0-5b
+open_weights: true
+dates:
+  announced: 2024-06-07
+  ga: 2024-06-07
+  deprecated: null
+  retired: 2026-03-30
+specs:
+  context_window: 32768
+  max_output: null
+  modalities_in: [text]
+  modalities_out: [text]
+  knowledge_cutoff: null
+  params_b: 0.49
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  layers: 24
+  d: 896
+  heads: 14
+  kv: 2
+  source: https://huggingface.co/Qwen/Qwen2-0.5B-Instruct/blob/main/config.json
+benchmarks:
+  - name: MMLU
+    score: 45.4
+    reported_by: vendor
+    source: https://qwenlm.github.io/blog/qwen2/
+    evaluation:
+      harness: 基础模型，5-shot
+  - name: MMLU-Pro
+    score: 14.7
+    reported_by: vendor
+    source: https://qwenlm.github.io/blog/qwen2/
+    evaluation:
+      harness: 基础模型，5-shot
+  - name: HumanEval
+    score: 22
+    reported_by: vendor
+    source: https://qwenlm.github.io/blog/qwen2/
+    evaluation:
+      harness: 基础模型，EvalPlus 0-shot
+highlights:
+  - 采用分组查询注意力，并共享输入和输出嵌入权重，指令版支持 32K 上下文
+  - 百炼已停用 qwen2-0.5b-instruct 接口，公开权重仍可下载
+sources:
+  - https://qwenlm.github.io/blog/qwen2/
+  - https://huggingface.co/Qwen/Qwen2-0.5B-Instruct
+  - https://huggingface.co/Qwen/Qwen2-0.5B-Instruct/blob/main/config.json
+  - https://help.aliyun.com/zh/model-studio/model-depreciation
+verified_at: 2026-12-29

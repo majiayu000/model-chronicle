@@ -1,0 +1,51 @@
+id: molmo-2-8b
+name: Molmo 2 8B
+vendor: allenai
+family: molmo
+tier: small
+generation: '2'
+predecessor: molmo-7b-d
+open_weights: true
+dates:
+  announced: '2025-12-11'
+  ga: '2025-12-11'
+  deprecated: null
+  retired: null
+specs:
+  context_window: 36864
+  max_output: null
+  modalities_in:
+  - text
+  - image
+  - video
+  modalities_out:
+  - text
+  knowledge_cutoff: null
+  params_b: 8
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks:
+- name: MMMU
+  score: 53
+  reported_by: vendor
+  source: https://arxiv.org/html/2601.10611v1
+  evaluation:
+    benchmark_version: MMMU val
+highlights:
+- 以 Qwen3-8B 和 SigLIP 2 为基础，支持多图和视频问答
+- 可追踪视频目标、指认位置并生成细节描述
+sources:
+- https://allenai.org/blog/molmo2
+- https://huggingface.co/allenai/Molmo2-8B
+- https://huggingface.co/allenai/Molmo2-8B/blob/main/config.json
+- https://arxiv.org/html/2601.10611v1
+verified_at: '2026-12-29'
+arch:
+  type: dense
+  source: https://huggingface.co/allenai/Molmo2-8B/blob/main/config.json
+  layers: 36
+  d: 4096
+  heads: 32
+  kv: 8
+  vocab: 151936

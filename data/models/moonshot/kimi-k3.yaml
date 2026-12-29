@@ -6,27 +6,57 @@ tier: flagship
 generation: K3
 predecessor: kimi-k2-6
 open_weights: true
+reasoning: true
 dates:
-  announced: '2026-07-16'
-  ga: '2026-07-16'
+  announced: 2026-07-16
+  ga: 2026-07-16
   deprecated: null
   retired: null
 specs:
-  context_window: 1000000
-  max_output: null
+  context_window: 1048576
+  max_output: 1048576
   modalities_in:
-  - text
-  - image
+    - text
+    - image
+    - video
   modalities_out:
-  - text
+    - text
   knowledge_cutoff: null
   params_b: 2800
   pricing:
-    input_per_mtok: null
-    output_per_mtok: null
-benchmarks: []
+    input_per_mtok: 3
+    output_per_mtok: 15
+arch:
+  type: moe
+  total: 2800
+  active: 104
+  layers: 93
+  d: 7168
+  heads: 96
+  experts: 896
+  topk: 16
+  shared: 2
+  vocab: 163840
+  source: https://huggingface.co/moonshotai/Kimi-K3
+benchmarks:
+  - name: GPQA Diamond
+    score: 93.5
+    reported_by: vendor
+    source: https://huggingface.co/moonshotai/Kimi-K3
+    evaluation:
+      reasoning_effort: max
+      harness: temperature 1.0，top_p 0.95
 highlights:
-- 原生视觉与百万 token 上下文，模型权重于 7 月 27 日开放
+  - K3 采用 Kimi Delta Attention 和注意力残差，支持文本、图像及视频输入
+  - 7 月 16 日开放产品和 API，7 月 27 日公开模型权重及技术报告
+  - API 最大输出可设为 1,048,576 token，实际可用长度需扣除输入
 sources:
-- https://github.com/MoonshotAI/kimi-help-center/blob/master/en-US/agent/overview.md
-verified_at: '2026-09-26'
+  - https://www.kimi.com/en/blog/
+  - https://www.kimi.com/en/blog/kimi-k3
+  - https://www.kimi.com/news/kimi-k3-open-source
+  - https://huggingface.co/moonshotai/Kimi-K3
+  - https://huggingface.co/moonshotai/Kimi-K3/raw/main/config.json
+  - https://platform.kimi.com/docs/pricing/chat
+  - https://platform.kimi.com/docs/api/models-overview
+  - https://platform.kimi.ai/docs/api/chat
+verified_at: 2026-09-26

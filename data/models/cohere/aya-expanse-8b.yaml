@@ -1,0 +1,35 @@
+id: aya-expanse-8b
+name: Aya Expanse 8B
+vendor: cohere
+family: aya
+tier: small
+generation: Expanse 8B
+predecessor: aya-23-8b
+open_weights: true
+dates:
+  announced: 2024-10-24
+  ga: 2024-10-24
+  deprecated: null
+  retired: 2026-04-04
+specs:
+  context_window: 8000
+  max_output: 4000
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 8
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+  - 结合多语言指令微调、偏好训练和模型合并，支持 23 种语言
+  - 2026 年 4 月 4 日 Cohere API 停用 8B 端点，开放权重仍可下载，32B 端点不受影响
+sources:
+  - https://cohere.com/blog/aya-expanse-connecting-our-world
+  - https://huggingface.co/CohereLabs/aya-expanse-8b
+  - https://docs.cohere.com/v2/docs/models
+  - https://docs.cohere.com/v2/docs/deprecations
+verified_at: 2026-12-29

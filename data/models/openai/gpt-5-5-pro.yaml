@@ -6,9 +6,10 @@ tier: flagship
 generation: "5.5"
 predecessor: gpt-5-4-pro
 open_weights: false
+reasoning: true
 dates:
   announced: 2026-04-23
-  ga: 2026-04-24
+  ga: 2026-04-23
   deprecated: null
   retired: null
 specs:
@@ -17,17 +18,21 @@ specs:
   modalities_in:
     - text
     - image
+    - pdf
   modalities_out:
     - text
-  knowledge_cutoff: null
+  knowledge_cutoff: 2025-12
   params_b: null
   pricing:
     input_per_mtok: 30
     output_per_mtok: 180
 benchmarks: []
-highlights: []
+highlights:
+  - 面向更复杂的专业问题，在 Responses API 和批处理请求中提供
+  - 4 月 23 日在 ChatGPT 推出，次日开放 API
 sources:
   - https://openai.com/index/introducing-gpt-5-5/
   - https://developers.openai.com/api/docs/models/gpt-5.5-pro
+  - https://developers.openai.com/api/docs/guides/file-inputs
+  - https://developers.openai.com/api/docs/changelog
 verified_at: 2026-09-25
-reasoning: true

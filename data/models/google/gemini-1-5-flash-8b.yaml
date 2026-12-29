@@ -1,0 +1,57 @@
+id: gemini-1-5-flash-8b
+name: Gemini 1.5 Flash-8B
+vendor: google
+family: gemini
+tier: small
+generation: "1.5"
+predecessor: null
+open_weights: false
+dates:
+  announced: 2024-08-27
+  ga: 2024-10-03
+  deprecated: null
+  retired: 2025-09-29
+specs:
+  context_window: 1000000
+  max_output: null
+  modalities_in:
+    - text
+    - image
+    - video
+    - audio
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 8
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+price_history:
+  - observed_at: 2024-10-03
+    input_per_mtok: 0.0375
+    output_per_mtok: 0.15
+    source: https://developers.googleblog.com/gemini-15-flash-8b-is-now-generally-available-for-use/
+    note: 正式版公布的标准价，适用于低于 128K token 的提示，不含缓存折扣
+benchmarks:
+  - name: MMLU
+    score: 68.1
+    reported_by: vendor
+    source: https://arxiv.org/html/2403.05530v5
+    evaluation:
+      benchmark_version: MMLU 测试集
+      harness: 早期指令微调版，5-shot
+  - name: MMMU
+    score: 50.3
+    reported_by: vendor
+    source: https://arxiv.org/html/2403.05530v5
+    evaluation:
+      benchmark_version: MMMU 验证集
+      harness: 早期指令微调版，4-shot
+highlights:
+  - 8 月发布实验版，10 月推出正式版，面向高频聊天、转录和长文本翻译
+  - 技术报告验证了超过百万 token 的上下文，基准取自早期指令微调版
+sources:
+  - https://developers.googleblog.com/gemini-15-flash-8b-is-now-generally-available-for-use/
+  - https://aistudio.google.com/docs/changelog
+  - https://arxiv.org/html/2403.05530v5
+verified_at: 2026-12-29

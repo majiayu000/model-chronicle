@@ -1,0 +1,35 @@
+id: kimi-thinking-preview
+name: Kimi Thinking Preview
+vendor: moonshot
+family: kimi-thinking
+tier: flagship
+generation: Preview
+predecessor: kimi-k1-5
+open_weights: false
+reasoning: true
+dates:
+  announced: 2025-05-06
+  ga: null
+  deprecated: null
+  retired: 2025-11
+specs:
+  context_window: null
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+  - 面向通用和多模态推理的长思考预览模型，API 将推理内容与答案分开返回
+  - 2025 年 11 月，Kimi 开放平台下线该预览型号
+sources:
+  - https://platform.kimi.com/blog/posts/kimi-thinking
+  - https://platform.kimi.com/blog/posts/changelog
+  - https://platform.kimi.com/docs/changelog
+verified_at: 2026-12-29

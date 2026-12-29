@@ -18,17 +18,56 @@ specs:
   modalities_in:
     - text
     - image
+    - pdf
   modalities_out:
     - text
-  knowledge_cutoff: null
+  knowledge_cutoff: 2024-09
   params_b: null
   pricing:
     input_per_mtok: 1.25
     output_per_mtok: 10
-benchmarks: []
-highlights: []
+benchmarks:
+  - name: SWE-bench Verified
+    score: 76.3
+    reported_by: vendor
+    source: https://openai.com/index/gpt-5-1-for-developers/
+    evaluation:
+      benchmark_version: SWE-bench Verified（500 题）
+      tools: true
+      reasoning_effort: high
+      harness: 使用 JSON 格式的 apply_patch 工具
+  - name: GPQA Diamond
+    score: 88.1
+    reported_by: vendor
+    source: https://openai.com/index/gpt-5-1-for-developers/
+    evaluation:
+      benchmark_version: GPQA Diamond
+      tools: false
+      reasoning_effort: high
+  - name: AIME 2025
+    score: 94
+    reported_by: vendor
+    source: https://openai.com/index/gpt-5-1-for-developers/
+    evaluation:
+      benchmark_version: AIME 2025
+      tools: false
+      reasoning_effort: high
+  - name: MMMU
+    score: 85.4
+    reported_by: vendor
+    source: https://openai.com/index/gpt-5-1-for-developers/
+    evaluation:
+      benchmark_version: MMMU
+      reasoning_effort: high
+highlights:
+  - 11 月 12 日起在 ChatGPT 推出，次日开放 API，支持自适应推理和关闭推理
+  - API 可保留提示缓存长达 24 小时，并支持 apply_patch 和 shell 工具
+  - API 计划于 2027 年 4 月 1 日停用，官方建议改用 GPT-6.2 Sol
 sources:
   - https://openai.com/index/gpt-5-system-card-addendum-gpt-5-1/
   - https://developers.openai.com/api/docs/models/gpt-5.1
   - https://developers.openai.com/api/docs/deprecations
+  - https://developers.openai.com/api/docs/guides/file-inputs
+  - https://openai.com/index/gpt-5-1/
+  - https://openai.com/index/gpt-5-1-for-developers/
 verified_at: 2026-09-25

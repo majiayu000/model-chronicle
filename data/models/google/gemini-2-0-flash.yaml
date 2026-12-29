@@ -21,17 +21,52 @@ specs:
     - audio
   modalities_out:
     - text
-  knowledge_cutoff: null
+  knowledge_cutoff: 2024-08
   params_b: null
   pricing:
     input_per_mtok: 0.1
     output_per_mtok: 0.4
-benchmarks: []
-highlights: []
+benchmarks:
+  - name: MMLU-Pro
+    score: 77.6
+    reported_by: vendor
+    source: https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-model-updates-february-2025/
+    evaluation:
+      harness: 2025 年 2 月发布表
+  - name: SWE-bench Verified
+    score: 21.4
+    reported_by: vendor
+    source: https://arxiv.org/html/2507.06261v2
+    evaluation:
+      tools: true
+      harness: gemini-2.0-flash-001，Google 内部智能体，单次尝试，pass@1
+  - name: GPQA Diamond
+    score: 65.2
+    reported_by: vendor
+    source: https://arxiv.org/html/2507.06261v2
+    evaluation:
+      harness: gemini-2.0-flash-001，AI Studio 默认采样，单次尝试，pass@1
+  - name: AIME 2025
+    score: 29.7
+    reported_by: third_party
+    source: https://arxiv.org/html/2507.06261v2
+    evaluation:
+      harness: gemini-2.0-flash-001，MathArena 结果，由 Gemini 2.5 技术报告转引
+  - name: MMMU
+    score: 69.3
+    reported_by: vendor
+    source: https://arxiv.org/html/2507.06261v2
+    evaluation:
+      harness: gemini-2.0-flash-001，AI Studio 默认采样，单次尝试，pass@1
+highlights:
+  - 2024 年 12 月先以实验版推出，2025 年 2 月开放正式版，支持百万 token 多模态输入
 sources:
   - https://blog.google/innovation-and-ai/models-and-research/google-deepmind/google-gemini-ai-update-december-2024/
   - https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-model-updates-february-2025/
   - https://ai.google.dev/gemini-api/docs/models/gemini-2.0-flash
   - https://ai.google.dev/gemini-api/docs/changelog
   - https://developers.googleblog.com/en/gemini-2-family-expands/
+  - https://storage.googleapis.com/gweb-uniblog-publish-prod/original_images/gemini_benchmarks_cropped_light1x.gif
+  - https://aistudio.google.com/docs/models/gemini-2.0-flash
+  - https://arxiv.org/html/2507.06261v2
 verified_at: 2026-09-25

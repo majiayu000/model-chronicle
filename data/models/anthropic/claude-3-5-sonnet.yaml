@@ -7,26 +7,83 @@ generation: "3.5"
 predecessor: claude-3-sonnet
 open_weights: false
 dates:
-  announced: 2024-06-21
-  ga: 2024-06-21
+  announced: 2024-06-20
+  ga: 2024-06-20
   deprecated: 2025-08-13
   retired: 2025-10-28
 specs:
   context_window: 200000
-  max_output: null
+  max_output: 8192
   modalities_in:
     - text
     - image
+    - pdf
   modalities_out:
     - text
-  knowledge_cutoff: null
+  knowledge_cutoff: 2024-04
   params_b: null
   pricing:
     input_per_mtok: 3
     output_per_mtok: 15
-benchmarks: []
-highlights: []
+benchmarks:
+  - name: SWE-bench Verified
+    score: 33.4
+    reported_by: vendor
+    source: https://assets.anthropic.com/m/1cd9d098ac3e6467/original/Claude-3-Model-Card-October-Addendum.pdf
+    evaluation:
+      benchmark_version: SWE-bench Verified
+      tools: true
+      harness: Anthropic 2024 年 10 月模型卡表 2，检查补丁能否通过全部测试
+  - name: GPQA Diamond
+    score: 59.4
+    reported_by: vendor
+    source: https://assets.anthropic.com/m/1cd9d098ac3e6467/original/Claude-3-Model-Card-October-Addendum.pdf
+    evaluation:
+      benchmark_version: GPQA Diamond
+      reasoning_effort: 0-shot CoT
+  - name: MMLU
+    score: 90.4
+    reported_by: vendor
+    source: https://assets.anthropic.com/m/1cd9d098ac3e6467/original/Claude-3-Model-Card-October-Addendum.pdf
+    evaluation:
+      benchmark_version: MMLU
+      reasoning_effort: 5-shot CoT
+  - name: MMLU-Pro
+    score: 75.1
+    reported_by: vendor
+    source: https://assets.anthropic.com/m/1cd9d098ac3e6467/original/Claude-3-Model-Card-October-Addendum.pdf
+    evaluation:
+      benchmark_version: MMLU-Pro
+      reasoning_effort: 0-shot CoT
+  - name: HumanEval
+    score: 92
+    reported_by: vendor
+    source: https://assets.anthropic.com/m/1cd9d098ac3e6467/original/Claude-3-Model-Card-October-Addendum.pdf
+    evaluation:
+      benchmark_version: HumanEval
+      harness: 0-shot
+  - name: AIME 2024
+    score: 9.6
+    reported_by: vendor
+    source: https://assets.anthropic.com/m/1cd9d098ac3e6467/original/Claude-3-Model-Card-October-Addendum.pdf
+    evaluation:
+      benchmark_version: AIME 2024 I 和 II
+      reasoning_effort: 0-shot CoT
+      harness: 单次作答，不使用多数投票
+  - name: MMMU
+    score: 68.3
+    reported_by: vendor
+    source: https://assets.anthropic.com/m/1cd9d098ac3e6467/original/Claude-3-Model-Card-October-Addendum.pdf
+    evaluation:
+      benchmark_version: MMMU validation
+      reasoning_effort: 0-shot CoT
+highlights:
+  - API 发布日志与模型卡均记载 2024 年 6 月 20 日上线，产品公告页标为次日
+  - 8 月 19 日起常规 API 可输出 8,192 token，11 月 13 日加入 PDF 输入
 sources:
   - https://www.anthropic.com/news/claude-3-5-sonnet
   - https://platform.claude.com/docs/en/about-claude/model-deprecations
+  - https://assets.anthropic.com/m/1cd9d098ac3e6467/original/Claude-3-Model-Card-October-Addendum.pdf
+  - https://www.anthropic.com/claude-3-model-card
+  - https://platform.claude.com/docs/en/release-notes/overview
 verified_at: 2026-09-25

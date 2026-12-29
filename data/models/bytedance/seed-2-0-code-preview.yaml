@@ -1,0 +1,38 @@
+id: seed-2-0-code-preview
+name: Doubao Seed 2.0 Code Preview
+vendor: bytedance
+family: seed-code
+tier: flagship
+generation: "2.0"
+predecessor: seed-code-preview
+open_weights: false
+reasoning: true
+dates:
+  announced: 2026-02-14
+  ga: null
+  deprecated: 2026-09-22
+  retired: 2026-11-24
+specs:
+  context_window: 262144
+  max_output: 131072
+  modalities_in:
+    - text
+    - image
+    - video
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+  - 方舟以预览型号提供多语言编程、前端实现及视觉理解能力，同时接入 TRAE
+  - 方舟于 11 月 24 日停用该预览型号，存量在线接入点转至 Seed Evolving
+sources:
+  - https://seed.bytedance.com/en/blog/seed-2-0-official-launch
+  - https://console.volcengine.com/ark/region%3Acn-beijing/docs/model-release-announcement
+  - https://console.volcengine.com/ark/region%3Acn-beijing/model/detail?Id=doubao-seed-2-0-code
+  - https://docs.volcengine.com/docs/ark/model-deprecation-notice?lang=zh
+verified_at: 2026-12-29

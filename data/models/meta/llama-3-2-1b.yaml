@@ -14,16 +14,30 @@ dates:
 specs:
   context_window: 128000
   max_output: null
-  modalities_in: [text]
-  modalities_out: [text]
-  knowledge_cutoff: null
-  params_b: 1
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: 2023-12
+  params_b: 1.23
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
+arch:
+  type: dense
+  attn: GQA
+  source: https://github.com/meta-llama/llama-models/blob/main/models/llama3_2/MODEL_CARD.md
+benchmarks:
+  - name: MMLU
+    score: 49.3
+    reported_by: vendor
+    source: https://github.com/meta-llama/llama-models/blob/main/models/llama3_2/MODEL_CARD.md
+    evaluation:
+      harness: BF16 指令微调版，5-shot，macro_avg/acc
 highlights:
   - 面向边缘和移动设备的轻量级文本模型
+  - 模型卡列出 1.23B 参数，原始权重支持 128K 上下文，另行发布的量化版为 8K
 sources:
   - https://ai.meta.com/blog/llama-3-2-connect-2024-vision-edge-mobile-devices/
+  - https://github.com/meta-llama/llama-models/blob/main/models/llama3_2/MODEL_CARD.md
 verified_at: 2026-09-25

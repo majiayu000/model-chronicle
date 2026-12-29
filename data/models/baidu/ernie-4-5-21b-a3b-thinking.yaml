@@ -1,0 +1,49 @@
+id: ernie-4-5-21b-a3b-thinking
+name: ERNIE-4.5-21B-A3B-Thinking
+vendor: baidu
+family: ernie-open
+tier: mid
+generation: "4.5"
+predecessor: ernie-4-5-21b-a3b
+open_weights: true
+reasoning: true
+dates:
+  announced: 2025-09-09
+  ga: 2025-09-09
+  deprecated: null
+  retired: null
+specs:
+  context_window: 131072
+  max_output: 32768
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 21
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  total: 21
+  active: 3
+  experts: 64
+  topk: 6
+  shared: 2
+  layers: 28
+  d: 2560
+  heads: 20
+  kv: 4
+  vocab: 103424
+  source: https://huggingface.co/baidu/ERNIE-4.5-21B-A3B-Thinking/blob/main/config.json
+benchmarks: []
+highlights:
+  - 基于 21B-A3B 继续训练的深度思考版，强化了数学、代码和工具调用能力
+  - 在 WAVE SUMMIT 大会开放权重，星河社区提供文本推理接口
+sources:
+  - https://home.baidu.com/home/index/news_detail/id/18038
+  - https://huggingface.co/baidu/ERNIE-4.5-21B-A3B-Thinking
+  - https://huggingface.co/baidu/ERNIE-4.5-21B-A3B-Thinking/blob/main/config.json
+  - https://ai.baidu.com/ai-doc/AISTUDIO/rm344erns
+verified_at: 2026-12-29

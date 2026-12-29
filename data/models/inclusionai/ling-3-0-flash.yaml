@@ -1,0 +1,46 @@
+id: ling-3-0-flash
+name: Ling-3.0-flash
+vendor: inclusionai
+family: ling
+tier: mid
+generation: 3.0 Flash
+predecessor: ling-2-6-flash
+open_weights: true
+reasoning: true
+dates:
+  announced: 2026-08
+  ga: 2026-08
+  deprecated: null
+  retired: null
+specs:
+  context_window: 262144
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 124
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  active: 5.1
+  layers: 42
+  d: 2560
+  heads: 32
+  experts: 512
+  topk: 8
+  shared: 1
+  vocab: 157184
+  total: 124
+  source: https://huggingface.co/inclusionAI/Ling-3.0-flash
+benchmarks: []
+highlights:
+  - 引入原生混合推理，按 5∶1 交替堆叠 KDA 和门控 MLA 层。
+  - 从 512 个路由专家中选择 8 个，每个词元激活约 51 亿参数。
+sources:
+  - https://huggingface.co/inclusionAI/Ling-3.0-flash
+  - https://huggingface.co/inclusionAI/Ling-3.0-flash/commits/main
+verified_at: 2026-12-29

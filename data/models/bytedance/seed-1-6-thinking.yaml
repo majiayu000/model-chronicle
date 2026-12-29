@@ -1,0 +1,63 @@
+id: seed-1-6-thinking
+name: Doubao Seed 1.6 Thinking
+vendor: bytedance
+family: seed-thinking
+tier: flagship
+generation: "1.6"
+predecessor: seed-1-5-thinking-pro
+open_weights: false
+reasoning: true
+dates:
+  announced: 2025-06-11
+  ga: 2025-06-11
+  deprecated: 2025-12-19
+  retired: 2026-03-31
+specs:
+  context_window: 262144
+  max_output: 65536
+  modalities_in:
+    - text
+    - image
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks:
+  - name: MMLU-Pro
+    score: 86.6
+    reported_by: vendor
+    source: https://huggingface.co/ByteDance-Seed/Seed-OSS-36B-Instruct
+  - name: MMLU
+    score: 90.6
+    reported_by: vendor
+    source: https://huggingface.co/ByteDance-Seed/Seed-OSS-36B-Instruct
+  - name: GPQA Diamond
+    score: 80.7
+    reported_by: vendor
+    source: https://huggingface.co/ByteDance-Seed/Seed-OSS-36B-Instruct
+  - name: AIME 2024
+    score: 90.3
+    reported_by: vendor
+    source: https://huggingface.co/ByteDance-Seed/Seed-OSS-36B-Instruct
+  - name: AIME 2025
+    score: 86
+    reported_by: vendor
+    source: https://huggingface.co/ByteDance-Seed/Seed-OSS-36B-Instruct
+  - name: SWE-bench Verified
+    score: 41.8
+    reported_by: vendor
+    source: https://huggingface.co/ByteDance-Seed/Seed-OSS-36B-Instruct
+    evaluation:
+      harness: OpenHands
+highlights:
+  - 强化代码、数学与逻辑推理，支持视觉理解。输出上限和评测取自 250715 版
+  - 方舟于 2026 年 3 月 31 日停用原模型，存量在线接入点转至 Seed 2.0 Lite（260215）
+sources:
+  - https://developer.volcengine.com/articles/7518983626017472553
+  - https://console.volcengine.com/ark/region%3Acn-beijing/model/detail?Id=doubao-seed-1-6-thinking
+  - https://huggingface.co/ByteDance-Seed/Seed-OSS-36B-Instruct
+  - https://docs.volcengine.com/docs/ark/model-deprecation-notice?lang=zh
+verified_at: 2026-12-29

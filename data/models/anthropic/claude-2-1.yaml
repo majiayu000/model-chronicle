@@ -12,21 +12,31 @@ dates:
   deprecated: 2025-01-21
   retired: 2025-07-21
 specs:
-  context_window: null
+  context_window: 200000
   max_output: null
+  # 发布资料未证实第一方模型 API 接受 PDF，消费端的文件上传不作依据。
   modalities_in:
     - text
-    - pdf
   modalities_out:
     - text
   knowledge_cutoff: null
   params_b: null
   pricing:
-    input_per_mtok: null
-    output_per_mtok: null
+    input_per_mtok: 8
+    output_per_mtok: 24
+price_history:
+  - observed_at: 2023-11-21
+    input_per_mtok: 8
+    output_per_mtok: 24
+    source: https://assets.claude.com/1b1ea2c43d8dd058f6a331a8097e05ea40d626c6.pdf
+    note: Claude 2.1 发布公告所附的标准 API 价格
 benchmarks: []
-highlights: []
+highlights:
+  - 将单次上下文从 100K 扩展至 200K token
+  - 加入系统提示词，并开放工具调用测试
 sources:
   - https://www.anthropic.com/news/claude-2-1
   - https://platform.claude.com/docs/en/about-claude/model-deprecations
+  - https://assets.claude.com/1b1ea2c43d8dd058f6a331a8097e05ea40d626c6.pdf
+  - https://assets.claude.com/5c49cc247484cecf107c699baf29250302e5da70.pdf
 verified_at: 2026-09-25

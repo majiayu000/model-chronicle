@@ -10,21 +10,35 @@ dates:
   announced: 2023-11-30
   ga: 2023-11-30
   deprecated: null
-  retired: null
+  retired: 2025-05-08
 specs:
   context_window: 32768
   max_output: null
-  modalities_in:
-    - text
-  modalities_out:
-    - text
+  modalities_in: [text]
+  modalities_out: [text]
   knowledge_cutoff: null
   params_b: 72
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
-highlights: []
+benchmarks:
+  - name: MMLU
+    score: 77.4
+    reported_by: vendor
+    source: https://github.com/QwenLM/Qwen
+    evaluation:
+      harness: 基础模型
+  - name: HumanEval
+    score: 35.4
+    reported_by: vendor
+    source: https://github.com/QwenLM/Qwen
+    evaluation:
+      harness: 基础模型
+highlights:
+  - 使用 3 万亿 token 训练，与 1.8B 版本同时开放权重
+  - 百炼已停用 qwen-72b-chat 接口，公开权重仍可下载
 sources:
   - https://qwenlm.github.io/blog/qwen/
+  - https://github.com/QwenLM/Qwen
+  - https://help.aliyun.com/zh/model-studio/model-depreciation
 verified_at: 2026-09-25

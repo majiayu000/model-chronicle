@@ -7,32 +7,55 @@ generation: 8x7B
 predecessor: null
 open_weights: true
 dates:
-  announced: '2023-12-11'
-  ga: '2023-12-11'
-  deprecated: null
-  retired: null
+  announced: 2023-12-11
+  ga: 2023-12-11
+  deprecated: 2024-11-30
+  retired: 2025-03-30
 specs:
   context_window: 32000
   max_output: null
   modalities_in:
-  - text
+    - text
   modalities_out:
-  - text
+    - text
   knowledge_cutoff: null
   params_b: 46.7
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
-highlights:
-- 稀疏 MoE，每 token 选择 8 个专家中的 2 个
-sources:
-- https://mistral.ai/news/mixtral-of-experts/
-verified_at: '2026-09-26'
 arch:
   type: moe
   total: 46.7
   active: 12.9
+  layers: 32
+  d: 4096
+  heads: 32
+  kv: 8
+  vocab: 32000
   experts: 8
   topk: 2
-  source: https://mistral.ai/news/mixtral-of-experts/
+  source: https://huggingface.co/mistralai/Mixtral-8x7B-v0.1/raw/main/config.json
+benchmarks:
+  - name: MMLU
+    score: 70.6
+    reported_by: vendor
+    source: https://arxiv.org/pdf/2401.04088
+    evaluation:
+      harness: Mixtral 论文表 2，5-shot
+  - name: HumanEval
+    score: 40.2
+    reported_by: vendor
+    source: https://arxiv.org/pdf/2401.04088
+    evaluation:
+      harness: Mixtral 论文表 2，0-shot
+highlights:
+  - 每个 token 从 8 个专家中选择 2 个，激活约 12.9B 参数
+  - 早期的 mistral-small 接口曾提供这款模型，后来改名为 open-mixtral-8x7b
+sources:
+  - https://mistral.ai/news/mixtral-of-experts/
+  - https://mistral.ai/news/la-plateforme/
+  - https://docs.mistral.ai/resources/release-notes/2024-02-26-mistral-large-and-mistral-small-api-endpoints
+  - https://docs.mistral.ai/models/mixtral-8x7b-0-1
+  - https://huggingface.co/mistralai/Mixtral-8x7B-v0.1/raw/main/config.json
+  - https://arxiv.org/pdf/2401.04088
+verified_at: 2026-09-26

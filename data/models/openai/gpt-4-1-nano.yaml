@@ -6,6 +6,7 @@ tier: small
 generation: "4.1"
 predecessor: null
 open_weights: false
+reasoning: false
 dates:
   announced: 2025-04-14
   ga: 2025-04-14
@@ -17,6 +18,7 @@ specs:
   modalities_in:
     - text
     - image
+    - pdf
   modalities_out:
     - text
   knowledge_cutoff: 2024-06
@@ -24,10 +26,47 @@ specs:
   pricing:
     input_per_mtok: 0.1
     output_per_mtok: 0.4
-benchmarks: []
-highlights: []
+benchmarks:
+  - name: GPQA Diamond
+    score: 50.3
+    reported_by: vendor
+    source: https://openai.com/index/introducing-gpt-5-for-developers/
+    evaluation:
+      benchmark_version: GPQA Diamond
+      tools: false
+  - name: MMLU
+    score: 80.1
+    reported_by: vendor
+    source: https://openai.com/index/gpt-4-1/
+    evaluation:
+      benchmark_version: MMLU
+  - name: AIME 2024
+    score: 29.4
+    reported_by: vendor
+    source: https://openai.com/index/gpt-4-1/
+    evaluation:
+      benchmark_version: AIME 2024
+  - name: MMMU
+    score: 55.4
+    reported_by: vendor
+    source: https://openai.com/index/gpt-4-1/
+    evaluation:
+      benchmark_version: MMMU
+  - name: HumanEval
+    score: 87
+    reported_by: vendor
+    source: https://github.com/openai/simple-evals
+    evaluation:
+      benchmark_version: HumanEval
+      harness: OpenAI simple-evals，2025-04-14 快照
+highlights:
+  - 首发 GPT-4.1 系列中速度最快、单价最低，面向分类和自动补全
+  - API 停用时，官方建议改用 GPT-5.6 Luna
 sources:
   - https://openai.com/index/gpt-4-1/
   - https://developers.openai.com/api/docs/models/gpt-4.1-nano
   - https://developers.openai.com/api/docs/deprecations
+  - https://developers.openai.com/api/docs/guides/file-inputs
+  - https://openai.com/index/introducing-gpt-5-for-developers/
+  - https://github.com/openai/simple-evals
 verified_at: 2026-09-25

@@ -18,14 +18,48 @@ specs:
   - text
   modalities_out:
   - text
-  knowledge_cutoff: null
-  params_b: null
+  knowledge_cutoff: 2024-03
+  params_b: 398
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
+arch:
+  type: moe
+  total: 398
+  active: 94
+  experts: 16
+  topk: 2
+  layers: 72
+  d: 8192
+  heads: 64
+  kv: 8
+  source: https://arxiv.org/html/2408.12570v1
+benchmarks:
+- name: MMLU
+  score: 80
+  reported_by: vendor
+  source: https://arxiv.org/html/2408.12570v1
+  evaluation:
+    harness: 技术报告表 2，5-shot
+- name: MMLU-Pro
+  score: 48.3
+  reported_by: vendor
+  source: https://arxiv.org/html/2408.12570v1
+  evaluation:
+    harness: 技术报告表 2，5-shot
+- name: HumanEval
+  score: 71.3
+  reported_by: vendor
+  source: https://arxiv.org/html/2408.12570v1
+  evaluation:
+    harness: 技术报告表 2，pass@1
 highlights:
-- 256K 长上下文，支持私有部署
+- 9 个模块各含 8 层，注意力层与 Mamba 层比例为 1 比 7
+- 支持函数调用、JSON 输出和基于所给资料作答
+- AI21 将 jamba-large-1.5-2024-08 的弃用日期列为 2025 年 5 月 6 日，权重仍可下载
 sources:
 - https://www.ai21.com/blog/announcing-jamba-model-family/
+- https://huggingface.co/ai21labs/AI21-Jamba-Large-1.5
+- https://arxiv.org/html/2408.12570v1
+- https://docs.ai21.com/docs/jamba-foundation-models
 verified_at: '2026-09-30'

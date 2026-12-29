@@ -1,0 +1,46 @@
+id: glm-4-9b
+name: GLM-4-9B
+vendor: zhipu
+family: glm
+tier: small
+generation: "4"
+predecessor: chatglm3-6b
+open_weights: true
+dates:
+  announced: 2024-06-05
+  ga: 2024-06-05
+  deprecated: null
+  retired: null
+specs:
+  context_window: 8000
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 9
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks:
+  - name: MMLU
+    score: 74.7
+    reported_by: vendor
+    source: https://github.com/zai-org/GLM-4/blob/main/README_20240605.md
+    evaluation:
+      benchmark_version: MMLU（GLM-4-9B Base）
+  - name: HumanEval
+    score: 70.1
+    reported_by: vendor
+    source: https://github.com/zai-org/GLM-4/blob/main/README_20240605.md
+    evaluation:
+      benchmark_version: HumanEval（GLM-4-9B Base）
+highlights:
+  - 开放 9B 基座和对话权重，支持 26 种语言
+  - 基座上下文为 8K，Chat 版为 128K，另有 1M 长上下文对话版
+sources:
+  - https://github.com/zai-org/GLM-4
+  - https://www.zhipuai.cn/zh/news/86
+  - https://github.com/zai-org/GLM-4/blob/main/README_20240605.md
+verified_at: 2026-12-29

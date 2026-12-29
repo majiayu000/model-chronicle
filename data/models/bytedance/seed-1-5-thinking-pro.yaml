@@ -1,0 +1,40 @@
+id: seed-1-5-thinking-pro
+name: Doubao 1.5 Thinking Pro
+vendor: bytedance
+family: seed-thinking
+tier: flagship
+generation: "1.5"
+predecessor: null
+open_weights: false
+reasoning: true
+dates:
+  announced: 2025-04-17
+  ga: 2025-04-17
+  deprecated: 2025-12-19
+  retired: 2026-03-31
+specs:
+  context_window: null
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 200
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  total: 200
+  active: 20
+  source: https://developer.volcengine.com/articles/7494555457642561577
+benchmarks: []
+highlights:
+  - 文本推理版采用稀疏混合专家架构，每个 token 激活约 20B 参数，侧重数学、代码和科学问题
+  - 方舟于 2026 年 3 月 31 日停用原模型，存量在线接入点转至 Seed 2.0 Lite（260215）
+sources:
+  - https://developer.volcengine.com/articles/7494555457642561577
+  - https://docs.volcengine.com/docs/ark/model-release-announcement-2025?lang=zh
+  - https://docs.volcengine.com/docs/ark/model-deprecation-notice?lang=zh
+verified_at: 2026-12-29

@@ -1,0 +1,54 @@
+id: qwen3-omni-flash
+name: Qwen3-Omni-Flash
+vendor: qwen
+family: qwen-omni
+tier: small
+generation: "3"
+predecessor: qwen-omni-turbo
+open_weights: false
+reasoning: true
+dates:
+  announced: 2025-09-17
+  ga: 2025-09-17
+  deprecated: null
+  retired: null
+specs:
+  context_window: 65536
+  max_output: 16384
+  modalities_in: [text, image, audio, video]
+  modalities_out: [text, audio]
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+price_history:
+  - observed_at: 2026-12-29
+    input_per_mtok: 0.43
+    output_per_mtok: 1.66
+    source: https://www.alibabacloud.com/help/en/model-studio/qwen3-omni-flash
+    note: 百炼新加坡国际部署，qwen3-omni-flash 标准非缓存文本价，仅文本输入输出，非思考模式
+arch:
+  type: moe
+  source: https://www.alibabacloud.com/help/en/model-studio/qwen3-omni-flash
+benchmarks:
+  - name: MMMU
+    score: 75
+    reported_by: vendor
+    source: https://github.com/QwenLM/Qwen3-Omni
+    evaluation:
+      reasoning_effort: Thinking
+      benchmark_version: MMMU 验证集
+  - name: AIME 2025
+    score: 74
+    reported_by: vendor
+    source: https://github.com/QwenLM/Qwen3-Omni
+    evaluation:
+      reasoning_effort: Thinking
+highlights:
+  - 百炼 9 月 17 日开放首个快照，12 月 4 日上架稳定名称，支持图文、音视频输入及文字和语音输出
+sources:
+  - https://help.aliyun.com/zh/model-studio/newly-released-models
+  - https://github.com/QwenLM/Qwen3-Omni
+  - https://www.alibabacloud.com/help/en/model-studio/qwen3-omni-flash
+verified_at: 2026-12-29

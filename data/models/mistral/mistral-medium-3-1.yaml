@@ -1,0 +1,37 @@
+id: mistral-medium-3-1
+name: Mistral Medium 3.1
+vendor: mistral
+family: mistral-medium
+tier: mid
+generation: "3.1"
+predecessor: mistral-medium-3
+open_weights: false
+dates:
+  announced: 2025-08-12
+  ga: 2025-08-12
+  deprecated: 2026-05-22
+  retired: 2026-08-31
+specs:
+  context_window: 128000
+  max_output: null
+  modalities_in:
+    - text
+    - image
+    - pdf
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+  - 保留 128K 图文上下文，改进对话语气和对指令的遵循
+  - 原厂 2508 接口与 Medium 3 的 2505 接口在同一天退役
+sources:
+  - https://docs.mistral.ai/resources/release-notes/2025-08-12-mistral-medium-3-1-release
+  - https://docs.mistral.ai/models
+  - https://docs.mistral.ai/models/mistral-medium-3-1-25-08
+  - https://docs.mistral.ai/studio/document-processing/document-qna
+verified_at: 2026-12-29

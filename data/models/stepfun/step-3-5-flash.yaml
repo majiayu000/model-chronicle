@@ -3,37 +3,85 @@ name: Step 3.5 Flash
 vendor: stepfun
 family: step
 tier: small
-generation: '3.5'
+generation: "3.5"
 predecessor: null
 open_weights: true
+reasoning: true
 dates:
-  announced: null
-  ga: '2026-01-29'
+  announced: 2026-02-02
+  ga: 2026-02-02
   deprecated: null
   retired: null
 specs:
   context_window: 262144
   max_output: null
   modalities_in:
-  - text
+    - text
   modalities_out:
-  - text
+    - text
   knowledge_cutoff: null
   params_b: 196
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
-highlights:
-- 稀疏 MoE，196B 总参数、每 token 激活 11B
-- 可用日期采用分发平台记录；官方博客 2 月 12 日为更新日期
-sources:
-- https://vercel.com/ai-gateway/models/step-3.5-flash
-- https://github.com/stepfun-ai/Step-3.5-Flash
-verified_at: '2026-09-30'
-reasoning: true
+price_history:
+  - observed_at: 2026-12-29
+    input_per_mtok: 0.1
+    output_per_mtok: 0.3
+    source: https://platform.stepfun.ai/docs/en/guides/pricing/details
+    note: 国际站 step-3.5-flash 标准按量非缓存文本价
 arch:
   type: moe
+  layers: 45
+  d: 4096
+  vocab: 128896
+  experts: 288
+  topk: 8
   total: 196
   active: 11
-  source: https://github.com/stepfun-ai/Step-3.5-Flash
+  mtp: true
+  source: https://huggingface.co/stepfun-ai/Step-3.5-Flash/raw/main/config.json
+benchmarks:
+  - name: AIME 2025
+    score: 97.3
+    reported_by: vendor
+    source: https://arxiv.org/html/2602.10604v1
+    evaluation:
+      benchmark_version: AIME 2025
+      reasoning_effort: Vanilla（未启用并行推理）
+  - name: GPQA Diamond
+    score: 83.5
+    reported_by: vendor
+    source: https://arxiv.org/html/2602.10604v1
+    evaluation:
+      benchmark_version: GPQA Diamond
+      reasoning_effort: Vanilla（未启用并行推理）
+  - name: MMLU-Pro
+    score: 84.4
+    reported_by: vendor
+    source: https://arxiv.org/html/2602.10604v1
+    evaluation:
+      benchmark_version: MMLU-Pro
+      reasoning_effort: Vanilla（未启用并行推理）
+  - name: SWE-bench Verified
+    score: 74.4
+    reported_by: vendor
+    source: https://arxiv.org/html/2602.10604v1
+    evaluation:
+      benchmark_version: SWE-bench Verified
+      harness: OpenHands CodeAct，使用四项默认工具
+      tools: true
+highlights:
+  - 稀疏 MoE，196B 总参数、每个 token 激活 11B
+  - 按 3 比 1 混用滑动窗口和全局注意力，并用 MTP-3 一次预测 4 个 token
+  - Vercel 记载 1 月 29 日可用，2 月 2 日厂商宣布全量上线并开放权重
+sources:
+  - https://vercel.com/ai-gateway/models/step-3.5-flash
+  - https://github.com/stepfun-ai/Step-3.5-Flash
+  - https://www.stepfun.com/news/step-3-5-flash-launch
+  - https://huggingface.co/stepfun-ai/Step-3.5-Flash
+  - https://platform.stepfun.ai/docs/en/guides/models/step-3.5-flash
+  - https://huggingface.co/stepfun-ai/Step-3.5-Flash/raw/main/config.json
+  - https://platform.stepfun.ai/docs/en/guides/pricing/details
+  - https://arxiv.org/html/2602.10604v1
+verified_at: 2026-09-30

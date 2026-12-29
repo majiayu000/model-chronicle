@@ -12,13 +12,14 @@ dates:
   deprecated: null
   retired: 2025-09-29
 specs:
-  context_window: 1000000
+  context_window: 2000000
   max_output: null
   modalities_in:
     - text
     - image
-    - audio
     - video
+    - audio
+    - pdf
   modalities_out:
     - text
   knowledge_cutoff: null
@@ -26,9 +27,75 @@ specs:
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
-highlights: []
+price_history:
+  - observed_at: 2024-09-24
+    input_per_mtok: 3.5
+    output_per_mtok: 10.5
+    source: https://developers.googleblog.com/en/updated-gemini-models-reduced-15-pro-pricing-increased-rate-limits-and-more/
+    note: 9 月 24 日公告附图列出的调价前标准价，适用于 128K 及以下提示
+  - observed_at: 2024-10-01
+    input_per_mtok: 1.25
+    output_per_mtok: 5
+    source: https://developers.googleblog.com/en/updated-gemini-models-reduced-15-pro-pricing-increased-rate-limits-and-more/
+    note: 10 月 1 日生效的标准价，图表适用范围为 128K 及以下提示
+arch:
+  type: moe
+  source: https://arxiv.org/html/2403.05530v5
+benchmarks:
+  - name: MMLU
+    score: 85.9
+    reported_by: vendor
+    source: https://arxiv.org/html/2403.05530v5
+    evaluation:
+      harness: 5-shot
+  - name: HumanEval
+    score: 84.1
+    reported_by: vendor
+    source: https://arxiv.org/html/2403.05530v5
+    evaluation:
+      harness: 0-shot，含对话前缀
+  - name: MMLU-Pro
+    score: 75.8
+    reported_by: vendor
+    source: https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-model-updates-february-2025/
+    evaluation:
+      harness: 2025 年 2 月发布表
+  - name: SWE-bench Verified
+    score: 22.3
+    reported_by: vendor
+    source: https://arxiv.org/html/2507.06261v2
+    evaluation:
+      tools: true
+      harness: gemini-1.5-pro-002，Google 内部智能体，单次尝试，pass@1
+  - name: GPQA Diamond
+    score: 58.1
+    reported_by: vendor
+    source: https://arxiv.org/html/2507.06261v2
+    evaluation:
+      harness: gemini-1.5-pro-002，AI Studio 默认采样，单次尝试，pass@1
+  - name: AIME 2025
+    score: 17.5
+    reported_by: third_party
+    source: https://arxiv.org/html/2507.06261v2
+    evaluation:
+      harness: gemini-1.5-pro-002，MathArena 结果，由 Gemini 2.5 技术报告转引
+  - name: MMMU
+    score: 67.7
+    reported_by: vendor
+    source: https://arxiv.org/html/2507.06261v2
+    evaluation:
+      harness: gemini-1.5-pro-002，AI Studio 默认采样，单次尝试，pass@1
+highlights:
+  - 采用稀疏混合专家架构，支持长文档、视频和音频理解
+  - 首发预览提供百万 token 窗口，2024 年 6 月 27 日正式开放 200 万 token 窗口
 sources:
   - https://blog.google/innovation-and-ai/products/google-gemini-next-generation-model-february-2024/
   - https://ai.google.dev/gemini-api/docs/changelog
+  - https://aistudio.google.com/docs/changelog
+  - https://arxiv.org/html/2403.05530v5
+  - https://developers.googleblog.com/en/updated-gemini-models-reduced-15-pro-pricing-increased-rate-limits-and-more/
+  - https://storage.googleapis.com/gweb-developer-goog-blog-assets/images/Gemini_Pro_Price_Chart_GRHV7Tk.original.png
+  - https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-model-updates-february-2025/
+  - https://storage.googleapis.com/gweb-uniblog-publish-prod/original_images/gemini_benchmarks_cropped_light1x.gif
+  - https://arxiv.org/html/2507.06261v2
 verified_at: 2026-09-25

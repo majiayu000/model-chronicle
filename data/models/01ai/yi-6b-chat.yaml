@@ -12,20 +12,30 @@ dates:
   deprecated: null
   retired: null
 specs:
-  context_window: null
+  context_window: 4096
   max_output: null
   modalities_in:
   - text
   modalities_out:
   - text
-  knowledge_cutoff: null
+  knowledge_cutoff: '2023-06'
   params_b: 6
   pricing:
     input_per_mtok: null
     output_per_mtok: null
 benchmarks: []
 highlights:
-- Yi 指令微调对话版本
+- 基于 Yi-6B 的监督微调对话模型
 sources:
 - https://github.com/01-ai/Yi
+- https://huggingface.co/01-ai/Yi-6B-Chat
+- https://huggingface.co/01-ai/Yi-6B-Chat/blob/main/config.json
 verified_at: '2026-09-30'
+arch:
+  type: dense
+  source: https://huggingface.co/01-ai/Yi-6B-Chat/blob/main/config.json
+  layers: 32
+  d: 4096
+  heads: 32
+  kv: 4
+  vocab: 64000

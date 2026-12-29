@@ -18,6 +18,7 @@ specs:
   modalities_in:
     - text
     - image
+    - pdf
   modalities_out:
     - text
   knowledge_cutoff: 2023-10
@@ -25,10 +26,55 @@ specs:
   pricing:
     input_per_mtok: 15
     output_per_mtok: 60
-benchmarks: []
-highlights: []
+benchmarks:
+  - name: SWE-bench Verified
+    score: 48.9
+    reported_by: vendor
+    source: https://openai.com/index/o1-and-new-tools-for-developers/
+    evaluation:
+      benchmark_version: SWE-bench Verified
+  - name: AIME 2024
+    score: 79.2
+    reported_by: vendor
+    source: https://openai.com/index/o1-and-new-tools-for-developers/
+    evaluation:
+      benchmark_version: AIME 2024
+      harness: pass@1
+  - name: GPQA Diamond
+    score: 75.7
+    reported_by: vendor
+    source: https://openai.com/index/o1-and-new-tools-for-developers/
+    evaluation:
+      benchmark_version: GPQA Diamond
+  - name: MMLU
+    score: 91.8
+    reported_by: vendor
+    source: https://openai.com/index/o1-and-new-tools-for-developers/
+    evaluation:
+      benchmark_version: MMLU
+      harness: pass@1
+  - name: MMMU
+    score: 77.3
+    reported_by: vendor
+    source: https://openai.com/index/o1-and-new-tools-for-developers/
+    evaluation:
+      benchmark_version: MMMU
+      harness: pass@1
+  - name: AIME 2025
+    score: 79.2
+    reported_by: vendor
+    source: https://openai.com/index/introducing-o3-and-o4-mini/
+    evaluation:
+      benchmark_version: AIME 2025
+      reasoning_effort: high
+highlights:
+  - 2024 年 12 月 5 日推出 ChatGPT 版本，12 月 17 日 API 版本增加视觉输入、函数调用和结构化输出
+  - API 停用时，官方建议改用 GPT-5.6 Sol
 sources:
   - https://openai.com/index/o1-and-new-tools-for-developers/
   - https://developers.openai.com/api/docs/models/o1
   - https://developers.openai.com/api/docs/deprecations
+  - https://developers.openai.com/api/docs/guides/file-inputs
+  - https://openai.com/index/introducing-chatgpt-pro/
+  - https://openai.com/index/introducing-o3-and-o4-mini/
 verified_at: 2026-09-25

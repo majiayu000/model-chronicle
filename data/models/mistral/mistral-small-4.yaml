@@ -3,31 +3,58 @@ name: Mistral Small 4
 vendor: mistral
 family: mistral-small
 tier: small
-generation: '4'
-predecessor: mistral-small-3-1
+generation: "4"
+predecessor: mistral-small-3-2
 open_weights: true
 reasoning: true
 dates:
-  announced: '2026-03-16'
-  ga: '2026-03-16'
+  announced: 2026-03-16
+  ga: 2026-03-16
   deprecated: null
   retired: null
 specs:
-  context_window: null
+  context_window: 256000
   max_output: null
   modalities_in:
-  - text
-  - image
+    - text
+    - image
+    - pdf
   modalities_out:
-  - text
-  knowledge_cutoff: null
-  params_b: null
+    - text
+  knowledge_cutoff: 2024-11
+  params_b: 119
   pricing:
     input_per_mtok: 0.15
     output_per_mtok: 0.6
+price_history:
+  - observed_at: 2026-12-29
+    input_per_mtok: 0.15
+    output_per_mtok: 0.6
+    source: https://docs.mistral.ai/models/mistral-small-4-0-26-03
+    note: 原厂型号卡的非缓存文本价
+arch:
+  type: moe
+  total: 119
+  active: 6.5
+  layers: 36
+  d: 4096
+  heads: 32
+  kv: 32
+  vocab: 131072
+  experts: 128
+  topk: 4
+  shared: 1
+  source: https://huggingface.co/mistralai/Mistral-Small-4-119B-2603/raw/main/config.json
 benchmarks: []
 highlights:
-- 统一对话、推理与多模态理解能力
+  - 统一对话、编程和多模态推理能力，可按请求切换推理模式
+  - 采用混合专家架构，128 个路由专家中每个 token 选择 4 个，上下文扩展到 256K
 sources:
-- https://mistral.ai/news/mistral-small-4/
-verified_at: '2026-09-26'
+  - https://mistral.ai/news/mistral-small-4/
+  - https://docs.mistral.ai/resources/release-notes/2026-03-16-mistral-small-4-release
+  - https://huggingface.co/mistralai/Mistral-Small-4-119B-2603
+  - https://docs.mistral.ai/models/mistral-small-4-0-26-03
+  - https://huggingface.co/mistralai/Mistral-Small-4-119B-2603/raw/main/config.json
+  - https://docs.mistral.ai/studio/document-processing/document-qna
+  - https://huggingface.co/mistralai/Mistral-Small-4-119B-2603/raw/main/SYSTEM_PROMPT.txt
+verified_at: 2026-09-26

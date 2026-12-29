@@ -23,22 +23,38 @@ specs:
   pricing:
     input_per_mtok: null
     output_per_mtok: null
+arch:
+  type: moe
+  layers: 60
+  d: 5120
+  heads: 128
+  vocab: 102400
+  experts: 160
+  topk: 6
+  shared: 2
+  total: 236
+  active: 21
+  attn: MLA
+  tokens: 8.1
+  source: https://huggingface.co/deepseek-ai/DeepSeek-V2/raw/main/config.json
 benchmarks:
   - name: MMLU
     score: 78.5
     reported_by: vendor
     source: https://github.com/deepseek-ai/DeepSeek-V2
+    evaluation:
+      benchmark_version: MMLU（Base）
   - name: HumanEval
     score: 48.8
     reported_by: vendor
     source: https://github.com/deepseek-ai/DeepSeek-V2
-highlights: []
+    evaluation:
+      benchmark_version: HumanEval（Base）
+highlights:
+  - 引入多头潜在注意力和稀疏专家网络，每个 token 激活 21B 参数
+  - 使用 8.1 万亿 token 预训练，并开放基座和对话权重
 sources:
   - https://github.com/deepseek-ai/DeepSeek-V2
+  - https://api-docs.deepseek.com/news/news0905/
+  - https://huggingface.co/deepseek-ai/DeepSeek-V2/raw/main/config.json
 verified_at: 2026-09-25
-arch:
-  type: moe
-  total: 236
-  active: 21
-  attn: MLA
-  source: https://github.com/deepseek-ai/DeepSeek-V2

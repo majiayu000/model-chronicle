@@ -25,7 +25,10 @@ specs:
     output_per_mtok: null
 benchmarks: []
 highlights:
-- Jurassic-2 通用语言模型，提供 AI21 Studio API
+- 2023 年 6 月 8 日，AI21 将 Jurassic-2 Large 更名为 Jurassic-2 Light
+- 最小档，适合关键词提取、分类和简短文案
+- 调整后三档均支持零样本和少样本指令提示
 sources:
 - https://www.ai21.com/blog/introducing-j2/
+- https://www.ai21.com/blog/simplifying-our-jurassic-2-offering/
 verified_at: '2026-09-30'

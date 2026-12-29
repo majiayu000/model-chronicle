@@ -26,6 +26,17 @@ specs:
   pricing:
     input_per_mtok: 0.1
     output_per_mtok: 0.5
+price_history:
+  - observed_at: 2026-10-07
+    input_per_mtok: 0.1
+    output_per_mtok: 0.5
+    source: https://www.anthropic.com/claude-haiku-5-5
+    note: 首发标准文本价，限提示词不超过 100K token
+  - observed_at: 2026-12-29
+    input_per_mtok: 0.1
+    output_per_mtok: 0.5
+    source: https://platform.claude.com/docs/en/about-claude/pricing
+    note: Claude API 标准非缓存文本价，限提示词不超过 100K token
 benchmarks: []
 highlights:
   - 首个支持 effort 调节的 Haiku，提供自适应思考、百万上下文与 128K 输出
@@ -35,4 +46,8 @@ sources:
   - https://www.anthropic.com/claude-haiku-5-5
   - https://platform.claude.com/docs/en/models/haiku-5-5/overview
   - https://platform.claude.com/docs/en/build-with-claude/pdf-support
+  - https://platform.claude.com/docs/en/models/overview
+  - https://platform.claude.com/docs/en/release-notes/overview
+  - https://platform.claude.com/docs/en/about-claude/model-deprecations
+  - https://platform.claude.com/docs/en/about-claude/pricing
 verified_at: 2026-10-11

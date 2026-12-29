@@ -1,0 +1,40 @@
+id: ling-plus
+name: Ling-plus
+vendor: inclusionai
+family: ling
+tier: flagship
+generation: Plus
+predecessor: null
+open_weights: true
+dates:
+  announced: 2025-03
+  ga: 2025-03
+  deprecated: null
+  retired: null
+specs:
+  context_window: 65536
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 290
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  active: 28.8
+  total: 290
+  source: https://huggingface.co/inclusionAI/Ling-plus
+benchmarks: []
+highlights:
+  - 与 Ling-lite 同期推出的大尺寸混合专家模型，公开基础版和指令版。
+  - 总参数 2900 亿，推理时激活约 288 亿参数。
+sources:
+  - https://huggingface.co/inclusionAI/Ling-plus
+  - https://huggingface.co/inclusionAI/Ling-plus/commits/main
+  - https://github.com/inclusionAI/Ling
+  - https://arxiv.org/abs/2503.05139
+verified_at: 2026-12-29

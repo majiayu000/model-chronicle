@@ -1,0 +1,45 @@
+id: mimo-vl-7b-rl
+name: MiMo-VL-7B-RL
+vendor: xiaomi
+family: mimo-vl
+tier: small
+generation: VL 7B
+predecessor: null
+open_weights: true
+dates:
+  announced: 2025-05-30
+  ga: 2025-05-30
+  deprecated: null
+  retired: null
+specs:
+  context_window: 128000
+  max_output: null
+  modalities_in:
+    - text
+    - image
+    - video
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 7
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  layers: 36
+  d: 4096
+  heads: 32
+  kv: 8
+  vocab: 151680
+  total: 7
+  source: https://huggingface.co/XiaomiMiMo/MiMo-VL-7B-RL/blob/main/config.json
+benchmarks: []
+highlights:
+  - 在 MiMo 文本模型上接入原生分辨率视觉编码器，支持图像和视频理解。
+  - 强化学习同时训练视觉推理、目标定位和人类偏好对齐。
+sources:
+  - https://huggingface.co/XiaomiMiMo/MiMo-VL-7B-RL
+  - https://github.com/XiaomiMiMo/MiMo-VL/commit/7280a2d029ce99fbbb50607d661dbf06c690e7b4
+  - https://huggingface.co/XiaomiMiMo/MiMo-VL-7B-RL/blob/main/config.json
+verified_at: 2026-12-29

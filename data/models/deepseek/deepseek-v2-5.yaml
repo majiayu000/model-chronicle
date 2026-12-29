@@ -19,12 +19,34 @@ specs:
   modalities_out:
     - text
   knowledge_cutoff: null
-  params_b: null
+  params_b: 236
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
-highlights: []
+arch:
+  type: moe
+  layers: 60
+  d: 5120
+  heads: 128
+  vocab: 102400
+  experts: 160
+  topk: 6
+  shared: 2
+  source: https://huggingface.co/deepseek-ai/DeepSeek-V2.5/raw/main/config.json
+  total: 236
+benchmarks:
+  - name: HumanEval
+    score: 89
+    reported_by: vendor
+    source: https://huggingface.co/deepseek-ai/DeepSeek-V2.5
+    evaluation:
+      benchmark_version: HumanEval（Python）
+highlights:
+  - 合并 V2-Chat 与 Coder-V2-Instruct 的通用和编程能力
+  - deepseek-chat 和 deepseek-coder 两个名称均可调用同一模型
 sources:
   - https://api-docs.deepseek.com/news/news0905/
+  - https://huggingface.co/deepseek-ai/DeepSeek-V2.5
+  - https://api-docs.deepseek.com/updates/
+  - https://huggingface.co/deepseek-ai/DeepSeek-V2.5/raw/main/config.json
 verified_at: 2026-09-25

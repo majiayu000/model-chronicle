@@ -1,0 +1,42 @@
+id: internlm-2-5-7b-chat-1m
+name: InternLM2.5-7B-Chat-1M
+vendor: internlm
+family: internlm
+tier: small
+generation: 2.5 1M
+predecessor: null
+open_weights: true
+dates:
+  announced: '2024-07-03'
+  ga: '2024-07-03'
+  deprecated: null
+  retired: null
+specs:
+  context_window: 1048576
+  max_output: null
+  modalities_in:
+  - text
+  modalities_out:
+  - text
+  knowledge_cutoff: null
+  params_b: 7
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+- 与标准对话版分开发布，面向百万 token 的长文检索
+- 官方 LMDeploy 示例将会话长度设为 1,048,576 个 token
+sources:
+- https://github.com/InternLM/InternLM
+- https://huggingface.co/internlm/internlm2_5-7b-chat-1m
+- https://huggingface.co/internlm/internlm2_5-7b-chat-1m/blob/main/config.json
+verified_at: '2026-12-29'
+arch:
+  type: dense
+  source: https://huggingface.co/internlm/internlm2_5-7b-chat-1m/blob/main/config.json
+  layers: 32
+  d: 4096
+  heads: 32
+  kv: 8
+  vocab: 92544

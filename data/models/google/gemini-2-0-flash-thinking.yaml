@@ -1,0 +1,35 @@
+id: gemini-2-0-flash-thinking
+name: Gemini 2.0 Flash Thinking Experimental
+vendor: google
+family: gemini
+tier: mid
+generation: "2.0"
+predecessor: null
+open_weights: false
+reasoning: true
+dates:
+  announced: 2024-12-19
+  ga: null
+  deprecated: 2025-11-04
+  retired: 2025-12-02
+specs:
+  context_window: null
+  max_output: null
+  modalities_in:
+    - text
+    - image
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+  - 2.0 Flash 的独立推理实验型号，先公开预览，随后在 Gemini 应用中作为可选模型提供
+  - Gemini API 在 2025 年 12 月 2 日同时关闭通用实验端点和两个日期版本
+sources:
+  - https://aistudio.google.com/docs/changelog
+  - https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-model-updates-february-2025/
+verified_at: 2026-12-29

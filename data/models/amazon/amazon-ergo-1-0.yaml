@@ -1,0 +1,62 @@
+id: amazon-ergo-1-0
+name: Amazon Ergo-1.0
+vendor: amazon
+family: ergo
+tier: flagship
+generation: "1.0"
+predecessor: null
+open_weights: true
+reasoning: true
+dates:
+  announced: 2026-12-01
+  ga: 2026-12-01
+  deprecated: null
+  retired: null
+specs:
+  context_window: 1000000
+  max_output: 131072
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: 2026-06
+  params_b: 1100
+  pricing:
+    input_per_mtok: 1
+    output_per_mtok: 3
+price_history:
+  - observed_at: 2026-12-01
+    input_per_mtok: 1
+    output_per_mtok: 3
+    source: https://www.aboutamazon.com/amazon-ergo
+    note: 发布时的 Bedrock 标准文本价。
+  - observed_at: 2026-12-29
+    input_per_mtok: 1
+    output_per_mtok: 3
+    source: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html
+    note: Bedrock 全球跨区域推理的标准按需价，美国跨区域推理另计。
+arch:
+  type: moe
+  total: 1100
+  active: 55
+  experts: 256
+  topk: 8
+  shared: 1
+  layers: 64
+  d: 8192
+  heads: 64
+  kv: 8
+  vocab: 262144
+  source: https://huggingface.co/Amazon-FMR/Ergo
+benchmarks: []
+highlights:
+  - 面向软件开发和多步专业任务，开放模型权重供自行部署
+  - 每个专家层有 256 个路由专家和 1 个共享专家，每个 token 选择 8 个路由专家
+  - Bedrock 采用固定推理强度，无法关闭推理
+  - 发布价按全球跨区域推理计算，美国跨区域推理单独定价
+sources:
+  - https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html
+  - https://www.aboutamazon.com/amazon-ergo
+  - https://huggingface.co/Amazon-FMR/Ergo
+  - https://huggingface.co/Amazon-FMR/Ergo/blob/main/config.json
+verified_at: 2026-12-29

@@ -4,12 +4,12 @@ vendor: deepseek
 family: deepseek-coder
 tier: small
 generation: "2"
-predecessor: null
+predecessor: deepseek-coder-1-3b
 open_weights: true
 reasoning: false
 dates:
   announced: 2024-06
-  ga: null
+  ga: 2024-06
   deprecated: null
   retired: null
 specs:
@@ -24,8 +24,35 @@ specs:
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
-highlights: []
+arch:
+  type: moe
+  layers: 27
+  d: 2048
+  heads: 16
+  vocab: 102400
+  experts: 64
+  topk: 6
+  shared: 2
+  total: 16
+  active: 2.4
+  source: https://huggingface.co/deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct/raw/main/config.json
+benchmarks:
+  - name: HumanEval
+    score: 81.1
+    reported_by: vendor
+    source: https://github.com/deepseek-ai/DeepSeek-Coder-V2
+    evaluation:
+      benchmark_version: HumanEval（Lite-Instruct）
+  - name: MMLU
+    score: 60.1
+    reported_by: vendor
+    source: https://github.com/deepseek-ai/DeepSeek-Coder-V2
+    evaluation:
+      benchmark_version: MMLU（Lite-Instruct）
+highlights:
+  - 16B 轻量 MoE 版本，每个 token 激活 2.4B 参数
+  - 与完整版同样支持 128K 上下文，开放 Base 和 Instruct 权重
 sources:
   - https://github.com/deepseek-ai/DeepSeek-Coder-V2
+  - https://huggingface.co/deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct/raw/main/config.json
 verified_at: 2026-09-25

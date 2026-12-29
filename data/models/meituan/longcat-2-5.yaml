@@ -1,0 +1,45 @@
+id: longcat-2-5
+name: LongCat-2.5
+vendor: meituan
+family: longcat
+tier: flagship
+generation: "2.5"
+predecessor: longcat-2-0
+open_weights: true
+reasoning: true
+dates:
+  announced: 2026-09-25
+  ga: 2026-11-02
+  deprecated: null
+  retired: null
+specs:
+  context_window: 1048576
+  max_output: 262144
+  modalities_in:
+    - text
+    - image
+    - video
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 1600
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  active: 48
+  total: 1600
+  source: https://huggingface.co/meituan-longcat/LongCat-2.5
+benchmarks: []
+highlights:
+  - 9 月 25 日开启预览，11 月 2 日正式开放。
+  - 在 2.0 基础上引入原生视觉建模，可以结合截图和视频完成编程、设计与三维任务。
+  - 原厂 API 支持 1M 上下文，单次最多输出 256K 词元。
+sources:
+  - https://huggingface.co/meituan-longcat/LongCat-2.5
+  - https://longcat.ai/platform/docs/ChangeLog.html
+  - https://longcat.ai/platform/docs/api/model-params
+  - https://longcat.ai/platform/docs/image-video-understanding
+  - https://longcat.ai/platform/docs/pricing/longcat-2.5
+verified_at: 2026-12-29

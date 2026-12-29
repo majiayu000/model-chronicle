@@ -1,0 +1,45 @@
+id: falcon-3-mamba-7b-instruct
+name: Falcon3-Mamba-7B-Instruct
+vendor: tii
+family: falcon-mamba
+tier: small
+generation: '3'
+predecessor: null
+open_weights: true
+dates:
+  announced: '2024-12-17'
+  ga: '2024-12-17'
+  deprecated: null
+  retired: null
+specs:
+  context_window: 32768
+  max_output: null
+  modalities_in:
+  - text
+  modalities_out:
+  - text
+  knowledge_cutoff: null
+  params_b: 7
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks:
+- name: MMLU
+  score: 65.3
+  reported_by: vendor
+  source: https://huggingface.co/tiiuae/Falcon3-Mamba-7B-Instruct
+  evaluation:
+    harness: TII 内部评测，5-shot
+- name: MMLU-Pro
+  score: 26.3
+  reported_by: vendor
+  source: https://huggingface.co/tiiuae/Falcon3-Mamba-7B-Instruct
+  evaluation:
+    harness: TII 内部评测，5-shot，按 Hugging Face 口径归一化
+highlights:
+- 以纯状态空间架构支持 32K 上下文和英文指令对话
+sources:
+- https://huggingface.co/blog/falcon3
+- https://huggingface.co/tiiuae/Falcon3-Mamba-7B-Instruct
+- https://huggingface.co/tiiuae/Falcon3-Mamba-7B-Instruct/blob/main/config.json
+verified_at: '2026-12-29'

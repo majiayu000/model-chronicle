@@ -4,7 +4,7 @@ vendor: google
 family: gemini
 tier: mid
 generation: "1.5"
-predecessor: null
+predecessor: gemini-1-0-pro
 open_weights: false
 dates:
   announced: 2024-05-14
@@ -26,9 +26,68 @@ specs:
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
-highlights: []
+price_history:
+  - observed_at: 2024-08-12
+    input_per_mtok: 0.075
+    output_per_mtok: 0.3
+    source: https://developers.googleblog.com/en/gemini-15-flash-updates-google-ai-studio-gemini-api/
+    note: 8 月 8 日公告明确此价格于 8 月 12 日生效，适用于低于 128K token 的提示
+arch:
+  type: dense
+  source: https://arxiv.org/html/2403.05530v5
+benchmarks:
+  - name: MMLU
+    score: 78.9
+    reported_by: vendor
+    source: https://arxiv.org/html/2403.05530v5
+    evaluation:
+      harness: 5-shot
+  - name: HumanEval
+    score: 74.3
+    reported_by: vendor
+    source: https://arxiv.org/html/2403.05530v5
+    evaluation:
+      harness: 0-shot，含对话前缀
+  - name: MMLU-Pro
+    score: 67.3
+    reported_by: vendor
+    source: https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-model-updates-february-2025/
+    evaluation:
+      harness: 2025 年 2 月发布表
+  - name: SWE-bench Verified
+    score: 9.6
+    reported_by: vendor
+    source: https://arxiv.org/html/2507.06261v2
+    evaluation:
+      tools: true
+      harness: gemini-1.5-flash-002，Google 内部智能体，单次尝试，pass@1
+  - name: GPQA Diamond
+    score: 50
+    reported_by: vendor
+    source: https://arxiv.org/html/2507.06261v2
+    evaluation:
+      harness: gemini-1.5-flash-002，AI Studio 默认采样，单次尝试，pass@1
+  - name: AIME 2025
+    score: 14.7
+    reported_by: third_party
+    source: https://arxiv.org/html/2507.06261v2
+    evaluation:
+      harness: gemini-1.5-flash-002，MathArena 结果，由 Gemini 2.5 技术报告转引
+  - name: MMMU
+    score: 58.3
+    reported_by: vendor
+    source: https://arxiv.org/html/2507.06261v2
+    evaluation:
+      harness: gemini-1.5-flash-002，AI Studio 默认采样，单次尝试，pass@1
+highlights:
+  - 由 1.5 Pro 在线蒸馏得到的稠密模型，面向低延迟、高频的多模态处理
+  - 2024 年 8 月 12 日降低标准文本输入和输出单价
 sources:
   - https://blog.google/innovation-and-ai/products/google-gemini-update-flash-ai-assistant-io-2024/
   - https://ai.google.dev/gemini-api/docs/changelog
+  - https://arxiv.org/html/2403.05530v5
+  - https://developers.googleblog.com/en/gemini-15-flash-updates-google-ai-studio-gemini-api/
+  - https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-model-updates-february-2025/
+  - https://storage.googleapis.com/gweb-uniblog-publish-prod/original_images/gemini_benchmarks_cropped_light1x.gif
+  - https://arxiv.org/html/2507.06261v2
 verified_at: 2026-09-25

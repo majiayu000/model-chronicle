@@ -1,21 +1,24 @@
 id: seed-1-8
-name: Seed1.8
+name: Doubao Seed 1.8
 vendor: bytedance
 family: seed
 tier: flagship
-generation: '1.8'
+generation: "1.8"
 predecessor: seed-1-6
 open_weights: false
+reasoning: true
 dates:
-  announced: '2025-12-17'
-  ga: null
-  deprecated: null
-  retired: null
+  announced: 2025-12-17
+  ga: 2025-12-18
+  deprecated: 2026-07-03
+  retired: 2026-09-21
 specs:
-  context_window: null
-  max_output: null
+  context_window: 262144
+  max_output: 98304
   modalities_in:
   - text
+  - image
+  - video
   modalities_out:
   - text
   knowledge_cutoff: null
@@ -23,8 +26,57 @@ specs:
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
-highlights: []
+benchmarks:
+- name: AIME 2025
+  score: 94.3
+  reported_by: vendor
+  source: https://lf3-static.bytednsdoc.com/obj/eden-cn/lapzild-tss/ljhwZthlaukjlkulzlp/research/Seed-1.8-Modelcard.pdf
+  evaluation:
+    harness: Pass@1
+    tools: false
+- name: GPQA Diamond
+  score: 83.8
+  reported_by: vendor
+  source: https://lf3-static.bytednsdoc.com/obj/eden-cn/lapzild-tss/ljhwZthlaukjlkulzlp/research/Seed-1.8-Modelcard.pdf
+  evaluation:
+    harness: Pass@1
+    tools: false
+- name: MMLU
+  score: 92.3
+  reported_by: vendor
+  source: https://lf3-static.bytednsdoc.com/obj/eden-cn/lapzild-tss/ljhwZthlaukjlkulzlp/research/Seed-1.8-Modelcard.pdf
+  evaluation:
+    harness: Pass@1
+    tools: false
+- name: MMLU-Pro
+  score: 84.9
+  reported_by: vendor
+  source: https://lf3-static.bytednsdoc.com/obj/eden-cn/lapzild-tss/ljhwZthlaukjlkulzlp/research/Seed-1.8-Modelcard.pdf
+  evaluation:
+    harness: Pass@1
+    tools: false
+- name: MMMU
+  score: 83.4
+  reported_by: vendor
+  source: https://lf3-static.bytednsdoc.com/obj/eden-cn/lapzild-tss/ljhwZthlaukjlkulzlp/research/Seed-1.8-Modelcard.pdf
+  evaluation:
+    harness: Pass@1
+    tools: false
+- name: SWE-bench Verified
+  score: 72.9
+  reported_by: vendor
+  source: https://lf3-static.bytednsdoc.com/obj/eden-cn/lapzild-tss/ljhwZthlaukjlkulzlp/research/Seed-1.8-Modelcard.pdf
+  evaluation:
+    harness: Pass@1
+highlights:
+- 整合搜索、代码生成与图形界面操作，支持长任务中的上下文管理
+- 同一 251228 版的方舟介绍页列最大输出 64K，模型详情页列 96K，此处采用后者
+- 方舟于 2026 年 9 月 21 日停用原模型，存量在线接入点转至 Seed 2.0 Lite（260428 LTS）
 sources:
-- https://seed.bytedance.com/en/model_cards
-verified_at: '2026-09-26'
+- https://seed.bytedance.com/zh/seed_model_portfolio
+- https://seed.bytedance.com/zh/blog/%E9%80%9A%E7%94%A8agent%E6%A8%A1%E5%9E%8Bseed1-8%E6%AD%A3%E5%BC%8F%E5%8F%91%E5%B8%83
+- https://docs.volcengine.com/docs/ark/bytedance-seed-1-8?lang=zh
+- https://console.volcengine.com/ark/region%3Acn-beijing/model/detail?Id=doubao-seed-1-8
+- https://lf3-static.bytednsdoc.com/obj/eden-cn/lapzild-tss/ljhwZthlaukjlkulzlp/research/Seed-1.8-Modelcard.pdf
+- https://docs.volcengine.com/docs/ark/model-deprecation-notice?lang=zh
+verified_at: 2026-09-26

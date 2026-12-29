@@ -14,37 +14,62 @@ dates:
   retired: null
 specs:
   context_window: 262144
-  max_output: null
-  modalities_in:
-    - text
-    - image
-  modalities_out:
-    - text
+  max_output: 65536
+  modalities_in: [text, image, video]
+  modalities_out: [text]
   knowledge_cutoff: null
   params_b: 397
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks:
-  - name: MMLU-Pro
-    score: 87.8
-    reported_by: vendor
-    source: https://qwen.ai/blog?id=qwen3.5
-highlights: []
-sources:
-  - https://qwen.ai/blog?id=qwen3.5
-  - https://huggingface.co/Qwen/Qwen3.5-397B-A17B
-verified_at: 2026-09-25
+price_history:
+  - observed_at: 2026-12-29
+    input_per_mtok: 0.6
+    output_per_mtok: 3.6
+    source: https://www.alibabacloud.com/help/en/model-studio/qwen3-5-397b-a17b
+    note: 百炼新加坡国际部署，qwen3.5-397b-a17b 标准非缓存文本价
 arch:
   type: moe
   total: 397
-  active: 17
-  experts: 512
-  topk: 10
-  shared: 1
   layers: 60
   d: 4096
   heads: 32
   kv: 2
   mtp: true
+  active: 17
+  experts: 512
+  topk: 10
+  shared: 1
   source: https://huggingface.co/Qwen/Qwen3.5-397B-A17B
+benchmarks:
+  - name: MMLU-Pro
+    score: 87.8
+    reported_by: vendor
+    source: https://huggingface.co/Qwen/Qwen3.5-397B-A17B
+  - name: SWE-bench Verified
+    score: 76.4
+    reported_by: vendor
+    source: https://huggingface.co/Qwen/Qwen3.5-397B-A17B
+  - name: MMMU
+    score: 85
+    reported_by: vendor
+    source: https://huggingface.co/Qwen/Qwen3.5-397B-A17B
+  - name: GPQA Diamond
+    score: 88.4
+    reported_by: vendor
+    source: https://huggingface.co/Qwen/Qwen3.6-27B
+highlights:
+  - 百炼北京 2 月 15 日上架，官方仓库 2 月 16 日公布开放权重
+  - 托管版 Qwen3.5-Plus 默认提供百万 token 窗口和内置工具，开放权重原生窗口为 262,144
+  - 同名 397B 接口单次最多输出 65,536 token，所列历史价格适用于该接口
+  - 百炼计划于 2027 年 1 月 19 日停用同名接口和 Qwen3.5-Plus，以实际变更为准
+sources:
+  - https://qwen.ai/blog?id=qwen3.5
+  - https://huggingface.co/Qwen/Qwen3.5-397B-A17B
+  - https://github.com/QwenLM/Qwen3.8
+  - https://help.aliyun.com/zh/model-studio/newly-released-models
+  - https://www.alibabacloud.com/help/en/model-studio/qwen3-5-plus
+  - https://www.alibabacloud.com/help/en/model-studio/qwen3-5-397b-a17b
+  - https://huggingface.co/Qwen/Qwen3.6-27B
+  - https://help.aliyun.com/zh/model-studio/model-depreciation
+verified_at: 2026-09-25

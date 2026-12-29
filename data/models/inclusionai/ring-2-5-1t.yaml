@@ -1,0 +1,41 @@
+id: ring-2-5-1t
+name: Ring-2.5-1T
+vendor: inclusionai
+family: ring
+tier: flagship
+generation: 2.5 1T
+predecessor: ring-1t
+open_weights: true
+reasoning: true
+dates:
+  announced: 2026-02
+  ga: 2026-02
+  deprecated: null
+  retired: null
+specs:
+  context_window: 262144
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 1000
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  active: 63
+  total: 1000
+  source: https://huggingface.co/inclusionAI/Ring-2.5-1T
+benchmarks: []
+highlights:
+  - 采用混合线性注意力与过程奖励，支持并行思考和总结。
+  - 使用 YaRN 可将上下文由 128K 扩展到 256K。
+sources:
+  - https://huggingface.co/inclusionAI/Ring-2.5-1T
+  - https://huggingface.co/inclusionAI/Ring-2.5-1T/commits/main
+  - https://github.com/inclusionAI/Ring-V2.5/blob/main/README.md
+  - https://huggingface.co/inclusionAI/Ring-2.5-1T/blob/main/config.json
+verified_at: 2026-12-29

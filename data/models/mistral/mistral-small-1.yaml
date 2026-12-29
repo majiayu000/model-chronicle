@@ -1,0 +1,34 @@
+id: mistral-small-1
+name: Mistral Small 1.0
+vendor: mistral
+family: mistral-small
+tier: small
+generation: "1"
+predecessor: null
+open_weights: false
+dates:
+  announced: 2024-02-26
+  ga: 2024-02-26
+  deprecated: 2024-11-30
+  retired: 2025-06-16
+specs:
+  context_window: 32000
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+  - 独立的 2402 版面向低延迟对话，支持函数调用和 JSON 输出
+  - 此前名为 mistral-small 的接口使用 Mixtral 8x7B，已另行收录
+sources:
+  - https://mistral.ai/news/mistral-large/
+  - https://docs.mistral.ai/resources/release-notes/2024-02-26-mistral-large-and-mistral-small-api-endpoints
+  - https://docs.mistral.ai/models/mistral-small-1-0-24-02
+verified_at: 2026-12-29

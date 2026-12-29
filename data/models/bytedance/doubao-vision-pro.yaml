@@ -1,0 +1,34 @@
+id: doubao-vision-pro
+name: Doubao Vision Pro
+vendor: bytedance
+family: seed-vl
+tier: flagship
+generation: 初代
+predecessor: null
+open_weights: false
+dates:
+  announced: null
+  ga: 2024-12-24
+  deprecated: 2025-06-30
+  retired: 2025-08-28
+specs:
+  context_window: 32768
+  max_output: null
+  modalities_in:
+    - text
+    - image
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+  - 支持中文 OCR、图表理解和数学题解答
+  - 方舟于 2025 年 8 月 28 日将在线接入点转至 Doubao 1.5 Vision Pro
+sources:
+  - https://docs.volcengine.com/docs/ark/model-release-announcement-2024?lang=zh
+  - https://docs.volcengine.com/docs/ark/model-deprecation-announcement-2025?lang=zh
+verified_at: 2026-12-29

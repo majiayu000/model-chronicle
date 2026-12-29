@@ -4,11 +4,11 @@ vendor: deepseek
 family: deepseek-coder
 tier: flagship
 generation: V2
-predecessor: null
+predecessor: deepseek-coder-33b
 open_weights: true
 dates:
-  announced: 2024-06
-  ga: 2024-06
+  announced: 2024-06-14
+  ga: 2024-06-14
   deprecated: null
   retired: null
 specs:
@@ -23,17 +23,37 @@ specs:
   pricing:
     input_per_mtok: null
     output_per_mtok: null
+arch:
+  type: moe
+  layers: 60
+  d: 5120
+  heads: 128
+  vocab: 102400
+  experts: 160
+  topk: 6
+  shared: 2
+  total: 236
+  active: 21
+  source: https://huggingface.co/deepseek-ai/DeepSeek-Coder-V2-Instruct/raw/main/config.json
 benchmarks:
   - name: HumanEval
     score: 90.2
     reported_by: vendor
     source: https://github.com/deepseek-ai/DeepSeek-Coder-V2
-highlights: []
+    evaluation:
+      benchmark_version: HumanEval（Instruct）
+  - name: MMLU
+    score: 79.2
+    reported_by: vendor
+    source: https://github.com/deepseek-ai/DeepSeek-Coder-V2
+    evaluation:
+      benchmark_version: MMLU（Instruct）
+highlights:
+  - 在 DeepSeek-V2 中间检查点上继续预训练 6 万亿 token
+  - 支持的编程语言从 86 种增至 338 种，上下文从 16K 扩至 128K
+  - 9 月 5 日起，原 deepseek-coder 调用名改由 V2.5 响应
 sources:
   - https://github.com/deepseek-ai/DeepSeek-Coder-V2
+  - https://api-docs.deepseek.com/updates/
+  - https://huggingface.co/deepseek-ai/DeepSeek-Coder-V2-Instruct/raw/main/config.json
 verified_at: 2026-09-25
-arch:
-  type: moe
-  total: 236
-  active: 21
-  source: https://github.com/deepseek-ai/DeepSeek-Coder-V2

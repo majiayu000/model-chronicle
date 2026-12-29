@@ -25,9 +25,17 @@ specs:
     output_per_mtok: null
 benchmarks: []
 highlights:
-- 开源中英双语对话模型
+- 基于百川二代基座对齐的中英双语对话模型
 sources:
 - https://github.com/baichuan-inc/Baichuan-7B
 - https://github.com/baichuan-inc/Baichuan2
 - https://huggingface.co/baichuan-inc/Baichuan2-7B-Chat/blob/main/config.json
+- https://huggingface.co/baichuan-inc/Baichuan2-7B-Chat
 verified_at: '2026-09-30'
+arch:
+  type: dense
+  source: https://huggingface.co/baichuan-inc/Baichuan2-7B-Chat/blob/main/config.json
+  layers: 32
+  d: 4096
+  heads: 32
+  vocab: 125696

@@ -3,16 +3,16 @@ name: ERNIE-4.5-300B-A47B
 vendor: baidu
 family: ernie-open
 tier: flagship
-generation: '4.5'
+generation: "4.5"
 predecessor: null
 open_weights: true
 dates:
-  announced: '2025-06-30'
-  ga: '2025-06-30'
+  announced: 2025-06-30
+  ga: 2025-06-30
   deprecated: null
   retired: null
 specs:
-  context_window: null
+  context_window: 131072
   max_output: null
   modalities_in:
   - text
@@ -23,15 +23,44 @@ specs:
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
-highlights:
-- ERNIE 4.5 开源系列的大规模 MoE 型号
-sources:
-- https://ernie.baidu.com/blog/posts/ernie4.5/
-- https://ernie.baidu.com/blog/posts/plas/
-verified_at: '2026-09-26'
 arch:
   type: moe
   total: 300
   active: 47
-  source: https://ernie.baidu.com/blog/posts/plas/
+  experts: 64
+  topk: 8
+  shared: 0
+  layers: 54
+  d: 8192
+  heads: 64
+  kv: 8
+  vocab: 103424
+  source: https://huggingface.co/baidu/ERNIE-4.5-300B-A47B-PT/blob/main/config.json
+benchmarks:
+- name: MMLU
+  score: 86.5
+  reported_by: vendor
+  source: https://ernie.baidu.com/blog/publication/ERNIE_Technical_Report.pdf
+- name: MMLU-Pro
+  score: 78.4
+  reported_by: vendor
+  source: https://ernie.baidu.com/blog/publication/ERNIE_Technical_Report.pdf
+- name: AIME 2024
+  score: 54.8
+  reported_by: vendor
+  source: https://ernie.baidu.com/blog/publication/ERNIE_Technical_Report.pdf
+- name: AIME 2025
+  score: 35.1
+  reported_by: vendor
+  source: https://ernie.baidu.com/blog/publication/ERNIE_Technical_Report.pdf
+highlights:
+- 文心 4.5 开源系列的文本旗舰，每个 token 激活 47B 参数
+- 基准取自发布报告的后训练模型评测
+sources:
+- https://ernie.baidu.com/blog/posts/ernie4.5/
+- https://ernie.baidu.com/blog/posts/plas/
+- https://ernie.baidu.com/zh/research/posts/ernie4.5/
+- https://huggingface.co/baidu/ERNIE-4.5-300B-A47B-PT
+- https://huggingface.co/baidu/ERNIE-4.5-300B-A47B-PT/blob/main/config.json
+- https://ernie.baidu.com/blog/publication/ERNIE_Technical_Report.pdf
+verified_at: 2026-09-26

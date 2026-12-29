@@ -3,20 +3,22 @@ name: ERNIE 4.5
 vendor: baidu
 family: ernie
 tier: flagship
-generation: '4.5'
-predecessor: null
+generation: "4.5"
+predecessor: ernie-4-0-turbo
 open_weights: false
 dates:
-  announced: 2025-03
-  ga: 2025-03
+  announced: 2025-03-16
+  ga: 2025-03-16
   deprecated: null
   retired: null
 specs:
-  context_window: null
+  context_window: 8000
   max_output: null
   modalities_in:
   - text
   - image
+  - audio
+  - video
   modalities_out:
   - text
   knowledge_cutoff: null
@@ -24,9 +26,15 @@ specs:
   pricing:
     input_per_mtok: null
     output_per_mtok: null
+arch:
+  type: moe
+  source: https://home.baidu.com/home/index/news_detail/id/18025
 benchmarks: []
 highlights:
-- 文心系列首个多模态旗舰基础模型
+- 原生联合建模文本、图片、音频和视频，能结合图表与文字回答问题
+- 发布当天文心一言免费开放，千帆提供 8K Preview 接口
 sources:
-- https://ir.baidu.com/news-releases/news-release-details/baidu-announces-first-quarter-2025-results
-verified_at: '2026-09-26'
+- https://home.baidu.com/home/index/news_detail/id/18020
+- https://ai.baidu.com/ai-doc/WENXINWORKSHOP/flxu4ej5u
+- https://home.baidu.com/home/index/news_detail/id/18025
+verified_at: 2026-09-26

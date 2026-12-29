@@ -1,0 +1,44 @@
+id: falcon-2-11b-vlm
+name: Falcon 2 11B VLM
+vendor: tii
+family: falcon-vlm
+tier: small
+generation: '2'
+predecessor: null
+open_weights: true
+dates:
+  announced: '2024-05-13'
+  ga: '2024-05'
+  deprecated: null
+  retired: null
+specs:
+  context_window: 8192
+  max_output: null
+  modalities_in:
+  - text
+  - image
+  modalities_out:
+  - text
+  knowledge_cutoff: null
+  params_b: 11
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+- 将 CLIP ViT-L/14 视觉编码器与 Falcon 2 对话模型结合
+- 采用动态高分辨率编码，改善小物体细节识别
+sources:
+- https://www.tii.ae/news/falcon-2-uaes-technology-innovation-institute-releases-new-ai-model-series-outperforming-metas
+- https://huggingface.co/blog/falcon2-11b
+- https://huggingface.co/tiiuae/falcon-11B-vlm
+- https://huggingface.co/tiiuae/falcon-11B-vlm/blob/main/config.json
+verified_at: '2026-12-29'
+arch:
+  type: dense
+  source: https://huggingface.co/tiiuae/falcon-11B-vlm/blob/main/config.json
+  layers: 60
+  d: 4096
+  heads: 32
+  kv: 8
+  vocab: 65024

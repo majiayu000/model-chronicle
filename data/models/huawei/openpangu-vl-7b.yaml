@@ -1,0 +1,59 @@
+id: openpangu-vl-7b
+name: openPangu-VL-7B
+vendor: huawei
+family: openpangu-vl
+tier: small
+generation: VL 7B
+predecessor: null
+open_weights: true
+dates:
+  announced: 2025-12
+  ga: 2025-12
+  deprecated: null
+  retired: null
+specs:
+  context_window: 131072
+  max_output: null
+  modalities_in:
+    - text
+    - image
+    - video
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  layers: 34
+  heads: 32
+  kv: 8
+  attn: GQA
+  source: https://gitcode.com/openpangu/openPangu-VL-7B
+benchmarks:
+  - name: MMMU
+    score: 65.2
+    reported_by: vendor
+    source: https://gitcode.com/openpangu/openPangu-VL-7B
+  - name: MMLU-Pro
+    score: 78.2
+    reported_by: vendor
+    source: https://gitcode.com/openpangu/openPangu-VL-7B
+  - name: GPQA Diamond
+    score: 65.2
+    reported_by: vendor
+    source: https://gitcode.com/openpangu/openPangu-VL-7B
+  - name: AIME 2025
+    score: 36.5
+    reported_by: vendor
+    source: https://gitcode.com/openpangu/openPangu-VL-7B
+highlights:
+  - 由 Embedded-7B-V1.1 语言基座和 6 亿参数视觉编码器组成。
+  - 支持通用视觉问答、文档与图表理解、目标定位和视频理解。
+sources:
+  - https://gitcode.com/openpangu/openPangu-VL-7B
+  - https://gitcode.com/openpangu/openPangu-VL-7B/commits/main
+  - https://huggingface.co/openpangu/openPangu-VL-7B/blob/main/config.json
+verified_at: 2026-12-29

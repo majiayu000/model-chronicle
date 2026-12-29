@@ -4,7 +4,7 @@ vendor: baichuan
 family: baichuan
 tier: mid
 generation: '2'
-predecessor: null
+predecessor: baichuan-13b-chat
 open_weights: true
 dates:
   announced: '2023-09-06'
@@ -25,9 +25,18 @@ specs:
     output_per_mtok: null
 benchmarks: []
 highlights:
-- 开源中英双语对话模型
+- 基于百川二代基座对齐的中英双语对话模型
 sources:
 - https://github.com/baichuan-inc/Baichuan-7B
 - https://github.com/baichuan-inc/Baichuan2
 - https://huggingface.co/baichuan-inc/Baichuan2-13B-Chat/blob/main/config.json
+- https://github.com/baichuan-inc/Baichuan-13B
+- https://huggingface.co/baichuan-inc/Baichuan2-13B-Chat
 verified_at: '2026-09-30'
+arch:
+  type: dense
+  source: https://huggingface.co/baichuan-inc/Baichuan2-13B-Chat/blob/main/config.json
+  layers: 40
+  d: 5120
+  heads: 40
+  vocab: 125696

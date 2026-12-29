@@ -1,0 +1,31 @@
+id: ernie-tiny
+name: ERNIE Tiny
+vendor: baidu
+family: ernie
+tier: small
+generation: Tiny
+predecessor: null
+open_weights: false
+dates:
+  announced: 2024-03-08
+  ga: 2024-03-08
+  deprecated: null
+  retired: null
+specs:
+  context_window: 8000
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+  - 主打低成本部署和微调，首发支持 8K 上下文
+sources:
+  - https://ai.baidu.com/ai-doc/WENXINWORKSHOP/flxu4ej5u
+verified_at: 2026-12-29

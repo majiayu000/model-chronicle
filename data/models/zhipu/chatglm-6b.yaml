@@ -7,8 +7,8 @@ generation: "1"
 predecessor: null
 open_weights: true
 dates:
-  announced: 2023-03
-  ga: 2023-03
+  announced: 2023-03-14
+  ga: 2023-03-14
   deprecated: null
   retired: null
 specs:
@@ -23,9 +23,17 @@ specs:
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
+benchmarks:
+  - name: MMLU
+    score: 40.63
+    reported_by: vendor
+    source: https://github.com/zai-org/ChatGLM2-6B
+    evaluation:
+      benchmark_version: MMLU（Chat，zero-shot CoT 平均分）
 highlights:
   - 62 亿参数中英双语对话模型，权重向学术研究完全开放，登记后可免费商用
 sources:
   - https://github.com/THUDM/ChatGLM-6B
+  - https://keg.cs.tsinghua.edu.cn/yuxiao/papers/slides-2023-chatglm-agent.pdf#page=10
+  - https://github.com/zai-org/ChatGLM2-6B
 verified_at: 2026-10-20

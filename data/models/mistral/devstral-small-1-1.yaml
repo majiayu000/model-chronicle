@@ -1,0 +1,52 @@
+id: devstral-small-1-1
+name: Devstral Small 1.1
+vendor: mistral
+family: devstral
+tier: small
+generation: "1.1"
+predecessor: devstral-small-1
+open_weights: true
+dates:
+  announced: 2025-07-10
+  ga: 2025-07-10
+  deprecated: 2026-02-27
+  retired: 2026-05-31
+specs:
+  context_window: 128000
+  max_output: null
+  modalities_in:
+    - text
+    - pdf
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 24
+  pricing:
+    input_per_mtok: 0.1
+    output_per_mtok: 0.3
+arch:
+  type: dense
+  layers: 40
+  d: 5120
+  heads: 32
+  kv: 8
+  vocab: 131072
+  source: https://huggingface.co/mistralai/Devstral-Small-2507/raw/main/config.json
+benchmarks:
+  - name: SWE-bench Verified
+    score: 53.6
+    reported_by: vendor
+    source: https://huggingface.co/mistralai/Devstral-Small-2507
+    evaluation:
+      harness: OpenHands
+highlights:
+  - 保留 24B 架构，改进工具调用和对不同编程环境的适应能力
+  - 兼容 Mistral 函数调用与 XML 两种格式
+sources:
+  - https://mistral.ai/news/devstral-2507/
+  - https://docs.mistral.ai/resources/release-notes/2025-07-10-devstral-small-1-1-and-devstral-medium-release
+  - https://docs.mistral.ai/models/devstral-small-1-1-25-07
+  - https://huggingface.co/mistralai/Devstral-Small-2507/raw/main/config.json
+  - https://huggingface.co/mistralai/Devstral-Small-2507
+  - https://docs.mistral.ai/studio/document-processing/document-qna
+verified_at: 2026-12-29

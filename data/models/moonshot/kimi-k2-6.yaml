@@ -8,25 +8,62 @@ predecessor: kimi-k2-5
 open_weights: true
 reasoning: true
 dates:
-  announced: '2026-04-20'
-  ga: '2026-04-20'
+  announced: 2026-04-20
+  ga: 2026-04-20
   deprecated: null
   retired: null
 specs:
-  context_window: null
+  context_window: 262144
   max_output: null
   modalities_in:
-  - text
+    - text
+    - image
+    - video
   modalities_out:
-  - text
+    - text
   knowledge_cutoff: null
-  params_b: null
+  params_b: 1000
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
+arch:
+  type: moe
+  total: 1000
+  active: 32
+  layers: 61
+  d: 7168
+  heads: 64
+  experts: 384
+  topk: 8
+  shared: 1
+  attn: MLA
+  vocab: 163840
+  source: https://huggingface.co/moonshotai/Kimi-K2.6/raw/main/config.json
+benchmarks:
+  - name: SWE-bench Verified
+    score: 80.2
+    reported_by: vendor
+    source: https://huggingface.co/moonshotai/Kimi-K2.6
+    evaluation:
+      tools: true
+      reasoning_effort: 开启思考
+      harness: 基于 SWE-agent 改写的内部框架，10 次平均
+  - name: GPQA Diamond
+    score: 90.5
+    reported_by: vendor
+    source: https://huggingface.co/moonshotai/Kimi-K2.6
+    evaluation:
+      reasoning_effort: 开启思考，最多生成 98,304 token
 highlights:
-- 面向代码与长程任务执行，模型权重已开放
+  - 支持长程编程和多智能体协作，可选择是否保留多轮对话中的思考内容
+  - 官方 API 可接收图像及实验性视频输入
+  - API 已停止向新用户开放，官方预计 2026 年 12 月底下线，老用户仍可使用
 sources:
-- https://github.com/MoonshotAI/kimi-help-center/blob/master/en-US/agent/overview.md
-verified_at: '2026-09-26'
+  - https://www.kimi.com/en/blog/
+  - https://www.kimi.com/en/blog/kimi-k2-6
+  - https://huggingface.co/moonshotai/Kimi-K2.6
+  - https://platform.kimi.com/docs/pricing/chat
+  - https://platform.kimi.com/docs/models
+  - https://platform.kimi.com/docs/changelog
+  - https://huggingface.co/moonshotai/Kimi-K2.6/raw/main/config.json
+verified_at: 2026-09-26

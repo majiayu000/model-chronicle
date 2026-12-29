@@ -29,10 +29,14 @@ arch:
   type: moe
   total: 218
   active: 25
-  source: https://docs.cohere.com/docs/command-a-plus
+  experts: 128
+  topk: 8
+  shared: 1
+  source: https://huggingface.co/CohereLabs/command-a-plus-05-2026-bf16
 benchmarks: []
 highlights:
   - Cohere 首款 MoE，集成图像输入、推理与工具调用，支持 48 种语言
+  - 每个 token 激活 8 个路由专家和 1 个共享专家，采用 Apache 2.0 许可
 sources:
   - https://cohere.com/blog/cohere-releases-command-a-plus
   - https://docs.cohere.com/docs/command-a-plus

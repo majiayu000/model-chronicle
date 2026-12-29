@@ -12,7 +12,7 @@ dates:
   deprecated: null
   retired: null
 specs:
-  context_window: null
+  context_window: 4096
   max_output: null
   modalities_in:
   - text
@@ -23,9 +23,26 @@ specs:
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
+benchmarks:
+- name: MMLU
+  score: 71
+  reported_by: third_party
+  source: https://huggingface.co/internlm/internlm2_5-7b-chat
+  evaluation:
+    harness: OpenCompass，5-shot
 highlights:
-- 增强代码、数学及指令跟随能力
+- 使用 300 万条微调样本，增强代码、数学和指令跟随能力
 sources:
 - https://github.com/01-ai/Yi-1.5
+- https://huggingface.co/01-ai/Yi-1.5-9B-Chat
+- https://huggingface.co/01-ai/Yi-1.5-9B-Chat/blob/main/config.json
+- https://huggingface.co/internlm/internlm2_5-7b-chat
 verified_at: '2026-09-30'
+arch:
+  type: dense
+  source: https://huggingface.co/01-ai/Yi-1.5-9B-Chat/blob/main/config.json
+  layers: 48
+  d: 4096
+  heads: 32
+  kv: 4
+  vocab: 64000

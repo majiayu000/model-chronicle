@@ -4,7 +4,7 @@ vendor: google
 family: gemma
 tier: flagship
 generation: "4"
-predecessor: null
+predecessor: gemma-3-27b
 open_weights: true
 reasoning: true
 dates:
@@ -21,14 +21,29 @@ specs:
     - video
   modalities_out:
     - text
-  knowledge_cutoff: null
-  params_b: 31
+  knowledge_cutoff: 2025-01
+  params_b: 30.7
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
-highlights: []
+arch:
+  type: dense
+  layers: 60
+  source: https://gemma.ai/models/gemma-4/model-card/
+benchmarks:
+  - name: MMLU-Pro
+    score: 85.2
+    reported_by: vendor
+    source: https://gemma.ai/models/gemma-4/model-card/
+  - name: GPQA Diamond
+    score: 84.3
+    reported_by: vendor
+    source: https://gemma.ai/models/gemma-4/model-card/
+highlights:
+  - 系列最大稠密型号，采用 60 层网络，支持 256K 上下文
+  - 支持切换思考模式，可处理交错图文并按帧理解视频
 sources:
   - https://blog.google/innovation-and-ai/technology/developers-tools/gemma-4/
   - https://ai.google.dev/gemma/docs/core/model_card_4
+  - https://gemma.ai/models/gemma-4/model-card/
 verified_at: 2026-09-25

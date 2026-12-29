@@ -1,0 +1,49 @@
+id: ministral-3b
+name: Ministral 3B
+vendor: mistral
+family: ministral
+tier: small
+generation: "24.10"
+predecessor: null
+open_weights: false
+dates:
+  announced: 2024-10-09
+  ga: 2024-10-16
+  deprecated: 2025-12-02
+  retired: 2025-12-31
+specs:
+  context_window: 128000
+  max_output: null
+  modalities_in:
+    - text
+    - pdf
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 3
+  pricing:
+    input_per_mtok: 0.04
+    output_per_mtok: 0.04
+benchmarks:
+  - name: MMLU
+    score: 60.9
+    reported_by: vendor
+    source: https://huggingface.co/mistralai/Ministral-8B-Instruct-2410
+    evaluation:
+      harness: 基础版
+  - name: HumanEval
+    score: 77.4
+    reported_by: vendor
+    source: https://huggingface.co/mistralai/Ministral-8B-Instruct-2410
+    evaluation:
+      harness: 指令版，pass@1
+highlights:
+  - 面向离线翻译、设备端助手和工具调用，支持 128K 上下文
+  - 模型卡与发布日志列出 10 月 9 日，10 月 16 日公告确认 API 已开放
+sources:
+  - https://docs.mistral.ai/resources/release-notes/2024-10-09-ministral-3b-and-8b-release
+  - https://mistral.ai/news/ministraux/
+  - https://docs.mistral.ai/models/ministral-3b-24-1
+  - https://huggingface.co/mistralai/Ministral-8B-Instruct-2410
+  - https://docs.mistral.ai/studio/document-processing/document-qna
+verified_at: 2026-12-29

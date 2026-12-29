@@ -1,0 +1,32 @@
+id: ernie-lite
+name: ERNIE Lite
+vendor: baidu
+family: ernie
+tier: small
+generation: Lite
+predecessor: null
+open_weights: false
+dates:
+  announced: 2023-05-16
+  ga: 2023-05-16
+  deprecated: null
+  retired: null
+specs:
+  context_window: 128000
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+  - 原名 ERNIE-Bot-Turbo，首发版本为 4K，千帆后来提供 8K 和 128K 版本
+  - 适合在算力较低的加速卡上运行
+sources:
+  - https://ai.baidu.com/ai-doc/WENXINWORKSHOP/flxu4ej5u
+verified_at: 2026-12-29

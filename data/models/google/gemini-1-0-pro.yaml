@@ -1,0 +1,56 @@
+id: gemini-1-0-pro
+name: Gemini 1.0 Pro
+vendor: google
+family: gemini
+tier: mid
+generation: "1.0"
+predecessor: null
+open_weights: false
+dates:
+  announced: 2023-12-06
+  ga: 2023-12-06
+  deprecated: null
+  retired: 2025-02-18
+specs:
+  context_window: 32768
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks:
+  - name: MMLU
+    score: 79.13
+    reported_by: vendor
+    source: https://arxiv.org/html/2312.11805v2
+    evaluation:
+      harness: 不确定性路由，CoT@8
+  - name: HumanEval
+    score: 67.7
+    reported_by: vendor
+    source: https://arxiv.org/html/2312.11805v2
+    evaluation:
+      harness: 0-shot
+  - name: MMMU
+    score: 47.9
+    reported_by: vendor
+    source: https://arxiv.org/html/2312.11805v2
+    evaluation:
+      benchmark_version: MMMU 验证集
+      harness: Gemini 1.0 技术报告中的研究版 Pro
+highlights:
+  - 首发当天，Bard 英文版接入微调后的 Gemini Pro
+  - 2023 年 12 月 13 日 Gemini API 开放文本版，图像输入另由 Pro Vision 端点提供
+  - Gemini API 于 2025 年 2 月 18 日停止支持 1.0 Pro，Vertex AI 的 001 与 002 版在同年 4 月 21 日下线
+sources:
+  - https://blog.google/innovation-and-ai/technology/ai/google-gemini-ai/
+  - https://developers.googleblog.com/en/its-time-for-developers-and-enterprises-to-build-with-gemini-pro/
+  - https://aistudio.google.com/docs/changelog
+  - https://arxiv.org/html/2312.11805v2
+  - https://docs.cloud.google.com/gemini/platform/models/model-versions
+verified_at: 2026-12-29

@@ -1,0 +1,51 @@
+id: janusflow-1-3b
+name: JanusFlow-1.3B
+vendor: deepseek
+family: janus
+tier: small
+generation: JanusFlow
+predecessor: janus-1-3b
+open_weights: true
+dates:
+  announced: 2024-11-13
+  ga: 2024-11-13
+  deprecated: null
+  retired: null
+specs:
+  context_window: 4096
+  max_output: null
+  modalities_in:
+    - text
+    - image
+  modalities_out:
+    - text
+    - image
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  layers: 24
+  d: 2048
+  heads: 16
+  kv: 16
+  vocab: 102400
+  source: https://huggingface.co/deepseek-ai/JanusFlow-1.3B/raw/main/config.json
+benchmarks:
+  - name: MMMU
+    score: 29.3
+    reported_by: vendor
+    source: https://arxiv.org/html/2411.07975v1
+    evaluation:
+      benchmark_version: MMMU（多模态理解）
+highlights:
+  - 结合自回归语言建模和整流流，在同一模型中支持视觉理解与图像生成
+  - 公开权重可用于图文问答和文生图，序列长度为 4,096 token
+sources:
+  - https://github.com/deepseek-ai/Janus
+  - https://huggingface.co/deepseek-ai/JanusFlow-1.3B
+  - https://huggingface.co/deepseek-ai/JanusFlow-1.3B/raw/main/config.json
+  - https://arxiv.org/html/2411.07975v1
+verified_at: 2026-12-29

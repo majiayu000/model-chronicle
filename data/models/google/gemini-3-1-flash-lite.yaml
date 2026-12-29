@@ -6,9 +6,10 @@ tier: small
 generation: "3.1"
 predecessor: gemini-2-5-flash-lite
 open_weights: false
+reasoning: true
 dates:
   announced: 2026-03-03
-  ga: null
+  ga: 2026-05-07
   deprecated: null
   retired: null
 specs:
@@ -19,6 +20,7 @@ specs:
     - image
     - video
     - audio
+    - pdf
   modalities_out:
     - text
   knowledge_cutoff: null
@@ -30,10 +32,18 @@ benchmarks:
   - name: GPQA Diamond
     score: 86.9
     reported_by: vendor
-    source: https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-1-flash-lite/
-highlights: []
+    source: https://deepmind.google/models/model-cards/gemini-3-1-flash-lite/
+    evaluation:
+      tools: false
+      reasoning_effort: High
+highlights:
+  - 基于 Gemini 3 Pro，面向高频多模态任务，支持按需调节思考强度
+  - 3 月 3 日发布预览版，5 月 7 日提供正式版，5 月 25 日仅关闭预览端点
 sources:
   - https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-1-flash-lite/
   - https://ai.google.dev/gemini-api/docs/models/gemini-3.1-flash-lite-preview
+  - https://aistudio.google.com/docs/changelog
+  - https://aistudio.google.com/docs/deprecations
+  - https://aistudio.google.com/docs/models/gemini-3.1-flash-lite
+  - https://deepmind.google/models/model-cards/gemini-3-1-flash-lite/
 verified_at: 2026-09-25
-reasoning: true

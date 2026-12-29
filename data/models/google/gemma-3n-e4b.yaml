@@ -1,0 +1,62 @@
+id: gemma-3n-e4b
+name: Gemma 3n E4B
+vendor: google
+family: gemma
+tier: small
+generation: 3n
+predecessor: null
+open_weights: true
+dates:
+  announced: 2025-05-20
+  ga: 2025-06-26
+  deprecated: null
+  retired: null
+specs:
+  context_window: 32000
+  max_output: 32000
+  modalities_in:
+    - text
+    - image
+    - video
+    - audio
+  modalities_out:
+    - text
+  knowledge_cutoff: 2024-06
+  params_b: 8
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks:
+  - name: MMLU
+    score: 64.9
+    reported_by: vendor
+    source: https://gemma.ai/models/gemma-3n/model-card/
+    evaluation:
+      harness: 指令微调版，0-shot
+  - name: MMLU-Pro
+    score: 50.6
+    reported_by: vendor
+    source: https://gemma.ai/models/gemma-3n/model-card/
+    evaluation:
+      harness: 指令微调版，0-shot
+  - name: HumanEval
+    score: 75
+    reported_by: vendor
+    source: https://gemma.ai/models/gemma-3n/model-card/
+    evaluation:
+      harness: 指令微调版，0-shot，pass@1
+  - name: GPQA Diamond
+    score: 23.7
+    reported_by: vendor
+    source: https://gemma.ai/models/gemma-3n/model-card/
+    evaluation:
+      harness: 指令微调版，0-shot，RelaxedAccuracy/accuracy
+highlights:
+  - 5 月开放系列预览，6 月发布可下载权重，支持文字、图像、音频和视频输入
+  - 采用 MatFormer 嵌套架构，约 8B 总参数，借助分层嵌入按约 4B 的内存占用运行
+  - 输入输出共用 32K token 窗口
+sources:
+  - https://developers.googleblog.com/introducing-gemma-3n/
+  - https://developers.googleblog.com/en/introducing-gemma-3n-developer-guide/
+  - https://gemma.ai/models/gemma-3n/model-card/
+verified_at: 2026-12-29

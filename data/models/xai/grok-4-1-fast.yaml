@@ -11,7 +11,7 @@ dates:
   announced: '2025-11-19'
   ga: '2025-11-19'
   deprecated: null
-  retired: null
+  retired: '2026-05-15'
 specs:
   context_window: 2000000
   max_output: null
@@ -22,11 +22,13 @@ specs:
   knowledge_cutoff: null
   params_b: null
   pricing:
-    input_per_mtok: null
-    output_per_mtok: null
+    input_per_mtok: 0.2
+    output_per_mtok: 0.5
 benchmarks: []
 highlights:
-- 面向工具调用和智能体搜索任务
+- 通过多轮强化学习加强长上下文中的工具调用，支持 200 万 token
+- 2026 年 5 月 15 日原模型从 xAI API 退役，推理和非推理端点分别转给 Grok 4.3 的 low 和 none 档，按新模型计费
 sources:
 - https://x.ai/news/grok-4-1-fast
+- https://docs.grok.com/developers/migration/may-15-retirement
 verified_at: '2026-09-26'

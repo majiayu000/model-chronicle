@@ -1,0 +1,75 @@
+id: longcat-flash-chat
+name: LongCat-Flash-Chat
+vendor: meituan
+family: longcat
+tier: flagship
+generation: Flash Chat
+predecessor: null
+open_weights: true
+dates:
+  announced: 2025-08-29
+  ga: 2025-08-29
+  deprecated: null
+  retired: 2026-05-29
+specs:
+  context_window: 262144
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 560
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  active: 27
+  total: 560
+  source: https://huggingface.co/meituan-longcat/LongCat-Flash-Chat
+benchmarks:
+  - name: MMLU
+    score: 89.71
+    reported_by: vendor
+    source: https://huggingface.co/meituan-longcat/LongCat-Flash-Chat
+    evaluation:
+      harness: Accuracy
+  - name: MMLU-Pro
+    score: 82.68
+    reported_by: vendor
+    source: https://huggingface.co/meituan-longcat/LongCat-Flash-Chat
+    evaluation:
+      harness: Accuracy
+  - name: AIME 2024
+    score: 70.42
+    reported_by: vendor
+    source: https://huggingface.co/meituan-longcat/LongCat-Flash-Chat
+    evaluation:
+      harness: Avg@10
+  - name: AIME 2025
+    score: 61.25
+    reported_by: vendor
+    source: https://huggingface.co/meituan-longcat/LongCat-Flash-Chat
+    evaluation:
+      harness: Avg@10
+  - name: GPQA Diamond
+    score: 73.23
+    reported_by: vendor
+    source: https://huggingface.co/meituan-longcat/LongCat-Flash-Chat
+    evaluation:
+      harness: Accuracy
+  - name: SWE-bench Verified
+    score: 60.4
+    reported_by: vendor
+    source: https://huggingface.co/meituan-longcat/LongCat-Flash-Chat
+    evaluation:
+      harness: Accuracy
+highlights:
+  - 按词元动态选择计算量，平均激活约 270 亿参数。
+  - 8 月 29 日开放权重和网页对话，9 月 5 日上线 API，12 月 22 日同名 API 上下文由 128K 扩至 256K。
+  - 原厂 API 于 2026 年 5 月 29 日停用，公开权重仍可下载。
+sources:
+  - https://huggingface.co/meituan-longcat/LongCat-Flash-Chat
+  - https://longcat.ai/platform/docs/ChangeLog.html
+verified_at: 2026-12-29

@@ -1,0 +1,39 @@
+id: hy-2-0-instruct
+name: Tencent HY 2.0 Instruct
+vendor: tencent
+family: hy
+tier: mid
+generation: "2.0"
+predecessor: null
+open_weights: false
+reasoning: false
+dates:
+  announced: 2025-12-05
+  ga: 2025-12-05
+  deprecated: null
+  retired: 2026-06-22
+specs:
+  context_window: 256000
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 406
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  total: 406
+  active: 32
+  source: https://developer.cloud.tencent.com/article/2598835?policyId=1004
+benchmarks: []
+highlights:
+  - 指令版面向文本写作、多轮对话和复杂格式控制
+  - 腾讯云于 2026 年 6 月 22 日停止原型号服务，建议迁移至 Hy3 preview
+sources:
+  - https://developer.cloud.tencent.com/article/2598835?policyId=1004
+  - https://cloud.tencent.com/announce/detail/2301
+verified_at: 2026-12-29

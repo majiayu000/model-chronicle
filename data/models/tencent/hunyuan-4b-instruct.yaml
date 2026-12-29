@@ -1,0 +1,57 @@
+id: hunyuan-4b-instruct
+name: Hunyuan-4B-Instruct
+vendor: tencent
+family: hunyuan
+tier: small
+generation: Dense
+predecessor: null
+open_weights: true
+reasoning: true
+dates:
+  announced: 2025-07-30
+  ga: 2025-07-30
+  deprecated: null
+  retired: null
+specs:
+  context_window: 262144
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 4
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  total: 4
+  attn: GQA
+  layers: 36
+  d: 3072
+  heads: 32
+  kv: 8
+  vocab: 120818
+  source: https://huggingface.co/tencent/Hunyuan-4B-Instruct/blob/main/config.json
+benchmarks:
+  - name: AIME 2024
+    score: 78.3
+    reported_by: vendor
+    source: https://huggingface.co/tencent/Hunyuan-7B-Instruct
+  - name: AIME 2025
+    score: 66.5
+    reported_by: vendor
+    source: https://huggingface.co/tencent/Hunyuan-7B-Instruct
+  - name: GPQA Diamond
+    score: 61.1
+    reported_by: vendor
+    source: https://huggingface.co/tencent/Hunyuan-7B-Instruct
+highlights:
+  - 兼顾推理能力与部署开销，支持快慢思考切换，使用分组查询注意力
+  - 上下文可达 256K，提供指令微调和预训练两种权重
+sources:
+  - https://huggingface.co/tencent/Hunyuan-7B-Instruct
+  - https://huggingface.co/tencent/Hunyuan-4B-Instruct/blob/main/config.json
+  - https://huggingface.co/tencent/Hunyuan-4B-Instruct
+verified_at: 2026-12-29

@@ -1,22 +1,24 @@
 id: seed-1-5-vl
-name: Seed1.5-VL
+name: Seed1.5-VL（Doubao 1.5 Thinking Vision Pro）
 vendor: bytedance
 family: seed-vl
 tier: mid
-generation: '1.5'
+generation: "1.5"
 predecessor: null
 open_weights: false
+reasoning: true
 dates:
-  announced: '2025-05-13'
-  ga: null
-  deprecated: null
-  retired: null
+  announced: 2025-05-13
+  ga: 2025-05
+  deprecated: 2025-12-19
+  retired: 2026-03-31
 specs:
   context_window: null
   max_output: null
   modalities_in:
   - text
   - image
+  - video
   modalities_out:
   - text
   knowledge_cutoff: null
@@ -24,8 +26,26 @@ specs:
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
-highlights: []
+arch:
+  type: moe
+  active: 20
+  vision: adapter
+  source: https://arxiv.org/pdf/2505.07062
+benchmarks:
+- name: MMMU
+  score: 77.9
+  reported_by: vendor
+  source: https://arxiv.org/pdf/2505.07062
+  evaluation:
+    reasoning_effort: 思考模式
+highlights:
+- 采用 532M 参数的视觉编码器，语言模型每个 token 激活 20B 参数，支持图像与视频推理
+- 技术报告指明方舟型号为 doubao-1-5-thinking-vision-pro-250428，与 Thinking Pro M 分列
+- 方舟于 2026 年 3 月 31 日停用原模型，存量在线接入点转至 Seed 2.0 Lite（260215）
 sources:
 - https://seed.bytedance.com/en/model_cards
-verified_at: '2026-09-26'
+- https://seed.bytedance.com/zh/seed_model_portfolio
+- https://arxiv.org/pdf/2505.07062
+- https://docs.volcengine.com/docs/ark/model-release-announcement-2025?lang=zh
+- https://docs.volcengine.com/docs/ark/model-deprecation-notice?lang=zh
+verified_at: 2026-09-26

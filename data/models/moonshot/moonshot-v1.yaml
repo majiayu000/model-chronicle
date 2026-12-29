@@ -1,0 +1,34 @@
+id: moonshot-v1
+name: Moonshot v1
+vendor: moonshot
+family: moonshot-v1
+tier: flagship
+generation: v1
+predecessor: null
+open_weights: false
+dates:
+  announced: 2024-01-31
+  ga: null
+  deprecated: null
+  retired: 2026-08
+specs:
+  context_window: null
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+  - Kimi 开放平台公测时推出，提供 8K、32K 与 128K 三档上下文
+  - 2026 年 7 月起停止向新用户开放，8 月全系列 API 下线，包括自动选档的 v1-auto
+sources:
+  - https://platform.kimi.com/blog/posts/kimi-latest
+  - https://platform.kimi.com/docs/models
+  - https://platform.kimi.com/docs/changelog
+verified_at: 2026-12-29

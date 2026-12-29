@@ -1,0 +1,55 @@
+id: baichuan-13b-base
+name: Baichuan-13B-Base
+vendor: baichuan
+family: baichuan
+tier: mid
+generation: 1 Base
+predecessor: null
+open_weights: true
+dates:
+  announced: '2023-07-11'
+  ga: '2023-07-11'
+  deprecated: null
+  retired: null
+specs:
+  context_window: 4096
+  max_output: null
+  modalities_in:
+  - text
+  modalities_out:
+  - text
+  knowledge_cutoff: null
+  params_b: 13
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks:
+- name: MMLU
+  score: 51.6
+  reported_by: vendor
+  source: https://github.com/baichuan-inc/Baichuan-13B
+  evaluation:
+    harness: hendrycks/test，5-shot
+- name: HumanEval
+  score: 11.59
+  reported_by: vendor
+  source: https://github.com/baichuan-inc/Baichuan2
+  evaluation:
+    harness: OpenCompass，0-shot
+highlights:
+- 使用 1.4 万亿个 token 预训练，位置编码采用 ALiBi
+sources:
+- https://github.com/baichuan-inc/Baichuan-13B
+- https://tech.ifeng.com/c/8SgansDKwg5
+- https://finance.sina.com.cn/tech/roll/2023-09-07/doc-imzkvxmq6828422.shtml
+- https://huggingface.co/baichuan-inc/Baichuan-13B-Base
+- https://huggingface.co/baichuan-inc/Baichuan-13B-Base/blob/main/config.json
+- https://github.com/baichuan-inc/Baichuan2
+verified_at: '2026-12-29'
+arch:
+  type: dense
+  source: https://huggingface.co/baichuan-inc/Baichuan-13B-Base/blob/main/config.json
+  layers: 40
+  d: 5120
+  heads: 40
+  vocab: 64000

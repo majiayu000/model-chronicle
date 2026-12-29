@@ -24,8 +24,53 @@ specs:
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
-highlights: []
+arch:
+  type: moe
+  layers: 61
+  d: 7168
+  heads: 128
+  vocab: 129280
+  experts: 256
+  topk: 8
+  shared: 1
+  source: https://huggingface.co/deepseek-ai/DeepSeek-V3.2-Exp/raw/main/config.json
+benchmarks:
+  - name: GPQA Diamond
+    score: 79.9
+    reported_by: vendor
+    source: https://huggingface.co/deepseek-ai/DeepSeek-V3.2-Exp
+    evaluation:
+      benchmark_version: GPQA Diamond
+      tools: false
+      reasoning_effort: 思考模式
+  - name: MMLU-Pro
+    score: 85
+    reported_by: vendor
+    source: https://huggingface.co/deepseek-ai/DeepSeek-V3.2-Exp
+    evaluation:
+      benchmark_version: MMLU-Pro
+      tools: false
+      reasoning_effort: 思考模式
+  - name: AIME 2025
+    score: 89.3
+    reported_by: vendor
+    source: https://huggingface.co/deepseek-ai/DeepSeek-V3.2-Exp
+    evaluation:
+      benchmark_version: AIME 2025
+      tools: false
+      reasoning_effort: 思考模式
+  - name: SWE-bench Verified
+    score: 67.8
+    reported_by: vendor
+    source: https://huggingface.co/deepseek-ai/DeepSeek-V3.2-Exp
+    evaluation:
+      benchmark_version: SWE Verified（Agentic Tool Use）
+      tools: true
+highlights:
+  - 引入 DeepSeek 稀疏注意力，减少长上下文训练和推理开销
+  - 实验版本已在网页、App 和 API 同步提供，用于验证新注意力机制
 sources:
   - https://api-docs.deepseek.com/news/news250929/
+  - https://huggingface.co/deepseek-ai/DeepSeek-V3.2-Exp
+  - https://huggingface.co/deepseek-ai/DeepSeek-V3.2-Exp/raw/main/config.json
 verified_at: 2026-09-25

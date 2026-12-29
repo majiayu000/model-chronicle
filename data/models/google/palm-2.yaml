@@ -23,8 +23,17 @@ specs:
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
-highlights: []
+benchmarks:
+  - name: MMLU
+    score: 78.3
+    reported_by: vendor
+    source: https://arxiv.org/html/2305.10403v3
+    evaluation:
+      harness: PaLM 2 (L)，5-shot
+highlights:
+  - 提供 Gecko、Otter、Bison 和 Unicorn 四个尺寸，覆盖设备端到云端
+  - 发布时已用于 Bard 的多语言和编程功能，技术报告另列 PaLM 2 (L) 评测
 sources:
   - https://blog.google/innovation-and-ai/products/google-palm-2-ai-large-language-model/
+  - https://arxiv.org/html/2305.10403v3
 verified_at: 2026-09-25

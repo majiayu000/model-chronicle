@@ -3,31 +3,71 @@ name: GLM-5
 vendor: zhipu
 family: glm
 tier: flagship
-generation: '5'
+generation: "5"
 predecessor: glm-4-7
 open_weights: true
+reasoning: true
 dates:
-  announced: null
-  ga: '2026-02-12'
+  announced: 2026-02-11
+  ga: 2026-02-12
   deprecated: null
   retired: null
 specs:
-  context_window: null
-  max_output: null
+  context_window: 200000
+  max_output: 128000
   modalities_in:
-  - text
+    - text
   modalities_out:
-  - text
+    - text
   knowledge_cutoff: null
   params_b: 744
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
+price_history:
+  - observed_at: 2026-12-29
+    input_per_mtok: 1
+    output_per_mtok: 3.2
+    source: https://docs.z.ai/guides/overview/pricing
+    note: Z.ai 国际站标准文本 API 非缓存价
+arch:
+  type: moe
+  layers: 78
+  d: 6144
+  heads: 64
+  vocab: 154880
+  experts: 256
+  topk: 8
+  shared: 1
+  total: 744
+  active: 40
+  source: https://huggingface.co/zai-org/GLM-5/raw/main/config.json
+  tokens: 28.5
+benchmarks:
+  - name: GPQA Diamond
+    score: 86
+    reported_by: vendor
+    source: https://huggingface.co/zai-org/GLM-5
+    evaluation:
+      benchmark_version: GPQA Diamond
+      harness: 推理任务使用温度 1.0、top_p 0.95，最多生成 131,072 token
+  - name: SWE-bench Verified
+    score: 77.8
+    reported_by: vendor
+    source: https://huggingface.co/zai-org/GLM-5
+    evaluation:
+      benchmark_version: SWE-bench Verified
+      harness: OpenHands 定制提示词，200K 上下文，温度 0.7、top_p 0.95，最多生成 16,384 token
 highlights:
-- 面向系统工程和长程智能体任务；可用日期采用官方 API 发布记录
+  - 智谱中文发布稿标注 2 月 11 日，中英文开放平台均将 API 上线记为 2 月 12 日
+  - 引入 DeepSeek 稀疏注意力，预训练数据扩展到 28.5 万亿 token
 sources:
-- https://docs.z.ai/release-notes/new-released
-- https://huggingface.co/zai-org/GLM-5
-verified_at: '2026-09-30'
-reasoning: true
+  - https://docs.z.ai/release-notes/new-released
+  - https://huggingface.co/zai-org/GLM-5
+  - https://github.com/zai-org/GLM-5
+  - https://docs.z.ai/guides/llm/glm-5
+  - https://huggingface.co/zai-org/GLM-5/raw/main/config.json
+  - https://docs.z.ai/guides/overview/pricing
+  - https://www.zhipuai.cn/zh/research/154
+  - https://docs.bigmodel.cn/cn/update/new-releases
+verified_at: 2026-09-30

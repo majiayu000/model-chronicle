@@ -1,0 +1,32 @@
+id: gpt-5-codex-mini
+name: GPT-5-Codex-Mini
+vendor: openai
+family: codex
+tier: small
+generation: "5"
+predecessor: codex-mini
+open_weights: false
+dates:
+  announced: 2025-11-07
+  ga: 2025-11-07
+  deprecated: null
+  retired: null
+specs:
+  context_window: null
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+  - 在 Codex CLI 与 IDE 扩展推出的轻量编程模型，面向需要较长使用时间的订阅用户
+  - 同一订阅下可获得最高约为 GPT-5-Codex 四倍的使用量
+sources:
+  - https://help.openai.com/en/articles/9624314-model-release-notes
+verified_at: 2026-12-29

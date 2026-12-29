@@ -1,0 +1,51 @@
+id: janus-pro-1b
+name: Janus-Pro-1B
+vendor: deepseek
+family: janus
+tier: small
+generation: Janus Pro
+predecessor: janusflow-1-3b
+open_weights: true
+dates:
+  announced: 2025-01-27
+  ga: 2025-01-27
+  deprecated: null
+  retired: null
+specs:
+  context_window: 4096
+  max_output: null
+  modalities_in:
+    - text
+    - image
+  modalities_out:
+    - text
+    - image
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  layers: 24
+  d: 2048
+  heads: 16
+  kv: 16
+  vocab: 102400
+  source: https://huggingface.co/deepseek-ai/Janus-Pro-1B/raw/main/config.json
+benchmarks:
+  - name: MMMU
+    score: 36.3
+    reported_by: vendor
+    source: https://arxiv.org/html/2501.17811v1
+    evaluation:
+      benchmark_version: MMMU（多模态理解）
+highlights:
+  - 更新训练策略并扩充训练数据，保留图像理解和生成分离的编码路径
+  - 公开权重可用于图文问答和文生图，序列长度为 4,096 token
+sources:
+  - https://github.com/deepseek-ai/Janus
+  - https://huggingface.co/deepseek-ai/Janus-Pro-1B
+  - https://huggingface.co/deepseek-ai/Janus-Pro-1B/raw/main/config.json
+  - https://arxiv.org/html/2501.17811v1
+verified_at: 2026-12-29

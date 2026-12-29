@@ -1,0 +1,53 @@
+id: diffusiongemma-26b-a4b
+name: DiffusionGemma 26B A4B
+vendor: google
+family: diffusiongemma
+tier: mid
+generation: "1"
+predecessor: null
+open_weights: true
+reasoning: true
+dates:
+  announced: 2026-06-10
+  ga: null
+  deprecated: null
+  retired: null
+specs:
+  context_window: 256000
+  max_output: null
+  modalities_in:
+    - text
+    - image
+    - video
+  modalities_out:
+    - text
+  knowledge_cutoff: 2025-01
+  params_b: 25.2
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  total: 25.2
+  active: 3.8
+  experts: 128
+  topk: 8
+  shared: 1
+  layers: 30
+  source: https://gemma.ai/models/diffusiongemma/model-card/
+benchmarks:
+  - name: MMLU-Pro
+    score: 77.6
+    reported_by: vendor
+    source: https://gemma.ai/models/diffusiongemma/model-card/
+  - name: GPQA Diamond
+    score: 73.2
+    reported_by: vendor
+    source: https://gemma.ai/models/diffusiongemma/model-card/
+highlights:
+  - 基于 Gemma 4，通过扩散采样并行处理 256 token 的文本块，按任务难度调整去噪步数
+  - 支持思考模式和图文、视频输入，实验权重按 Apache 2.0 许可开放
+sources:
+  - https://blog.google/innovation-and-ai/technology/developers-tools/diffusion-gemma-faster-text-generation/
+  - https://gemma.ai/models/diffusiongemma/model-card/
+verified_at: 2026-12-29

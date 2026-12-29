@@ -1,0 +1,35 @@
+id: ernie-x1-turbo
+name: ERNIE X1 Turbo
+vendor: baidu
+family: ernie-x
+tier: flagship
+generation: X1
+predecessor: ernie-x1
+open_weights: false
+reasoning: true
+dates:
+  announced: null
+  ga: 2025-04-24
+  deprecated: null
+  retired: null
+specs:
+  context_window: 32000
+  max_output: 16384
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+  - 基于文心 4.5 Turbo 训练，延长思维链并强化工具调用和多模态理解
+  - 千帆 4 月 24 日上架文本接口，4 月 25 日发布会公布每百万 token 输入 1 元、输出 4 元
+sources:
+  - https://home.baidu.com/home/index/news_detail/id/18023
+  - https://ai.baidu.com/ai-doc/WENXINWORKSHOP/flxu4ej5u
+  - https://ai.baidu.com/ai-doc/AISTUDIO/rm344erns
+verified_at: 2026-12-29

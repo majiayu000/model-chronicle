@@ -1,0 +1,55 @@
+id: qwen3-omni-30b-a3b-thinking
+name: Qwen3-Omni-30B-A3B-Thinking
+vendor: qwen
+family: qwen-omni
+tier: mid
+generation: "3"
+predecessor: null
+open_weights: true
+reasoning: true
+dates:
+  announced: 2025-09-22
+  ga: 2025-09-22
+  deprecated: null
+  retired: null
+specs:
+  context_window: 65536
+  max_output: null
+  modalities_in: [text, image, audio, video]
+  modalities_out: [text]
+  knowledge_cutoff: null
+  params_b: 30
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  layers: 48
+  d: 2048
+  heads: 32
+  kv: 4
+  experts: 128
+  topk: 8
+  source: https://huggingface.co/Qwen/Qwen3-Omni-30B-A3B-Thinking/blob/main/config.json
+benchmarks:
+  - name: MMMU
+    score: 75.6
+    reported_by: vendor
+    source: https://huggingface.co/Qwen/Qwen3-Omni-30B-A3B-Thinking
+    evaluation:
+      reasoning_effort: Thinking
+      benchmark_version: MMMU 验证集
+  - name: AIME 2025
+    score: 73.7
+    reported_by: vendor
+    source: https://huggingface.co/Qwen/Qwen3-Omni-30B-A3B-Thinking
+    evaluation:
+      reasoning_effort: Thinking
+highlights:
+  - 思考版仅包含 Thinker，按推理链处理多模态输入并输出文本
+  - 支持 119 种文本语言及 19 种输入语音语言，Thinker 的配置窗口为 65,536 token
+sources:
+  - https://github.com/QwenLM/Qwen3-Omni
+  - https://huggingface.co/Qwen/Qwen3-Omni-30B-A3B-Thinking
+  - https://huggingface.co/Qwen/Qwen3-Omni-30B-A3B-Thinking/blob/main/config.json
+verified_at: 2026-12-29

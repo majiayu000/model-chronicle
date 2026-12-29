@@ -1,0 +1,34 @@
+id: aya-vision-32b
+name: Aya Vision 32B
+vendor: cohere
+family: aya-vision
+tier: flagship
+generation: Vision 32B
+predecessor: null
+open_weights: true
+dates:
+  announced: 2025-03-04
+  ga: 2025-03-04
+  deprecated: null
+  retired: null
+specs:
+  context_window: 16000
+  max_output: 4000
+  modalities_in:
+    - text
+    - image
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 32
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+  - 将 Aya 的多语言能力扩展到图像理解，支持 23 种语言的视觉问答和描述生成
+sources:
+  - https://cohere.com/blog/aya-vision
+  - https://huggingface.co/CohereLabs/aya-vision-32b
+  - https://docs.cohere.com/v2/docs/models
+verified_at: 2026-12-29

@@ -1,0 +1,37 @@
+id: sensenova-6-7-flash-lite
+name: SenseNova 6.7 Flash-Lite
+vendor: sensetime
+family: sensenova
+tier: small
+generation: "6.7"
+predecessor: null
+open_weights: false
+reasoning: true
+dates:
+  announced: 2026-05-09
+  ga: 2026-05-09
+  deprecated: null
+  retired: null
+specs:
+  context_window: null
+  max_output: null
+  modalities_in:
+    - text
+    - image
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+  - 面向办公任务的轻量多模态模型，可读网页布局、文档和财务图表。
+  - 提供思考与非思考两种推理模式。
+sources:
+  - https://www.sensetime.com/cn/news/51170639
+  - https://sensetime.com/en/news/51170639
+  - https://github.com/OpenSenseNova/SenseNova6.7/blob/main/README.md
+  - https://github.com/OpenSenseNova/SenseNova6.7/blob/main/API.md
+verified_at: 2026-12-29

@@ -28,8 +28,10 @@ specs:
     output_per_mtok: null
 benchmarks: []
 highlights:
-  - 与 Muse Wonder 同代的高能力版本，首发通过 Muse Code 订阅提供
+  - 与 Muse Wonder 同代的高能力版本，仅限 Muse Code 的指定订阅方案
+  - Model API 中将 Muse Wonder 推理强度设为 max 仍然调用标准版
 sources:
   - https://research.meta.ai/blog/muse-wonder
   - https://dev.meta.ai/resources/blog/build-with-muse-wonder
+  - https://dev.meta.ai/docs/muse-wonder
 verified_at: 2026-11-24

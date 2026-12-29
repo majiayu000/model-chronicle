@@ -19,14 +19,61 @@ specs:
     - image
   modalities_out:
     - text
-  knowledge_cutoff: null
+  knowledge_cutoff: 2023-08
   params_b: null
   pricing:
     input_per_mtok: 3
     output_per_mtok: 15
-benchmarks: []
-highlights: []
+benchmarks:
+  - name: GPQA Diamond
+    score: 40.4
+    reported_by: vendor
+    source: https://assets.anthropic.com/m/1cd9d098ac3e6467/original/Claude-3-Model-Card-October-Addendum.pdf
+    evaluation:
+      benchmark_version: GPQA Diamond
+      reasoning_effort: 0-shot CoT
+  - name: MMLU
+    score: 81.5
+    reported_by: vendor
+    source: https://assets.anthropic.com/m/1cd9d098ac3e6467/original/Claude-3-Model-Card-October-Addendum.pdf
+    evaluation:
+      benchmark_version: MMLU
+      reasoning_effort: 5-shot CoT
+  - name: MMLU-Pro
+    score: 54.9
+    reported_by: vendor
+    source: https://assets.anthropic.com/m/1cd9d098ac3e6467/original/Claude-3-Model-Card-October-Addendum.pdf
+    evaluation:
+      benchmark_version: MMLU-Pro
+      reasoning_effort: 0-shot CoT
+  - name: HumanEval
+    score: 73
+    reported_by: vendor
+    source: https://assets.anthropic.com/m/1cd9d098ac3e6467/original/Claude-3-Model-Card-October-Addendum.pdf
+    evaluation:
+      benchmark_version: HumanEval
+      harness: 0-shot
+  - name: AIME 2024
+    score: 1.8
+    reported_by: vendor
+    source: https://assets.anthropic.com/m/1cd9d098ac3e6467/original/Claude-3-Model-Card-October-Addendum.pdf
+    evaluation:
+      benchmark_version: AIME 2024 I 和 II
+      reasoning_effort: 0-shot CoT
+      harness: 单次作答，不使用多数投票
+  - name: MMMU
+    score: 53.1
+    reported_by: vendor
+    source: https://assets.anthropic.com/m/1cd9d098ac3e6467/original/Claude-3-Model-Card-October-Addendum.pdf
+    evaluation:
+      benchmark_version: MMMU validation
+      reasoning_effort: 0-shot CoT
+highlights:
+  - 面向企业文档处理与检索增强生成，支持图文混合输入
+  - 在 Claude 3 系列中兼顾响应速度和推理能力
 sources:
   - https://www.anthropic.com/news/claude-3-family
   - https://platform.claude.com/docs/en/about-claude/model-deprecations
+  - https://www.anthropic.com/claude-3-model-card
+  - https://assets.anthropic.com/m/1cd9d098ac3e6467/original/Claude-3-Model-Card-October-Addendum.pdf
 verified_at: 2026-09-25

@@ -1,0 +1,44 @@
+id: qwen-1-8b
+name: Qwen-1.8B
+vendor: qwen
+family: qwen
+tier: small
+generation: "1"
+predecessor: null
+open_weights: true
+dates:
+  announced: 2023-11-30
+  ga: 2023-11-30
+  deprecated: null
+  retired: 2025-05-08
+specs:
+  context_window: 32768
+  max_output: null
+  modalities_in: [text]
+  modalities_out: [text]
+  knowledge_cutoff: null
+  params_b: 1.8
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks:
+  - name: MMLU
+    score: 45.3
+    reported_by: vendor
+    source: https://github.com/QwenLM/Qwen
+    evaluation:
+      harness: 基础模型
+  - name: HumanEval
+    score: 15.2
+    reported_by: vendor
+    source: https://github.com/QwenLM/Qwen
+    evaluation:
+      harness: 基础模型
+highlights:
+  - 与 72B 同日发布，提供基础和对话两套权重，支持 32K 上下文
+  - 百炼已停用 qwen-1.8b-chat 接口，公开权重仍可下载
+sources:
+  - https://github.com/QwenLM/Qwen
+  - https://huggingface.co/Qwen/Qwen-1_8B
+  - https://help.aliyun.com/zh/model-studio/model-depreciation
+verified_at: 2026-12-29

@@ -1,0 +1,42 @@
+id: internlm-xcomposer2-7b
+name: InternLM-XComposer2-7B
+vendor: internlm
+family: internlm-xcomposer
+tier: small
+generation: '2'
+predecessor: internlm-xcomposer-7b
+open_weights: true
+dates:
+  announced: '2024-01-26'
+  ga: '2024-01-26'
+  deprecated: null
+  retired: null
+specs:
+  context_window: 32768
+  max_output: null
+  modalities_in:
+  - text
+  - image
+  modalities_out:
+  - text
+  knowledge_cutoff: null
+  params_b: 7
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+- 面向自由格式图文创作，可结合输入图片撰写文章
+sources:
+- https://github.com/InternLM/InternLM-XComposer
+- https://huggingface.co/internlm/internlm-xcomposer2-7b
+- https://huggingface.co/internlm/internlm-xcomposer2-7b/blob/main/config.json
+verified_at: '2026-12-29'
+arch:
+  type: dense
+  source: https://huggingface.co/internlm/internlm-xcomposer2-7b/blob/main/config.json
+  layers: 32
+  d: 4096
+  heads: 32
+  kv: 8
+  vocab: 92544

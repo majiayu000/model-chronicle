@@ -21,9 +21,14 @@ specs:
   pricing:
     input_per_mtok: null
     output_per_mtok: null
+arch:
+  type: moe
+  source: https://qwenlm.github.io/blog/qwen2.5-max/
 benchmarks: []
 highlights:
   - 大规模 MoE 模型，经超过 20 万亿 token 预训练
+  - 首发 API 标识 qwen-max-2025-01-25 已于 2026 年 5 月 13 日停用，通用 qwen-max 另有版本
 sources:
   - https://qwenlm.github.io/blog/qwen2.5-max/
+  - https://help.aliyun.com/zh/model-studio/model-depreciation
 verified_at: 2026-09-25

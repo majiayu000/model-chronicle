@@ -9,7 +9,7 @@ open_weights: false
 reasoning: true
 dates:
   announced: 2026-10-12
-  ga: 2026-10-12
+  ga: null
   deprecated: null
   retired: null
 specs:
@@ -30,9 +30,11 @@ specs:
     output_per_mtok: 20
 benchmarks: []
 highlights:
-  - 面向多文件编程、长程任务与电脑操作，首发接入 Meta Model API 和 Muse Code
+  - 面向多文件编程、长程任务与电脑操作，首发接入 Muse Code
+  - Meta Model API 提供预览版，标准文本输入和输出分别为每百万 token 4 和 20 美元
 sources:
   - https://research.meta.ai/blog/muse-wonder
   - https://dev.meta.ai/resources/blog/build-with-muse-wonder
   - https://dev.meta.ai/docs/muse-wonder
+  - https://dev.meta.ai/docs/models
 verified_at: 2026-11-24

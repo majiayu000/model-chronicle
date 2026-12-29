@@ -26,7 +26,7 @@ describe("design model comparison", () => {
       expect(context?.cells.map(c => c.v)).toEqual(["1,000,000", "1,047,576", "1,048,576", "1,048,576"]);
       expect(context.cells.map(c => c.best)).toEqual([false, false, true, true]);
       const output = specs.find(row => row.label === "最大输出");
-      expect(output.cells.map(c => c.v)).toEqual(["—", "32,768", "1,000,000", "1,048,576"]);
+      expect(output.cells.map(c => c.v)).toEqual(["65,536", "32,768", "1,000,000", "1,048,576"]);
       expect(output.cells.map(c => c.best)).toEqual([false, false, false, true]);
     }
   });
@@ -34,6 +34,10 @@ describe("design model comparison", () => {
   it("still hides equal or all-missing limits and keeps unambiguous units compact", () => {
     const mc = load();
     const rows = cmp => mc.ext2({ view: "compare", cmp, diffOnly: true }, () => {}).cp.specs;
+    const sameContext = rows(["claude-opus-4", "claude-sonnet-4"]);
+    expect(sameContext.find(r => r.label === "最大输出").cells.map(c => c.v)).toEqual(["32K", "64K"]);
+    mc.byId["claude-opus-4"].specs.max_output = null;
+    mc.byId["claude-sonnet-4"].specs.max_output = null;
     const same = rows(["claude-opus-4", "claude-sonnet-4"]);
     expect(same.some(r => ["上下文窗口", "最大输出"].includes(r.label))).toBe(false);
     const mixed = rows(["claude-opus-4", "gpt-5-mini"]);

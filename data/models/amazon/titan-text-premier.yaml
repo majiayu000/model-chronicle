@@ -13,7 +13,7 @@ dates:
   retired: null
 specs:
   context_window: 32000
-  max_output: null
+  max_output: 3072
   modalities_in:
   - text
   modalities_out:
@@ -24,7 +24,9 @@ specs:
     input_per_mtok: null
     output_per_mtok: null
 benchmarks: []
-highlights: []
+highlights:
+- 支持接入 Bedrock 知识库和智能体，单次最多生成 3,072 个 token
 sources:
 - https://docs.aws.amazon.com/nova/latest/userguide/additional-resources.html
+- https://docs.aws.amazon.com/bedrock/latest/userguide/model-parameters-titan-text.html
 verified_at: '2026-09-26'

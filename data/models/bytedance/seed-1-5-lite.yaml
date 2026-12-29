@@ -1,0 +1,35 @@
+id: seed-1-5-lite
+name: Doubao 1.5 Lite
+vendor: bytedance
+family: seed
+tier: mid
+generation: "1.5"
+predecessor: doubao-lite
+open_weights: false
+dates:
+  announced: 2025-01-22
+  ga: 2025-01-22
+  deprecated: 2026-07-03
+  retired: 2026-09-21
+specs:
+  context_window: 32768
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+  - 与 Pro 同期推出，方舟提供 32K 上下文的文本对话版本
+  - 方舟于 2026 年 9 月 21 日停用原模型，存量在线接入点转至 Seed 2.0 Mini（260428 LTS）
+sources:
+  - https://seed.bytedance.com/zh/special/doubao_1_5_pro
+  - https://developer.volcengine.com/articles/7462939272262189083
+  - https://docs.volcengine.com/docs/ark/model-release-announcement-2025?lang=zh
+  - https://docs.volcengine.com/docs/ark/model-deprecation-notice?lang=zh
+verified_at: 2026-12-29

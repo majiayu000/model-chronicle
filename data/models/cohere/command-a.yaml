@@ -4,7 +4,7 @@ vendor: cohere
 family: command
 tier: flagship
 generation: A
-predecessor: command-r-plus
+predecessor: command-r-plus-08-2024
 open_weights: true
 dates:
   announced: '2025-03-13'
@@ -18,16 +18,25 @@ specs:
   - text
   modalities_out:
   - text
-  knowledge_cutoff: null
+  knowledge_cutoff: 2024-06
   params_b: 111
   pricing:
     input_per_mtok: 2.5
     output_per_mtok: 10
+price_history:
+- observed_at: 2026-12-29
+  input_per_mtok: 2.5
+  output_per_mtok: 10
+  source: https://docs.cohere.com/v2/docs/command-a
+  note: Cohere 模型文档列出的标准文本价。
 benchmarks: []
 highlights:
 - 111B 参数、256K 上下文，可在两张 GPU 上运行
+- 每三层滑动窗口注意力后接一层全局注意力，开放权重默认配置为 128K
 sources:
 - https://docs.cohere.com/changelog/command-a
 - https://docs.cohere.com/docs/command-a
 - https://cohere.com/blog/command-a
+- https://huggingface.co/CohereLabs/c4ai-command-a-03-2025
+- https://docs.cohere.com/v2/docs/command-a
 verified_at: '2026-09-26'

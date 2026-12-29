@@ -6,7 +6,41 @@ import { releaseDate, gapBetween, formatGap, todayISO } from "../src/lib/interva
 import { siteUrl, escapeHtml as e } from "./site-config";
 
 type Layout = (title: string, description: string, canonical: string, body: string) => string;
-export const vendorName = (id: string) => ({ meta: "Meta / Llama", deepseek: "DeepSeek", xai: "xAI / Grok", mistral: "Mistral", cohere: "Cohere", amazon: "Amazon / Nova", microsoft: "Microsoft / Phi", ibm: "IBM / Granite", nvidia: "NVIDIA / Nemotron", minimax: "MiniMax", ai21: "AI21 / Jamba", allenai: "Ai2 / OLMo", tii: "TII / Falcon", liquid: "Liquid AI", qwen: "Qwen / 通义千问", zhipu: "Z.ai / 智谱", bytedance: "Seed / 字节豆包", baidu: "ERNIE / 文心", tencent: "Hunyuan / 腾讯混元", moonshot: "Kimi / 月之暗面", anthropic: "Anthropic / Claude", openai: "OpenAI / GPT", google: "Google / Gemini", stepfun: "阶跃星辰", iflytek: "讯飞星火", "01ai": "零一万物", internlm: "书生浦语", baichuan: "百川智能" } as Record<string, string>)[id] || id;
+export const vendorName = (id: string) => ({
+  meta: "Meta / Llama / Muse",
+  deepseek: "DeepSeek",
+  xai: "xAI / Grok",
+  mistral: "Mistral",
+  cohere: "Cohere",
+  amazon: "Amazon / Nova / Ergo",
+  microsoft: "Microsoft / Phi / MAI",
+  ibm: "IBM / Granite",
+  nvidia: "NVIDIA / Nemotron",
+  minimax: "MiniMax",
+  ai21: "AI21 / Jamba",
+  allenai: "Ai2 / OLMo",
+  tii: "TII / Falcon",
+  liquid: "Liquid AI",
+  qwen: "Qwen / 通义千问",
+  zhipu: "Z.ai / 智谱",
+  bytedance: "Seed / 字节豆包",
+  baidu: "ERNIE / 文心",
+  tencent: "Hunyuan / 腾讯混元",
+  moonshot: "Kimi / 月之暗面",
+  anthropic: "Anthropic / Claude",
+  openai: "OpenAI / GPT",
+  google: "Google / Gemini",
+  stepfun: "阶跃星辰",
+  iflytek: "讯飞星火",
+  "01ai": "零一万物",
+  internlm: "书生浦语",
+  baichuan: "百川智能",
+  huawei: "Huawei / 华为 盘古",
+  inclusionai: "inclusionAI / 蚂蚁集团 Ant Group 百灵",
+  meituan: "Meituan / 美团 LongCat",
+  sensetime: "SenseTime / 商汤科技 日日新",
+  xiaomi: "Xiaomi / 小米 MiMo"
+} as Record<string, string>)[id] || id;
 export const modelLink = (m: Model) => `<a href="./${m.id}.html">${e(m.name)}</a>`;
 const source = (m: Model) => `<a href="${e(m.sources[0])}" target="_blank" rel="noopener noreferrer">来源</a>`;
 const list = (models: Model[]) => `<ul class="model-list">${models.map(m => `<li data-model-id="${m.id}">${modelLink(m)} <span>${e(releaseDate(m))} · ${m.dates.ga ? "正式可用" : "仅宣布"} · ${e(vendorName(m.vendor))}</span>${m.highlights.length ? `<p>${e(m.highlights[0])}</p>` : ""}${source(m)}</li>`).join("")}</ul>`;

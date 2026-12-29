@@ -11,31 +11,36 @@ dates:
   announced: 2025-04-29
   ga: 2025-04-29
   deprecated: null
-  retired: null
+  retired: 2026-10-10
 specs:
-  context_window: 131072
+  context_window: 32768
   max_output: null
-  modalities_in:
-    - text
-  modalities_out:
-    - text
+  modalities_in: [text]
+  modalities_out: [text]
   knowledge_cutoff: null
   params_b: 235
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
-highlights: []
-sources:
-  - https://qwenlm.github.io/blog/qwen3/
-verified_at: 2026-09-25
 arch:
   type: moe
   total: 235
-  active: 22
-  experts: 128
-  topk: 8
   layers: 94
   heads: 64
   kv: 4
-  source: https://qwenlm.github.io/blog/qwen3/
+  attn: GQA
+  active: 22
+  experts: 128
+  topk: 8
+  source: https://huggingface.co/Qwen/Qwen3-235B-A22B
+benchmarks: []
+highlights:
+  - 同一套权重可切换思考与非思考模式
+  - 原生窗口为 32,768 token，启用 YaRN 后可扩展至 131,072 token
+  - 百炼已停用 qwen3-235b-a22b 接口，公开权重仍可下载
+sources:
+  - https://qwenlm.github.io/blog/qwen3/
+  - https://huggingface.co/Qwen/Qwen3-235B-A22B
+  - https://help.aliyun.com/zh/model-studio/model-depreciation
+  - https://www.alibabacloud.com/help/en/model-studio/model-depreciation
+verified_at: 2026-09-25

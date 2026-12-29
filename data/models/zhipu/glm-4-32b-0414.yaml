@@ -1,0 +1,51 @@
+id: glm-4-32b-0414
+name: GLM-4-32B-0414
+vendor: zhipu
+family: glm
+tier: mid
+generation: 4-0414
+predecessor: null
+open_weights: true
+dates:
+  announced: 2025-04-14
+  ga: 2025-04-14
+  deprecated: null
+  retired: null
+specs:
+  context_window: 32000
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 32
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  layers: 61
+  d: 6144
+  heads: 48
+  kv: 2
+  vocab: 151552
+  total: 32
+  ctxTrain: 32000
+  source: https://huggingface.co/zai-org/GLM-4-32B-0414/raw/main/config.json
+benchmarks:
+  - name: SWE-bench Verified
+    score: 33.8
+    reported_by: vendor
+    source: https://github.com/zai-org/GLM-4
+    evaluation:
+      benchmark_version: SWE-bench Verified
+      harness: Moatless 0.0.3，ReAct，最多 30 轮，失败轨迹不重试
+highlights:
+  - 同步公开基座与对话模型，强化软件工程、函数调用和网页检索
+  - 按 32K 原生上下文训练，可用 YaRN 扩展至 128K
+sources:
+  - https://github.com/zai-org/GLM-4
+  - https://huggingface.co/zai-org/GLM-4-32B-0414
+  - https://huggingface.co/zai-org/GLM-4-32B-0414/raw/main/config.json
+verified_at: 2026-12-29

@@ -1,0 +1,36 @@
+id: command-a-reasoning
+name: Command A Reasoning
+vendor: cohere
+family: command-a
+tier: flagship
+generation: A Reasoning
+predecessor: null
+open_weights: true
+reasoning: true
+dates:
+  announced: 2025-08-21
+  ga: 2025-08-21
+  deprecated: null
+  retired: null
+specs:
+  context_window: 256000
+  max_output: 32000
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: 2024-06
+  params_b: 111
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+  - 可开关思考并控制推理预算，支持 23 种语言
+  - 支持多步工具调用、检索增强生成和复杂问题求解
+sources:
+  - https://docs.cohere.com/changelog/2025-08-21-command-a-reasoning
+  - https://huggingface.co/CohereLabs/command-a-reasoning-08-2025
+  - https://docs.cohere.com/v2/docs/command-a-reasoning
+  - https://docs.cohere.com/v2/docs/models
+verified_at: 2026-12-29

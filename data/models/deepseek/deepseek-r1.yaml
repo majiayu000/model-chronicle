@@ -22,25 +22,72 @@ specs:
   knowledge_cutoff: null
   params_b: 671
   pricing:
-    input_per_mtok: null
-    output_per_mtok: null
+    input_per_mtok: 0.55
+    output_per_mtok: 2.19
+arch:
+  type: moe
+  layers: 61
+  d: 7168
+  heads: 128
+  vocab: 129280
+  experts: 256
+  topk: 8
+  shared: 1
+  total: 671
+  active: 37
+  attn: MLA
+  source: https://huggingface.co/deepseek-ai/DeepSeek-R1/raw/main/config.json
 benchmarks:
+  - name: MMLU
+    score: 90.8
+    reported_by: vendor
+    source: https://github.com/deepseek-ai/DeepSeek-R1
+    evaluation:
+      benchmark_version: MMLU（Pass@1）
+      harness: 最多生成 32,768 token，采样题每题生成 64 个回答以估计 Pass@1
+  - name: MMLU-Pro
+    score: 84
+    reported_by: vendor
+    source: https://github.com/deepseek-ai/DeepSeek-R1
+    evaluation:
+      benchmark_version: MMLU-Pro（EM）
+      harness: 最多生成 32,768 token，采样题每题生成 64 个回答以估计 Pass@1
   - name: GPQA Diamond
     score: 71.5
     reported_by: vendor
     source: https://github.com/deepseek-ai/DeepSeek-R1
+    evaluation:
+      benchmark_version: GPQA Diamond（Pass@1）
+      harness: 最多生成 32,768 token，采样题每题生成 64 个回答以估计 Pass@1
   - name: AIME 2024
     score: 79.8
     reported_by: vendor
     source: https://github.com/deepseek-ai/DeepSeek-R1
-highlights: []
+    evaluation:
+      benchmark_version: AIME 2024（Pass@1）
+      harness: 最多生成 32,768 token，采样题每题生成 64 个回答以估计 Pass@1
+  - name: SWE-bench Verified
+    score: 49.2
+    reported_by: vendor
+    source: https://github.com/deepseek-ai/DeepSeek-R1
+    evaluation:
+      benchmark_version: SWE Verified（Resolved）
+      harness: 最多生成 32,768 token，采样题每题生成 64 个回答以估计 Pass@1
+  - name: AIME 2025
+    score: 70
+    reported_by: vendor
+    source: https://huggingface.co/deepseek-ai/DeepSeek-R1-0528
+    evaluation:
+      benchmark_version: AIME 2025（Pass@1）
+highlights:
+  - 在 V3-Base 上结合两阶段监督微调和两阶段强化学习
+  - 开放模型权重，同日发布 R1-Zero 和六款蒸馏模型
+  - API 首发使用 deepseek-reasoner，非缓存输入和输出分别为每百万 token 0.55、2.19 美元
 sources:
   - https://api-docs.deepseek.com/news/news250120/
   - https://github.com/deepseek-ai/DeepSeek-R1
+  - https://api-docs.deepseek.com/zh-cn/news/news250120/
+  - https://arxiv.org/html/2501.12948v1
+  - https://huggingface.co/deepseek-ai/DeepSeek-R1/raw/main/config.json
+  - https://huggingface.co/deepseek-ai/DeepSeek-R1-0528
 verified_at: 2026-09-25
-arch:
-  type: moe
-  total: 671
-  active: 37
-  attn: MLA
-  source: https://github.com/deepseek-ai/DeepSeek-R1

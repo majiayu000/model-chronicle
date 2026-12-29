@@ -18,16 +18,26 @@ specs:
   modalities_in:
     - text
     - image
+    - pdf
   modalities_out:
     - text
-  knowledge_cutoff: null
+  knowledge_cutoff: 2025-08
   params_b: null
   pricing:
     input_per_mtok: 0.75
     output_per_mtok: 4.5
-benchmarks: []
-highlights: []
+benchmarks:
+  - name: GPQA Diamond
+    score: 88
+    reported_by: vendor
+    source: https://openai.com/index/introducing-gpt-5-4-mini-and-nano/
+    evaluation:
+      benchmark_version: GPQA Diamond
+      reasoning_effort: xhigh
+highlights:
+  - 面向编程助手和子代理任务，相比 GPT-5 mini 加快了多模态推理和工具调用
 sources:
   - https://openai.com/index/introducing-gpt-5-4-mini-and-nano/
   - https://developers.openai.com/api/docs/models/gpt-5.4-mini
+  - https://developers.openai.com/api/docs/guides/file-inputs
 verified_at: 2026-09-25

@@ -9,14 +9,15 @@ open_weights: false
 dates:
   announced: 2024-07-18
   ga: 2024-07-18
-  deprecated: null
-  retired: null
+  deprecated: 2026-10-14
+  retired: 2027-01-14
 specs:
   context_window: 128000
   max_output: 16384
   modalities_in:
     - text
     - image
+    - pdf
   modalities_out:
     - text
   knowledge_cutoff: 2023-10
@@ -29,8 +30,43 @@ benchmarks:
     score: 82
     reported_by: vendor
     source: https://openai.com/index/gpt-4o-mini-advancing-cost-efficient-intelligence/
-highlights: []
+  - name: HumanEval
+    score: 87.2
+    reported_by: vendor
+    source: https://openai.com/index/gpt-4o-mini-advancing-cost-efficient-intelligence/
+    evaluation:
+      benchmark_version: HumanEval
+  - name: MMMU
+    score: 59.4
+    reported_by: vendor
+    source: https://openai.com/index/gpt-4o-mini-advancing-cost-efficient-intelligence/
+    evaluation:
+      benchmark_version: MMMU
+  - name: AIME 2024
+    score: 8.6
+    reported_by: vendor
+    source: https://openai.com/index/gpt-4-1/
+    evaluation:
+      benchmark_version: AIME 2024
+  - name: GPQA Diamond
+    score: 40.2
+    reported_by: vendor
+    source: https://openai.com/index/gpt-4-1/
+    evaluation:
+      benchmark_version: GPQA Diamond
+  - name: SWE-bench Verified
+    score: 8.7
+    reported_by: vendor
+    source: https://openai.com/index/gpt-4-1/
+    evaluation:
+      benchmark_version: SWE-bench Verified（477 题）
+highlights:
+  - 首发支持文本和视觉输入，128,000 token 上下文，面向大量并行请求和低延迟应用
+  - API 计划于 2027 年 1 月 14 日停用，官方建议改用 GPT-6 Luna
 sources:
   - https://openai.com/index/gpt-4o-mini-advancing-cost-efficient-intelligence/
   - https://developers.openai.com/api/docs/models/gpt-4o-mini
+  - https://developers.openai.com/api/docs/guides/file-inputs
+  - https://developers.openai.com/api/docs/deprecations
+  - https://openai.com/index/gpt-4-1/
 verified_at: 2026-09-25

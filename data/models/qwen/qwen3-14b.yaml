@@ -2,35 +2,42 @@ id: qwen3-14b
 name: Qwen3-14B
 vendor: qwen
 family: qwen
-tier: small
-generation: '3'
-predecessor: null
+tier: mid
+generation: "3"
+predecessor: qwen2-5-14b
 open_weights: true
+reasoning: true
 dates:
-  announced: '2025-04-29'
-  ga: '2025-04-29'
+  announced: 2025-04-29
+  ga: 2025-04-29
   deprecated: null
-  retired: null
+  retired: 2026-10-10
 specs:
-  context_window: 131072
+  context_window: 32768
   max_output: null
-  modalities_in:
-  - text
-  modalities_out:
-  - text
+  modalities_in: [text]
+  modalities_out: [text]
   knowledge_cutoff: null
-  params_b: 14
+  params_b: 14.8
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
-highlights:
-- 支持思考与非思考模式的稠密模型
-sources:
-- https://qwenlm.github.io/blog/qwen3/
-verified_at: '2026-09-30'
-reasoning: true
 arch:
   type: dense
-  total: 14
-  source: https://qwenlm.github.io/blog/qwen3/
+  total: 14.8
+  layers: 40
+  heads: 40
+  kv: 8
+  attn: GQA
+  source: https://huggingface.co/Qwen/Qwen3-14B
+benchmarks: []
+highlights:
+  - 支持思考与非思考模式的稠密模型
+  - 原生窗口为 32,768 token，启用 YaRN 后可扩展至 131,072 token
+  - 百炼已停用 qwen3-14b 接口，公开权重仍可下载
+sources:
+  - https://qwenlm.github.io/blog/qwen3/
+  - https://huggingface.co/Qwen/Qwen3-14B
+  - https://help.aliyun.com/zh/model-studio/model-depreciation
+  - https://www.alibabacloud.com/help/en/model-studio/model-depreciation
+verified_at: 2026-09-30

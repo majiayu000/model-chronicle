@@ -18,6 +18,7 @@ specs:
   - text
   - image
   - video
+  - pdf
   modalities_out:
   - text
   knowledge_cutoff: null
@@ -25,9 +26,51 @@ specs:
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
+benchmarks:
+- name: MMLU
+  score: 87.4
+  reported_by: vendor
+  source: https://cdn.amazon.science/e5/e6/ccc5378c42dca467d1abe1628ec9/amazon-nova-premier-technical-report-and-model-card.pdf
+  evaluation:
+    harness: 0-shot CoT，各学科精确匹配率的宏平均
+- name: GPQA Diamond
+  score: 57.1
+  reported_by: vendor
+  source: https://cdn.amazon.science/e5/e6/ccc5378c42dca467d1abe1628ec9/amazon-nova-premier-technical-report-and-model-card.pdf
+  evaluation:
+    harness: 0-shot CoT，精确匹配率
+- name: AIME 2025
+  score: 16
+  reported_by: vendor
+  source: https://cdn.amazon.science/e5/e6/ccc5378c42dca467d1abe1628ec9/amazon-nova-premier-technical-report-and-model-card.pdf
+  evaluation:
+    harness: 每题采样 5 次，取精确匹配率的均值
+- name: MMMU
+  score: 68
+  reported_by: vendor
+  source: https://cdn.amazon.science/e5/e6/ccc5378c42dca467d1abe1628ec9/amazon-nova-premier-technical-report-and-model-card.pdf
+  evaluation:
+    harness: CoT，精确匹配率
+- name: MMLU-Pro
+  score: 73.3
+  reported_by: vendor
+  source: https://cdn.amazon.science/c5/3d/84514a224666b5be6de4b43ef4aa/nova-2-0-technical-report2.pdf
+  evaluation:
+    harness: Nova 2 技术报告表 1，逐步推理后给出选项
+- name: SWE-bench Verified
+  score: 42.4
+  reported_by: vendor
+  source: https://cdn.amazon.science/c5/3d/84514a224666b5be6de4b43ef4aa/nova-2-0-technical-report2.pdf
+  evaluation:
+    harness: Nova 2 技术报告表 4
 highlights:
-- Nova 系列的高能力多模态型号
+- 上下文达 100 万 token，可结合视频、图像和 PDF 分析复杂资料
+- AWS 建议评估迁往启用扩展思考的 Nova 2 Lite，尤其适用于智能体和工具调用
 sources:
 - https://docs.aws.amazon.com/nova/latest/userguide/additional-resources.html
+- https://docs.aws.amazon.com/nova/latest/userguide/what-is-nova.html
+- https://docs.aws.amazon.com/nova/latest/userguide/modalities-document.html
+- https://aws.amazon.com/blogs/machine-learning/migrate-from-amazon-nova-1-to-amazon-nova-2-on-amazon-bedrock/
+- https://cdn.amazon.science/e5/e6/ccc5378c42dca467d1abe1628ec9/amazon-nova-premier-technical-report-and-model-card.pdf
+- https://cdn.amazon.science/c5/3d/84514a224666b5be6de4b43ef4aa/nova-2-0-technical-report2.pdf
 verified_at: '2026-09-26'

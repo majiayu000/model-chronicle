@@ -1,0 +1,61 @@
+id: mimo-v2-6-flash
+name: MiMo-V2.6-Flash
+vendor: xiaomi
+family: mimo
+tier: mid
+generation: V2.6 Flash
+predecessor: mimo-v2-5
+open_weights: true
+reasoning: true
+dates:
+  announced: 2026-09-22
+  ga: 2026-09-22
+  deprecated: null
+  retired: null
+specs:
+  context_window: 1048576
+  max_output: 131072
+  modalities_in:
+    - text
+    - image
+    - audio
+    - video
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 309
+  pricing:
+    input_per_mtok: 0.14
+    output_per_mtok: 0.28
+price_history:
+  - observed_at: 2026-12-29
+    input_per_mtok: 0.14
+    output_per_mtok: 0.28
+    source: https://mimo.mi.com/docs/zh-CN/price/pay-as-you-go
+    note: 海外实时推理标准价，输入按缓存未命中计费。
+arch:
+  type: moe
+  active: 15
+  layers: 48
+  d: 4096
+  heads: 64
+  experts: 256
+  topk: 8
+  shared: 0
+  mtp: true
+  total: 309
+  source: https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-MOPD
+benchmarks: []
+highlights:
+  - 面向高频办公与工具调用，同时支持图像、视频、音频输入和深度思考。
+  - 官方开放强化学习版和多教师蒸馏版，后者针对长任务中的重复工具调用做了训练。
+  - 海外 API 沿用 V2.5 系列调价后的标准费率。
+sources:
+  - https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-MOPD
+  - https://mimo.mi.com/docs/zh-CN/updates/model
+  - https://mimo.mi.com/docs/en-US/news/latest/v2-6
+  - https://mimo.mi.com/docs/zh-CN/quick-start/summary/model
+  - https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-MOPD/blob/main/config.json
+  - https://mimo.mi.com/docs/zh-CN/price/pay-as-you-go
+  - https://mimo.mi.com/docs/en-US/news/latest/v2.5-price-update
+verified_at: 2026-12-29

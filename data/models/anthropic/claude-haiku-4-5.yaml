@@ -14,22 +14,73 @@ dates:
   retired: null
 specs:
   context_window: 200000
-  max_output: null
+  max_output: 64000
   modalities_in:
     - text
     - image
     - pdf
   modalities_out:
     - text
-  knowledge_cutoff: null
+  knowledge_cutoff: 2025-02
   params_b: null
   pricing:
     input_per_mtok: 1
     output_per_mtok: 5
-benchmarks: []
-highlights: []
+price_history:
+  - observed_at: 2025-10-15
+    input_per_mtok: 1
+    output_per_mtok: 5
+    source: https://www.anthropic.com/news/claude-haiku-4-5
+    note: Claude API 标准文本发布价
+  - observed_at: 2026-12-29
+    input_per_mtok: 1
+    output_per_mtok: 5
+    source: https://platform.claude.com/docs/en/about-claude/pricing
+    note: Claude API 标准非缓存文本价
+benchmarks:
+  - name: SWE-bench Verified
+    score: 73.3
+    reported_by: vendor
+    source: https://www.anthropic.com/news/claude-haiku-4-5
+    evaluation:
+      benchmark_version: SWE-bench Verified full 500 problems
+      tools: true
+      reasoning_effort: 128K 思考预算
+      harness: Bash 与字符串替换编辑工具，50 次取均值，未筛选并行候选
+  - name: GPQA Diamond
+    score: 73
+    reported_by: vendor
+    source: https://www.anthropic.com/news/claude-haiku-4-5
+    evaluation:
+      benchmark_version: GPQA Diamond
+      reasoning_effort: 128K 思考预算
+      harness: 默认采样，10 次取均值
+  - name: MMMU
+    score: 73.2
+    reported_by: vendor
+    source: https://www.anthropic.com/news/claude-haiku-4-5
+    evaluation:
+      benchmark_version: MMMU validation
+      reasoning_effort: 128K 思考预算
+      harness: 默认采样，10 次取均值
+  - name: AIME 2025
+    score: 80.7
+    reported_by: vendor
+    source: https://www.anthropic.com/news/claude-haiku-4-5
+    evaluation:
+      benchmark_version: AIME 2025
+      tools: false
+      reasoning_effort: 128K 思考预算
+      harness: 10 次独立运行，每次以 16 次试验估计 pass@1
+highlights:
+  - 以较低延迟处理编码、电脑操作和子代理任务
+  - 支持扩展思考，标准 API 每百万输入与输出 token 分别为 1 和 5 美元
 sources:
   - https://www.anthropic.com/news/claude-haiku-4-5
   - https://platform.claude.com/docs/en/build-with-claude/pdf-support
   - https://platform.claude.com/docs/en/models/haiku-4-5/overview
+  - https://platform.claude.com/docs/en/models/overview
+  - https://platform.claude.com/docs/en/about-claude/model-deprecations
+  - https://platform.claude.com/docs/en/release-notes/overview
+  - https://platform.claude.com/docs/en/about-claude/pricing
 verified_at: 2026-09-25

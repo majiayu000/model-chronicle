@@ -1,0 +1,41 @@
+id: yi-1-5-34b
+name: Yi-1.5-34B
+vendor: 01ai
+family: yi
+tier: mid
+generation: 1.5 Base
+predecessor: yi-34b
+open_weights: true
+dates:
+  announced: '2024-05-13'
+  ga: '2024-05-13'
+  deprecated: null
+  retired: null
+specs:
+  context_window: 4096
+  max_output: null
+  modalities_in:
+  - text
+  modalities_out:
+  - text
+  knowledge_cutoff: null
+  params_b: 34
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+- 以初代 Yi 为基础，在新增的 5,000 亿个 token 上继续预训练
+sources:
+- https://github.com/01-ai/Yi-1.5
+- https://huggingface.co/01-ai/Yi-1.5-34B
+- https://huggingface.co/01-ai/Yi-1.5-34B/blob/main/config.json
+verified_at: '2026-12-29'
+arch:
+  type: dense
+  source: https://huggingface.co/01-ai/Yi-1.5-34B/blob/main/config.json
+  layers: 60
+  d: 7168
+  heads: 56
+  kv: 8
+  vocab: 64000

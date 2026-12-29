@@ -1,0 +1,56 @@
+id: kimi-vl-a3b-thinking
+name: Kimi-VL-A3B-Thinking
+vendor: moonshot
+family: kimi-vl
+tier: small
+generation: A3B Thinking
+predecessor: null
+open_weights: true
+reasoning: true
+dates:
+  announced: 2025-04-10
+  ga: 2025-04-10
+  deprecated: null
+  retired: null
+specs:
+  context_window: 131072
+  max_output: null
+  modalities_in:
+    - text
+    - image
+    - video
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 16
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  total: 16
+  active: 3
+  layers: 27
+  d: 2048
+  heads: 16
+  experts: 64
+  topk: 6
+  shared: 2
+  vocab: 163840
+  source: https://huggingface.co/moonshotai/Kimi-VL-A3B-Thinking/raw/main/config.json
+benchmarks:
+  - name: MMMU
+    score: 61.7
+    reported_by: vendor
+    source: https://huggingface.co/moonshotai/Kimi-VL-A3B-Thinking
+    evaluation:
+      benchmark_version: MMMU 验证集
+      harness: Pass@1
+highlights:
+  - 在 Kimi-VL 基础上通过长推理链监督微调和强化学习训练，面向文字与图像联合推理
+sources:
+  - https://www.kimi.com/en/blog/
+  - https://github.com/MoonshotAI/Kimi-VL
+  - https://huggingface.co/moonshotai/Kimi-VL-A3B-Thinking
+  - https://huggingface.co/moonshotai/Kimi-VL-A3B-Thinking/raw/main/config.json
+verified_at: 2026-12-29

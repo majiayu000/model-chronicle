@@ -1,5 +1,5 @@
 id: hunyuan-a13b
-name: Hunyuan-A13B
+name: Hunyuan-A13B Instruct
 vendor: tencent
 family: hunyuan-a
 tier: mid
@@ -8,8 +8,8 @@ predecessor: null
 open_weights: true
 reasoning: true
 dates:
-  announced: '2025-06-27'
-  ga: '2025-06-27'
+  announced: 2025-06-27
+  ga: 2025-06-27
   deprecated: null
   retired: null
 specs:
@@ -24,15 +24,39 @@ specs:
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
-highlights:
-- 开放权重的混合推理 MoE，13B 激活参数
-sources:
-- https://developer.cloud.tencent.com/article/2536652?policyId=1003
-- https://cloud.tencent.com/document/product/1729/104753
-verified_at: '2026-09-26'
 arch:
   type: moe
   total: 80
   active: 13
-  source: https://developer.cloud.tencent.com/article/2536652?policyId=1003
+  experts: 64
+  topk: 8
+  attn: GQA
+  layers: 32
+  d: 4096
+  heads: 32
+  kv: 8
+  vocab: 128167
+  source: https://huggingface.co/tencent/Hunyuan-A13B-Instruct/blob/main/config.json
+benchmarks:
+- name: AIME 2024
+  score: 87.3
+  reported_by: vendor
+  source: https://huggingface.co/tencent/Hunyuan-A13B-Instruct
+- name: AIME 2025
+  score: 76.8
+  reported_by: vendor
+  source: https://huggingface.co/tencent/Hunyuan-A13B-Instruct
+- name: GPQA Diamond
+  score: 71.2
+  reported_by: vendor
+  source: https://huggingface.co/tencent/Hunyuan-A13B-Instruct
+highlights:
+- 采用细粒度混合专家结构，支持快慢思考切换，可处理 256K 上下文
+- 腾讯云迁移指南注明 TokenHub 不再支持 hunyuan-a13b，公开权重仍可下载
+sources:
+- https://developer.cloud.tencent.com/article/2536652?policyId=1003
+- https://cloud.tencent.com/document/product/1729/104753
+- https://huggingface.co/tencent/Hunyuan-A13B-Instruct
+- https://huggingface.co/tencent/Hunyuan-A13B-Instruct/blob/main/config.json
+- https://cloud.tencent.com/document/product/1729/131925
+verified_at: 2026-09-26

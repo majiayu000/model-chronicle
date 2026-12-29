@@ -1,0 +1,32 @@
+id: pangu-3-0-nlp
+name: 盘古 3.0 NLP
+vendor: huawei
+family: pangu
+tier: flagship
+generation: "3.0"
+predecessor: null
+open_weights: false
+dates:
+  announced: 2023-07-07
+  ga: null
+  deprecated: null
+  retired: null
+specs:
+  context_window: null
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+  - 华为云将自然语言处理列为五类基础大模型之一，可进行知识问答、文案和代码生成。
+  - 语言模型与图像生成等多模态模型分别提供。
+sources:
+  - https://www.huaweicloud.com/cloudplus/seventeenthphase/detail01.html
+verified_at: 2026-12-29

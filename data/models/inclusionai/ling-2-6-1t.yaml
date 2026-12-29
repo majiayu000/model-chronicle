@@ -1,0 +1,41 @@
+id: ling-2-6-1t
+name: Ling-2.6-1T
+vendor: inclusionai
+family: ling
+tier: flagship
+generation: 2.6 1T
+predecessor: ling-2-5-1t
+open_weights: true
+dates:
+  announced: 2026-04
+  ga: 2026-04
+  deprecated: null
+  retired: null
+specs:
+  context_window: 262144
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 1000
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  layers: 80
+  experts: 256
+  topk: 8
+  total: 1000
+  source: https://huggingface.co/inclusionAI/Ling-2.6-1T/blob/main/config.json
+benchmarks: []
+highlights:
+  - 结合线性注意力和多头潜在注意力，降低长上下文推理开销。
+  - 通过奖励训练减少冗长的推理过程，重点改进多步骤工具调用。
+sources:
+  - https://huggingface.co/inclusionAI/Ling-2.6-1T
+  - https://huggingface.co/inclusionAI/Ling-2.6-1T/commits/main
+  - https://huggingface.co/inclusionAI/Ling-2.6-1T/blob/main/config.json
+verified_at: 2026-12-29

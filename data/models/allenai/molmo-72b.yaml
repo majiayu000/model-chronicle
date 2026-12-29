@@ -1,0 +1,51 @@
+id: molmo-72b
+name: Molmo-72B
+vendor: allenai
+family: molmo
+tier: flagship
+generation: '1'
+predecessor: null
+open_weights: true
+dates:
+  announced: '2024-09-25'
+  ga: null
+  deprecated: null
+  retired: null
+specs:
+  context_window: 4096
+  max_output: null
+  modalities_in:
+  - text
+  - image
+  modalities_out:
+  - text
+  knowledge_cutoff: null
+  params_b: 72
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks:
+- name: MMMU
+  score: 54.1
+  reported_by: vendor
+  source: https://arxiv.org/html/2409.17146v1
+  evaluation:
+    benchmark_version: MMMU val
+highlights:
+- 以 Qwen2-72B 和 CLIP 为基础，支持图像描述与视觉问答
+- 首批公开权重标为预览版
+sources:
+- https://allenai.org/blog/molmo
+- https://docs.allenai.org/models/molmo
+- https://huggingface.co/allenai/Molmo-72B-0924
+- https://huggingface.co/allenai/Molmo-72B-0924/blob/main/config.json
+- https://arxiv.org/html/2409.17146v1
+verified_at: '2026-12-29'
+arch:
+  type: dense
+  source: https://huggingface.co/allenai/Molmo-72B-0924/blob/main/config.json
+  layers: 80
+  d: 8192
+  heads: 64
+  kv: 8
+  vocab: 152064

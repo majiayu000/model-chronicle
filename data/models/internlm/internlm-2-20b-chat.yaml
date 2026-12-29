@@ -12,7 +12,7 @@ dates:
   deprecated: null
   retired: null
 specs:
-  context_window: null
+  context_window: 32768
   max_output: null
   modalities_in:
   - text
@@ -23,9 +23,33 @@ specs:
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
+benchmarks:
+- name: MMLU
+  score: 66.5
+  reported_by: vendor
+  source: https://huggingface.co/internlm/internlm2-chat-20b
+  evaluation:
+    harness: OpenCompass
+- name: HumanEval
+  score: 67.1
+  reported_by: vendor
+  source: https://huggingface.co/internlm/internlm2-chat-20b
+  evaluation:
+    harness: OpenCompass
 highlights:
-- 书生浦语第二代通用对话模型
+- 加强工具调用，可配合代码解释器完成数据分析
+- 训练窗口扩展至 32K，位置编码外推后可处理 200K 上下文
 sources:
 - https://github.com/InternLM/InternLM
+- https://arxiv.org/html/2403.17297v1
+- https://huggingface.co/internlm/internlm2-chat-20b
+- https://huggingface.co/internlm/internlm2-chat-20b/blob/main/config.json
 verified_at: '2026-09-30'
+arch:
+  type: dense
+  source: https://huggingface.co/internlm/internlm2-chat-20b/blob/main/config.json
+  layers: 48
+  d: 6144
+  heads: 48
+  kv: 8
+  vocab: 92544

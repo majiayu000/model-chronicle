@@ -26,15 +26,23 @@ specs:
   knowledge_cutoff: null
   params_b: null
   pricing:
-    input_per_mtok: null
-    output_per_mtok: null
+    input_per_mtok: 0.5
+    output_per_mtok: 3
 benchmarks:
   - name: GPQA Diamond
     score: 90.4
     reported_by: vendor
     source: https://blog.google/products-and-platforms/products/gemini/gemini-3-flash/
-highlights: []
+  - name: SWE-bench Verified
+    score: 78
+    reported_by: vendor
+    source: https://blog.google/products-and-platforms/products/gemini/gemini-3-flash/
+highlights:
+  - 在 3 Pro 的基础上降低延迟，面向高频推理与迭代编程，Gemini API 首发为预览版
+  - 首发单价按文本计，音频输入另行计费
 sources:
   - https://blog.google/products-and-platforms/products/gemini/gemini-3-flash/
   - https://ai.google.dev/gemini-api/docs/models/gemini-3-flash-preview
+  - https://aistudio.google.com/docs/deprecations
+  - https://deepmind.google/models/model-cards/gemini-3-flash/
 verified_at: 2026-09-25

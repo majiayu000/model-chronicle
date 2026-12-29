@@ -1,0 +1,57 @@
+id: kimi-vl-a3b-instruct
+name: Kimi-VL-A3B-Instruct
+vendor: moonshot
+family: kimi-vl
+tier: small
+generation: A3B Instruct
+predecessor: null
+open_weights: true
+reasoning: false
+dates:
+  announced: 2025-04-10
+  ga: 2025-04-10
+  deprecated: null
+  retired: null
+specs:
+  context_window: 131072
+  max_output: null
+  modalities_in:
+    - text
+    - image
+    - video
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 16
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  total: 16
+  active: 3
+  layers: 27
+  d: 2048
+  heads: 16
+  experts: 64
+  topk: 6
+  shared: 2
+  vocab: 163840
+  source: https://huggingface.co/moonshotai/Kimi-VL-A3B-Instruct/raw/main/config.json
+benchmarks:
+  - name: MMMU
+    score: 57
+    reported_by: vendor
+    source: https://huggingface.co/moonshotai/Kimi-VL-A3B-Instruct
+    evaluation:
+      benchmark_version: MMMU 验证集
+      harness: Pass@1
+highlights:
+  - 搭配 MoonViT 视觉编码器的混合专家模型，支持多图、长视频和文档理解
+  - 面向通用视觉问答、文字识别和界面操作，无需开启长思考
+sources:
+  - https://www.kimi.com/en/blog/
+  - https://github.com/MoonshotAI/Kimi-VL
+  - https://huggingface.co/moonshotai/Kimi-VL-A3B-Instruct
+  - https://huggingface.co/moonshotai/Kimi-VL-A3B-Instruct/raw/main/config.json
+verified_at: 2026-12-29

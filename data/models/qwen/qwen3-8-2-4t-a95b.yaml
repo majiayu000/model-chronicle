@@ -1,0 +1,59 @@
+id: qwen3-8-2-4t-a95b
+name: Qwen3.8-2.4T-A95B
+vendor: qwen
+family: qwen
+tier: flagship
+generation: "3.8"
+predecessor: null
+open_weights: true
+reasoning: true
+dates:
+  announced: 2026-08-12
+  ga: 2026-08-12
+  deprecated: null
+  retired: null
+specs:
+  context_window: 262144
+  max_output: 131072
+  modalities_in: [text]
+  modalities_out: [text]
+  knowledge_cutoff: null
+  params_b: 2400
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+price_history:
+  - observed_at: 2026-12-29
+    input_per_mtok: 2
+    output_per_mtok: 6
+    source: https://www.alibabacloud.com/help/en/model-studio/qwen3-8-2-4t-a95b
+    note: 百炼新加坡国际部署，qwen3.8-2.4t-a95b 标准非缓存文本价
+arch:
+  type: moe
+  total: 2400
+  active: 95
+  layers: 92
+  d: 8192
+  heads: 64
+  kv: 4
+  experts: 512
+  topk: 10
+  shared: 1
+  source: https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B
+  mtp: true
+benchmarks:
+  - name: GPQA Diamond
+    score: 92.6
+    reported_by: vendor
+    source: https://www.alibabacloud.com/help/en/model-studio/qwen3-8-2-4t-a95b
+highlights:
+  - 公开版本仅接受文本并始终开启思考，搭载视觉输入和非思考模式的 Qwen3.8-Max 另列
+  - 原生窗口为 262,144 token，百炼同名托管接口提供 1,000,000 token
+  - 8 月 12 日发布权重，Qwen Cloud 更新日志 8 月 13 日列出同名模型
+sources:
+  - https://github.com/QwenLM/Qwen3.8
+  - https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B
+  - https://help.aliyun.com/zh/model-studio/newly-released-models
+  - https://www.alibabacloud.com/help/en/model-studio/qwen3-8-2-4t-a95b
+  - https://docs.qwencloud.com/changelog/models
+verified_at: 2026-12-29

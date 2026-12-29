@@ -1,0 +1,55 @@
+id: llada2-1-flash
+name: LLaDA2.1-flash
+vendor: inclusionai
+family: llada
+tier: flagship
+generation: "2.1"
+predecessor: llada2-0-flash
+open_weights: true
+dates:
+  announced: 2026-02-09
+  ga: 2026-02-09
+  deprecated: null
+  retired: null
+specs:
+  context_window: 32768
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 100
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  layers: 32
+  heads: 32
+  experts: 256
+  topk: 8
+  total: 100
+  source: https://huggingface.co/inclusionAI/LLaDA2.1-flash/blob/main/config.json
+benchmarks:
+  - name: MMLU-Pro
+    score: 76.59
+    reported_by: vendor
+    source: https://huggingface.co/inclusionAI/LLaDA2.1-flash
+    evaluation:
+      harness: Q Mode
+  - name: AIME 2025
+    score: 63.33
+    reported_by: vendor
+    source: https://huggingface.co/inclusionAI/LLaDA2.1-flash
+    evaluation:
+      harness: Q Mode
+highlights:
+  - 解码时既能填入被遮盖的词元，也能直接修改已生成的词元。
+  - 提供偏重速度的 S 模式和偏重质量的 Q 模式。
+sources:
+  - https://huggingface.co/inclusionAI/LLaDA2.1-flash
+  - https://huggingface.co/inclusionAI/LLaDA2.1-flash/blob/main/config.json
+  - https://www.inclusion-ai.org/LLaDA-Research/models/llada-2-1/
+  - https://huggingface.co/inclusionAI/LLaDA2.1-flash/commits/main
+verified_at: 2026-12-29

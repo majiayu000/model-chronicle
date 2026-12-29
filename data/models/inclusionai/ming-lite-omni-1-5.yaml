@@ -1,0 +1,48 @@
+id: ming-lite-omni-1-5
+name: Ming-Lite-Omni-1.5
+vendor: inclusionai
+family: ming
+tier: small
+generation: Lite Omni 1.5
+predecessor: ming-lite-omni
+open_weights: true
+dates:
+  announced: 2025-07-15
+  ga: 2025-07-15
+  deprecated: null
+  retired: null
+specs:
+  context_window: 32768
+  max_output: null
+  modalities_in:
+    - text
+    - image
+    - audio
+    - video
+  modalities_out:
+    - text
+    - image
+    - audio
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  layers: 28
+  experts: 64
+  topk: 6
+  source: https://huggingface.co/inclusionAI/Ming-Lite-Omni-1.5/blob/main/config.json
+benchmarks:
+  - name: MMMU
+    score: 54.33
+    reported_by: vendor
+    source: https://huggingface.co/inclusionAI/Ming-Lite-Omni-1.5
+highlights:
+  - 提升图文理解、复杂文档识别及音视频交互能力，支持文字、图像与语音输出。
+sources:
+  - https://huggingface.co/inclusionAI/Ming-Lite-Omni-1.5
+  - https://github.com/inclusionAI/Ming/blob/main/README.md
+  - https://huggingface.co/inclusionAI/Ming-Lite-Omni-1.5/blob/main/config.json
+verified_at: 2026-12-29

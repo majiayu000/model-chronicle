@@ -1,0 +1,49 @@
+id: olmo-2-32b-base
+name: OLMo 2 32B Base
+vendor: allenai
+family: olmo
+tier: mid
+generation: 2 Base
+predecessor: null
+open_weights: true
+dates:
+  announced: '2025-03-13'
+  ga: '2025-03-13'
+  deprecated: null
+  retired: null
+specs:
+  context_window: 4096
+  max_output: null
+  modalities_in:
+  - text
+  modalities_out:
+  - text
+  knowledge_cutoff: null
+  params_b: 32
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks:
+- name: MMLU
+  score: 74.9
+  reported_by: vendor
+  source: https://huggingface.co/allenai/OLMo-2-0325-32B
+- name: MMLU-Pro
+  score: 43.3
+  reported_by: vendor
+  source: https://huggingface.co/allenai/OLMo-2-0325-32B
+highlights:
+- 预训练使用 6 万亿个 token，公开权重和各阶段训练检查点
+sources:
+- https://docs.allenai.org/release_notes/olmo-release-notes
+- https://huggingface.co/allenai/OLMo-2-0325-32B
+- https://huggingface.co/allenai/OLMo-2-0325-32B/blob/main/config.json
+verified_at: '2026-12-29'
+arch:
+  type: dense
+  source: https://huggingface.co/allenai/OLMo-2-0325-32B/blob/main/config.json
+  layers: 64
+  d: 5120
+  heads: 40
+  kv: 8
+  vocab: 100352

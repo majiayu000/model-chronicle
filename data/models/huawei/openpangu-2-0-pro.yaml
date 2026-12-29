@@ -1,0 +1,58 @@
+id: openpangu-2-0-pro
+name: openPangu-2.0-Pro
+vendor: huawei
+family: openpangu
+tier: flagship
+generation: 2.0 Pro
+predecessor: openpangu-ultra-moe-718b-v1-1
+open_weights: true
+reasoning: true
+dates:
+  announced: 2026-06-30
+  ga: 2026-07-31
+  deprecated: null
+  retired: null
+specs:
+  context_window: 524288
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 505
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  active: 18
+  attn: MLA
+  mtp: true
+  total: 505
+  source: https://gitcode.com/openpangu/openPangu-2.0-Pro
+benchmarks:
+  - name: GPQA Diamond
+    score: 87.9
+    reported_by: vendor
+    source: https://gitcode.com/openpangu/openPangu-2.0-Pro
+    evaluation:
+      reasoning_effort: Thinking
+      harness: Avg@4
+  - name: SWE-bench Verified
+    score: 68.5
+    reported_by: vendor
+    source: https://gitcode.com/openpangu/openPangu-2.0-Pro
+    evaluation:
+      reasoning_effort: Thinking
+      harness: Avg@3
+highlights:
+  - 华为 6 月 30 日预告，7 月 31 日开放权重、基础推理代码和技术报告。
+  - 在多头潜在注意力基础上按 1∶2 混合稀疏与滑动窗口注意力，配有 3 个多词元预测头。
+  - 预训练使用 34 万亿词元，支持快速回答和思考两种模式。
+sources:
+  - https://gitcode.com/openpangu/openPangu-2.0-Pro
+  - https://www.huawei.com/cn/news/2026/6/open-pangu-flash-model
+  - https://huggingface.co/openpangu/openPangu-2.0-Pro/blob/main/config.json
+  - https://www.huawei.com/cn/news/2026/7/openpangu
+verified_at: 2026-12-29

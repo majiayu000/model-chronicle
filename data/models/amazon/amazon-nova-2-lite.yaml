@@ -14,20 +14,61 @@ dates:
   retired: null
 specs:
   context_window: 1000000
-  max_output: null
+  max_output: 65536
   modalities_in:
   - text
+  - image
+  - video
+  - pdf
   modalities_out:
   - text
-  knowledge_cutoff: null
+  knowledge_cutoff: 2025-10
   params_b: null
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
+price_history:
+- observed_at: 2026-06-29
+  input_per_mtok: 0.3
+  output_per_mtok: 2.5
+  source: https://aws.amazon.com/blogs/machine-learning/pair-nova-2-lite-with-claude-for-cost-optimized-document-processing/
+  note: AWS 文档处理示例中列出的 Bedrock 文本提示和输出单价。
+benchmarks:
+- name: MMLU-Pro
+  score: 80.9
+  reported_by: vendor
+  source: https://cdn.amazon.science/c5/3d/84514a224666b5be6de4b43ef4aa/nova-2-0-technical-report2.pdf
+  evaluation:
+    harness: 技术报告附录 A.1.1，逐步推理后给出选项
+- name: GPQA Diamond
+  score: 79.6
+  reported_by: vendor
+  source: https://cdn.amazon.science/c5/3d/84514a224666b5be6de4b43ef4aa/nova-2-0-technical-report2.pdf
+  evaluation:
+    harness: 技术报告附录 A.1.2，首轮推理、次轮选择答案
+- name: AIME 2025
+  score: 91
+  reported_by: vendor
+  source: https://cdn.amazon.science/c5/3d/84514a224666b5be6de4b43ef4aa/nova-2-0-technical-report2.pdf
+  evaluation:
+    harness: 技术报告附录 A.1.3，逐步解题并标出最终答案
+- name: SWE-bench Verified
+  score: 53.6
+  reported_by: vendor
+  source: https://cdn.amazon.science/c5/3d/84514a224666b5be6de4b43ef4aa/nova-2-0-technical-report2.pdf
+  evaluation:
+    harness: 技术报告表 4，取未标注推理时扩展的第一组结果
 highlights:
-- 支持扩展思考与百万 token 上下文
+- 上下文达 100 万 token，单次最多输出 65,536 个 token
+- 扩展思考默认关闭，启用后可选低、中、高三档
+- 可结合 PDF 的正文、图表和表格回答问题
 sources:
 - https://aws.amazon.com/about-aws/whats-new/2025/12/nova-2-foundation-models-amazon-bedrock/
 - https://aws.amazon.com/blogs/aws/introducing-amazon-nova-2-lite-a-fast-cost-effective-reasoning-model/
+- https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-2-lite.html
+- https://docs.aws.amazon.com/nova/latest/nova2-userguide/what-is-nova-2.html
+- https://docs.aws.amazon.com/nova/latest/nova2-userguide/using-multimodal-models.html
+- https://aws.amazon.com/blogs/machine-learning/migrate-from-amazon-nova-1-to-amazon-nova-2-on-amazon-bedrock/
+- https://aws.amazon.com/blogs/machine-learning/pair-nova-2-lite-with-claude-for-cost-optimized-document-processing/
+- https://cdn.amazon.science/c5/3d/84514a224666b5be6de4b43ef4aa/nova-2-0-technical-report2.pdf
 verified_at: '2026-09-26'

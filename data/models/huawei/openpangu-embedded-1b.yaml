@@ -1,0 +1,54 @@
+id: openpangu-embedded-1b
+name: openPangu-Embedded-1B
+vendor: huawei
+family: openpangu-embedded
+tier: small
+generation: 1B
+predecessor: null
+open_weights: true
+dates:
+  announced: 2025-08
+  ga: 2025-08
+  deprecated: null
+  retired: null
+specs:
+  context_window: 32768
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 1
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  layers: 26
+  attn: GQA
+  heads: 12
+  kv: 6
+  total: 1
+  source: https://gitcode.com/openpangu/openpangu-embedded-1b-model
+benchmarks:
+  - name: MMLU
+    score: 60.72
+    reported_by: vendor
+    source: https://gitcode.com/openpangu/openpangu-embedded-1b-model
+    evaluation:
+      harness: Accuracy
+  - name: HumanEval
+    score: 56.71
+    reported_by: vendor
+    source: https://gitcode.com/openpangu/openpangu-embedded-1b-model
+    evaluation:
+      harness: Pass@1
+highlights:
+  - 面向昇腾 Atlas 200I A2 边缘设备部署，采用 26 层稠密网络。
+  - 模型卡的 10 亿参数不含词嵌入层，预训练使用约 10 万亿词元。
+sources:
+  - https://gitcode.com/openpangu/openpangu-embedded-1b-model
+  - https://gitcode.com/openpangu/openpangu-embedded-1b-model/commits/main
+  - https://huggingface.co/openpangu/openPangu-Embedded-1B-model/blob/main/config.json
+verified_at: 2026-12-29

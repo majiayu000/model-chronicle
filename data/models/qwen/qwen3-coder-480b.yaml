@@ -6,33 +6,43 @@ tier: flagship
 generation: "3"
 predecessor: qwen2-5-coder-32b
 open_weights: true
-reasoning: true
+reasoning: false
 dates:
   announced: 2025-07-22
   ga: 2025-07-22
   deprecated: null
-  retired: null
+  retired: 2026-10-10
 specs:
   context_window: 262144
   max_output: null
-  modalities_in:
-    - text
-  modalities_out:
-    - text
+  modalities_in: [text]
+  modalities_out: [text]
   knowledge_cutoff: null
   params_b: 480
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
-highlights: []
-sources:
-  - https://qwenlm.github.io/blog/qwen3-coder/
-verified_at: 2026-09-25
 arch:
   type: moe
   total: 480
   active: 35
+  layers: 62
+  heads: 96
+  kv: 8
+  attn: GQA
   experts: 160
   topk: 8
-  source: https://qwenlm.github.io/blog/qwen3-coder/
+  source: https://huggingface.co/Qwen/Qwen3-Coder-480B-A35B-Instruct
+benchmarks: []
+highlights:
+  - 面向代码库级理解和多轮工具调用的指令权重，仅支持非思考模式
+  - 原生窗口为 262,144 token，借助 YaRN 可扩展到百万级
+  - 百炼已停用 qwen3-coder-480b-a35b-instruct 接口，公开权重仍可下载
+sources:
+  - https://qwenlm.github.io/blog/qwen3-coder/
+  - https://help.aliyun.com/zh/model-studio/newly-released-models
+  - https://github.com/QwenLM/Qwen3-Coder
+  - https://huggingface.co/Qwen/Qwen3-Coder-480B-A35B-Instruct
+  - https://help.aliyun.com/zh/model-studio/model-depreciation
+  - https://www.alibabacloud.com/help/en/model-studio/model-depreciation
+verified_at: 2026-09-25

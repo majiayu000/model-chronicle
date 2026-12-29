@@ -6,30 +6,24 @@ tier: flagship
 generation: K2
 predecessor: null
 open_weights: true
+reasoning: false
 dates:
-  announced: '2025-07-11'
-  ga: '2025-07-11'
+  announced: 2025-07-11
+  ga: 2025-07-11
   deprecated: null
-  retired: null
+  retired: 2026-05
 specs:
   context_window: 131072
   max_output: null
   modalities_in:
-  - text
+    - text
   modalities_out:
-  - text
+    - text
   knowledge_cutoff: null
   params_b: 1000
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
-highlights:
-- 开源 MoE 模型，面向工具使用与智能体任务
-sources:
-- https://platform.kimi.ai/blog/posts/changelog
-- https://github.com/MoonshotAI/Kimi-K2/blob/main/README.md
-verified_at: '2026-09-26'
 arch:
   type: moe
   total: 1000
@@ -41,5 +35,55 @@ arch:
   topk: 8
   shared: 1
   attn: MLA
-  vocab: 160000
-  source: https://github.com/MoonshotAI/Kimi-K2/blob/main/README.md
+  vocab: 163840
+  source: https://huggingface.co/moonshotai/Kimi-K2-Instruct/raw/main/config.json
+benchmarks:
+  - name: SWE-bench Verified
+    score: 65.8
+    reported_by: vendor
+    source: https://huggingface.co/moonshotai/Kimi-K2-Instruct
+    evaluation:
+      tools: true
+      harness: Instruct，Bash 与编辑器工具，单次尝试
+  - name: AIME 2024
+    score: 69.6
+    reported_by: vendor
+    source: https://huggingface.co/moonshotai/Kimi-K2-Instruct
+    evaluation:
+      harness: Instruct，64 次平均
+  - name: AIME 2025
+    score: 49.5
+    reported_by: vendor
+    source: https://huggingface.co/moonshotai/Kimi-K2-Instruct
+    evaluation:
+      harness: Instruct，64 次平均
+  - name: GPQA Diamond
+    score: 75.1
+    reported_by: vendor
+    source: https://huggingface.co/moonshotai/Kimi-K2-Instruct
+    evaluation:
+      harness: Instruct，8 次平均
+  - name: MMLU
+    score: 89.5
+    reported_by: vendor
+    source: https://huggingface.co/moonshotai/Kimi-K2-Instruct
+    evaluation:
+      harness: Instruct，精确匹配
+  - name: MMLU-Pro
+    score: 81.1
+    reported_by: vendor
+    source: https://huggingface.co/moonshotai/Kimi-K2-Instruct
+    evaluation:
+      harness: Instruct，精确匹配
+highlights:
+  - 首发 Instruct 为非长思考模型，支持工具调用与 128K 上下文
+  - 9 月的 0905 更新将上下文扩展至 256K
+  - 2026 年 5 月，Kimi API 下线 0711、0905 和 Turbo 预览端点
+sources:
+  - https://platform.kimi.ai/blog/posts/changelog
+  - https://github.com/MoonshotAI/Kimi-K2/blob/main/README.md
+  - https://huggingface.co/moonshotai/Kimi-K2-Instruct
+  - https://platform.kimi.com/docs/changelog
+  - https://platform.kimi.com/blog/posts/kimi-k2-0905
+  - https://huggingface.co/moonshotai/Kimi-K2-Instruct/raw/main/config.json
+verified_at: 2026-09-26

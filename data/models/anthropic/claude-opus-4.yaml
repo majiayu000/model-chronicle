@@ -14,17 +14,23 @@ dates:
   retired: 2026-06-15
 specs:
   context_window: 200000
-  max_output: null
+  max_output: 32000
   modalities_in:
     - text
     - image
   modalities_out:
     - text
-  knowledge_cutoff: null
+  knowledge_cutoff: 2025-01
   params_b: null
   pricing:
     input_per_mtok: 15
     output_per_mtok: 75
+price_history:
+  - observed_at: 2025-05-22
+    input_per_mtok: 15
+    output_per_mtok: 75
+    source: https://www.anthropic.com/news/claude-4
+    note: 标准文本 API 发布价
 benchmarks:
   - name: SWE-bench Verified
     score: 72.5
@@ -36,8 +42,35 @@ benchmarks:
       reasoning_effort: no extended thinking
       harness: Anthropic Claude 4 bash and string-replacement file-edit scaffold
     comparison_group: "Claude 4 · SWE-bench Verified 500题（无扩展思考）"
-highlights: []
+  - name: GPQA Diamond
+    score: 79.6
+    reported_by: vendor
+    source: https://www.anthropic.com/news/claude-opus-4-1
+    evaluation:
+      benchmark_version: GPQA Diamond
+      reasoning_effort: 扩展思考，上限 64K token
+  - name: MMMU
+    score: 76.5
+    reported_by: vendor
+    source: https://www.anthropic.com/news/claude-opus-4-1
+    evaluation:
+      benchmark_version: MMMU validation
+      reasoning_effort: 扩展思考，上限 64K token
+  - name: AIME 2025
+    score: 75.5
+    reported_by: vendor
+    source: https://www.anthropic.com/news/claude-opus-4-1
+    evaluation:
+      benchmark_version: AIME 2025
+      reasoning_effort: 扩展思考，上限 64K token
+      harness: top_p 为 0.95
+highlights:
+  - 可在快速回答和扩展思考之间切换，面向需要多次调用工具的长时间编程任务
+  - Claude API 于 2026 年 6 月 15 日停用该型号，其他云平台的退役时间另计
 sources:
   - https://www.anthropic.com/news/claude-4
   - https://platform.claude.com/docs/en/about-claude/model-deprecations
+  - https://platform.claude.com/docs/en/models/overview
+  - https://www.anthropic.com/news/claude-opus-4-1
+  - https://www.anthropic.com/transparency
 verified_at: 2026-09-26

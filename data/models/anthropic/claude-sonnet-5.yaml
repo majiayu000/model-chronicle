@@ -14,18 +14,48 @@ dates:
   retired: null
 specs:
   context_window: 1000000
-  max_output: null
+  max_output: 128000
   modalities_in:
     - text
+    - image
+    - pdf
   modalities_out:
     - text
-  knowledge_cutoff: null
+  knowledge_cutoff: 2026-01
   params_b: null
   pricing:
     input_per_mtok: 2
     output_per_mtok: 10
-benchmarks: []
-highlights: []
+price_history:
+  - observed_at: 2026-08-10
+    input_per_mtok: 2
+    output_per_mtok: 10
+    source: https://platform.claude.com/docs/en/release-notes/overview
+    note: 首发优惠转为标准价，原定 9 月 1 日的提价取消
+  - observed_at: 2026-12-29
+    input_per_mtok: 2
+    output_per_mtok: 10
+    source: https://platform.claude.com/docs/en/about-claude/pricing
+    note: Claude API 标准非缓存文本价
+benchmarks:
+  - name: SWE-bench Verified
+    score: 85.2
+    reported_by: vendor
+    source: https://www.anthropic.com/claude-sonnet-5-system-card
+    evaluation:
+      benchmark_version: SWE-bench Verified full 500 problems
+      reasoning_effort: 自适应思考，max
+      harness: 默认采样，5 次取均值
+highlights:
+  - 改进工具调用和多步任务执行，能够主动检查输出
+  - 每百万输入与输出 token 为 2 和 10 美元，2026 年 8 月 10 日由首发优惠转为标准价格
 sources:
   - https://www.anthropic.com/news/claude-sonnet-5
+  - https://platform.claude.com/docs/en/models/sonnet-5/overview
+  - https://platform.claude.com/docs/en/models/overview
+  - https://platform.claude.com/docs/en/release-notes/overview
+  - https://platform.claude.com/docs/en/about-claude/model-deprecations
+  - https://platform.claude.com/docs/en/build-with-claude/pdf-support
+  - https://platform.claude.com/docs/en/about-claude/pricing
+  - https://www.anthropic.com/claude-sonnet-5-system-card
 verified_at: 2026-09-25

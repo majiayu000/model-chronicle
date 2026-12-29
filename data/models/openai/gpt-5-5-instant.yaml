@@ -17,6 +17,8 @@ specs:
   max_output: null
   modalities_in:
     - text
+    - image
+    - pdf
   modalities_out:
     - text
   knowledge_cutoff: null
@@ -24,8 +26,20 @@ specs:
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
-highlights: []
+benchmarks:
+  - name: AIME 2025
+    score: 81.2
+    reported_by: vendor
+    source: https://openai.com/index/gpt-5-5-instant/
+    evaluation:
+      benchmark_version: AIME 2025
+highlights:
+  - 接替 GPT-5.3 Instant 成为 ChatGPT 默认模型，改进照片分析、事实准确性和个性化回答
+  - 首发时通过会随版本更新的 chat-latest 提供 API 访问
 sources:
   - https://openai.com/index/gpt-5-5-instant/
+  - https://developers.openai.com/api/docs/changelog
+  - https://developers.openai.com/api/docs/guides/file-inputs
+  - https://deploymentsafety.openai.com/gpt-5-5-instant
+  - https://developers.openai.com/api/docs/models/chat-latest
 verified_at: 2026-09-25

@@ -12,7 +12,7 @@ dates:
   deprecated: null
   retired: null
 specs:
-  context_window: null
+  context_window: 65536
   max_output: null
   modalities_in:
   - text
@@ -23,10 +23,32 @@ specs:
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
+benchmarks:
+- name: MMLU
+  score: 85.4
+  reported_by: vendor
+  source: https://huggingface.co/allenai/Olmo-3-32B-Think
+- name: AIME 2024
+  score: 76.8
+  reported_by: vendor
+  source: https://huggingface.co/allenai/Olmo-3-32B-Think
+- name: AIME 2025
+  score: 72.5
+  reported_by: vendor
+  source: https://huggingface.co/allenai/Olmo-3-32B-Think
 highlights:
-- 公开训练数据、权重与推理训练流程
+- 在 32B 基座上进行长思维链训练，公开各阶段推理模型权重
 sources:
 - https://allenai.org/blog/olmo3
+- https://huggingface.co/allenai/Olmo-3-32B-Think
+- https://huggingface.co/allenai/Olmo-3-32B-Think/blob/main/config.json
 verified_at: '2026-09-30'
 reasoning: true
+arch:
+  type: dense
+  source: https://huggingface.co/allenai/Olmo-3-32B-Think/blob/main/config.json
+  layers: 64
+  d: 5120
+  heads: 40
+  kv: 8
+  vocab: 100278

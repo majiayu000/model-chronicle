@@ -1,0 +1,52 @@
+id: devstral-small-1
+name: Devstral Small 1.0
+vendor: mistral
+family: devstral
+tier: small
+generation: "1.0"
+predecessor: null
+open_weights: true
+dates:
+  announced: 2025-05-21
+  ga: 2025-05-21
+  deprecated: 2025-10-31
+  retired: 2025-11-30
+specs:
+  context_window: 128000
+  max_output: null
+  modalities_in:
+    - text
+    - pdf
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 24
+  pricing:
+    input_per_mtok: 0.1
+    output_per_mtok: 0.3
+arch:
+  type: dense
+  layers: 40
+  d: 5120
+  heads: 32
+  kv: 8
+  vocab: 131072
+  source: https://huggingface.co/mistralai/Devstral-Small-2505/raw/main/config.json
+benchmarks:
+  - name: SWE-bench Verified
+    score: 46.8
+    reported_by: vendor
+    source: https://huggingface.co/mistralai/Devstral-Small-2505
+    evaluation:
+      harness: OpenHands
+highlights:
+  - 与 All Hands AI 合作开发，能通过工具浏览仓库、同时编辑多个文件并解决 GitHub 问题
+  - 24B 指令模型按 Apache 2.0 开放权重，可在单张工作站显卡上运行
+sources:
+  - https://mistral.ai/news/devstral/
+  - https://docs.mistral.ai/resources/release-notes/2025-05-21-devstral-small-release
+  - https://docs.mistral.ai/models/devstral-small-1-0-25-05
+  - https://huggingface.co/mistralai/Devstral-Small-2505/raw/main/config.json
+  - https://huggingface.co/mistralai/Devstral-Small-2505
+  - https://docs.mistral.ai/studio/document-processing/document-qna
+verified_at: 2026-12-29

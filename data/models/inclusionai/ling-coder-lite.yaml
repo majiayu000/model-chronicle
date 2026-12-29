@@ -1,0 +1,39 @@
+id: ling-coder-lite
+name: Ling-Coder-lite
+vendor: inclusionai
+family: ling-coder
+tier: small
+generation: Coder Lite
+predecessor: null
+open_weights: true
+dates:
+  announced: 2025-03
+  ga: 2025-03
+  deprecated: null
+  retired: null
+specs:
+  context_window: 16384
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 16.8
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  active: 2.75
+  total: 16.8
+  source: https://huggingface.co/inclusionAI/Ling-Coder-lite
+benchmarks: []
+highlights:
+  - 以 168 亿参数混合专家模型为基础，面向代码生成和编程任务。
+  - 同时开放训练数据集和代码模型权重。
+sources:
+  - https://huggingface.co/inclusionAI/Ling-Coder-lite
+  - https://huggingface.co/inclusionAI/Ling-Coder-lite/commits/main
+  - https://github.com/inclusionAI/Ling
+verified_at: 2026-12-29

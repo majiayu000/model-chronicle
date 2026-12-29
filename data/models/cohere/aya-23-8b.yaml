@@ -1,0 +1,32 @@
+id: aya-23-8b
+name: Aya 23 8B
+vendor: cohere
+family: aya
+tier: small
+generation: 23 8B
+predecessor: null
+open_weights: true
+dates:
+  announced: 2024-05-23
+  ga: 2024-05-23
+  deprecated: null
+  retired: null
+specs:
+  context_window: 8192
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 8
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+  - 聚焦 23 种语言的多语言生成与指令跟随，开放 8B 版本权重
+sources:
+  - https://cohere.com/blog/aya23
+  - https://huggingface.co/CohereLabs/aya-23-8B
+verified_at: 2026-12-29

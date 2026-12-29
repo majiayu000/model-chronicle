@@ -1,0 +1,43 @@
+id: seed-code-preview
+name: Doubao Seed Code Preview
+vendor: bytedance
+family: seed-code
+tier: flagship
+generation: 初代
+predecessor: null
+open_weights: false
+reasoning: true
+dates:
+  announced: 2025-11
+  ga: null
+  deprecated: 2026-07-03
+  retired: 2026-09-21
+specs:
+  context_window: 262144
+  max_output: null
+  modalities_in:
+    - text
+    - image
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks:
+  - name: SWE-bench Verified
+    score: 78.8
+    reported_by: vendor
+    source: https://developer.volcengine.com/articles/7577301460712030258
+    evaluation:
+      harness: TRAE
+highlights:
+  - 支持从界面设计稿与截图生成代码。SWE-bench Verified 成绩来自整合 TRAE 的运行环境
+  - 方舟于 2026 年 9 月 21 日停用预览型号，存量在线接入点转至 Seed Evolving
+sources:
+  - https://developer.volcengine.com/articles/7577301460712030258
+  - https://console.volcengine.com/ark/region%3Acn-beijing/model/detail?Id=doubao-seed-code
+  - https://docs.volcengine.com/docs/ark/model-release-announcement-2025?lang=zh
+  - https://docs.volcengine.com/docs/ark/model-deprecation-notice?lang=zh
+verified_at: 2026-12-29

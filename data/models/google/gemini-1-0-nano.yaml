@@ -1,0 +1,35 @@
+id: gemini-1-0-nano
+name: Gemini 1.0 Nano
+vendor: google
+family: gemini
+tier: small
+generation: "1.0"
+predecessor: null
+open_weights: false
+dates:
+  announced: 2023-12-06
+  ga: 2023-12-06
+  deprecated: null
+  retired: null
+specs:
+  context_window: null
+  max_output: null
+  modalities_in:
+    - text
+    - image
+    - audio
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+  - 首发用于 Pixel 8 Pro 的录音摘要和键盘智能回复，可用日指设备端功能
+  - 由较大的 Gemini 模型蒸馏而来，Nano-1 和 Nano-2 分别为 1.8B 和 3.25B 参数
+sources:
+  - https://blog.google/innovation-and-ai/technology/ai/google-gemini-ai/
+  - https://arxiv.org/html/2312.11805v2
+verified_at: 2026-12-29

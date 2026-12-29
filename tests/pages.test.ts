@@ -19,7 +19,7 @@ describe("static model pages", () => {
   });
 
   it("distinguishes announced-only dates and keeps historical prices sourced", () => {
-    const announced = readFileSync(join(modelDir, "claude-3-5-haiku.html"), "utf8");
+    const announced = readFileSync(join(modelDir, "claude-mythos-preview.html"), "utf8");
     expect(announced).toContain("仅有宣布日期");
     expect(announced).toContain("正式可用</dt><dd>未核实");
     const priced = readFileSync(join(modelDir, "gpt-4o.html"), "utf8");

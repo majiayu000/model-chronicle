@@ -1,0 +1,67 @@
+id: glm-4-6v
+name: GLM-4.6V
+vendor: zhipu
+family: glm-v
+tier: flagship
+generation: 4.6V
+predecessor: glm-4-5v
+open_weights: true
+reasoning: true
+dates:
+  announced: 2025-12-08
+  ga: 2025-12-08
+  deprecated: null
+  retired: null
+specs:
+  context_window: 128000
+  max_output: null
+  modalities_in:
+    - text
+    - image
+    - video
+    - pdf
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 106
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+price_history:
+  - observed_at: 2026-12-29
+    input_per_mtok: 0.3
+    output_per_mtok: 0.9
+    source: https://docs.z.ai/guides/overview/pricing
+    note: Z.ai 国际站标准文本 API 非缓存价
+arch:
+  type: moe
+  layers: 46
+  d: 4096
+  heads: 96
+  kv: 8
+  vocab: 151552
+  experts: 128
+  topk: 8
+  shared: 1
+  total: 106
+  source: https://huggingface.co/zai-org/GLM-4.6V/raw/main/config.json
+  active: 12
+benchmarks:
+  - name: MMMU
+    score: 76
+    reported_by: vendor
+    source: https://raw.githubusercontent.com/zai-org/GLM-V/refs/heads/main/resources/bench_46v.jpeg
+    evaluation:
+      benchmark_version: MMMU（Val）
+highlights:
+  - 面向云端与高性能集群，视觉上下文扩展至 128K
+  - 原生支持多模态工具调用，图片、截图和文档页面可直接作为工具输入
+sources:
+  - https://docs.bigmodel.cn/cn/update/new-releases
+  - https://huggingface.co/zai-org/GLM-4.6V
+  - https://docs.z.ai/guides/vlm/glm-4.6v
+  - https://docs.bigmodel.cn/cn/guide/models/vlm/glm-4.6v
+  - https://huggingface.co/zai-org/GLM-4.6V/raw/main/config.json
+  - https://docs.z.ai/guides/overview/pricing
+  - https://raw.githubusercontent.com/zai-org/GLM-V/refs/heads/main/resources/bench_46v.jpeg
+verified_at: 2026-12-29

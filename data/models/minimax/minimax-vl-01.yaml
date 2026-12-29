@@ -1,0 +1,52 @@
+id: minimax-vl-01
+name: MiniMax-VL-01
+vendor: minimax
+family: minimax-01
+tier: flagship
+generation: "01"
+predecessor: null
+open_weights: true
+dates:
+  announced: 2025-01-15
+  ga: 2025-01-15
+  deprecated: null
+  retired: null
+specs:
+  context_window: null
+  max_output: null
+  modalities_in:
+    - text
+    - image
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: 0.2
+    output_per_mtok: 1.1
+arch:
+  type: moe
+  layers: 80
+  d: 6144
+  heads: 64
+  kv: 8
+  experts: 32
+  topk: 2
+  vocab: 200064
+  source: https://huggingface.co/MiniMaxAI/MiniMax-VL-01/raw/main/config.json
+benchmarks:
+  - name: MMMU
+    score: 68.5
+    reported_by: vendor
+    source: https://huggingface.co/MiniMaxAI/MiniMax-VL-01
+    evaluation:
+      harness: 零样本思维链提示
+highlights:
+  - 以 MiniMax-Text-01 为语言骨干，通过两层投影网络接入 3.03 亿参数的视觉编码器
+  - 按原图尺寸动态调整分辨率，并保留整图缩略图
+sources:
+  - https://www.minimax.io/news/minimax-01-series-2
+  - https://github.com/MiniMax-AI/MiniMax-01
+  - https://huggingface.co/MiniMaxAI/MiniMax-VL-01
+  - https://huggingface.co/MiniMaxAI/MiniMax-VL-01/raw/main/config.json
+verified_at: 2026-12-29

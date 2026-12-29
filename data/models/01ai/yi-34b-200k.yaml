@@ -1,0 +1,49 @@
+id: yi-34b-200k
+name: Yi-34B-200K
+vendor: 01ai
+family: yi
+tier: mid
+generation: 1 200K
+predecessor: null
+open_weights: true
+dates:
+  announced: '2023-11-05'
+  ga: '2023-11-05'
+  deprecated: null
+  retired: null
+specs:
+  context_window: 200000
+  max_output: null
+  modalities_in:
+  - text
+  modalities_out:
+  - text
+  knowledge_cutoff: null
+  params_b: 34
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks:
+- name: MMLU
+  score: 75.56
+  reported_by: vendor
+  source: https://arxiv.org/html/2403.04652v1
+  evaluation:
+    harness: 技术报告表 6，200K 版
+highlights:
+- 与 4K 版分别发布的长文本基座，窗口扩展到 200,000 个 token
+- 2024 年 3 月继续训练，提升长文检索表现
+sources:
+- https://github.com/01-ai/Yi
+- https://huggingface.co/01-ai/Yi-34B-200K
+- https://huggingface.co/01-ai/Yi-34B-200K/blob/main/config.json
+- https://arxiv.org/html/2403.04652v1
+verified_at: '2026-12-29'
+arch:
+  type: dense
+  source: https://huggingface.co/01-ai/Yi-34B-200K/blob/main/config.json
+  layers: 60
+  d: 7168
+  heads: 56
+  kv: 8
+  vocab: 64000

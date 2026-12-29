@@ -1,27 +1,22 @@
 id: qwen3-8-omni-flash
 name: Qwen3.8-Omni-Flash
 vendor: qwen
-family: qwen
+family: qwen-omni
 tier: small
 generation: "3.8"
-predecessor: null
+predecessor: qwen3-5-omni-flash
 open_weights: false
 reasoning: true
 dates:
-  announced: 2026-09-18
-  ga: 2026-09-18
+  announced: 2026-09-17
+  ga: 2026-09-17
   deprecated: null
   retired: null
 specs:
   context_window: 1000000
   max_output: 131072
-  modalities_in:
-    - text
-    - image
-    - audio
-    - video
-  modalities_out:
-    - text
+  modalities_in: [text, image, audio, video]
+  modalities_out: [text]
   knowledge_cutoff: null
   params_b: null
   pricing:
@@ -32,9 +27,12 @@ highlights:
   - 支持文本、图像、音频和视频输入，输出文本
   - 支持工具调用，默认开启可调强度的思考模式
   - 百万 token 上下文，可用于音视频分析与多步任务
+  - 百炼 9 月 17 日上架，Qwen Cloud 更新日志记载的上线日为 9 月 18 日
 sources:
   - https://qwen.ai/
   - https://qwen.ai/blog?id=qwen3.8-omni-flash
   - https://www.alibabacloud.com/blog/qwen3-8-omni-flash-omni-senses--agentic-delivery-_603580
   - https://www.alibabacloud.com/help/en/model-studio/qwen3-8-omni-flash
+  - https://help.aliyun.com/zh/model-studio/newly-released-models
+  - https://docs.qwencloud.com/changelog/models
 verified_at: 2026-09-30

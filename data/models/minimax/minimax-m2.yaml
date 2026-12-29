@@ -8,25 +8,67 @@ predecessor: minimax-m1
 open_weights: true
 reasoning: true
 dates:
-  announced: '2025-10-27'
-  ga: '2025-10-27'
+  announced: 2025-10-27
+  ga: 2025-10-27
   deprecated: null
   retired: null
 specs:
-  context_window: null
+  context_window: 196608
   max_output: null
   modalities_in:
-  - text
+    - text
   modalities_out:
-  - text
+    - text
   knowledge_cutoff: null
-  params_b: null
+  params_b: 229.9
   pricing:
-    input_per_mtok: null
-    output_per_mtok: null
-benchmarks: []
+    input_per_mtok: 0.3
+    output_per_mtok: 1.2
+arch:
+  type: moe
+  layers: 62
+  d: 3072
+  heads: 48
+  kv: 8
+  experts: 256
+  topk: 8
+  vocab: 200064
+  mtp: true
+  source: https://arxiv.org/html/2605.26494v1
+  total: 229.9
+  active: 9.8
+  tokens: 29.2
+  attn: GQA
+  ctxTrain: 196608
+benchmarks:
+  - name: SWE-bench Verified
+    score: 69.4
+    reported_by: vendor
+    source: https://huggingface.co/MiniMaxAI/MiniMax-M2
+    evaluation:
+      tools: true
+      harness: OpenHands 与 R2E-Gym，128K 上下文，最多 100 步
+  - name: AIME 2025
+    score: 78
+    reported_by: vendor
+    source: https://huggingface.co/MiniMaxAI/MiniMax-M2
+  - name: MMLU-Pro
+    score: 82
+    reported_by: vendor
+    source: https://huggingface.co/MiniMaxAI/MiniMax-M2
+  - name: GPQA Diamond
+    score: 78
+    reported_by: vendor
+    source: https://huggingface.co/MiniMaxAI/MiniMax-M2
 highlights:
-- 面向代码与智能体任务，开放模型权重
+  - 面向代码与智能体任务，开放模型权重
+  - 发布时公布标准按量价格，另有截至 11 月 7 日零时（UTC）的免费调用活动
+  - 官方已将该型号列为停用，未注明原厂 API 停用日
 sources:
-- https://www.minimax.io/news/minimax-m2
-verified_at: '2026-09-26'
+  - https://www.minimax.io/news/minimax-m2
+  - https://huggingface.co/MiniMaxAI/MiniMax-M2
+  - https://huggingface.co/MiniMaxAI/MiniMax-M2/raw/main/config.json
+  - https://platform.minimax.io/docs/release-notes/models
+  - https://platform.minimax.io/docs/faq/models
+  - https://arxiv.org/html/2605.26494v1
+verified_at: 2026-09-26

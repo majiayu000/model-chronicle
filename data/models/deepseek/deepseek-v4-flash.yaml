@@ -9,9 +9,9 @@ open_weights: true
 reasoning: true
 dates:
   announced: 2026-04-24
-  ga: 2026-04-24
+  ga: 2026-07-31
   deprecated: null
-  retired: null
+  retired: 2026-09-10
 specs:
   context_window: 1000000
   max_output: null
@@ -24,13 +24,30 @@ specs:
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
-highlights: []
-sources:
-  - https://api-docs.deepseek.com/news/news260424/
-verified_at: 2026-09-25
 arch:
   type: moe
+  layers: 43
+  d: 4096
+  heads: 64
+  kv: 1
+  vocab: 129280
+  experts: 256
+  topk: 6
+  shared: 1
   total: 284
   active: 13
-  source: https://api-docs.deepseek.com/news/news260424/
+  source: https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-0731/raw/main/config.json
+benchmarks: []
+highlights:
+  - 4 月 24 日开启预览，7 月 31 日正式版 0731 在 API 公测，模型卡确认取代预览版
+  - 0731 重新进行了后训练，支持 Responses API，8 月 13 日官方确认全系列正式上线
+  - 9 月 10 日原模型下线，旧调用名转至 V4.1-Flash，12 月已由 1214 版响应
+sources:
+  - https://api-docs.deepseek.com/news/news260424/
+  - https://api-docs.deepseek.com/zh-cn/updates/
+  - https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-0731
+  - https://api-docs.deepseek.com/news/news260813/
+  - https://api-docs.deepseek.com/news/news260910/
+  - https://api-docs.deepseek.com/quick_start/pricing/
+  - https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-0731/raw/main/config.json
+verified_at: 2026-09-25

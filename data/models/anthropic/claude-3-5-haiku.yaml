@@ -8,7 +8,7 @@ predecessor: claude-3-haiku
 open_weights: false
 dates:
   announced: 2024-10-22
-  ga: null
+  ga: 2024-11-04
   deprecated: 2025-12-19
   retired: 2026-02-19
 specs:
@@ -16,20 +16,71 @@ specs:
   max_output: null
   modalities_in:
     - text
+    - image
   modalities_out:
     - text
-  knowledge_cutoff: null
+  knowledge_cutoff: 2024-07
   params_b: null
   pricing:
     input_per_mtok: null
     output_per_mtok: null
+price_history:
+  - observed_at: 2024-12-03
+    input_per_mtok: 0.8
+    output_per_mtok: 4
+    source: https://www.anthropic.com/news/3-5-models-and-computer-use
+    note: 原发布页于 12 月 3 日更新的标准 API 价格
 benchmarks:
   - name: SWE-bench Verified
     score: 40.6
     reported_by: vendor
     source: https://www.anthropic.com/news/3-5-models-and-computer-use
-highlights: []
+    evaluation:
+      benchmark_version: SWE-bench Verified
+      tools: true
+      harness: Anthropic 2024 年 10 月模型卡表 2，检查补丁能否通过全部测试
+  - name: GPQA Diamond
+    score: 41.6
+    reported_by: vendor
+    source: https://assets.anthropic.com/m/1cd9d098ac3e6467/original/Claude-3-Model-Card-October-Addendum.pdf
+    evaluation:
+      benchmark_version: GPQA Diamond
+      reasoning_effort: 0-shot CoT
+  - name: MMLU
+    score: 80.9
+    reported_by: vendor
+    source: https://assets.anthropic.com/m/1cd9d098ac3e6467/original/Claude-3-Model-Card-October-Addendum.pdf
+    evaluation:
+      benchmark_version: MMLU
+      reasoning_effort: 5-shot CoT
+  - name: MMLU-Pro
+    score: 65
+    reported_by: vendor
+    source: https://assets.anthropic.com/m/1cd9d098ac3e6467/original/Claude-3-Model-Card-October-Addendum.pdf
+    evaluation:
+      benchmark_version: MMLU-Pro
+      reasoning_effort: 0-shot CoT
+  - name: HumanEval
+    score: 88.1
+    reported_by: vendor
+    source: https://assets.anthropic.com/m/1cd9d098ac3e6467/original/Claude-3-Model-Card-October-Addendum.pdf
+    evaluation:
+      benchmark_version: HumanEval
+      harness: 0-shot
+  - name: AIME 2024
+    score: 5.3
+    reported_by: vendor
+    source: https://assets.anthropic.com/m/1cd9d098ac3e6467/original/Claude-3-Model-Card-October-Addendum.pdf
+    evaluation:
+      benchmark_version: AIME 2024 I 和 II
+      reasoning_effort: 0-shot CoT
+      harness: 单次作答，不使用多数投票
+highlights:
+  - 2024 年 10 月 22 日公布，11 月 4 日以纯文本模型开放 Claude API
+  - 2025 年 2 月 24 日增加图像输入，可用于图文分析
 sources:
   - https://www.anthropic.com/news/3-5-models-and-computer-use
   - https://platform.claude.com/docs/en/about-claude/model-deprecations
+  - https://assets.anthropic.com/m/1cd9d098ac3e6467/original/Claude-3-Model-Card-October-Addendum.pdf
+  - https://platform.claude.com/docs/en/release-notes/overview
 verified_at: 2026-09-25

@@ -11,7 +11,7 @@ dates:
   announced: 2025-09-22
   ga: 2025-09-22
   deprecated: null
-  retired: null
+  retired: 2025-10-15
 specs:
   context_window: 128000
   max_output: null
@@ -24,8 +24,55 @@ specs:
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
-highlights: []
+arch:
+  type: moe
+  layers: 61
+  d: 7168
+  heads: 128
+  vocab: 129280
+  experts: 256
+  topk: 8
+  shared: 1
+  source: https://huggingface.co/deepseek-ai/DeepSeek-V3.1-Terminus/raw/main/config.json
+benchmarks:
+  - name: GPQA Diamond
+    score: 80.7
+    reported_by: vendor
+    source: https://huggingface.co/deepseek-ai/DeepSeek-V3.1-Terminus
+    evaluation:
+      benchmark_version: GPQA Diamond
+      tools: false
+      reasoning_effort: 思考模式
+  - name: MMLU-Pro
+    score: 85
+    reported_by: vendor
+    source: https://huggingface.co/deepseek-ai/DeepSeek-V3.1-Terminus
+    evaluation:
+      benchmark_version: MMLU-Pro
+      tools: false
+      reasoning_effort: 思考模式
+  - name: AIME 2025
+    score: 88.4
+    reported_by: vendor
+    source: https://huggingface.co/deepseek-ai/DeepSeek-V3.2-Exp
+    evaluation:
+      benchmark_version: AIME 2025
+      tools: false
+      reasoning_effort: 思考模式
+  - name: SWE-bench Verified
+    score: 68.4
+    reported_by: vendor
+    source: https://huggingface.co/deepseek-ai/DeepSeek-V3.1-Terminus
+    evaluation:
+      benchmark_version: SWE Verified（Agentic Tool Use）
+      tools: true
+highlights:
+  - 减少中英文混杂与偶发异常字符，优化编程和搜索工具调用
+  - 9 月 29 日主服务升级到 V3.2-Exp，保留的对照测试端点于 10 月 15 日 15:59 UTC 到期
 sources:
   - https://api-docs.deepseek.com/news/news250922/
+  - https://huggingface.co/deepseek-ai/DeepSeek-V3.1-Terminus
+  - https://api-docs.deepseek.com/news/news250929/
+  - https://huggingface.co/deepseek-ai/DeepSeek-V3.1-Terminus/raw/main/config.json
+  - https://huggingface.co/deepseek-ai/DeepSeek-V3.2-Exp
 verified_at: 2026-09-25

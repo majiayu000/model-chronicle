@@ -1,0 +1,42 @@
+id: internlm-xcomposer2-4khd-7b
+name: InternLM-XComposer2-4KHD-7B
+vendor: internlm
+family: internlm-xcomposer
+tier: small
+generation: 2 4KHD
+predecessor: null
+open_weights: true
+dates:
+  announced: '2024-04-09'
+  ga: '2024-04-09'
+  deprecated: null
+  retired: null
+specs:
+  context_window: 32768
+  max_output: null
+  modalities_in:
+  - text
+  - image
+  modalities_out:
+  - text
+  knowledge_cutoff: null
+  params_b: 7
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+- 支持 4K 分辨率的高精度图像理解和视觉问答
+sources:
+- https://github.com/InternLM/InternLM-XComposer
+- https://huggingface.co/internlm/internlm-xcomposer2-4khd-7b
+- https://huggingface.co/internlm/internlm-xcomposer2-4khd-7b/blob/main/config.json
+verified_at: '2026-12-29'
+arch:
+  type: dense
+  source: https://huggingface.co/internlm/internlm-xcomposer2-4khd-7b/blob/main/config.json
+  layers: 32
+  d: 4096
+  heads: 32
+  kv: 8
+  vocab: 92544

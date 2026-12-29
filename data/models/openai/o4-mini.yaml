@@ -18,6 +18,7 @@ specs:
   modalities_in:
     - text
     - image
+    - pdf
   modalities_out:
     - text
   knowledge_cutoff: 2024-06
@@ -25,10 +26,73 @@ specs:
   pricing:
     input_per_mtok: 1.1
     output_per_mtok: 4.4
-benchmarks: []
-highlights: []
+benchmarks:
+  - name: SWE-bench Verified
+    score: 68.1
+    reported_by: vendor
+    source: https://openai.com/index/introducing-o3-and-o4-mini/
+    evaluation:
+      benchmark_version: SWE-bench Verified（477 题）
+      tools: true
+      reasoning_effort: high
+      harness: OpenAI 内部工具框架，pass@1
+  - name: GPQA Diamond
+    score: 81.4
+    reported_by: vendor
+    source: https://openai.com/index/introducing-o3-and-o4-mini/
+    evaluation:
+      benchmark_version: GPQA Diamond
+      tools: false
+      reasoning_effort: high
+  - name: AIME 2024
+    score: 93.4
+    reported_by: vendor
+    source: https://openai.com/index/introducing-o3-and-o4-mini/
+    evaluation:
+      benchmark_version: AIME 2024
+      tools: false
+      reasoning_effort: high
+  - name: AIME 2025
+    score: 92.7
+    reported_by: vendor
+    source: https://openai.com/index/introducing-o3-and-o4-mini/
+    evaluation:
+      benchmark_version: AIME 2025
+      tools: false
+      reasoning_effort: high
+  - name: MMMU
+    score: 81.6
+    reported_by: vendor
+    source: https://openai.com/index/introducing-o3-and-o4-mini/
+    evaluation:
+      benchmark_version: MMMU
+      reasoning_effort: high
+  - name: MMLU
+    score: 90.3
+    reported_by: vendor
+    source: https://github.com/openai/simple-evals
+    evaluation:
+      benchmark_version: MMLU
+      tools: false
+      reasoning_effort: high
+      harness: OpenAI simple-evals
+  - name: HumanEval
+    score: 99.3
+    reported_by: vendor
+    source: https://github.com/openai/simple-evals
+    evaluation:
+      benchmark_version: HumanEval
+      tools: false
+      reasoning_effort: high
+      harness: OpenAI simple-evals
+highlights:
+  - 面向高频推理任务，可在思考过程中结合图像和工具
+  - API 停用时，官方建议改用 GPT-5.6 Terra
 sources:
   - https://openai.com/index/introducing-o3-and-o4-mini/
   - https://developers.openai.com/api/docs/models/o4-mini
   - https://developers.openai.com/api/docs/deprecations
+  - https://developers.openai.com/api/docs/guides/file-inputs
+  - https://arxiv.org/pdf/2508.10925
+  - https://github.com/openai/simple-evals
 verified_at: 2026-09-25

@@ -1,0 +1,63 @@
+id: magistral-small-1
+name: Magistral Small 1.0
+vendor: mistral
+family: magistral
+tier: small
+generation: "1.0"
+predecessor: null
+open_weights: true
+reasoning: true
+dates:
+  announced: 2025-06-10
+  ga: 2025-06-10
+  deprecated: 2025-10-31
+  retired: 2025-11-30
+specs:
+  context_window: 40000
+  max_output: null
+  modalities_in:
+    - text
+    - pdf
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 24
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  layers: 40
+  d: 5120
+  heads: 32
+  kv: 8
+  vocab: 131072
+  source: https://huggingface.co/mistralai/Magistral-Small-2506/raw/main/config.json
+benchmarks:
+  - name: AIME 2024
+    score: 70.68
+    reported_by: vendor
+    source: https://huggingface.co/mistralai/Magistral-Small-2506
+    evaluation:
+      harness: pass@1
+  - name: AIME 2025
+    score: 62.76
+    reported_by: vendor
+    source: https://huggingface.co/mistralai/Magistral-Small-2506
+    evaluation:
+      harness: pass@1
+  - name: GPQA Diamond
+    score: 68.18
+    reported_by: vendor
+    source: https://huggingface.co/mistralai/Magistral-Small-2506
+highlights:
+  - 首批 Magistral 推理模型之一，基于 Small 3.1 训练，24B 权重按 Apache 2.0 发布
+  - 支持用多种语言分步推理，面向本地部署
+sources:
+  - https://mistral.ai/news/magistral/
+  - https://docs.mistral.ai/resources/release-notes/2025-06-10-magistral-medium-and-small-release
+  - https://docs.mistral.ai/models/magistral-small-1-0-25-06
+  - https://huggingface.co/mistralai/Magistral-Small-2506/raw/main/config.json
+  - https://huggingface.co/mistralai/Magistral-Small-2506
+  - https://docs.mistral.ai/studio/document-processing/document-qna
+verified_at: 2026-12-29

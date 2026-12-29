@@ -1,0 +1,47 @@
+id: olmo-2-1b-instruct
+name: OLMo 2 1B Instruct
+vendor: allenai
+family: olmo
+tier: small
+generation: '2'
+predecessor: null
+open_weights: true
+dates:
+  announced: '2025-05-01'
+  ga: '2025-05-01'
+  deprecated: null
+  retired: null
+specs:
+  context_window: 4096
+  max_output: null
+  modalities_in:
+  - text
+  modalities_out:
+  - text
+  knowledge_cutoff: null
+  params_b: 1
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks:
+- name: MMLU
+  score: 40
+  reported_by: vendor
+  source: https://huggingface.co/allenai/OLMo-2-0425-1B-Instruct
+  evaluation:
+    harness: OLMES
+highlights:
+- 从 1B 基座出发，依次进行监督微调、偏好优化和可验证奖励强化学习
+sources:
+- https://docs.allenai.org/release_notes/olmo-release-notes
+- https://huggingface.co/allenai/OLMo-2-0425-1B-Instruct
+- https://huggingface.co/allenai/OLMo-2-0425-1B-Instruct/blob/main/config.json
+verified_at: '2026-12-29'
+arch:
+  type: dense
+  source: https://huggingface.co/allenai/OLMo-2-0425-1B-Instruct/blob/main/config.json
+  layers: 16
+  d: 2048
+  heads: 16
+  kv: 16
+  vocab: 100352

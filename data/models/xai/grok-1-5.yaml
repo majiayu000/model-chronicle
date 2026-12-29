@@ -6,7 +6,6 @@ tier: flagship
 generation: '1.5'
 predecessor: grok-1
 open_weights: false
-reasoning: true
 dates:
   announced: '2024-03-28'
   ga: null
@@ -25,10 +24,18 @@ specs:
     input_per_mtok: null
     output_per_mtok: null
 benchmarks:
+- name: MMLU
+  score: 81.3
+  reported_by: vendor
+  source: https://x.ai/news/grok-1.5
+  evaluation:
+    harness: 5-shot
 - name: HumanEval
   score: 74.1
   reported_by: vendor
   source: https://x.ai/news/grok-1.5
+  evaluation:
+    harness: 0-shot，pass@1
 highlights:
 - 上下文扩展到 128K，并加强代码与数学推理
 sources:

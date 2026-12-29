@@ -1,0 +1,41 @@
+id: qwen2-5-7b-instruct-1m
+name: Qwen2.5-7B-Instruct-1M
+vendor: qwen
+family: qwen
+tier: small
+generation: "2.5"
+predecessor: null
+open_weights: true
+dates:
+  announced: 2025-01-27
+  ga: 2025-01-27
+  deprecated: null
+  retired: 2026-05-13
+specs:
+  context_window: 1010000
+  max_output: 8192
+  modalities_in: [text]
+  modalities_out: [text]
+  knowledge_cutoff: null
+  params_b: 7.61
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  total: 7.61
+  layers: 28
+  heads: 28
+  kv: 4
+  attn: GQA
+  source: https://huggingface.co/Qwen/Qwen2.5-7B-Instruct-1M
+benchmarks: []
+highlights:
+  - 单独发布的长上下文指令权重，配套稀疏注意力推理框架，窗口为 1,010,000 token
+  - 百炼已停用 qwen2.5-7b-instruct-1m 接口，公开权重仍可下载
+sources:
+  - https://qwenlm.github.io/blog/qwen2.5-1m/
+  - https://huggingface.co/Qwen/Qwen2.5-7B-Instruct-1M
+  - https://help.aliyun.com/zh/model-studio/model-depreciation
+  - https://www.alibabacloud.com/help/en/model-studio/model-depreciation
+verified_at: 2026-12-29

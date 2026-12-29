@@ -26,11 +26,15 @@ specs:
   knowledge_cutoff: null
   params_b: null
   pricing:
-    input_per_mtok: null
-    output_per_mtok: null
+    input_per_mtok: 0.3
+    output_per_mtok: 2.5
 benchmarks: []
-highlights: []
+highlights:
+  - 基于 3.1 Flash-Lite，侧重低延迟与高吞吐量
+  - 自 2026 年 12 月 1 日起承接 Gemini API 的 2.5 Flash 请求
 sources:
   - https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-6-flash-3-5-flash-lite-3-5-flash-cyber/
   - https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash-lite
+  - https://aistudio.google.com/docs/deprecations
+  - https://deepmind.google/models/model-cards/gemini-3-5-flash-lite/
 verified_at: 2026-09-25

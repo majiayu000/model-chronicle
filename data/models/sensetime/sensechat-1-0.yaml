@@ -1,0 +1,32 @@
+id: sensechat-1-0
+name: SenseChat 1.0
+vendor: sensetime
+family: sensenova
+tier: flagship
+generation: "1.0"
+predecessor: null
+open_weights: false
+dates:
+  announced: 2023-04-10
+  ga: null
+  deprecated: null
+  retired: null
+specs:
+  context_window: null
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+  - 商汤在首批「日日新」模型中发布「商量」，用于中文对话、内容撰写和编程。
+sources:
+  - https://www.sensetime.com/en/news/51166397
+  - https://sensetime.com/en/news/51167237
+verified_at: 2026-12-29

@@ -1,0 +1,38 @@
+id: grok-1-5v
+name: Grok-1.5V
+vendor: xai
+family: grok
+tier: flagship
+generation: 1.5V
+predecessor: grok-1-5
+open_weights: false
+dates:
+  announced: 2024-04-12
+  ga: null
+  deprecated: null
+  retired: null
+specs:
+  context_window: null
+  max_output: null
+  modalities_in:
+    - text
+    - image
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks:
+  - name: MMMU
+    score: 53.6
+    reported_by: vendor
+    source: https://x.ai/news/grok-1.5v
+    evaluation:
+      harness: 0-shot，不提示思维链
+highlights:
+  - xAI 首款视觉语言模型，预览版可解读图表、截图和照片
+sources:
+  - https://x.ai/news/grok-1.5v
+verified_at: 2026-12-29

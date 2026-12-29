@@ -1,0 +1,37 @@
+id: seed-2-1-lite
+name: Doubao Seed 2.1 Lite
+vendor: bytedance
+family: seed
+tier: mid
+generation: "2.1"
+predecessor: seed-2-0-lite
+open_weights: false
+reasoning: true
+dates:
+  announced: null
+  ga: 2026-09
+  deprecated: null
+  retired: null
+specs:
+  context_window: 1048576
+  max_output: 262144
+  modalities_in:
+    - text
+    - image
+    - audio
+    - video
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+  - 9 月新增的轻量档，支持 1M 上下文和文本、图像、视频、音频联合理解
+  - 10 月 15 日新增 System One 决策 API
+sources:
+  - https://console.volcengine.com/ark/region%3Acn-beijing/docs/model-release-announcement
+  - https://console.volcengine.com/ark/region%3Acn-beijing/model/detail?Id=doubao-seed-2-1-lite
+verified_at: 2026-12-29

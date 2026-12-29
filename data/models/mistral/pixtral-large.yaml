@@ -1,0 +1,53 @@
+id: pixtral-large
+name: Pixtral Large
+vendor: mistral
+family: pixtral
+tier: flagship
+generation: Large
+predecessor: null
+open_weights: true
+dates:
+  announced: 2024-11-18
+  ga: 2024-11-18
+  deprecated: 2026-02-27
+  retired: 2026-05-31
+specs:
+  context_window: 128000
+  max_output: null
+  modalities_in:
+    - text
+    - image
+    - pdf
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 124
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  layers: 88
+  d: 12288
+  heads: 96
+  kv: 8
+  vocab: 32768
+  source: https://huggingface.co/mistralai/Pixtral-Large-Instruct-2411/raw/main/params.json
+benchmarks:
+  - name: MMMU
+    score: 64
+    reported_by: vendor
+    source: https://huggingface.co/mistralai/Pixtral-Large-Instruct-2411
+    evaluation:
+      harness: CoT
+highlights:
+  - 以 Large 2 为基础，将 123B 多模态解码器与 1B 视觉编码器组合
+  - 128K 窗口至少可容纳 30 张高分辨率图像，支持文档和图表理解
+sources:
+  - https://mistral.ai/news/pixtral-large/
+  - https://docs.mistral.ai/resources/release-notes/2024-11-18-mistral-large-2-1-and-pixtral-large-release
+  - https://docs.mistral.ai/models/pixtral-large-24-11
+  - https://huggingface.co/mistralai/Pixtral-Large-Instruct-2411/raw/main/params.json
+  - https://huggingface.co/mistralai/Pixtral-Large-Instruct-2411
+  - https://docs.mistral.ai/studio/document-processing/document-qna
+verified_at: 2026-12-29

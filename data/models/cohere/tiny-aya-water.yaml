@@ -1,0 +1,35 @@
+id: tiny-aya-water
+name: Tiny Aya Water
+vendor: cohere
+family: tiny-aya
+tier: small
+generation: Water
+predecessor: null
+open_weights: true
+dates:
+  announced: 2026-02-17
+  ga: 2026-02-17
+  deprecated: null
+  retired: null
+specs:
+  context_window: 8000
+  max_output: 8000
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 3.35
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+  - 针对欧洲和亚太地区语言加强指令跟随与多语言生成
+  - 可在个人设备本地运行，开放模型权重
+sources:
+  - https://cohere.com/blog/cohere-labs-tiny-aya
+  - https://docs.cohere.com/v2/docs/tiny-aya
+  - https://huggingface.co/CohereLabs/tiny-aya-water
+  - https://docs.cohere.com/v2/docs/models
+verified_at: 2026-12-29

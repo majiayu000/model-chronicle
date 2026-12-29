@@ -18,14 +18,38 @@ specs:
   - text
   modalities_out:
   - text
-  knowledge_cutoff: null
+  knowledge_cutoff: '2023-06'
   params_b: 34
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
+benchmarks:
+- name: MMLU
+  score: 76.32
+  reported_by: vendor
+  source: https://arxiv.org/html/2403.04652v1
+  evaluation:
+    harness: 5-shot
+- name: HumanEval
+  score: 23.2
+  reported_by: vendor
+  source: https://arxiv.org/html/2403.04652v1
+  evaluation:
+    harness: pass@1
 highlights:
-- 中英双语开放权重基座模型
+- 中英双语基座，默认上下文为 4K
+- 官方说明推理时可外推至 32K
 sources:
 - https://github.com/01-ai/Yi
+- https://huggingface.co/01-ai/Yi-34B
+- https://huggingface.co/01-ai/Yi-34B/blob/main/config.json
+- https://arxiv.org/html/2403.04652v1
 verified_at: '2026-09-30'
+arch:
+  type: dense
+  source: https://huggingface.co/01-ai/Yi-34B/blob/main/config.json
+  layers: 60
+  d: 7168
+  heads: 56
+  kv: 8
+  vocab: 64000

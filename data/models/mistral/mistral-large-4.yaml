@@ -18,6 +18,7 @@ specs:
   modalities_in:
     - text
     - image
+    - pdf
   modalities_out:
     - text
   knowledge_cutoff: null
@@ -25,25 +26,53 @@ specs:
   pricing:
     input_per_mtok: 1.36
     output_per_mtok: 4.18
-arch:
-  type: moe
-  total: 1050
-  source: https://docs.mistral.ai/models/mistral-large-latest
-  active: 52
-benchmarks: []
-highlights:
-  - 10 月 6 日 API 公开预览；10 月 29 日公开权重；API 官方模型卡标注 11 月 5 日 GA
-  - 原生多模态 MoE，1.05T 总参数、52B 激活参数，支持百万 token 上下文
-  - 保留 10 月复核记录中的发布价；新标准 API 价格单列于价格历史
-sources:
-  - https://mistral.ai/news/mistral-large-4/
-  - https://docs.mistral.ai/models/mistral-large-latest
-  - https://mistral.ai/news/mistral-large-4-oss/
-  - https://huggingface.co/blog/mistral-large4
-verified_at: 2026-11-24
 price_history:
+  - observed_at: 2026-10-07
+    input_per_mtok: 1.36
+    output_per_mtok: 4.18
+    source: https://s5labs.io/resources/insights/mistral-large-4-preview-weights-pending/
+    note: S5 Labs 当日摘录的原厂标准价，排除首发促销和缓存输入
+  - observed_at: 2026-10-29
+    input_per_mtok: 0.7
+    output_per_mtok: 2.1
+    source: https://mistral.ai/news/mistral-large-4-oss/
+    note: Mistral 在开放权重的同日公布新标准价
   - observed_at: 2026-11-24
     input_per_mtok: 0.7
     output_per_mtok: 2.1
-    source: https://docs.mistral.ai/models/mistral-large-latest
-    note: 复核时的 La Plateforme 标准 API 价格
+    source: https://docs.mistral.ai/models/mistral-large-4-0
+    note: 保留 11 月 24 日复核记录，原厂型号卡现使用固定版本地址
+  - observed_at: 2026-12-29
+    input_per_mtok: 0.7
+    output_per_mtok: 2.1
+    source: https://docs.mistral.ai/models/mistral-large-4-0
+    note: 原厂型号卡的非缓存文本价
+arch:
+  type: moe
+  total: 1050
+  active: 52
+  layers: 72
+  d: 6144
+  heads: 64
+  kv: 64
+  vocab: 204800
+  experts: 128
+  topk: 4
+  shared: 1
+  source: https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/raw/main/config.json
+benchmarks: []
+highlights:
+  - 10 月 6 日开放 API 预览，10 月 29 日发布权重，S5 Labs 留存的原厂文档记录显示 11 月 5 日正式可用
+  - 支持百万 token 上下文和三档推理强度，每个 token 选用 128 个路由专家中的 4 个
+  - 预览首发价按折扣前的标准价记录，首两周另有五折优惠
+sources:
+  - https://mistral.ai/news/mistral-large-4/
+  - https://docs.mistral.ai/resources/release-notes/2026-10-06-mistral-large-4-public-preview
+  - https://mistral.ai/news/mistral-large-4-oss/
+  - https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B
+  - https://huggingface.co/blog/mistral-large4
+  - https://s5labs.io/resources/insights/mistral-large-4-preview-weights-pending/
+  - https://docs.mistral.ai/models/mistral-large-4-0
+  - https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/raw/main/config.json
+  - https://docs.mistral.ai/studio/document-processing/document-qna
+verified_at: 2026-11-24

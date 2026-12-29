@@ -13,7 +13,7 @@ dates:
   retired: null
 specs:
   context_window: 8000
-  max_output: null
+  max_output: 8192
   modalities_in:
   - text
   modalities_out:
@@ -24,7 +24,9 @@ specs:
     input_per_mtok: null
     output_per_mtok: null
 benchmarks: []
-highlights: []
+highlights:
+- 支持开放式生成、对话和检索增强生成，首发时另有 30 多种语言可供预览
 sources:
 - https://docs.aws.amazon.com/nova/latest/userguide/additional-resources.html
+- https://docs.aws.amazon.com/bedrock/latest/userguide/model-parameters-titan-text.html
 verified_at: '2026-09-26'

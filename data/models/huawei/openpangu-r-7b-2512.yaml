@@ -1,0 +1,71 @@
+id: openpangu-r-7b-2512
+name: openPangu-R-7B-2512
+vendor: huawei
+family: openpangu-r
+tier: mid
+generation: R 7B 2512
+predecessor: null
+open_weights: true
+reasoning: true
+dates:
+  announced: 2026-01
+  ga: 2026-01
+  deprecated: null
+  retired: null
+specs:
+  context_window: 131072
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 7
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  layers: 27
+  heads: 32
+  kv: 8
+  attn: GQA
+  mtp: true
+  total: 7
+  source: https://gitcode.com/openpangu/openPangu-R-7B-2512
+benchmarks:
+  - name: MMLU-Pro
+    score: 79.1
+    reported_by: vendor
+    source: https://gitcode.com/openpangu/openPangu-R-7B-2512
+    evaluation:
+      reasoning_effort: 慢思考
+      harness: Exact Match
+  - name: GPQA Diamond
+    score: 75.4
+    reported_by: vendor
+    source: https://gitcode.com/openpangu/openPangu-R-7B-2512
+    evaluation:
+      reasoning_effort: 慢思考
+      harness: Avg@4
+  - name: AIME 2024
+    score: 86.5
+    reported_by: vendor
+    source: https://gitcode.com/openpangu/openPangu-R-7B-2512
+    evaluation:
+      reasoning_effort: 慢思考
+      harness: Avg@16
+  - name: AIME 2025
+    score: 75.2
+    reported_by: vendor
+    source: https://gitcode.com/openpangu/openPangu-R-7B-2512
+    evaluation:
+      reasoning_effort: 慢思考
+      harness: Avg@16
+highlights:
+  - 采用等比例滑动窗口与全局注意力，支持 128K 上下文和快慢思考。
+  - 模型名含 2512，官方权重仓库在 2026 年 1 月上传。70 亿参数不含词嵌入。
+sources:
+  - https://gitcode.com/openpangu/openPangu-R-7B-2512
+  - https://gitcode.com/openpangu/openPangu-R-7B-2512/commits/main
+verified_at: 2026-12-29

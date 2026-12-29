@@ -7,12 +7,12 @@ generation: '1'
 predecessor: null
 open_weights: true
 dates:
-  announced: '2024-09-04'
-  ga: '2024-09-04'
+  announced: '2024-09-03'
+  ga: '2024-09-03'
   deprecated: null
   retired: null
 specs:
-  context_window: null
+  context_window: 4096
   max_output: null
   modalities_in:
   - text
@@ -23,14 +23,37 @@ specs:
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
+benchmarks:
+- name: MMLU
+  score: 51.9
+  reported_by: vendor
+  source: https://huggingface.co/allenai/OLMoE-1B-7B-0924-Instruct
+  evaluation:
+    harness: 0-shot，精确匹配
+- name: HumanEval
+  score: 54.8
+  reported_by: vendor
+  source: https://huggingface.co/allenai/OLMoE-1B-7B-0924-Instruct
+  evaluation:
+    harness: 0-shot，pass@10
 highlights:
-- 开放 MoE 指令模型，总参数 7B、激活参数 1B
+- 在 OLMoE 基座上进行监督微调与偏好优化，面向指令对话
+- 模型总参数约 70 亿，每次激活约 10 亿
 sources:
 - https://allenai.org/blog/olmoe-an-open-small-and-state-of-the-art-mixture-of-experts-model-c258432d0514
+- https://docs.allenai.org/release_notes/olmo-release-notes
+- https://huggingface.co/allenai/OLMoE-1B-7B-0924-Instruct
+- https://huggingface.co/allenai/OLMoE-1B-7B-0924-Instruct/blob/main/config.json
 verified_at: '2026-09-30'
 arch:
   type: moe
+  source: https://huggingface.co/allenai/OLMoE-1B-7B-0924-Instruct/blob/main/config.json
+  layers: 16
+  d: 2048
+  heads: 16
+  kv: 16
+  experts: 64
+  topk: 8
+  vocab: 50304
   total: 7
   active: 1
-  source: https://allenai.org/blog/olmoe-an-open-small-and-state-of-the-art-mixture-of-experts-model-c258432d0514

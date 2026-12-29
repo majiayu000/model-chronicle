@@ -1,0 +1,53 @@
+id: qwen1-5-32b
+name: Qwen1.5-32B
+vendor: qwen
+family: qwen
+tier: mid
+generation: "1.5"
+predecessor: null
+open_weights: true
+dates:
+  announced: 2024-04-02
+  ga: 2024-04-02
+  deprecated: null
+  retired: 2026-03-30
+specs:
+  context_window: 32768
+  max_output: null
+  modalities_in: [text]
+  modalities_out: [text]
+  knowledge_cutoff: null
+  params_b: 32
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  layers: 64
+  d: 5120
+  heads: 40
+  kv: 8
+  source: https://huggingface.co/Qwen/Qwen1.5-32B/blob/main/config.json
+benchmarks:
+  - name: MMLU
+    score: 73.4
+    reported_by: vendor
+    source: https://qwenlm.github.io/blog/qwen1.5/
+    evaluation:
+      harness: 基础模型，5-shot
+  - name: HumanEval
+    score: 37.2
+    reported_by: vendor
+    source: https://qwenlm.github.io/blog/qwen1.5/
+    evaluation:
+      harness: 基础模型
+highlights:
+  - 填补 14B 与 72B 之间的尺寸空档，使用分组查询注意力，支持 32K 上下文
+  - 百炼已停用 qwen1.5-32b-chat 接口，公开权重仍可下载
+sources:
+  - https://qwenlm.github.io/blog/qwen1.5-32b/
+  - https://huggingface.co/Qwen/Qwen1.5-32B/blob/main/config.json
+  - https://qwenlm.github.io/blog/qwen2/
+  - https://qwenlm.github.io/blog/qwen1.5/
+  - https://help.aliyun.com/zh/model-studio/model-depreciation
+verified_at: 2026-12-29

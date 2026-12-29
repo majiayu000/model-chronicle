@@ -12,7 +12,7 @@ dates:
   deprecated: null
   retired: null
 specs:
-  context_window: null
+  context_window: 65536
   max_output: null
   modalities_in:
   - text
@@ -23,9 +23,18 @@ specs:
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
+benchmarks:
+- name: HumanEval
+  score: 49
+  reported_by: vendor
+  source: https://huggingface.co/allenai/Olmo-Hybrid-7B
+  evaluation:
+    harness: Olmo 3-Eval Code
 highlights:
-- 开放的混合循环网络与注意力基座模型
+- 在同一模型中组合线性循环网络与注意力层，支持 64K 上下文
+- 公开预训练数据、训练代码和 7B 基座权重
 sources:
 - https://allenai.org/blog/olmohybrid
+- https://huggingface.co/allenai/Olmo-Hybrid-7B
+- https://huggingface.co/allenai/Olmo-Hybrid-7B/blob/main/config.json
 verified_at: '2026-09-30'

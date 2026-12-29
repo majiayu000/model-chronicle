@@ -1,0 +1,37 @@
+id: qwen-vl-max
+name: Qwen-VL-Max
+vendor: qwen
+family: qwen-vl
+tier: flagship
+generation: "1"
+predecessor: null
+open_weights: false
+dates:
+  announced: 2024-01-18
+  ga: 2024-01-18
+  deprecated: null
+  retired: null
+specs:
+  context_window: null
+  max_output: null
+  modalities_in: [text, image]
+  modalities_out: [text]
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks:
+  - name: MMMU
+    score: 51.4
+    reported_by: vendor
+    source: https://qwenlm.github.io/blog/qwen-vl/
+highlights:
+  - 1 月 18 日开放网页体验，可理解图表和高清图像，并按指令进行视觉推理
+  - 百炼北京与新加坡于 2026 年 10 月 10 日停用 qwen-vl-max 接口
+sources:
+  - https://github.com/QwenLM/Qwen-VL
+  - https://qwenlm.github.io/blog/qwen-vl/
+  - https://help.aliyun.com/zh/model-studio/model-depreciation
+  - https://www.alibabacloud.com/help/en/model-studio/model-depreciation
+verified_at: 2026-12-29

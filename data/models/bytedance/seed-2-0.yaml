@@ -1,21 +1,24 @@
 id: seed-2-0
-name: Seed2.0
+name: Doubao Seed 2.0 Pro
 vendor: bytedance
 family: seed
 tier: flagship
-generation: '2.0'
+generation: "2.0"
 predecessor: seed-1-8
 open_weights: false
+reasoning: true
 dates:
-  announced: '2026-02-14'
-  ga: null
+  announced: 2026-02-14
+  ga: 2026-02-14
   deprecated: null
   retired: null
 specs:
-  context_window: null
-  max_output: null
+  context_window: 262144
+  max_output: 131072
   modalities_in:
   - text
+  - image
+  - video
   modalities_out:
   - text
   knowledge_cutoff: null
@@ -23,8 +26,37 @@ specs:
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
-highlights: []
+benchmarks:
+- name: MMLU-Pro
+  score: 87
+  reported_by: vendor
+  source: https://lf3-static.bytednsdoc.com/obj/eden-cn/lapzild-tss/ljhwZthlaukjlkulzlp/seed2/0214/Seed2.0%20Model%20Card.pdf
+- name: AIME 2025
+  score: 98.3
+  reported_by: vendor
+  source: https://lf3-static.bytednsdoc.com/obj/eden-cn/lapzild-tss/ljhwZthlaukjlkulzlp/seed2/0214/Seed2.0%20Model%20Card.pdf
+- name: GPQA Diamond
+  score: 88.9
+  reported_by: vendor
+  source: https://lf3-static.bytednsdoc.com/obj/eden-cn/lapzild-tss/ljhwZthlaukjlkulzlp/seed2/0214/Seed2.0%20Model%20Card.pdf
+- name: MMMU
+  score: 85.4
+  reported_by: vendor
+  source: https://lf3-static.bytednsdoc.com/obj/eden-cn/lapzild-tss/ljhwZthlaukjlkulzlp/seed2/0214/Seed2.0%20Model%20Card.pdf
+  evaluation:
+    harness: Pass@1
+- name: SWE-bench Verified
+  score: 76.5
+  reported_by: vendor
+  source: https://lf3-static.bytednsdoc.com/obj/eden-cn/lapzild-tss/ljhwZthlaukjlkulzlp/seed2/0214/Seed2.0%20Model%20Card.pdf
+highlights:
+- 面向长流程任务与复杂推理，能结合文本、图表和视频内容操作工具
+- 方舟公告计划于 2027 年 1 月 22 日停用 260215 版
 sources:
 - https://seed.bytedance.com/en/model_cards
-verified_at: '2026-09-26'
+- https://seed.bytedance.com/en/blog/seed-2-0-official-launch
+- https://console.volcengine.com/ark/region%3Acn-beijing/docs/model-release-announcement
+- https://console.volcengine.com/ark/region%3Acn-beijing/model/detail?Id=doubao-seed-2-0-pro
+- https://lf3-static.bytednsdoc.com/obj/eden-cn/lapzild-tss/ljhwZthlaukjlkulzlp/seed2/0214/Seed2.0%20Model%20Card.pdf
+- https://docs.volcengine.com/docs/ark/model-deprecation-notice?lang=zh
+verified_at: 2026-09-26

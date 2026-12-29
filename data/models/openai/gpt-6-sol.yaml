@@ -18,16 +18,20 @@ specs:
   modalities_in:
     - text
     - image
+    - pdf
   modalities_out:
     - text
-  knowledge_cutoff: null
+  knowledge_cutoff: 2026-04
   params_b: null
   pricing:
     input_per_mtok: 2
     output_per_mtok: 10
 benchmarks: []
-highlights: []
+highlights:
+  - 承接 GPT-5.6 Sol 的通用工作负载，降低长时编程与跨应用任务的调用成本
+  - API 提供从 none 到 max 的多档推理强度，内置工具通过 Responses API 调用
 sources:
   - https://openai.com/index/introducing-gpt-6-sol-and-luna/
   - https://developers.openai.com/api/docs/models/gpt-6-sol
+  - https://developers.openai.com/api/docs/guides/file-inputs
 verified_at: 2026-09-25

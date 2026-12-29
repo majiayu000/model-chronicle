@@ -1,0 +1,50 @@
+id: llada2-2-flash
+name: LLaDA2.2-flash
+vendor: inclusionai
+family: llada
+tier: flagship
+generation: "2.2"
+predecessor: llada2-1-flash
+open_weights: true
+dates:
+  announced: 2026-07
+  ga: 2026-07
+  deprecated: null
+  retired: null
+specs:
+  context_window: 131072
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 100
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  layers: 32
+  heads: 32
+  experts: 256
+  topk: 8
+  total: 100
+  source: https://huggingface.co/inclusionAI/LLaDA2.2-flash
+benchmarks:
+  - name: SWE-bench Verified
+    score: 49.28
+    reported_by: vendor
+    source: https://huggingface.co/inclusionAI/LLaDA2.2-flash
+    evaluation:
+      harness: Claude Code，128K 上下文，温度 1.0，5 次平均
+highlights:
+  - 引入莱文斯坦编辑，允许在生成过程中插入、删除和替换词元。
+  - 上下文窗口扩展到 128K，支持更长的多轮任务。
+sources:
+  - https://huggingface.co/inclusionAI/LLaDA2.2-flash
+  - https://huggingface.co/inclusionAI/LLaDA2.2-flash/blob/main/config.json
+  - https://www.inclusion-ai.org/LLaDA-Research/models/llada-2-2/
+  - https://huggingface.co/inclusionAI/LLaDA2.2-flash/commits/main
+  - https://github.com/inclusionAI/LLaDA2.0/blob/main/README.md
+verified_at: 2026-12-29

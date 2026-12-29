@@ -1,0 +1,41 @@
+id: jamba-1-7-mini
+name: Jamba Mini 1.7
+vendor: ai21
+family: jamba
+tier: small
+generation: "1.7"
+predecessor: jamba-1-6-mini
+open_weights: true
+dates:
+  announced: 2025-07-03
+  ga: 2025-07-03
+  deprecated: null
+  retired: null
+specs:
+  context_window: 256000
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: 2024-08
+  params_b: 52
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  total: 52
+  active: 12
+  source: https://huggingface.co/ai21labs/AI21-Jamba-Mini-1.7-FP8
+benchmarks: []
+highlights:
+  - 增强对给定资料的利用和指令遵循，支持私有部署
+  - AI21 发布日志列明 7 月 3 日已在 Studio 和 Hugging Face 同步开放
+  - AI21 将 jamba-mini-1.7-2025-08 的弃用日期列为 2026 年 2 月 1 日，开放权重仍可下载
+sources:
+  - https://docs.ai21.com/changelog
+  - https://huggingface.co/ai21labs/AI21-Jamba-Mini-1.7
+  - https://docs.ai21.com/docs/jamba-foundation-models
+  - https://huggingface.co/ai21labs/AI21-Jamba-Mini-1.7-FP8
+verified_at: 2026-12-29

@@ -7,16 +7,18 @@ generation: "1.0"
 predecessor: null
 open_weights: false
 dates:
-  announced: 2024-02-08
+  announced: 2023-12-06
   ga: 2024-02-08
   deprecated: null
   retired: null
 specs:
-  context_window: null
+  context_window: 32768
   max_output: null
   modalities_in:
     - text
     - image
+    - video
+    - audio
   modalities_out:
     - text
   knowledge_cutoff: null
@@ -24,8 +26,31 @@ specs:
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
-highlights: []
+benchmarks:
+  - name: MMLU
+    score: 90.04
+    reported_by: vendor
+    source: https://arxiv.org/html/2312.11805v2
+    evaluation:
+      harness: 不确定性路由，CoT@32
+  - name: HumanEval
+    score: 74.4
+    reported_by: vendor
+    source: https://arxiv.org/html/2312.11805v2
+    evaluation:
+      harness: 0-shot
+  - name: MMMU
+    score: 59.4
+    reported_by: vendor
+    source: https://arxiv.org/html/2312.11805v2
+    evaluation:
+      benchmark_version: MMMU 验证集
+      harness: pass@1
+highlights:
+  - 与 Pro、Nano 同日公布，是首代 Gemini 的最高档
+  - 2024 年 2 月 8 日随 Gemini Advanced 对用户开放
 sources:
   - https://blog.google/products-and-platforms/products/gemini/bard-gemini-advanced-app/
+  - https://blog.google/innovation-and-ai/technology/ai/google-gemini-ai/
+  - https://arxiv.org/html/2312.11805v2
 verified_at: 2026-09-25

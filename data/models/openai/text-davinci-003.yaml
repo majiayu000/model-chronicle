@@ -1,0 +1,35 @@
+id: text-davinci-003
+name: text-davinci-003
+vendor: openai
+family: gpt-instruct
+tier: mid
+generation: "3.5"
+predecessor: null
+open_weights: false
+dates:
+  announced: 2022-11-28
+  ga: 2022-11-28
+  deprecated: 2023-07-06
+  retired: 2024-01-04
+specs:
+  context_window: null
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+  - 沿用 Completions API 的指令模型，在 text-davinci-002 基础上以奖励模型进行强化学习
+  - OpenAI 的停用表列出历史价格为每百万 token 20 美元，官方建议迁往 GPT-3.5 Turbo Instruct
+sources:
+  - https://openai.com/index/gpt-4-api-general-availability/
+  - https://developers.openai.com/api/docs/deprecations
+  - https://github.com/stanford-crfm/helm/blob/2b60598d667c5aed162326c2e1593043ac333c64/src/helm/config/model_metadata.yaml#L3163-L3170
+  - https://community.openai.com/t/gpt-4-api-general-availability-and-deprecation-of-older-models-in-the-completions-api/289518
+verified_at: 2026-12-29

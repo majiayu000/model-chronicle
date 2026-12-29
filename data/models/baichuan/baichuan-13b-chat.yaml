@@ -1,0 +1,48 @@
+id: baichuan-13b-chat
+name: Baichuan-13B-Chat
+vendor: baichuan
+family: baichuan
+tier: mid
+generation: '1'
+predecessor: null
+open_weights: true
+dates:
+  announced: '2023-07-11'
+  ga: '2023-07-11'
+  deprecated: null
+  retired: null
+specs:
+  context_window: 4096
+  max_output: null
+  modalities_in:
+  - text
+  modalities_out:
+  - text
+  knowledge_cutoff: null
+  params_b: 13
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks:
+- name: MMLU
+  score: 52.1
+  reported_by: vendor
+  source: https://github.com/baichuan-inc/Baichuan-13B
+  evaluation:
+    harness: hendrycks/test，5-shot
+highlights:
+- 与 13B 基座同时开放，面向多轮中英文对话
+sources:
+- https://github.com/baichuan-inc/Baichuan-13B
+- https://tech.ifeng.com/c/8SgansDKwg5
+- https://finance.sina.com.cn/tech/roll/2023-09-07/doc-imzkvxmq6828422.shtml
+- https://huggingface.co/baichuan-inc/Baichuan-13B-Chat
+- https://huggingface.co/baichuan-inc/Baichuan-13B-Chat/blob/main/config.json
+verified_at: '2026-12-29'
+arch:
+  type: dense
+  source: https://huggingface.co/baichuan-inc/Baichuan-13B-Chat/blob/main/config.json
+  layers: 40
+  d: 5120
+  heads: 40
+  vocab: 64000

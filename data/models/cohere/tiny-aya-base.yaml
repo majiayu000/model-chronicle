@@ -1,0 +1,34 @@
+id: tiny-aya-base
+name: Tiny Aya Base
+vendor: cohere
+family: tiny-aya
+tier: small
+generation: Base
+predecessor: null
+open_weights: true
+dates:
+  announced: 2026-02-17
+  ga: 2026-02-17
+  deprecated: null
+  retired: null
+specs:
+  context_window: 8000
+  max_output: 8000
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 3.35
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+  - 覆盖 70 多种语言的预训练基础模型，面向后续微调
+  - 可在个人设备本地运行，开放模型权重
+sources:
+  - https://cohere.com/blog/cohere-labs-tiny-aya
+  - https://docs.cohere.com/v2/docs/tiny-aya
+  - https://huggingface.co/CohereLabs/tiny-aya-base
+verified_at: 2026-12-29

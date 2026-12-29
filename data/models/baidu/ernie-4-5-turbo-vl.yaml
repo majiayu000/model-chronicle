@@ -1,0 +1,36 @@
+id: ernie-4-5-turbo-vl
+name: ERNIE 4.5 Turbo VL
+vendor: baidu
+family: ernie-vl
+tier: flagship
+generation: "4.5"
+predecessor: null
+open_weights: false
+reasoning: true
+dates:
+  announced: null
+  ga: 2025-04-24
+  deprecated: null
+  retired: null
+specs:
+  context_window: 128000
+  max_output: 12288
+  modalities_in:
+    - text
+    - image
+    - video
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+  - 千帆首发 32K 图文版，提升图像理解、翻译和代码生成能力
+  - 星河社区的 128K 版可读图像和视频，支持深度思考
+sources:
+  - https://ai.baidu.com/ai-doc/WENXINWORKSHOP/flxu4ej5u
+  - https://ai.baidu.com/ai-doc/AISTUDIO/rm344erns
+verified_at: 2026-12-29

@@ -1,0 +1,40 @@
+id: grok-build-0-1
+name: Grok Build 0.1
+vendor: xai
+family: grok-code
+tier: mid
+generation: Build 0.1
+predecessor: grok-code-fast-1
+open_weights: false
+dates:
+  announced: 2026-05-19
+  ga: null
+  deprecated: null
+  retired: 2026-11-19
+specs:
+  context_window: null
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+price_history:
+  - observed_at: 2026-05-29
+    input_per_mtok: 1
+    output_per_mtok: 2
+    source: https://x.ai/news/grok-build-0-1
+    note: xAI 公测公告列出的每百万文本 token 报价。
+benchmarks: []
+highlights:
+  - 5 月 19 日发布日志记载早期体验，5 月 29 日宣布 API 公测
+  - 面向网页开发、调试和 MCP 工具调用，也可处理通用智能体任务
+  - 2026 年 11 月 19 日停止在 xAI API 提供服务
+sources:
+  - https://docs.grok.com/developers/release-notes
+  - https://x.ai/news/grok-build-0-1
+verified_at: 2026-12-29

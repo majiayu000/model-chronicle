@@ -1,0 +1,38 @@
+id: pangu-5-5-nlp-718b
+name: 盘古 5.5 NLP 718B
+vendor: huawei
+family: pangu
+tier: flagship
+generation: "5.5"
+predecessor: pangu-5-0-nlp
+open_weights: false
+reasoning: true
+dates:
+  announced: 2025-06-20
+  ga: null
+  deprecated: null
+  retired: null
+specs:
+  context_window: null
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 718
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  experts: 256
+  total: 718
+  source: https://www.huaweicloud.com/news/2025/20250620101057482.html
+benchmarks: []
+highlights:
+  - 自然语言基座采用 256 个专家，根据问题难度切换快速回答和深度思考。
+  - 华为还发布了面向各行业的专用模型，此处记录通用语言基座。
+sources:
+  - https://www.huaweicloud.com/news/2025/20250620101057482.html
+verified_at: 2026-12-29

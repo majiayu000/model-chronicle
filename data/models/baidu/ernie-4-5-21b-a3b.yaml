@@ -1,0 +1,64 @@
+id: ernie-4-5-21b-a3b
+name: ERNIE-4.5-21B-A3B
+vendor: baidu
+family: ernie-open
+tier: mid
+generation: "4.5"
+predecessor: null
+open_weights: true
+dates:
+  announced: 2025-06-30
+  ga: 2025-06-30
+  deprecated: null
+  retired: null
+specs:
+  context_window: 131072
+  max_output: 32768
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 21
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  total: 21
+  active: 3
+  experts: 64
+  topk: 6
+  shared: 2
+  layers: 28
+  d: 2560
+  heads: 20
+  kv: 4
+  vocab: 103424
+  source: https://huggingface.co/baidu/ERNIE-4.5-21B-A3B-PT/blob/main/config.json
+benchmarks:
+  - name: MMLU
+    score: 76
+    reported_by: vendor
+    source: https://ernie.baidu.com/blog/publication/ERNIE_Technical_Report.pdf
+  - name: MMLU-Pro
+    score: 66
+    reported_by: vendor
+    source: https://ernie.baidu.com/blog/publication/ERNIE_Technical_Report.pdf
+  - name: AIME 2024
+    score: 27.9
+    reported_by: vendor
+    source: https://ernie.baidu.com/blog/publication/ERNIE_Technical_Report.pdf
+  - name: AIME 2025
+    score: 19.7
+    reported_by: vendor
+    source: https://ernie.baidu.com/blog/publication/ERNIE_Technical_Report.pdf
+highlights:
+  - 采用稀疏专家架构，每个 token 激活 3B 参数，支持 131,072 token 上下文
+sources:
+  - https://ernie.baidu.com/zh/research/posts/ernie4.5/
+  - https://huggingface.co/baidu/ERNIE-4.5-21B-A3B-PT
+  - https://huggingface.co/baidu/ERNIE-4.5-21B-A3B-PT/blob/main/config.json
+  - https://ernie.baidu.com/blog/publication/ERNIE_Technical_Report.pdf
+  - https://ai.baidu.com/ai-doc/AISTUDIO/rm344erns
+verified_at: 2026-12-29

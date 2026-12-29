@@ -3,21 +3,21 @@ name: Mistral Large 1.0
 vendor: mistral
 family: mistral-large
 tier: flagship
-generation: '1'
+generation: "1"
 predecessor: null
 open_weights: false
 dates:
-  announced: '2024-02-26'
-  ga: '2024-02-26'
-  deprecated: null
-  retired: null
+  announced: 2024-02-26
+  ga: 2024-02-26
+  deprecated: 2024-11-30
+  retired: 2025-06-16
 specs:
   context_window: 32000
   max_output: null
   modalities_in:
-  - text
+    - text
   modalities_out:
-  - text
+    - text
   knowledge_cutoff: null
   params_b: null
   pricing:
@@ -25,7 +25,9 @@ specs:
     output_per_mtok: null
 benchmarks: []
 highlights:
-- Mistral 首款面向企业的 Large 型号
+  - 首代 Large 面向企业对话，支持 32K 上下文、函数调用和 JSON 输出
 sources:
-- https://docs.mistral.ai/models/mistral-large-1-0-24-02
-verified_at: '2026-09-26'
+  - https://mistral.ai/news/mistral-large/
+  - https://docs.mistral.ai/resources/release-notes/2024-02-26-mistral-large-and-mistral-small-api-endpoints
+  - https://docs.mistral.ai/models/mistral-large-1-0-24-02
+verified_at: 2026-09-26

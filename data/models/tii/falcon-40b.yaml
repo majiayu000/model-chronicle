@@ -1,0 +1,50 @@
+id: falcon-40b
+name: Falcon-40B
+vendor: tii
+family: falcon
+tier: flagship
+generation: '1'
+predecessor: null
+open_weights: true
+dates:
+  announced: '2023-03-15'
+  ga: '2023-05-25'
+  deprecated: null
+  retired: null
+specs:
+  context_window: 2048
+  max_output: null
+  modalities_in:
+  - text
+  modalities_out:
+  - text
+  knowledge_cutoff: null
+  params_b: 40
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks:
+- name: MMLU
+  score: 57
+  reported_by: vendor
+  source: https://arxiv.org/html/2311.16867v2
+  evaluation:
+    harness: 技术报告表 21
+highlights:
+- 3 月公布 400 亿参数基座，5 月开放模型权重
+- 使用 1 万亿个 token 训练，主要来自 RefinedWeb
+sources:
+- https://www.tii.ae/news/abu-dhabi-based-technology-innovation-institute-introduces-falcon-llm-foundational-large
+- https://www.tii.ae/news/uaes-technology-innovation-institute-launches-open-source-falcon-40b-large-language-model
+- https://huggingface.co/tiiuae/falcon-40b
+- https://huggingface.co/tiiuae/falcon-40b/blob/main/config.json
+- https://arxiv.org/html/2311.16867v2
+verified_at: '2026-12-29'
+arch:
+  type: dense
+  source: https://huggingface.co/tiiuae/falcon-40b/blob/main/config.json
+  layers: 60
+  d: 8192
+  heads: 128
+  kv: 8
+  vocab: 65024

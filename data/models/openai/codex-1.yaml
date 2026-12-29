@@ -1,0 +1,42 @@
+id: codex-1
+name: codex-1
+vendor: openai
+family: codex
+tier: flagship
+generation: "1"
+predecessor: null
+open_weights: false
+reasoning: true
+dates:
+  announced: 2025-05-16
+  ga: null
+  deprecated: null
+  retired: null
+specs:
+  context_window: null
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks:
+  - name: SWE-bench Verified
+    score: 72.1
+    reported_by: vendor
+    source: https://openai.com/index/introducing-codex/
+    evaluation:
+      benchmark_version: SWE-bench Verified（477 题）
+      tools: true
+      reasoning_effort: medium
+      harness: pass@1，评测上下文上限 192K
+highlights:
+  - 随 Codex 云端研究预览推出，基于 o3 针对软件工程任务训练
+  - 可以读取并修改仓库中的文件，通过运行测试反复调整实现
+sources:
+  - https://openai.com/index/introducing-codex/
+verified_at: 2026-12-29

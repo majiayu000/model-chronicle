@@ -9,8 +9,8 @@ open_weights: false
 dates:
   announced: 2024-05-13
   ga: 2024-05-13
-  deprecated: null
-  retired: null
+  deprecated: 2026-10-14
+  retired: 2027-01-14
 specs:
   context_window: 128000
   max_output: 16384
@@ -18,6 +18,7 @@ specs:
     - text
     - image
     - audio
+    - pdf
   modalities_out:
     - text
   knowledge_cutoff: 2023-10
@@ -36,11 +37,61 @@ price_history:
     output_per_mtok: 10
     source: https://openai.com/index/api-prompt-caching/
     note: 官方表中 GPT-4o 2024-08-06 快照的非缓存文本价格；此日为来源发布日期
-benchmarks: []
-highlights: []
+benchmarks:
+  - name: MMLU
+    score: 85.7
+    reported_by: vendor
+    source: https://github.com/openai/simple-evals
+    evaluation:
+      benchmark_version: MMLU
+      harness: OpenAI simple-evals，gpt-4o-2024-11-20
+  - name: GPQA Diamond
+    score: 46
+    reported_by: vendor
+    source: https://github.com/openai/simple-evals
+    evaluation:
+      benchmark_version: GPQA Diamond
+      harness: OpenAI simple-evals，gpt-4o-2024-11-20
+  - name: HumanEval
+    score: 90.2
+    reported_by: vendor
+    source: https://github.com/openai/simple-evals
+    evaluation:
+      benchmark_version: HumanEval
+      harness: OpenAI simple-evals，gpt-4o-2024-11-20
+  - name: AIME 2024
+    score: 13.1
+    reported_by: vendor
+    source: https://openai.com/index/gpt-4-1/
+    evaluation:
+      benchmark_version: AIME 2024
+      harness: GPT-4o 2024-11-20 快照
+  - name: MMMU
+    score: 68.7
+    reported_by: vendor
+    source: https://openai.com/index/gpt-4-1/
+    evaluation:
+      benchmark_version: MMMU
+      harness: GPT-4o 2024-11-20 快照
+  - name: SWE-bench Verified
+    score: 33.2
+    reported_by: vendor
+    source: https://openai.com/index/gpt-4-1/
+    evaluation:
+      benchmark_version: SWE-bench Verified（477 题）
+      harness: GPT-4o 2024-11-20 快照
+highlights:
+  - 将文本、视觉和音频整合到同一模型，标准 gpt-4o API 接受文本和图像，音频另有专门端点
+  - 2026 年 10 月 23 日停用的是 2024-05-13 快照，其他快照和通用型号另有安排
+  - API 计划于 2027 年 1 月 14 日停用，官方建议改用 GPT-6 Luna
 sources:
   - https://community.openai.com/t/announcing-gpt-4o-in-the-api/744700
   - https://openai.com/index/hello-gpt-4o/
   - https://openai.com/index/api-prompt-caching/
   - https://developers.openai.com/api/docs/models/gpt-4o
+  - https://developers.openai.com/api/docs/guides/file-inputs
+  - https://developers.openai.com/api/docs/deprecations
+  - https://github.com/openai/simple-evals
+  - https://github.com/openai/simple-evals/blob/main/gpqa_eval.py
+  - https://openai.com/index/gpt-4-1/
 verified_at: 2026-09-25

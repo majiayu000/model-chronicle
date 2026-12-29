@@ -1,0 +1,50 @@
+id: qwen2-5-vl-72b
+name: Qwen2.5-VL-72B
+vendor: qwen
+family: qwen-vl
+tier: flagship
+generation: "2.5"
+predecessor: qwen2-vl-72b
+open_weights: true
+dates:
+  announced: 2025-01-26
+  ga: 2025-01-26
+  deprecated: null
+  retired: 2026-05-13
+specs:
+  context_window: 128000
+  max_output: null
+  modalities_in: [text, image, video]
+  modalities_out: [text]
+  knowledge_cutoff: null
+  params_b: 72
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  layers: 80
+  d: 8192
+  heads: 64
+  kv: 8
+  source: https://huggingface.co/Qwen/Qwen2.5-VL-72B-Instruct/blob/main/config.json
+benchmarks:
+  - name: MMMU
+    score: 70.2
+    reported_by: vendor
+    source: https://huggingface.co/Qwen/Qwen2.5-VL-72B-Instruct
+    evaluation:
+      benchmark_version: MMMU 验证集
+      harness: Instruct
+highlights:
+  - 能在长视频中定位事件，并可用坐标或结构化数据标注图中目标
+  - 官方权重配置的最大位置数为 128,000
+  - 百炼已停用 qwen2.5-vl-72b-instruct 接口，公开权重仍可下载
+sources:
+  - https://qwenlm.github.io/blog/qwen2.5-vl/
+  - https://github.com/QwenLM/Qwen3-VL
+  - https://huggingface.co/Qwen/Qwen2.5-VL-72B-Instruct
+  - https://huggingface.co/Qwen/Qwen2.5-VL-72B-Instruct/blob/main/config.json
+  - https://help.aliyun.com/zh/model-studio/model-depreciation
+  - https://www.alibabacloud.com/help/en/model-studio/model-depreciation
+verified_at: 2026-12-29

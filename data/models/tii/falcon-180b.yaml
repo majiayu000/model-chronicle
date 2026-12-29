@@ -1,0 +1,52 @@
+id: falcon-180b
+name: Falcon-180B
+vendor: tii
+family: falcon
+tier: flagship
+generation: 1 180B
+predecessor: falcon-40b
+open_weights: true
+dates:
+  announced: '2023-09-06'
+  ga: '2023-09-06'
+  deprecated: null
+  retired: null
+specs:
+  context_window: 2048
+  max_output: null
+  modalities_in:
+  - text
+  modalities_out:
+  - text
+  knowledge_cutoff: null
+  params_b: 180
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks:
+- name: MMLU
+  score: 70.6
+  reported_by: vendor
+  source: https://arxiv.org/html/2311.16867v2
+  evaluation:
+    harness: 5-shot
+- name: HumanEval
+  score: 35.4
+  reported_by: vendor
+  source: https://arxiv.org/html/2311.16867v2
+  evaluation:
+    harness: BigCode Models Leaderboard，Python
+highlights:
+- 将旗舰基座扩展至 1,800 亿参数，使用 3.5 万亿个 token 训练
+- 支持英文、德文、西班牙文和法文
+sources:
+- https://www.tii.ae/news/technology-innovation-institute-introduces-worlds-most-powerful-open-llm-falcon-180b
+- https://huggingface.co/tiiuae/falcon-180B
+- https://arxiv.org/html/2311.16867v2
+verified_at: '2026-12-29'
+arch:
+  type: dense
+  source: https://huggingface.co/tiiuae/falcon-180B
+  layers: 80
+  d: 14848
+  vocab: 65024

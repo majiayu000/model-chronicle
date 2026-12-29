@@ -4,7 +4,7 @@ vendor: qwen
 family: qwen
 tier: small
 generation: "3.5"
-predecessor: null
+predecessor: qwen3-1-7b
 open_weights: true
 reasoning: true
 dates:
@@ -13,20 +13,40 @@ dates:
   deprecated: null
   retired: null
 specs:
-  context_window: null
+  context_window: 262144
   max_output: null
-  modalities_in:
-    - text
-    - image
-  modalities_out:
-    - text
+  modalities_in: [text, image, video]
+  modalities_out: [text]
   knowledge_cutoff: null
   params_b: 2
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
-highlights: []
+arch:
+  type: dense
+  total: 2
+  layers: 24
+  d: 2048
+  heads: 8
+  kv: 2
+  mtp: true
+  source: https://huggingface.co/Qwen/Qwen3.5-2B
+benchmarks:
+  - name: MMLU-Pro
+    score: 66.5
+    reported_by: vendor
+    source: https://huggingface.co/Qwen/Qwen3.5-2B
+    evaluation:
+      reasoning_effort: 思考模式
+  - name: MMMU
+    score: 64.2
+    reported_by: vendor
+    source: https://huggingface.co/Qwen/Qwen3.5-2B
+    evaluation:
+      reasoning_effort: 思考模式
+highlights:
+  - 图像和视频可直接作为输入，使用线性注意力和门控注意力，原生窗口为 262,144 token
+  - 默认关闭思考模式，可在调用时开启
 sources:
   - https://github.com/QwenLM/Qwen3.8/blob/main/README.md
   - https://huggingface.co/Qwen/Qwen3.5-2B

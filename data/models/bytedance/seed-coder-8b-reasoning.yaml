@@ -1,0 +1,44 @@
+id: seed-coder-8b-reasoning
+name: Seed-Coder-8B-Reasoning
+vendor: bytedance
+family: seed-code
+tier: small
+generation: 8B
+predecessor: null
+open_weights: true
+reasoning: true
+dates:
+  announced: 2025-05-08
+  ga: 2025-05-08
+  deprecated: null
+  retired: null
+specs:
+  context_window: 65536
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 8
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  total: 8
+  attn: GQA
+  layers: 32
+  d: 4096
+  heads: 32
+  kv: 8
+  vocab: 155136
+  source: https://huggingface.co/ByteDance-Seed/Seed-Coder-8B-Reasoning/blob/main/config.json
+benchmarks: []
+highlights:
+  - 推理版采用强化学习训练，面向多步编程题和算法推理，配置文件给出 64K 上下文
+sources:
+  - https://github.com/ByteDance-Seed/Seed-Coder
+  - https://huggingface.co/ByteDance-Seed/Seed-Coder-8B-Reasoning
+  - https://huggingface.co/ByteDance-Seed/Seed-Coder-8B-Reasoning/blob/main/config.json
+verified_at: 2026-12-29

@@ -1,0 +1,60 @@
+id: openpangu-r-7b-diffusion
+name: openPangu-R-7B-Diffusion
+vendor: huawei
+family: openpangu-r
+tier: small
+generation: R 7B Diffusion
+predecessor: null
+open_weights: true
+reasoning: true
+dates:
+  announced: 2025-11
+  ga: 2025-11
+  deprecated: null
+  retired: null
+specs:
+  context_window: 32768
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 7
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  layers: 34
+  attn: GQA
+  heads: 32
+  kv: 8
+  total: 7
+  source: https://gitcode.com/openpangu/openPangu-R-7B-Diffusion
+benchmarks:
+  - name: MMLU
+    score: 81.66
+    reported_by: vendor
+    source: https://gitcode.com/openpangu/openPangu-R-7B-Diffusion
+    evaluation:
+      harness: Accuracy
+  - name: MMLU-Pro
+    score: 71.26
+    reported_by: vendor
+    source: https://gitcode.com/openpangu/openPangu-R-7B-Diffusion
+    evaluation:
+      harness: Accuracy
+  - name: HumanEval
+    score: 87.8
+    reported_by: vendor
+    source: https://gitcode.com/openpangu/openPangu-R-7B-Diffusion
+    evaluation:
+      harness: Pass@1
+highlights:
+  - 从 Embedded-7B 继续训练，支持自回归与分块扩散两种解码方式。
+  - 每块为 32 个词元，指令版支持慢思考，70 亿参数不含词嵌入。
+sources:
+  - https://gitcode.com/openpangu/openPangu-R-7B-Diffusion
+  - https://gitcode.com/openpangu/openPangu-R-7B-Diffusion/commits/main
+verified_at: 2026-12-29

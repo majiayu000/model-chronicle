@@ -1,0 +1,70 @@
+id: minimax-text-01
+name: MiniMax-Text-01
+vendor: minimax
+family: minimax-01
+tier: flagship
+generation: "01"
+predecessor: null
+open_weights: true
+dates:
+  announced: 2025-01-15
+  ga: 2025-01-15
+  deprecated: null
+  retired: null
+specs:
+  context_window: 4000000
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 456
+  pricing:
+    input_per_mtok: 0.2
+    output_per_mtok: 1.1
+arch:
+  type: moe
+  layers: 80
+  d: 6144
+  heads: 64
+  kv: 8
+  experts: 32
+  topk: 2
+  vocab: 200064
+  total: 456
+  active: 45.9
+  ctxTrain: 1000000
+  source: https://huggingface.co/MiniMaxAI/MiniMax-Text-01
+benchmarks:
+  - name: MMLU
+    score: 88.5
+    reported_by: vendor
+    source: https://huggingface.co/MiniMaxAI/MiniMax-Text-01
+    evaluation:
+      harness: 零样本思维链提示
+  - name: MMLU-Pro
+    score: 75.7
+    reported_by: vendor
+    source: https://huggingface.co/MiniMaxAI/MiniMax-Text-01
+    evaluation:
+      harness: 零样本思维链提示
+  - name: GPQA Diamond
+    score: 54.4
+    reported_by: vendor
+    source: https://huggingface.co/MiniMaxAI/MiniMax-Text-01
+    evaluation:
+      harness: 零样本思维链提示
+  - name: HumanEval
+    score: 86.9
+    reported_by: vendor
+    source: https://huggingface.co/MiniMaxAI/MiniMax-Text-01
+highlights:
+  - 每 7 层闪电注意力后接 1 层 Softmax 注意力，32 个专家中每次选取 2 个
+  - 训练上下文扩展至 100 万 token，推理时最长支持 400 万 token
+sources:
+  - https://www.minimax.io/news/minimax-01-series-2
+  - https://github.com/MiniMax-AI/MiniMax-01
+  - https://huggingface.co/MiniMaxAI/MiniMax-Text-01
+  - https://huggingface.co/MiniMaxAI/MiniMax-Text-01/raw/main/config.json
+verified_at: 2026-12-29

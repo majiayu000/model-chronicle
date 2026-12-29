@@ -1,0 +1,56 @@
+id: qwen2-5-omni-7b
+name: Qwen2.5-Omni-7B
+vendor: qwen
+family: qwen-omni
+tier: mid
+generation: "2.5"
+predecessor: null
+open_weights: true
+dates:
+  announced: 2025-03-26
+  ga: 2025-03-26
+  deprecated: null
+  retired: 2026-10-10
+specs:
+  context_window: 32768
+  max_output: null
+  modalities_in: [text, image, audio, video]
+  modalities_out: [text, audio]
+  knowledge_cutoff: null
+  params_b: 7
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  layers: 28
+  d: 3584
+  heads: 28
+  kv: 4
+  source: https://huggingface.co/Qwen/Qwen2.5-Omni-7B/blob/main/config.json
+benchmarks:
+  - name: MMMU
+    score: 59.2
+    reported_by: vendor
+    source: https://huggingface.co/Qwen/Qwen2.5-Omni-7B
+    evaluation:
+      benchmark_version: MMMU 验证集
+  - name: MMLU-Pro
+    score: 47
+    reported_by: vendor
+    source: https://huggingface.co/Qwen/Qwen2.5-Omni-7B
+  - name: HumanEval
+    score: 78.7
+    reported_by: vendor
+    source: https://huggingface.co/Qwen/Qwen2.5-Omni-7B
+highlights:
+  - Thinker 负责理解文字、图像、音频和视频，Talker 根据中间表示生成语音
+  - 语言部分的配置窗口为 32,768 token，可只生成文本或同时返回语音
+  - 百炼已停用 qwen2.5-omni-7b 接口，公开权重仍可下载
+sources:
+  - https://github.com/QwenLM/Qwen2.5-Omni
+  - https://huggingface.co/Qwen/Qwen2.5-Omni-7B
+  - https://huggingface.co/Qwen/Qwen2.5-Omni-7B/blob/main/config.json
+  - https://help.aliyun.com/zh/model-studio/model-depreciation
+  - https://www.alibabacloud.com/help/en/model-studio/model-depreciation
+verified_at: 2026-12-29

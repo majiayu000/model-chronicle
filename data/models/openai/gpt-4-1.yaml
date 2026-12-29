@@ -6,17 +6,19 @@ tier: mid
 generation: "4.1"
 predecessor: gpt-3-5-turbo
 open_weights: false
+reasoning: false
 dates:
   announced: 2025-04-14
   ga: 2025-04-14
-  deprecated: null
-  retired: null
+  deprecated: 2026-10-14
+  retired: 2027-01-14
 specs:
   context_window: 1047576
   max_output: 32768
   modalities_in:
     - text
     - image
+    - pdf
   modalities_out:
     - text
   knowledge_cutoff: 2024-06
@@ -29,8 +31,55 @@ benchmarks:
     score: 54.6
     reported_by: vendor
     source: https://openai.com/index/gpt-4-1/
-highlights: []
+    evaluation:
+      benchmark_version: SWE-bench Verified（477 题）
+  - name: GPQA Diamond
+    score: 66.3
+    reported_by: vendor
+    source: https://openai.com/index/introducing-gpt-5-for-developers/
+    evaluation:
+      benchmark_version: GPQA Diamond
+      tools: false
+  - name: MMLU
+    score: 90.2
+    reported_by: vendor
+    source: https://openai.com/index/gpt-4-1/
+    evaluation:
+      benchmark_version: MMLU
+  - name: AIME 2024
+    score: 48.1
+    reported_by: vendor
+    source: https://openai.com/index/gpt-4-1/
+    evaluation:
+      benchmark_version: AIME 2024
+  - name: AIME 2025
+    score: 46.4
+    reported_by: vendor
+    source: https://openai.com/index/introducing-gpt-5-for-developers/
+    evaluation:
+      benchmark_version: AIME 2025
+      tools: false
+  - name: MMMU
+    score: 74.8
+    reported_by: vendor
+    source: https://openai.com/index/gpt-4-1/
+    evaluation:
+      benchmark_version: MMMU
+  - name: HumanEval
+    score: 94.5
+    reported_by: vendor
+    source: https://github.com/openai/simple-evals
+    evaluation:
+      benchmark_version: HumanEval
+      harness: OpenAI simple-evals，2025-04-14 快照
+highlights:
+  - 将上下文扩展至约 100 万 token，重点改善代码修改、指令遵循与长文检索
+  - API 计划于 2027 年 1 月 14 日停用，官方建议改用 GPT-6 Luna
 sources:
   - https://openai.com/index/gpt-4-1/
   - https://developers.openai.com/api/docs/models/gpt-4.1
+  - https://developers.openai.com/api/docs/guides/file-inputs
+  - https://developers.openai.com/api/docs/deprecations
+  - https://openai.com/index/introducing-gpt-5-for-developers/
+  - https://github.com/openai/simple-evals
 verified_at: 2026-09-25

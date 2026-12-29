@@ -9,7 +9,7 @@ open_weights: false
 reasoning: true
 dates:
   announced: 2025-11-18
-  ga: 2025-11-18
+  ga: null
   deprecated: 2026-02-26
   retired: 2026-03-09
 specs:
@@ -28,18 +28,32 @@ specs:
   pricing:
     input_per_mtok: null
     output_per_mtok: null
+arch:
+  type: moe
+  source: https://deepmind.google/models/model-cards/gemini-3-pro/
 benchmarks:
   - name: GPQA Diamond
     score: 91.9
     reported_by: vendor
-    source: https://blog.google/products-and-platforms/products/gemini/gemini-3/
+    source: https://deepmind.google/models/model-cards/gemini-3-1-pro/
+    evaluation:
+      tools: false
+      reasoning_effort: High
   - name: SWE-bench Verified
     score: 76.2
     reported_by: vendor
-    source: https://blog.google/products-and-platforms/products/gemini/gemini-3/
-highlights: []
+    source: https://deepmind.google/models/model-cards/gemini-3-1-pro/
+    evaluation:
+      reasoning_effort: High
+      harness: 单次尝试
+highlights:
+  - 首发为预览版，支持文本、视觉和音频输入，采用稀疏混合专家架构
+  - Gemini API 于 2026 年 3 月 9 日关闭 3 Pro 预览端点，推荐迁移至 3.1 Pro 预览版
 sources:
   - https://blog.google/products-and-platforms/products/gemini/gemini-3/
   - https://ai.google.dev/gemini-api/docs/models/gemini-3-pro-preview
   - https://ai.google.dev/gemini-api/docs/changelog
+  - https://aistudio.google.com/docs/deprecations
+  - https://deepmind.google/models/model-cards/gemini-3-pro/
+  - https://deepmind.google/models/model-cards/gemini-3-1-pro/
 verified_at: 2026-09-25

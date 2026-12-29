@@ -1,0 +1,39 @@
+id: longcat-2-0
+name: LongCat-2.0
+vendor: meituan
+family: longcat
+tier: flagship
+generation: "2.0"
+predecessor: longcat-flash-chat
+open_weights: true
+reasoning: true
+dates:
+  announced: 2026-04-20
+  ga: 2026-06-30
+  deprecated: null
+  retired: null
+specs:
+  context_window: 1000000
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 1600
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  active: 48
+  total: 1600
+  source: https://huggingface.co/meituan-longcat/LongCat-2.0
+benchmarks: []
+highlights:
+  - 4 月 20 日开放限额预览，6 月 30 日正式开放 API 计费。
+  - 采用稀疏注意力和 N-gram 嵌入，支持长程工具调用，可切换思考模式。
+sources:
+  - https://huggingface.co/meituan-longcat/LongCat-2.0
+  - https://longcat.ai/platform/docs/ChangeLog.html
+verified_at: 2026-12-29

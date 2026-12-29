@@ -4,7 +4,7 @@ vendor: allenai
 family: olmo
 tier: mid
 generation: 3 Base
-predecessor: null
+predecessor: olmo-2-32b-base
 open_weights: true
 dates:
   announced: '2025-11-20'
@@ -12,7 +12,7 @@ dates:
   deprecated: null
   retired: null
 specs:
-  context_window: null
+  context_window: 65536
   max_output: null
   modalities_in:
   - text
@@ -23,9 +23,26 @@ specs:
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
+benchmarks:
+- name: HumanEval
+  score: 66.5
+  reported_by: vendor
+  source: https://huggingface.co/allenai/Olmo-3-1125-32B
+  evaluation:
+    harness: Olmo 3-Eval Code
 highlights:
-- 公开完整训练流程的 Olmo 3 基座模型
+- 采用 Dolma 3 数据，公开预训练、训练中期与长文本训练的检查点
+- 以 5.50 万亿个 token 训练，支持 64K 上下文
 sources:
 - https://allenai.org/blog/olmo3
+- https://huggingface.co/allenai/Olmo-3-1125-32B
+- https://huggingface.co/allenai/Olmo-3-1125-32B/blob/main/config.json
 verified_at: '2026-09-30'
+arch:
+  type: dense
+  source: https://huggingface.co/allenai/Olmo-3-1125-32B/blob/main/config.json
+  layers: 64
+  d: 5120
+  heads: 40
+  kv: 8
+  vocab: 100278

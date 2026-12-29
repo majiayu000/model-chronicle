@@ -13,19 +13,34 @@ dates:
   retired: null
 specs:
   context_window: 128000
-  max_output: null
+  max_output: 10000
   modalities_in:
   - text
   modalities_out:
   - text
-  knowledge_cutoff: null
+  knowledge_cutoff: 2024-10
   params_b: null
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
+benchmarks:
+- name: MMLU
+  score: 77.6
+  reported_by: vendor
+  source: https://arxiv.org/html/2506.12103v1
+  evaluation:
+    harness: 0-shot CoT，各学科精确匹配率的宏平均
+- name: HumanEval
+  score: 81.1
+  reported_by: vendor
+  source: https://arxiv.org/html/2506.12103v1
+  evaluation:
+    harness: Python，0-shot，pass@1
 highlights:
 - Nova 系列的低延迟纯文本型号
 sources:
 - https://docs.aws.amazon.com/nova/latest/userguide/additional-resources.html
+- https://docs.aws.amazon.com/nova/latest/userguide/what-is-nova.html
+- https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-micro.html
+- https://arxiv.org/html/2506.12103v1
 verified_at: '2026-09-26'

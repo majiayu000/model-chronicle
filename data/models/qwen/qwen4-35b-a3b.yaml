@@ -1,0 +1,55 @@
+id: qwen4-35b-a3b
+name: Qwen4-35B-A3B
+vendor: qwen
+family: qwen
+tier: mid
+generation: "4"
+predecessor: qwen3-6-35b-a3b
+open_weights: true
+reasoning: true
+dates:
+  announced: 2026-12-04
+  ga: 2026-12-04
+  deprecated: null
+  retired: null
+specs:
+  context_window: 1048576
+  max_output: 131072
+  modalities_in: [text, image, video]
+  modalities_out: [text]
+  knowledge_cutoff: null
+  params_b: 35
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+price_history:
+  - observed_at: 2026-12-29
+    input_per_mtok: 0.06
+    output_per_mtok: 0.36
+    source: https://www.alibabacloud.com/help/en/model-studio/qwen4-35b-a3b
+    note: 百炼新加坡国际部署，qwen4-35b-a3b 标准非缓存文本价
+arch:
+  type: moe
+  total: 35
+  active: 3
+  experts: 256
+  topk: 8
+  shared: 1
+  layers: 40
+  d: 2048
+  heads: 16
+  kv: 2
+  mtp: true
+  source: https://huggingface.co/Qwen/Qwen4-35B-A3B
+benchmarks: []
+highlights:
+  - 语言模型主体共 35B 参数，每步激活约 3B。模型卡另列 20B 的 n-gram 嵌入与 2B 的多词元预测模块
+  - 原生上下文为 1,048,576 token，百炼托管接口提供 1,000,000 token
+  - 百炼非思考模式最多输出 128K token，思考模式上限为 256K token
+sources:
+  - https://github.com/QwenLM/Qwen4
+  - https://huggingface.co/Qwen/Qwen4-35B-A3B
+  - https://help.aliyun.com/zh/model-studio/newly-released-models
+  - https://www.alibabacloud.com/help/en/model-studio/qwen4-35b-a3b
+  - https://docs.qwencloud.com/changelog/models
+verified_at: 2026-12-29

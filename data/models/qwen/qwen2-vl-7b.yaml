@@ -1,0 +1,48 @@
+id: qwen2-vl-7b
+name: Qwen2-VL-7B
+vendor: qwen
+family: qwen-vl
+tier: mid
+generation: "2"
+predecessor: qwen-vl-plus
+open_weights: true
+dates:
+  announced: 2024-08-29
+  ga: 2024-08-29
+  deprecated: null
+  retired: 2026-03-30
+specs:
+  context_window: 32768
+  max_output: null
+  modalities_in: [text, image, video]
+  modalities_out: [text]
+  knowledge_cutoff: null
+  params_b: 7
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  layers: 28
+  d: 3584
+  heads: 28
+  kv: 4
+  source: https://huggingface.co/Qwen/Qwen2-VL-7B-Instruct/blob/main/config.json
+benchmarks:
+  - name: MMMU
+    score: 54.1
+    reported_by: vendor
+    source: https://huggingface.co/Qwen/Qwen2-VL-7B-Instruct
+    evaluation:
+      benchmark_version: MMMU 验证集
+      harness: Instruct
+highlights:
+  - 采用动态分辨率，支持图文对话、视频理解和多语言图像文字识别
+  - 百炼已停用 qwen2-vl-7b-instruct 接口，公开权重仍可下载
+sources:
+  - https://qwenlm.github.io/blog/qwen2-vl/
+  - https://github.com/QwenLM/Qwen3-VL
+  - https://huggingface.co/Qwen/Qwen2-VL-7B-Instruct
+  - https://huggingface.co/Qwen/Qwen2-VL-7B-Instruct/blob/main/config.json
+  - https://help.aliyun.com/zh/model-studio/model-depreciation
+verified_at: 2026-12-29

@@ -1,0 +1,77 @@
+id: openpangu-r-72b-2512
+name: openPangu-R-72B-2512
+vendor: huawei
+family: openpangu-r
+tier: flagship
+generation: R 72B 2512
+predecessor: null
+open_weights: true
+reasoning: true
+dates:
+  announced: 2025-12
+  ga: 2025-12
+  deprecated: null
+  retired: null
+specs:
+  context_window: 131072
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 74
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  active: 15
+  layers: 50
+  d: 4608
+  heads: 64
+  kv: 4
+  attn: GQA
+  experts: 80
+  topk: 8
+  shared: 2
+  mtp: true
+  total: 74
+  source: https://gitcode.com/openpangu/openPangu-R-72B-2512
+benchmarks:
+  - name: MMLU-Pro
+    score: 84.8
+    reported_by: vendor
+    source: https://gitcode.com/openpangu/openPangu-R-72B-2512
+    evaluation:
+      reasoning_effort: 慢思考
+      harness: Exact Match
+  - name: GPQA Diamond
+    score: 83.2
+    reported_by: vendor
+    source: https://gitcode.com/openpangu/openPangu-R-72B-2512
+    evaluation:
+      reasoning_effort: 慢思考
+      harness: Avg@4
+  - name: AIME 2024
+    score: 89
+    reported_by: vendor
+    source: https://gitcode.com/openpangu/openPangu-R-72B-2512
+    evaluation:
+      reasoning_effort: 慢思考
+      harness: Avg@16
+  - name: AIME 2025
+    score: 81.3
+    reported_by: vendor
+    source: https://gitcode.com/openpangu/openPangu-R-72B-2512
+    evaluation:
+      reasoning_effort: 慢思考
+      harness: Avg@16
+highlights:
+  - 型号名沿用 72B，官方模型卡列出的总参数为 740 亿，激活参数为 150 亿。
+  - 从 80 个路由专家中选择 8 个，另有 2 个共享专家，可切换快慢思考。
+sources:
+  - https://gitcode.com/openpangu/openPangu-R-72B-2512
+  - https://gitcode.com/openpangu/openPangu-R-72B-2512/commits/main
+  - https://huggingface.co/openpangu/openPangu-R-72B-2512/blob/main/config.json
+verified_at: 2026-12-29

@@ -13,18 +13,51 @@ dates:
   retired: null
 specs:
   context_window: 128000
-  max_output: null
+  max_output: 128000
   modalities_in:
     - text
+    - image
   modalities_out:
     - text
-  knowledge_cutoff: null
+  knowledge_cutoff: 2024-08
   params_b: 12
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
-highlights: []
+arch:
+  type: dense
+  source: https://arxiv.org/html/2503.19786v1
+benchmarks:
+  - name: MMLU
+    score: 74.5
+    reported_by: vendor
+    source: https://gemma.ai/models/gemma-3/
+    evaluation:
+      harness: 预训练版，5-shot
+  - name: MMLU-Pro
+    score: 60.6
+    reported_by: vendor
+    source: https://gemma.ai/models/gemma-3/
+    evaluation:
+      harness: 指令微调版，0-shot
+  - name: HumanEval
+    score: 85.4
+    reported_by: vendor
+    source: https://gemma.ai/models/gemma-3/
+    evaluation:
+      harness: 指令微调版，0-shot
+  - name: MMMU
+    score: 59.6
+    reported_by: vendor
+    source: https://gemma.ai/models/gemma-3/
+    evaluation:
+      benchmark_version: MMMU 验证集
+      harness: 指令微调版
+highlights:
+  - 使用 SigLIP 视觉编码器处理图像，文字与图像共享 128K 上下文，输出需扣除输入长度
+  - 每五层局部注意力搭配一层全局注意力，减少长上下文的缓存占用
 sources:
   - https://blog.google/innovation-and-ai/technology/developers-tools/gemma-3/
+  - https://gemma.ai/models/gemma-3/
+  - https://arxiv.org/html/2503.19786v1
 verified_at: 2026-09-25

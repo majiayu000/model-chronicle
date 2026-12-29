@@ -4,28 +4,43 @@ vendor: openai
 family: gpt
 tier: mid
 generation: "5.3"
-predecessor: gpt-4-1
+predecessor: gpt-5-2-instant
 open_weights: false
 reasoning: true
 dates:
   announced: 2026-03-03
   ga: 2026-03-03
-  deprecated: null
-  retired: null
+  deprecated: 2026-05-08
+  retired: 2026-08-10
 specs:
-  context_window: null
-  max_output: null
+  context_window: 128000
+  max_output: 16384
   modalities_in:
     - text
+    - image
+    - pdf
   modalities_out:
     - text
-  knowledge_cutoff: null
+  knowledge_cutoff: 2025-08
   params_b: null
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
-highlights: []
+benchmarks:
+  - name: AIME 2025
+    score: 65.4
+    reported_by: vendor
+    source: https://openai.com/index/gpt-5-5-instant/
+    evaluation:
+      benchmark_version: AIME 2025
+highlights:
+  - 改善联网检索结果的整合与对话流畅性，减少无关铺垫和不必要的拒答
+  - gpt-5.3-chat-latest API 已停用，官方建议改用 GPT-5.6 Sol
 sources:
   - https://openai.com/index/gpt-5-3-instant/
+  - https://developers.openai.com/api/docs/models/gpt-5.3-chat-latest
+  - https://developers.openai.com/api/docs/guides/file-inputs
+  - https://developers.openai.com/api/docs/deprecations
+  - https://openai.com/index/gpt-5-5-instant/
+  - https://openai.com/index/gpt-5-3-instant-system-card/
 verified_at: 2026-09-25

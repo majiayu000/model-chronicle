@@ -1,0 +1,72 @@
+id: mistral-small-3-2
+name: Mistral Small 3.2
+vendor: mistral
+family: mistral-small
+tier: small
+generation: "3.2"
+predecessor: mistral-small-3-1
+open_weights: true
+dates:
+  announced: 2025-06-20
+  ga: 2025-06-23
+  deprecated: 2026-04-30
+  retired: 2026-07-31
+specs:
+  context_window: 128000
+  max_output: null
+  modalities_in:
+    - text
+    - image
+    - pdf
+  modalities_out:
+    - text
+  knowledge_cutoff: 2023-10
+  params_b: 24
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  layers: 40
+  d: 5120
+  heads: 32
+  kv: 8
+  vocab: 131072
+  source: https://huggingface.co/mistralai/Mistral-Small-3.2-24B-Instruct-2506/raw/main/config.json
+benchmarks:
+  - name: MMLU
+    score: 80.5
+    reported_by: vendor
+    source: https://huggingface.co/mistralai/Mistral-Small-3.2-24B-Instruct-2506
+    evaluation:
+      harness: 指令版
+  - name: MMLU-Pro
+    score: 69.06
+    reported_by: vendor
+    source: https://huggingface.co/mistralai/Mistral-Small-3.2-24B-Instruct-2506
+    evaluation:
+      harness: 指令版，5-shot CoT
+  - name: GPQA Diamond
+    score: 46.13
+    reported_by: vendor
+    source: https://huggingface.co/mistralai/Mistral-Small-3.2-24B-Instruct-2506
+    evaluation:
+      harness: 指令版，5-shot CoT
+  - name: MMMU
+    score: 62.5
+    reported_by: vendor
+    source: https://huggingface.co/mistralai/Mistral-Small-3.2-24B-Instruct-2506
+    evaluation:
+      harness: 指令版
+highlights:
+  - 改进指令遵循和函数调用，减少重复生成
+  - 6 月 20 日发布 Apache 2.0 权重，6 月 23 日开放 mistral-small-2506 接口
+sources:
+  - https://docs.mistral.ai/resources/release-notes/2025-06-20-mistral-small-3-2-release
+  - https://docs.mistral.ai/resources/release-notes/2025-06-23-mistral-small-3-2-api-available
+  - https://docs.mistral.ai/models/mistral-small-3-2-25-06
+  - https://huggingface.co/mistralai/Mistral-Small-3.2-24B-Instruct-2506/raw/main/config.json
+  - https://huggingface.co/mistralai/Mistral-Small-3.2-24B-Instruct-2506
+  - https://docs.mistral.ai/studio/document-processing/document-qna
+  - https://huggingface.co/mistralai/Mistral-Small-3.2-24B-Instruct-2506/raw/main/SYSTEM_PROMPT.txt
+verified_at: 2026-12-29

@@ -1,0 +1,51 @@
+id: devstral-small-2
+name: Devstral Small 2
+vendor: mistral
+family: devstral
+tier: small
+generation: "2"
+predecessor: devstral-small-1-1
+open_weights: true
+dates:
+  announced: 2025-12-09
+  ga: null
+  deprecated: 2026-02-27
+  retired: 2026-03-31
+specs:
+  context_window: 256000
+  max_output: null
+  modalities_in:
+    - text
+    - image
+    - pdf
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 24
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  layers: 40
+  d: 5120
+  heads: 32
+  kv: 8
+  vocab: 131072
+  source: https://huggingface.co/mistralai/Devstral-Small-2-24B-Instruct-2512/raw/main/config.json
+benchmarks:
+  - name: SWE-bench Verified
+    score: 68
+    reported_by: vendor
+    source: https://mistral.ai/news/devstral-2-vibe-cli/
+highlights:
+  - 在 24B 规模下增加图像输入，将上下文扩展到 256K
+  - 以 Apache 2.0 开放权重，托管接口通过 Labs 提供
+sources:
+  - https://mistral.ai/news/devstral-2-vibe-cli/
+  - https://docs.mistral.ai/resources/release-notes/2025-12-09-devstral-2-and-devstral-small-2-release
+  - https://huggingface.co/mistralai/Devstral-Small-2-24B-Instruct-2512
+  - https://docs.mistral.ai/models/devstral-small-2-25-12
+  - https://huggingface.co/mistralai/Devstral-Small-2-24B-Instruct-2512/raw/main/config.json
+  - https://docs.mistral.ai/studio/document-processing/document-qna
+verified_at: 2026-12-29

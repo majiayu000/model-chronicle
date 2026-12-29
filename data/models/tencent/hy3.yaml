@@ -1,0 +1,71 @@
+id: hy3
+name: Hy3
+vendor: tencent
+family: hy
+tier: flagship
+generation: "3"
+predecessor: hy-2-0-think
+open_weights: true
+reasoning: true
+dates:
+  announced: 2026-04-23
+  ga: 2026-07-06
+  deprecated: null
+  retired: null
+specs:
+  context_window: 262144
+  max_output: 128000
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 295
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+price_history:
+  - observed_at: 2026-12-29
+    input_per_mtok: 0.132
+    output_per_mtok: 0.528
+    source: https://indonesia.tencentcloud.com/document/product/1300/78937
+    note: 腾讯云国际站 TokenHub 新加坡区，非缓存文本推理美元标价
+arch:
+  type: moe
+  total: 295
+  active: 21
+  layers: 80
+  heads: 64
+  kv: 8
+  d: 4096
+  vocab: 120832
+  attn: GQA
+  experts: 192
+  topk: 8
+  mtp: true
+  source: https://huggingface.co/tencent/Hy3
+benchmarks:
+  - name: SWE-bench Verified
+    score: 78
+    reported_by: vendor
+    source: https://huggingface.co/tencent/Hy3/blob/main/assets/benchmark-appendix.png
+    evaluation:
+      reasoning_effort: 最高档
+      harness: SWE-agent
+  - name: GPQA Diamond
+    score: 90.4
+    reported_by: vendor
+    source: https://huggingface.co/tencent/Hy3/blob/main/assets/benchmark-appendix.png
+    evaluation:
+      reasoning_effort: 最高档
+highlights:
+  - 4 月推出开放权重的预览版，7 月正式版扩大强化学习规模，改进工具调用与长对话处理
+  - 主模型共 295B 参数，另有 3.8B 参数的多 token 预测层，支持保留式思考
+sources:
+  - https://cloud.tencent.com/document/product/1823/130675
+  - https://huggingface.co/tencent/Hy3
+  - https://huggingface.co/tencent/Hy3/blob/main/config.json
+  - https://cloud.tencent.com/document/product/1823/130051
+  - https://huggingface.co/tencent/Hy3/blob/main/assets/benchmark-appendix.png
+  - https://indonesia.tencentcloud.com/document/product/1300/78937
+verified_at: 2026-12-29

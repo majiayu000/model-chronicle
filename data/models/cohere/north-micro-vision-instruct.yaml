@@ -1,0 +1,56 @@
+id: north-micro-vision-instruct
+name: North Micro Vision Instruct
+vendor: cohere
+family: north
+tier: small
+generation: Micro Vision Instruct
+predecessor: null
+open_weights: true
+dates:
+  announced: 2026-08-12
+  ga: 2026-08-12
+  deprecated: null
+  retired: null
+specs:
+  context_window: 128000
+  max_output: null
+  modalities_in:
+    - text
+    - image
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 2.4
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks:
+  - name: MMMU
+    score: 32.9
+    reported_by: vendor
+    source: https://huggingface.co/CohereLabs/North-Micro-Vision-Instruct
+    evaluation:
+      benchmark_version: DEV_VAL
+      harness: VLMEvalKit，生成上限 1,024 个 token，模型卡小数换算为百分比
+  - name: MMLU
+    score: 50.4
+    reported_by: vendor
+    source: https://huggingface.co/CohereLabs/North-Micro-Vision-Instruct
+    evaluation:
+      benchmark_version: test
+      harness: VLMEvalKit，生成上限 1,024 个 token，模型卡小数换算为百分比
+  - name: MMLU-Pro
+    score: 30.7
+    reported_by: vendor
+    source: https://huggingface.co/CohereLabs/North-Micro-Vision-Instruct
+    evaluation:
+      benchmark_version: test
+      harness: VLMEvalKit，生成上限 1,024 个 token，模型卡小数换算为百分比
+highlights:
+  - 将 20 亿参数语言模型与 4 亿参数视觉编码器结合，支持多图和原始宽高比
+  - 128K 是语言主干的窗口，多模态提示已验证至 8K
+  - 采用 Apache 2.0 许可，适用于图表、文档和截图理解
+sources:
+  - https://huggingface.co/blog/CohereLabs/meet-north-micro-vision-instruct
+  - https://huggingface.co/CohereLabs/North-Micro-Vision-Instruct
+verified_at: 2026-12-29

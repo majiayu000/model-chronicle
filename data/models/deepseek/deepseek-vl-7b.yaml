@@ -1,0 +1,53 @@
+id: deepseek-vl-7b
+name: DeepSeek-VL-7B
+vendor: deepseek
+family: deepseek-vl
+tier: flagship
+generation: "1"
+predecessor: null
+open_weights: true
+dates:
+  announced: 2024-03-11
+  ga: 2024-03-11
+  deprecated: null
+  retired: null
+specs:
+  context_window: 4096
+  max_output: null
+  modalities_in:
+    - text
+    - image
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 7
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  layers: 30
+  vocab: 102400
+  vision: adapter
+  source: https://huggingface.co/deepseek-ai/deepseek-vl-7b-chat/raw/main/config.json
+benchmarks:
+  - name: MMMU
+    score: 36.6
+    reported_by: vendor
+    source: https://arxiv.org/html/2403.05525v1
+    evaluation:
+      benchmark_version: MMMU（图文理解）
+  - name: MMLU
+    score: 52.4
+    reported_by: vendor
+    source: https://arxiv.org/html/2403.05525v1
+    evaluation:
+      benchmark_version: MMLU（Chat）
+highlights:
+  - 首代视觉语言模型，同步发布基座和对话权重
+  - 组合 SigLIP 和 SAM 编码器，融合高低分辨率图像特征
+sources:
+  - https://github.com/deepseek-ai/DeepSeek-VL
+  - https://arxiv.org/html/2403.05525v1
+  - https://huggingface.co/deepseek-ai/deepseek-vl-7b-chat/raw/main/config.json
+verified_at: 2026-12-29

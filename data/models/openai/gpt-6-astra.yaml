@@ -18,9 +18,10 @@ specs:
   modalities_in:
     - text
     - image
+    - pdf
   modalities_out:
     - text
-  knowledge_cutoff: null
+  knowledge_cutoff: 2026-04
   params_b: null
   pricing:
     input_per_mtok: 10
@@ -30,8 +31,15 @@ benchmarks:
     score: 96
     reported_by: vendor
     source: https://openai.com/index/gpt-6-astra/
-highlights: []
+    evaluation:
+      benchmark_version: GPQA Diamond
+      reasoning_effort: 各推理强度中的最高分
+highlights:
+  - GPT-6 系列首个旗舰型号，面向跨工具的复杂专业工作、编程和科学研究
+  - 支持 105 万 token 上下文，标准文本价与 Fast 模式分开计费
 sources:
   - https://openai.com/index/gpt-6-astra/
   - https://developers.openai.com/api/docs/models/gpt-6-astra
+  - https://developers.openai.com/api/docs/guides/file-inputs
+  - https://developers.openai.com/api/docs/changelog
 verified_at: 2026-09-25

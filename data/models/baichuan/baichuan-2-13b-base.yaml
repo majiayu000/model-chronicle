@@ -1,0 +1,53 @@
+id: baichuan-2-13b-base
+name: Baichuan2-13B-Base
+vendor: baichuan
+family: baichuan
+tier: mid
+generation: 2 Base
+predecessor: baichuan-13b-base
+open_weights: true
+dates:
+  announced: '2023-09-06'
+  ga: '2023-09-06'
+  deprecated: null
+  retired: null
+specs:
+  context_window: 4096
+  max_output: null
+  modalities_in:
+  - text
+  modalities_out:
+  - text
+  knowledge_cutoff: null
+  params_b: 13
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks:
+- name: MMLU
+  score: 59.17
+  reported_by: vendor
+  source: https://github.com/baichuan-inc/Baichuan2
+  evaluation:
+    harness: hendrycks/test，5-shot
+- name: HumanEval
+  score: 17.07
+  reported_by: vendor
+  source: https://github.com/baichuan-inc/Baichuan2
+  evaluation:
+    harness: OpenCompass，0-shot
+highlights:
+- 在 2.6 万亿个 token 上预训练，开放基座权重供继续训练
+sources:
+- https://github.com/baichuan-inc/Baichuan2
+- https://github.com/baichuan-inc/Baichuan-13B
+- https://huggingface.co/baichuan-inc/Baichuan2-13B-Base
+- https://huggingface.co/baichuan-inc/Baichuan2-13B-Base/blob/main/config.json
+verified_at: '2026-12-29'
+arch:
+  type: dense
+  source: https://huggingface.co/baichuan-inc/Baichuan2-13B-Base/blob/main/config.json
+  layers: 40
+  d: 5120
+  heads: 40
+  vocab: 125696

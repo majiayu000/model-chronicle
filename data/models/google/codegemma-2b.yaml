@@ -1,0 +1,43 @@
+id: codegemma-2b
+name: CodeGemma 2B
+vendor: google
+family: codegemma
+tier: small
+generation: "1.0"
+predecessor: null
+open_weights: true
+dates:
+  announced: 2024-04-09
+  ga: 2024-04-09
+  deprecated: null
+  retired: null
+specs:
+  context_window: 8192
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 2
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://arxiv.org/html/2406.11409v1
+benchmarks:
+  - name: HumanEval
+    score: 31.1
+    reported_by: vendor
+    source: https://arxiv.org/html/2406.11409v1
+    evaluation:
+      harness: 预训练版，Python
+highlights:
+  - 以代码数据继续训练，支持低延迟的本地代码补全
+sources:
+  - https://gemma.ai/models/releases/
+  - https://developers.googleblog.com/gemma-family-expands-with-models-tailored-for-developers-and-researchers/
+  - https://arxiv.org/html/2406.11409v1
+  - https://arxiv.org/html/2403.08295v1
+verified_at: 2026-12-29

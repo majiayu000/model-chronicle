@@ -1,0 +1,51 @@
+id: hunyuan-large
+name: Hunyuan-Large Instruct
+vendor: tencent
+family: hunyuan
+tier: flagship
+generation: Large
+predecessor: null
+open_weights: true
+dates:
+  announced: 2024-11-05
+  ga: 2024-11-05
+  deprecated: null
+  retired: null
+specs:
+  context_window: 128000
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 389
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  total: 389
+  active: 52
+  attn: GQA
+  source: https://huggingface.co/tencent/Hunyuan-Large
+benchmarks:
+  - name: MMLU
+    score: 89.9
+    reported_by: vendor
+    source: https://huggingface.co/tencent/Hunyuan-Large
+  - name: GPQA Diamond
+    score: 42.4
+    reported_by: vendor
+    source: https://huggingface.co/tencent/Hunyuan-Large
+  - name: HumanEval
+    score: 90
+    reported_by: vendor
+    source: https://huggingface.co/tencent/Hunyuan-Large
+highlights:
+  - 开放 389B 混合专家模型权重，每个 token 激活 52B 参数
+  - 指令版支持 128K 上下文，另行发布的预训练版支持 256K
+sources:
+  - https://github.com/Tencent-Hunyuan/Tencent-Hunyuan-Large
+  - https://huggingface.co/tencent/Hunyuan-Large
+verified_at: 2026-12-29

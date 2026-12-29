@@ -28,9 +28,33 @@ specs:
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
-highlights: []
+price_history:
+  - observed_at: 2026-12-29
+    input_per_mtok: 2
+    output_per_mtok: 12
+    source: https://aistudio.google.com/docs/models/gemini-3.1-pro-preview
+    note: 标准付费档的文本价，适用于不超过 200K token 的提示，输出包含思考 token
+benchmarks:
+  - name: GPQA Diamond
+    score: 94.3
+    reported_by: vendor
+    source: https://deepmind.google/models/model-cards/gemini-3-1-pro/
+    evaluation:
+      tools: false
+      reasoning_effort: High
+  - name: SWE-bench Verified
+    score: 80.6
+    reported_by: vendor
+    source: https://deepmind.google/models/model-cards/gemini-3-1-pro/
+    evaluation:
+      reasoning_effort: High
+      harness: 单次尝试
+highlights:
+  - 基于 3 Pro 改进复杂推理能力，Gemini API 首发为预览版
 sources:
   - https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-1-pro/
   - https://ai.google.dev/gemini-api/docs/models/gemini-3.1-pro-preview
+  - https://aistudio.google.com/docs/deprecations
+  - https://deepmind.google/models/model-cards/gemini-3-1-pro/
+  - https://aistudio.google.com/docs/models/gemini-3.1-pro-preview
 verified_at: 2026-09-25

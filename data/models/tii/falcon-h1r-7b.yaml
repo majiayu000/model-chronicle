@@ -1,0 +1,52 @@
+id: falcon-h1r-7b
+name: Falcon-H1R-7B
+vendor: tii
+family: falcon-h1
+tier: small
+generation: H1R
+predecessor: falcon-h1-7b-base
+open_weights: true
+dates:
+  announced: '2026-01-05'
+  ga: '2026-01-05'
+  deprecated: null
+  retired: null
+specs:
+  context_window: 262144
+  max_output: null
+  modalities_in:
+  - text
+  modalities_out:
+  - text
+  knowledge_cutoff: null
+  params_b: 7
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks:
+- name: AIME 2024
+  score: 88.1
+  reported_by: vendor
+  source: https://huggingface.co/tiiuae/Falcon-H1R-7B
+- name: AIME 2025
+  score: 83.1
+  reported_by: vendor
+  source: https://huggingface.co/tiiuae/Falcon-H1R-7B
+- name: GPQA Diamond
+  score: 61.3
+  reported_by: vendor
+  source: https://huggingface.co/tiiuae/Falcon-H1R-7B
+- name: MMLU-Pro
+  score: 72.1
+  reported_by: vendor
+  source: https://huggingface.co/tiiuae/Falcon-H1R-7B
+highlights:
+- 基于 Falcon-H1-7B 基座，在长推理轨迹上监督微调并进行 GRPO 强化学习
+- 沿用 Transformer 与 Mamba2 混合架构，官方建议生成时最多设置 65,536 个新 token
+sources:
+- https://huggingface.co/blog/tiiuae/falcon-h1r-7b
+- https://falconllm.tii.ae/tii-launches-falcon-reasoning-best-7b-ai-model-globally-also-outperforms-larger-models.html
+- https://huggingface.co/tiiuae/Falcon-H1R-7B
+- https://huggingface.co/tiiuae/Falcon-H1R-7B/blob/main/config.json
+verified_at: '2026-12-29'
+reasoning: true

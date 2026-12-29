@@ -12,7 +12,7 @@ dates:
   deprecated: null
   retired: null
 specs:
-  context_window: null
+  context_window: 65536
   max_output: null
   modalities_in:
   - text
@@ -23,9 +23,32 @@ specs:
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
+benchmarks:
+- name: MMLU
+  score: 69.1
+  reported_by: vendor
+  source: https://huggingface.co/allenai/Olmo-3-7B-Instruct
+- name: AIME 2024
+  score: 44.3
+  reported_by: vendor
+  source: https://huggingface.co/allenai/Olmo-3-7B-Instruct
+- name: AIME 2025
+  score: 32.5
+  reported_by: vendor
+  source: https://huggingface.co/allenai/Olmo-3-7B-Instruct
 highlights:
-- 支持对话、工具调用与多轮交互
+- 针对多轮对话与工具调用进行指令微调，公开各阶段权重
 sources:
 - https://allenai.org/blog/olmo3
+- https://huggingface.co/allenai/Olmo-3-7B-Instruct
+- https://huggingface.co/allenai/Olmo-3-7B-Instruct/blob/main/config.json
 verified_at: '2026-09-30'
+reasoning: false
+arch:
+  type: dense
+  source: https://huggingface.co/allenai/Olmo-3-7B-Instruct/blob/main/config.json
+  layers: 32
+  d: 4096
+  heads: 32
+  kv: 32
+  vocab: 100278

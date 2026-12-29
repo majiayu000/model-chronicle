@@ -1,21 +1,24 @@
 id: seed-2-1
-name: Seed2.1
+name: Doubao Seed 2.1 Pro
 vendor: bytedance
 family: seed
 tier: flagship
-generation: '2.1'
+generation: "2.1"
 predecessor: seed-2-0
 open_weights: false
+reasoning: true
 dates:
-  announced: '2026-06-23'
-  ga: null
+  announced: 2026-06-23
+  ga: 2026-06-23
   deprecated: null
   retired: null
 specs:
-  context_window: null
-  max_output: null
+  context_window: 1048576
+  max_output: 262144
   modalities_in:
   - text
+  - image
+  - video
   modalities_out:
   - text
   knowledge_cutoff: null
@@ -24,7 +27,13 @@ specs:
     input_per_mtok: null
     output_per_mtok: null
 benchmarks: []
-highlights: []
+highlights:
+- 6 月 23 日与 Turbo 同步在豆包、TRAE 和火山方舟开放，支持跨文件检索、工具调用和长任务执行
+- 6 月版上下文为 256K，9 月的 260915 版扩展到 1M，最大输出均为 256K
 sources:
 - https://seed.bytedance.com/en/model_cards
-verified_at: '2026-09-26'
+- https://seed.bytedance.com/zh/blog/seed2-1-officially-released-advancing-ai-productivity
+- https://seed.bytedance.com/zh/seed2_1/
+- https://console.volcengine.com/ark/region%3Acn-beijing/docs/model-release-announcement
+- https://console.volcengine.com/ark/region%3Acn-beijing/model/detail?Id=doubao-seed-2-1-pro
+verified_at: 2026-09-26

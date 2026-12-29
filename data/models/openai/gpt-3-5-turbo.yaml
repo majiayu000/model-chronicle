@@ -8,25 +8,55 @@ predecessor: null
 open_weights: false
 dates:
   announced: 2023-03-01
-  ga: 2023-03-01
+  ga: 2023-07-06
   deprecated: 2026-04-22
   retired: 2026-10-23
 specs:
-  context_window: null
-  max_output: null
+  context_window: 16385
+  max_output: 4096
   modalities_in:
     - text
   modalities_out:
     - text
-  knowledge_cutoff: null
+  knowledge_cutoff: 2021-09
   params_b: null
   pricing:
-    input_per_mtok: null
-    output_per_mtok: null
+    input_per_mtok: 2
+    output_per_mtok: 2
+price_history:
+  - observed_at: 2023-03-01
+    input_per_mtok: 2
+    output_per_mtok: 2
+    source: https://openai.com/index/introducing-chatgpt-and-whisper-apis/
+    note: 发布时输入、输出统一计价，由每千 token 价格换算
+  - observed_at: 2023-06-13
+    input_per_mtok: 1.5
+    output_per_mtok: 2
+    source: https://openai.com/index/function-calling-and-other-api-updates/
+    note: 标准版输入价格下调 25%，不含单独的 16K 型号
+  - observed_at: 2023-11-06
+    input_per_mtok: 1
+    output_per_mtok: 2
+    source: https://openai.com/index/new-models-and-developer-products-announced-at-devday/
+    note: 新发布的 16K 默认版本
+  - observed_at: 2024-01-25
+    input_per_mtok: 0.5
+    output_per_mtok: 1.5
+    source: https://openai.com/index/new-embedding-models-and-api-updates/
+    note: 官方公布下一周推出的 0125 版本价格，日期为公告日
 benchmarks: []
-highlights: []
+highlights:
+  - 3 月 1 日开放 ChatGPT 所用的对话模型，7 月 6 日宣布 API 正式可用，首发每千 token 0.002 美元
+  - 所列上下文和最大输出取自后期 API 版本，首发时尚未开放 16K 上下文
+  - API 停用时，官方建议改用 GPT-5.6 Terra
 sources:
   - https://openai.com/index/introducing-chatgpt-and-whisper-apis/
   - https://developers.openai.com/api/docs/models/gpt-3.5-turbo
   - https://developers.openai.com/api/docs/deprecations
+  - https://openai.com/index/function-calling-and-other-api-updates/
+  - https://openai.com/index/new-models-and-developer-products-announced-at-devday/
+  - https://openai.com/index/new-embedding-models-and-api-updates/
+  - https://openai.com/index/gpt-4-api-general-availability/
+  - https://community.openai.com/t/gpt-4-api-general-availability-and-deprecation-of-older-models-in-the-completions-api/289518
+  - https://community.openai.com/t/introducing-chatgpt-and-whisper-apis/80485
 verified_at: 2026-09-25

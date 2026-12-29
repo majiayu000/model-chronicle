@@ -8,12 +8,12 @@ predecessor: null
 open_weights: false
 reasoning: true
 dates:
-  announced: 2025-03
-  ga: 2025-03
+  announced: 2025-03-16
+  ga: 2025-03-16
   deprecated: null
   retired: null
 specs:
-  context_window: null
+  context_window: 32000
   max_output: null
   modalities_in:
   - text
@@ -26,7 +26,10 @@ specs:
     output_per_mtok: null
 benchmarks: []
 highlights:
-- 文心系列首个深度推理模型
+- 在文心 4.5 基础上训练深度思考能力，可自主调用搜索、图像理解和代码解释工具
+- 3 月 16 日在文心一言免费开放，千帆 4 月 1 日上架预览接口，4 月 15 日上架正式接口
 sources:
-- https://ir.baidu.com/news-releases/news-release-details/baidu-announces-first-quarter-2025-results
-verified_at: '2026-09-26'
+- https://home.baidu.com/home/index/news_detail/id/18020
+- https://ai.baidu.com/ai-doc/WENXINWORKSHOP/flxu4ej5u
+- https://home.baidu.com/home/index/news_detail/id/18038
+verified_at: 2026-09-26

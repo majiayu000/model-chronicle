@@ -1,0 +1,51 @@
+id: qwen1-5-7b
+name: Qwen1.5-7B
+vendor: qwen
+family: qwen
+tier: small
+generation: "1.5"
+predecessor: qwen-7b
+open_weights: true
+dates:
+  announced: 2024-02-04
+  ga: 2024-02-04
+  deprecated: null
+  retired: 2026-03-30
+specs:
+  context_window: 32768
+  max_output: null
+  modalities_in: [text]
+  modalities_out: [text]
+  knowledge_cutoff: null
+  params_b: 7
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  layers: 32
+  d: 4096
+  heads: 32
+  kv: 32
+  source: https://huggingface.co/Qwen/Qwen1.5-7B/blob/main/config.json
+benchmarks:
+  - name: MMLU
+    score: 61
+    reported_by: vendor
+    source: https://qwenlm.github.io/blog/qwen1.5/
+    evaluation:
+      harness: 基础模型，5-shot
+  - name: HumanEval
+    score: 36
+    reported_by: vendor
+    source: https://qwenlm.github.io/blog/qwen1.5/
+    evaluation:
+      harness: 基础模型
+highlights:
+  - 同步提供基础与对话权重，支持 32K 上下文和多语言对话
+  - 百炼已停用 qwen1.5-7b-chat 接口，公开权重仍可下载
+sources:
+  - https://qwenlm.github.io/blog/qwen1.5/
+  - https://huggingface.co/Qwen/Qwen1.5-7B/blob/main/config.json
+  - https://help.aliyun.com/zh/model-studio/model-depreciation
+verified_at: 2026-12-29

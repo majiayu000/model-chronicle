@@ -3,38 +3,80 @@ name: GLM-4.7
 vendor: zhipu
 family: glm
 tier: flagship
-generation: '4.7'
+generation: "4.7"
 predecessor: glm-4-6
 open_weights: true
 reasoning: true
 dates:
-  announced: '2025-12-22'
-  ga: '2025-12-22'
+  announced: 2025-12-22
+  ga: 2025-12-22
   deprecated: null
   retired: null
 specs:
-  context_window: null
-  max_output: null
+  context_window: 200000
+  max_output: 128000
   modalities_in:
-  - text
+    - text
   modalities_out:
-  - text
+    - text
   knowledge_cutoff: null
-  params_b: null
+  params_b: 355
   pricing:
     input_per_mtok: null
     output_per_mtok: null
+price_history:
+  - observed_at: 2026-12-29
+    input_per_mtok: 0.6
+    output_per_mtok: 2.2
+    source: https://docs.z.ai/guides/overview/pricing
+    note: Z.ai 国际站标准文本 API 非缓存价
+arch:
+  type: moe
+  layers: 92
+  d: 5120
+  heads: 96
+  kv: 8
+  vocab: 151552
+  experts: 160
+  topk: 8
+  shared: 1
+  total: 355
+  active: 32
+  source: https://huggingface.co/zai-org/GLM-4.7/raw/main/config.json
 benchmarks:
-- name: SWE-bench Verified
-  score: 73.8
-  reported_by: vendor
-  source: https://z.ai/blog/glm-4.7
-- name: GPQA Diamond
-  score: 85.7
-  reported_by: vendor
-  source: https://z.ai/blog/glm-4.7
+  - name: MMLU-Pro
+    score: 84.3
+    reported_by: vendor
+    source: https://huggingface.co/zai-org/GLM-4.7
+    evaluation:
+      benchmark_version: MMLU-Pro
+  - name: GPQA Diamond
+    score: 85.7
+    reported_by: vendor
+    source: https://huggingface.co/zai-org/GLM-4.7
+    evaluation:
+      benchmark_version: GPQA Diamond
+  - name: AIME 2025
+    score: 95.7
+    reported_by: vendor
+    source: https://huggingface.co/zai-org/GLM-4.7
+    evaluation:
+      benchmark_version: AIME 2025
+  - name: SWE-bench Verified
+    score: 73.8
+    reported_by: vendor
+    source: https://huggingface.co/zai-org/GLM-4.7
+    evaluation:
+      benchmark_version: SWE-bench Verified
+      harness: 温度 0.7、top_p 1.0，最多生成 16,384 token
 highlights:
-- 提升多语言代码智能体和工具调用能力
+  - 支持在工具调用间思考，也能跨轮保留推理过程
+  - 可按对话轮次控制是否开启思考模式
 sources:
-- https://z.ai/blog/glm-4.7
-verified_at: '2026-09-26'
+  - https://z.ai/blog/glm-4.7
+  - https://huggingface.co/zai-org/GLM-4.7
+  - https://github.com/zai-org/GLM-4.5
+  - https://docs.z.ai/guides/llm/glm-4.7
+  - https://huggingface.co/zai-org/GLM-4.7/raw/main/config.json
+  - https://docs.z.ai/guides/overview/pricing
+verified_at: 2026-09-26

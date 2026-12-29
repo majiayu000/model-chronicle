@@ -26,11 +26,31 @@ specs:
   pricing:
     input_per_mtok: 0.15
     output_per_mtok: 0.6
+price_history:
+  - observed_at: 2026-12-29
+    input_per_mtok: 0.15
+    output_per_mtok: 0.6
+    source: https://platform.minimax.io/docs/pricing/overview
+    note: 标准按量 API，非缓存输入
+arch:
+  type: moe
+  total: 428
+  active: 23
+  layers: 60
+  d: 6144
+  heads: 64
+  kv: 4
+  experts: 128
+  topk: 4
+  shared: 1
+  vocab: 200064
+  source: https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash/raw/main/config.json
 benchmarks: []
 highlights:
   - 9 月 27 日上线预览，10 月 19 日正式开放 API，随后发布模型权重
   - 支持文本、图像和视频输入，百万 token 上下文，约 428B 总参数和 23B 激活参数
   - 全模型采用稀疏注意力，并支持五档推理深度
+  - API 默认输出上限为 128K，可提高到 512K
 sources:
   - https://x.com/MiniMaxAgent/status/2104079819881517400
   - https://platform.minimax.io/docs/guides/text-generation
@@ -38,9 +58,8 @@ sources:
   - https://www.minimax.io/blog/minimax-m31f
   - https://code.minimax.io/tools/m3.1-flash
   - https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash
+  - https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash/raw/main/config.json
+  - https://platform.minimax.io/docs/guides/text-models-matrix
+  - https://platform.minimax.io/docs/release-notes/models
+  - https://platform.minimax.io/docs/pricing/overview
 verified_at: 2026-11-24
-arch:
-  type: moe
-  total: 428
-  active: 23
-  source: https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash

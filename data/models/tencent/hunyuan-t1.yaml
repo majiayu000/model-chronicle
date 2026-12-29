@@ -8,10 +8,10 @@ predecessor: null
 open_weights: false
 reasoning: true
 dates:
-  announced: '2025-03-21'
-  ga: '2025-03-21'
+  announced: 2025-02-17
+  ga: 2025-03-21
   deprecated: null
-  retired: null
+  retired: 2026-06-22
 specs:
   context_window: null
   max_output: null
@@ -26,7 +26,13 @@ specs:
     output_per_mtok: null
 benchmarks: []
 highlights:
-- 腾讯混元首个深度推理模型
+- 2 月 17 日在元宝灰度测试，3 月 21 日发布正式版并开放腾讯云 API
+- 基于 Turbo S 加入长思维链、检索增强和强化学习，首发每百万 token 输入 1 元、输出 4 元
+- 腾讯云于 2026 年 6 月 22 日停止原型号服务，建议迁移至 Hy3 preview
 sources:
 - https://cloud.tencent.com/product/events/detail/6702
-verified_at: '2026-09-26'
+- https://developer.cloud.tencent.com/article/2498837?policyId=1004
+- https://cloud.tencent.com/developer/article/2508216?policyId=1003
+- https://developer.cloud.tencent.com/article/2500817
+- https://cloud.tencent.com/announce/detail/2301
+verified_at: 2026-09-26

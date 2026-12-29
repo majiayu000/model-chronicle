@@ -19,15 +19,41 @@ specs:
   modalities_out:
   - text
   knowledge_cutoff: null
-  params_b: null
+  params_b: 314
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
+arch:
+  type: moe
+  total: 314
+  experts: 8
+  topk: 2
+  layers: 64
+  d: 6144
+  heads: 48
+  kv: 8
+  vocab: 131072
+  source: https://github.com/xai-org/grok-1
+benchmarks:
+- name: MMLU
+  score: 73
+  reported_by: vendor
+  source: https://x.ai/news/grok-1.5
+  evaluation:
+    harness: 5-shot
+- name: HumanEval
+  score: 63.2
+  reported_by: vendor
+  source: https://x.ai/news/grok-1.5
+  evaluation:
+    harness: 0-shot，pass@1
 highlights:
-- Grok 初代语言模型，权重于 2024 年 3 月开放
+- 初代 Grok 使用 8 个专家，每个 token 选择其中 2 个
+- 2024 年 3 月 17 日开放预训练基础权重，未针对对话微调
 sources:
 - https://x.ai/news/grok
 - https://x.ai/news/grok-1.5
 - https://x.ai/news/grok/model-card
+- https://x.ai/news/grok-os
+- https://github.com/xai-org/grok-1
 verified_at: '2026-09-26'

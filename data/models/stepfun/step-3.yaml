@@ -3,37 +3,66 @@ name: Step3
 vendor: stepfun
 family: step
 tier: flagship
-generation: '3'
-predecessor: null
+generation: "3"
+predecessor: step-2
 open_weights: true
+reasoning: true
 dates:
-  announced: '2025-07-31'
-  ga: '2025-07-31'
+  announced: 2025-07-31
+  ga: 2025-07-31
   deprecated: null
-  retired: null
+  retired: 2026-07-08
 specs:
   context_window: 65536
   max_output: null
   modalities_in:
-  - text
-  - image
+    - text
+    - image
   modalities_out:
-  - text
+    - text
   knowledge_cutoff: null
   params_b: 321
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
-highlights:
-- 面向视觉语言推理，321B 总参数、38B 激活参数
-sources:
-- https://chat.stepfun.com/research/en/step3
-- https://github.com/stepfun-ai/Step3
-verified_at: '2026-09-30'
-reasoning: true
 arch:
   type: moe
+  layers: 61
+  d: 7168
+  heads: 64
+  vocab: 128815
+  experts: 48
+  topk: 3
+  shared: 1
   total: 321
   active: 38
-  source: https://github.com/stepfun-ai/Step3
+  source: https://huggingface.co/stepfun-ai/step3/raw/main/config.json
+benchmarks:
+  - name: MMMU
+    score: 74.2
+    reported_by: vendor
+    source: https://raw.githubusercontent.com/stepfun-ai/Step3/main/figures/step3_bmk.jpeg
+    evaluation:
+      benchmark_version: MMMU
+  - name: AIME 2025
+    score: 82.9
+    reported_by: vendor
+    source: https://raw.githubusercontent.com/stepfun-ai/Step3/main/figures/step3_bmk.jpeg
+    evaluation:
+      benchmark_version: AIME 2025
+  - name: GPQA Diamond
+    score: 73
+    reported_by: vendor
+    source: https://raw.githubusercontent.com/stepfun-ai/Step3/main/figures/step3_bmk.jpeg
+    evaluation:
+      benchmark_version: GPQA Diamond
+highlights:
+  - 面向视觉语言推理，321B 总参数、每个 token 激活 38B
+  - 国内开放平台于 2026 年 7 月 8 日下线 step-3，推荐迁移到 Step 3.7 Flash，权重仍可下载
+sources:
+  - https://chat.stepfun.com/research/en/step3
+  - https://github.com/stepfun-ai/Step3
+  - https://platform.stepfun.com/docs/zh/guides/models/deprecations
+  - https://huggingface.co/stepfun-ai/step3/raw/main/config.json
+  - https://raw.githubusercontent.com/stepfun-ai/Step3/main/figures/step3_bmk.jpeg
+verified_at: 2026-09-30

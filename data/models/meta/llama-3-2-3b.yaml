@@ -6,15 +6,6 @@ tier: small
 generation: "3.2"
 predecessor: llama-3-1-8b
 open_weights: true
-arch:
-  type: dense
-  layers: 28
-  d: 3072
-  heads: 24
-  kv: 8
-  attn: GQA
-  vocab: 128256
-  source: https://github.com/meta-llama/llama-models/blob/main/models/llama3_2/MODEL_CARD.md
 dates:
   announced: 2024-09-25
   ga: 2024-09-25
@@ -32,11 +23,22 @@ specs:
   pricing:
     input_per_mtok: null
     output_per_mtok: null
+arch:
+  type: dense
+  layers: 28
+  d: 3072
+  heads: 24
+  kv: 8
+  attn: GQA
+  vocab: 128256
+  source: https://github.com/meta-llama/llama-models/blob/main/models/llama3_2/MODEL_CARD.md
 benchmarks:
   - name: MMLU
     score: 63.4
     reported_by: vendor
     source: https://github.com/meta-llama/llama-models/blob/main/models/llama3_2/MODEL_CARD.md
+    evaluation:
+      harness: BF16 指令微调版，5-shot，macro_avg/acc
 highlights:
   - 面向端侧与移动设备的轻量文本模型
   - 支持 128K 上下文，首发适配高通与联发科硬件

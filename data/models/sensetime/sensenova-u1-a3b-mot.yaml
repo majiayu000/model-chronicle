@@ -1,0 +1,44 @@
+id: sensenova-u1-a3b-mot
+name: SenseNova-U1-A3B-MoT
+vendor: sensetime
+family: sensenova-u
+tier: mid
+generation: U1
+predecessor: null
+open_weights: true
+dates:
+  announced: 2026-05-10
+  ga: 2026-05-10
+  deprecated: null
+  retired: null
+specs:
+  context_window: 262144
+  max_output: null
+  modalities_in:
+    - text
+    - image
+  modalities_out:
+    - text
+    - image
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  layers: 48
+  heads: 32
+  experts: 128
+  topk: 8
+  source: https://huggingface.co/sensenova/SenseNova-U1-A3B-MoT/blob/main/config.json
+benchmarks: []
+highlights:
+  - 与 U1 技术报告同步开放的混合专家版本，兼顾图像理解与生成。
+  - 语言主干包含 128 个专家，每个词元选择 8 个。
+sources:
+  - https://huggingface.co/sensenova/SenseNova-U1-A3B-MoT
+  - https://huggingface.co/sensenova/SenseNova-U1-A3B-MoT/blob/main/config.json
+  - https://github.com/OpenSenseNova/SenseNova-U1/blob/main/docs/u1_model.md
+  - https://huggingface.co/sensenova/SenseNova-U1-8B-MoT
+verified_at: 2026-12-29

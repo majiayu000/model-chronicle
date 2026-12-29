@@ -1,0 +1,59 @@
+id: openpangu-embedded-1b-v1-1
+name: openPangu-Embedded-1B-V1.1
+vendor: huawei
+family: openpangu-embedded
+tier: small
+generation: 1B V1.1
+predecessor: openpangu-embedded-1b
+open_weights: true
+dates:
+  announced: 2025-09
+  ga: 2025-09
+  deprecated: null
+  retired: null
+specs:
+  context_window: 32768
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 1
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  layers: 26
+  attn: GQA
+  heads: 12
+  kv: 6
+  total: 1
+  source: https://gitcode.com/openpangu/openPangu-Embedded-1B-V1.1
+benchmarks:
+  - name: MMLU
+    score: 65.08
+    reported_by: vendor
+    source: https://gitcode.com/openpangu/openPangu-Embedded-1B-V1.1
+    evaluation:
+      harness: Accuracy
+  - name: HumanEval
+    score: 66.66
+    reported_by: vendor
+    source: https://gitcode.com/openpangu/openPangu-Embedded-1B-V1.1
+    evaluation:
+      harness: Pass@1
+  - name: GPQA Diamond
+    score: 41.7
+    reported_by: vendor
+    source: https://gitcode.com/openpangu/openPangu-Embedded-1B-V1.1
+    evaluation:
+      harness: Pass@1
+highlights:
+  - 沿用 26 层分组查询注意力，10 亿参数不含词嵌入层。
+  - 官方报告的 HumanEval Pass@1 由 56.71 提高到 66.66。
+sources:
+  - https://gitcode.com/openpangu/openPangu-Embedded-1B-V1.1
+  - https://gitcode.com/openpangu/openPangu-Embedded-1B-V1.1/commits/main
+verified_at: 2026-12-29

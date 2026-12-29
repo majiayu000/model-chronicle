@@ -1,0 +1,57 @@
+id: muse-glimmer
+name: Muse Glimmer
+vendor: meta
+family: muse-glimmer
+tier: small
+generation: "1.0"
+predecessor: null
+open_weights: true
+reasoning: true
+dates:
+  announced: 2026-08-10
+  ga: 2026-08-10
+  deprecated: null
+  retired: null
+specs:
+  context_window: 131072
+  max_output: null
+  modalities_in:
+    - text
+    - image
+  modalities_out:
+    - text
+  knowledge_cutoff: 2026-01
+  params_b: 29.6
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  layers: 52
+  d: 6656
+  heads: 32
+  kv: 2
+  attn: GQA
+  source: https://huggingface.co/meta-models/Muse-Glimmer-30B
+benchmarks:
+  - name: SWE-bench Verified
+    score: 76
+    reported_by: vendor
+    source: https://huggingface.co/meta-models/Muse-Glimmer-30B
+    evaluation:
+      reasoning_effort: high
+  - name: GPQA Diamond
+    score: 83.5
+    reported_by: vendor
+    source: https://huggingface.co/meta-models/Muse-Glimmer-30B
+    evaluation:
+      reasoning_effort: high
+      harness: Artificial Analysis
+highlights:
+  - 从 Muse Spark 蒸馏的本地多模态模型，按 Apache 2.0 许可开放权重
+  - 标称 30B，含视觉编码器约 29.6B 参数，支持至少 131,072 token 的上下文
+  - 支持图文交错输入，能读取截图与图表，并在工具调用失败时重试
+sources:
+  - https://research.meta.ai/blog/introducing-muse-glimmer-open-agentic-model
+  - https://huggingface.co/meta-models/Muse-Glimmer-30B
+verified_at: 2026-12-29

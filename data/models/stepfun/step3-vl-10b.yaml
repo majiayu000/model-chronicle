@@ -1,0 +1,61 @@
+id: step3-vl-10b
+name: STEP3-VL-10B
+vendor: stepfun
+family: step-vl
+tier: small
+generation: "3"
+predecessor: null
+open_weights: true
+reasoning: true
+dates:
+  announced: 2026-01
+  ga: 2026-01
+  deprecated: null
+  retired: null
+specs:
+  context_window: 65536
+  max_output: null
+  modalities_in:
+    - text
+    - image
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 10
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  layers: 36
+  d: 4096
+  heads: 32
+  kv: 8
+  vocab: 151936
+  tokens: 1.2
+  total: 10
+  source: https://huggingface.co/stepfun-ai/Step3-VL-10B/raw/main/config.json
+benchmarks:
+  - name: MMMU
+    score: 78.11
+    reported_by: vendor
+    source: https://github.com/stepfun-ai/Step3-VL-10B
+    evaluation:
+      benchmark_version: MMMU
+      reasoning_effort: SeRe（顺序推理）
+  - name: AIME 2025
+    score: 87.66
+    reported_by: vendor
+    source: https://github.com/stepfun-ai/Step3-VL-10B
+    evaluation:
+      benchmark_version: AIME 2025
+      reasoning_effort: SeRe（顺序推理）
+highlights:
+  - 采用视觉编码器与 Qwen3-8B 解码器，使用 1.2 万亿多模态 token 联合预训练
+  - 支持顺序推理和多路协同推理，所列基准采用顺序推理结果
+sources:
+  - https://arxiv.org/abs/2601.09668
+  - https://github.com/stepfun-ai/Step3-VL-10B
+  - https://huggingface.co/stepfun-ai/Step3-VL-10B
+  - https://huggingface.co/stepfun-ai/Step3-VL-10B/raw/main/config.json
+verified_at: 2026-12-29

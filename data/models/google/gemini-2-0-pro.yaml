@@ -16,6 +16,9 @@ specs:
   max_output: null
   modalities_in:
     - text
+    - image
+    - video
+    - audio
   modalities_out:
     - text
   knowledge_cutoff: null
@@ -23,9 +26,29 @@ specs:
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
-highlights: []
+benchmarks:
+  - name: MMLU-Pro
+    score: 79.1
+    reported_by: vendor
+    source: https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-model-updates-february-2025/
+    evaluation:
+      harness: 实验版
+  - name: GPQA Diamond
+    score: 64.7
+    reported_by: vendor
+    source: https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-model-updates-february-2025/
+    evaluation:
+      harness: 实验版
+  - name: MMMU
+    score: 72.7
+    reported_by: vendor
+    source: https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-model-updates-february-2025/
+    evaluation:
+      harness: 实验版
+highlights:
+  - 以实验版开放，支持 200 万 token 多模态输入，可调用 Google 搜索和代码执行工具
 sources:
   - https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-model-updates-february-2025/
   - https://ai.google.dev/gemini-api/docs/changelog
+  - https://storage.googleapis.com/gweb-uniblog-publish-prod/original_images/gemini_benchmarks_cropped_light1x.gif
 verified_at: 2026-09-25

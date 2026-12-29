@@ -1,0 +1,62 @@
+id: mimo-v2-flash
+name: MiMo-V2-Flash
+vendor: xiaomi
+family: mimo
+tier: mid
+generation: V2 Flash
+predecessor: null
+open_weights: true
+reasoning: true
+dates:
+  announced: 2025-12-16
+  ga: 2025-12-16
+  deprecated: null
+  retired: 2026-06-30
+specs:
+  context_window: 262144
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 309
+  pricing:
+    input_per_mtok: 0.1
+    output_per_mtok: 0.3
+arch:
+  type: moe
+  active: 15
+  mtp: true
+  total: 309
+  source: https://huggingface.co/XiaomiMiMo/MiMo-V2-Flash
+benchmarks:
+  - name: MMLU-Pro
+    score: 84.9
+    reported_by: vendor
+    source: https://huggingface.co/XiaomiMiMo/MiMo-V2-Flash
+  - name: GPQA Diamond
+    score: 83.7
+    reported_by: vendor
+    source: https://huggingface.co/XiaomiMiMo/MiMo-V2-Flash
+  - name: AIME 2025
+    score: 94.1
+    reported_by: vendor
+    source: https://huggingface.co/XiaomiMiMo/MiMo-V2-Flash
+  - name: SWE-bench Verified
+    score: 73.4
+    reported_by: vendor
+    source: https://huggingface.co/XiaomiMiMo/MiMo-V2-Flash
+    evaluation:
+      reasoning_effort: Non-Thinking
+highlights:
+  - 交替使用全局注意力和滑动窗口注意力，比例为 1∶5，支持多词元预测。
+  - 2026 年 2 月同名 API 升级后，思考模式的 SWE-bench Verified 得分达到 78.6，表中保留首发结果。
+  - 小米 API 自 2026 年 6 月 18 日起转发至 MiMo-V2.5，6 月 30 日旧名称失效。
+sources:
+  - https://huggingface.co/XiaomiMiMo/MiMo-V2-Flash
+  - https://mimo.xiaomi.com/mimo-v2-flash
+  - https://mimo.mi.com/docs/zh-CN/updates/model
+  - https://mimo.mi.com/docs/zh-CN/updates/deprecate
+  - https://huggingface.co/XiaomiMiMo/MiMo-V2-Flash/blob/main/config.json
+verified_at: 2026-12-29

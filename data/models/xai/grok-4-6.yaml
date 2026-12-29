@@ -13,10 +13,12 @@ dates:
   deprecated: null
   retired: null
 specs:
-  context_window: null
+  context_window: 500000
   max_output: null
   modalities_in:
   - text
+  - image
+  - pdf
   modalities_out:
   - text
   knowledge_cutoff: null
@@ -25,7 +27,12 @@ specs:
     input_per_mtok: 2
     output_per_mtok: 6
 benchmarks: []
-highlights: []
+highlights:
+- 支持四档推理强度，默认 high，文本输出未单列上限
+- 提示超过 20 万 token 时，发布价升至每百万输入 4 美元、输出 12 美元
 sources:
 - https://x.ai/news/grok-4-6
+- https://docs.grok.com/developers/release-notes
+- https://docs.grok.com/developers/models/grok-4.6
+- https://docs.grok.com/developers/files
 verified_at: '2026-09-26'

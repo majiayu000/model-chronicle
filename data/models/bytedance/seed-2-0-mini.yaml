@@ -1,0 +1,59 @@
+id: seed-2-0-mini
+name: Doubao Seed 2.0 Mini
+vendor: bytedance
+family: seed
+tier: small
+generation: "2.0"
+predecessor: seed-1-6-flash
+open_weights: false
+reasoning: true
+dates:
+  announced: 2026-02-14
+  ga: 2026-02-14
+  deprecated: null
+  retired: null
+specs:
+  context_window: 262144
+  max_output: 131072
+  modalities_in:
+    - text
+    - image
+    - audio
+    - video
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks:
+  - name: MMLU-Pro
+    score: 83.6
+    reported_by: vendor
+    source: https://lf3-static.bytednsdoc.com/obj/eden-cn/lapzild-tss/ljhwZthlaukjlkulzlp/seed2/0214/Seed2.0%20Model%20Card.pdf
+  - name: AIME 2025
+    score: 87
+    reported_by: vendor
+    source: https://lf3-static.bytednsdoc.com/obj/eden-cn/lapzild-tss/ljhwZthlaukjlkulzlp/seed2/0214/Seed2.0%20Model%20Card.pdf
+  - name: GPQA Diamond
+    score: 79
+    reported_by: vendor
+    source: https://lf3-static.bytednsdoc.com/obj/eden-cn/lapzild-tss/ljhwZthlaukjlkulzlp/seed2/0214/Seed2.0%20Model%20Card.pdf
+  - name: MMMU
+    score: 79.7
+    reported_by: vendor
+    source: https://lf3-static.bytednsdoc.com/obj/eden-cn/lapzild-tss/ljhwZthlaukjlkulzlp/seed2/0214/Seed2.0%20Model%20Card.pdf
+    evaluation:
+      harness: Pass@1
+highlights:
+  - 侧重低延迟和高并发，后期版本改进多语种处理
+  - 首发支持文本、图像和视频，260428 LTS 版新增音频输入。评测来自 2 月的首发模型卡
+  - 方舟于 10 月 22 日将 260215 版的在线接入点迁移至同档 260428 LTS 版
+sources:
+  - https://seed.bytedance.com/en/blog/seed-2-0-official-launch
+  - https://console.volcengine.com/ark/region%3Acn-beijing/docs/model-release-announcement
+  - https://console.volcengine.com/ark/region%3Acn-beijing/model/detail?Id=doubao-seed-2-0-mini
+  - https://lf3-static.bytednsdoc.com/obj/eden-cn/lapzild-tss/ljhwZthlaukjlkulzlp/seed2/0214/Seed2.0%20Model%20Card.pdf
+  - https://docs.volcengine.com/docs/ark/model-deprecation-notice?lang=zh
+verified_at: 2026-12-29

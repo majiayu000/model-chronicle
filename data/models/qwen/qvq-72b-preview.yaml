@@ -1,0 +1,47 @@
+id: qvq-72b-preview
+name: QVQ-72B-Preview
+vendor: qwen
+family: qwen-vl
+tier: flagship
+generation: "1"
+predecessor: null
+open_weights: true
+reasoning: true
+dates:
+  announced: 2024-12-25
+  ga: null
+  deprecated: null
+  retired: 2026-05-13
+specs:
+  context_window: 128000
+  max_output: null
+  modalities_in: [text, image]
+  modalities_out: [text]
+  knowledge_cutoff: null
+  params_b: 72
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  layers: 80
+  d: 8192
+  heads: 64
+  kv: 8
+  source: https://huggingface.co/Qwen/QVQ-72B-Preview/blob/main/config.json
+benchmarks:
+  - name: MMMU
+    score: 70.3
+    reported_by: vendor
+    source: https://huggingface.co/Qwen/QVQ-72B-Preview
+    evaluation:
+      benchmark_version: MMMU 验证集
+highlights:
+  - 面向图像推理的研究预览权重，支持单轮图文问答，暂不接受视频
+  - 百炼已停用 qvq-72b-preview 接口，公开权重仍可下载
+sources:
+  - https://github.com/QwenLM/Qwen3-VL
+  - https://huggingface.co/Qwen/QVQ-72B-Preview
+  - https://huggingface.co/Qwen/QVQ-72B-Preview/blob/main/config.json
+  - https://help.aliyun.com/zh/model-studio/model-depreciation
+verified_at: 2026-12-29

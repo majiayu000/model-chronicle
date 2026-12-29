@@ -1,0 +1,61 @@
+id: deepseek-moe-16b
+name: DeepSeekMoE 16B
+vendor: deepseek
+family: deepseek-moe
+tier: flagship
+generation: "1"
+predecessor: null
+open_weights: true
+dates:
+  announced: 2024-01
+  ga: 2024-01
+  deprecated: null
+  retired: null
+specs:
+  context_window: 4096
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 16.4
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  layers: 28
+  d: 2048
+  heads: 16
+  kv: 16
+  vocab: 102400
+  experts: 64
+  topk: 6
+  shared: 2
+  total: 16.4
+  active: 2.8
+  tokens: 2
+  source: https://huggingface.co/deepseek-ai/deepseek-moe-16b-chat/raw/main/config.json
+benchmarks:
+  - name: MMLU
+    score: 47.2
+    reported_by: vendor
+    source: https://arxiv.org/html/2401.06066v1
+    evaluation:
+      benchmark_version: MMLU（Chat，0-shot）
+  - name: HumanEval
+    score: 45.7
+    reported_by: vendor
+    source: https://arxiv.org/html/2401.06066v1
+    evaluation:
+      benchmark_version: HumanEval（Chat，0-shot Pass@1）
+highlights:
+  - 采用细粒度专家切分和共享专家隔离，每个 token 激活约 2.8B 参数
+  - 用 2 万亿中英文 token 从头训练，开放 Base 和 Chat 权重
+sources:
+  - https://github.com/deepseek-ai/DeepSeek-MoE
+  - https://arxiv.org/html/2401.06066v1
+  - https://huggingface.co/deepseek-ai/deepseek-moe-16b-chat
+  - https://huggingface.co/deepseek-ai/deepseek-moe-16b-chat/raw/main/config.json
+verified_at: 2026-12-29

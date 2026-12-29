@@ -1,0 +1,55 @@
+id: falcon-2-11b
+name: Falcon 2 11B
+vendor: tii
+family: falcon
+tier: small
+generation: '2'
+predecessor: falcon-7b
+open_weights: true
+dates:
+  announced: '2024-05-13'
+  ga: '2024-05-13'
+  deprecated: null
+  retired: null
+specs:
+  context_window: 8192
+  max_output: null
+  modalities_in:
+  - text
+  modalities_out:
+  - text
+  knowledge_cutoff: null
+  params_b: 11
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks:
+- name: MMLU
+  score: 58.37
+  reported_by: vendor
+  source: https://huggingface.co/tiiuae/falcon-11B
+  evaluation:
+    harness: 5-shot
+- name: HumanEval
+  score: 29.59
+  reported_by: vendor
+  source: https://huggingface.co/blog/falcon2-11b
+  evaluation:
+    harness: BigCode Leaderboard，Python，pass@1
+highlights:
+- 在 5.5 万亿个 token 上训练，支持多语言文本生成
+- 分阶段延长训练序列，最终达到 8K
+sources:
+- https://www.tii.ae/news/falcon-2-uaes-technology-innovation-institute-releases-new-ai-model-series-outperforming-metas
+- https://huggingface.co/tiiuae/falcon-11B
+- https://huggingface.co/tiiuae/falcon-11B/blob/main/config.json
+- https://huggingface.co/blog/falcon2-11b
+verified_at: '2026-12-29'
+arch:
+  type: dense
+  source: https://huggingface.co/tiiuae/falcon-11B/blob/main/config.json
+  layers: 60
+  d: 4096
+  heads: 32
+  kv: 8
+  vocab: 65024

@@ -9,8 +9,8 @@ open_weights: false
 dates:
   announced: 2026-04
   ga: 2026-04
-  deprecated: null
-  retired: null
+  deprecated: 2026-12-11
+  retired: 2026-12-16
 specs:
   context_window: null
   max_output: null
@@ -26,6 +26,8 @@ specs:
 benchmarks: []
 highlights:
 - 星火 X2 系列的低成本型号，发布时同步开放 API
+- 星辰 MaaS 于 12 月 16 日下线 xsparkx2flash 接口
 sources:
 - https://static.cninfo.com.cn/finalpage/2026-08-21/1225485550.PDF
-verified_at: '2026-09-30'
+- https://maas.xfyun.cn/document/guide/0%E3%80%81%E5%85%AC%E5%91%8A/0.7%20%E8%80%81%E6%97%A7%E6%A8%A1%E5%9E%8B%E4%B8%8B%E7%BA%BF%E9%80%9A%E7%9F%A5%EF%BC%88261216%EF%BC%89.html
+verified_at: 2026-09-30

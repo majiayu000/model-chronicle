@@ -1,0 +1,46 @@
+id: mistral-small-2
+name: Mistral Small 2.0
+vendor: mistral
+family: mistral-small
+tier: small
+generation: "2"
+predecessor: mistral-small-1
+open_weights: true
+dates:
+  announced: 2024-09-17
+  ga: 2024-09-17
+  deprecated: 2025-11-06
+  retired: 2025-11-30
+specs:
+  context_window: 32000
+  max_output: null
+  modalities_in:
+    - text
+    - pdf
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 22
+  pricing:
+    input_per_mtok: 0.2
+    output_per_mtok: 0.6
+arch:
+  type: dense
+  layers: 56
+  d: 6144
+  heads: 48
+  kv: 8
+  vocab: 32768
+  source: https://huggingface.co/mistralai/Mistral-Small-Instruct-2409/raw/main/config.json
+benchmarks: []
+highlights:
+  - 2409 版开放了 22B 模型的研究权重，适合翻译、摘要和情感分析
+  - 发布时的标准文本输入和输出价分别降至每百万 token 0.20 和 0.60 美元
+sources:
+  - https://docs.mistral.ai/resources/release-notes/2024-09-17-pixtral-12b-and-mistral-small-2409-release
+  - https://mistral.ai/news/september-24-release/
+  - https://huggingface.co/mistralai/Mistral-Small-Instruct-2409
+  - https://docs.mistral.ai/models/mistral-small-2-0-24-09
+  - https://huggingface.co/mistralai/Mistral-Small-Instruct-2409/raw/main/config.json
+  - https://docs.mistral.ai/studio/document-processing/document-qna
+verified_at: 2026-12-29

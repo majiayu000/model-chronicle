@@ -8,31 +8,63 @@ predecessor: minimax-m2
 open_weights: true
 reasoning: true
 dates:
-  announced: '2025-12-23'
-  ga: '2025-12-23'
+  announced: 2025-12-22
+  ga: 2025-12-22
   deprecated: null
   retired: null
 specs:
-  context_window: null
+  context_window: 196608
   max_output: null
   modalities_in:
-  - text
+    - text
   modalities_out:
-  - text
+    - text
   knowledge_cutoff: null
   params_b: 230
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
-highlights:
-- 加强多语言代码与长程智能体任务
-sources:
-- https://www.minimax.io/blog/minimax-m21
-- https://www.minimax.io/news/post-training-experience-and-insights-for-agent-models
-verified_at: '2026-09-26'
 arch:
   type: moe
+  layers: 62
+  d: 3072
+  heads: 48
+  kv: 8
+  experts: 256
+  topk: 8
+  vocab: 200064
+  mtp: true
+  source: https://huggingface.co/MiniMaxAI/MiniMax-M2.1/raw/main/config.json
   total: 230
   active: 10
-  source: https://www.minimax.io/news/post-training-experience-and-insights-for-agent-models
+benchmarks:
+  - name: SWE-bench Verified
+    score: 74
+    reported_by: vendor
+    source: https://huggingface.co/MiniMaxAI/MiniMax-M2.1
+    evaluation:
+      tools: true
+      harness: Claude Code，替换默认系统提示，4 次平均
+  - name: AIME 2025
+    score: 83
+    reported_by: vendor
+    source: https://huggingface.co/MiniMaxAI/MiniMax-M2.1
+  - name: MMLU-Pro
+    score: 88
+    reported_by: vendor
+    source: https://huggingface.co/MiniMaxAI/MiniMax-M2.1
+  - name: GPQA Diamond
+    score: 83
+    reported_by: vendor
+    source: https://huggingface.co/MiniMaxAI/MiniMax-M2.1
+highlights:
+  - 加强多语言代码与长程智能体任务
+  - 官方已将该型号列为停用，未注明原厂 API 停用日
+sources:
+  - https://www.minimax.io/blog/minimax-m21
+  - https://www.minimax.io/news/post-training-experience-and-insights-for-agent-models
+  - https://huggingface.co/MiniMaxAI/MiniMax-M2.1
+  - https://huggingface.co/MiniMaxAI/MiniMax-M2.1/raw/main/config.json
+  - https://platform.minimax.io/docs/release-notes/models
+  - https://platform.minimax.io/docs/faq/models
+verified_at: 2026-09-26

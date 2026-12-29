@@ -5,33 +5,49 @@ family: qwen
 tier: flagship
 generation: "3.8"
 predecessor: qwen3-7-max
-open_weights: true
+open_weights: false
 reasoning: true
 dates:
-  announced: 2026-08-02
+  announced: 2026-07-19
   ga: 2026-08-02
   deprecated: null
   retired: null
 specs:
   context_window: 1000000
-  max_output: null
-  modalities_in:
-    - text
-  modalities_out:
-    - text
+  max_output: 131072
+  modalities_in: [text, image, video]
+  modalities_out: [text]
   knowledge_cutoff: null
   params_b: 2400
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
-highlights: []
-sources:
-  - https://www.alibabacloud.com/blog/alibaba-unveils-qwen3-8-27b_603463
-  - https://qwen.ai/blog?id=qwen3.8
-verified_at: 2026-09-25
+price_history:
+  - observed_at: 2026-12-29
+    input_per_mtok: 2
+    output_per_mtok: 6
+    source: https://www.alibabacloud.com/help/en/model-studio/qwen3-8-max
+    note: 百炼新加坡国际部署，qwen3.8-max 标准非缓存文本价
 arch:
   type: moe
   total: 2400
   active: 95
-  source: https://qwen.ai/blog?id=qwen3.8
+  source: https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B
+benchmarks:
+  - name: GPQA Diamond
+    score: 92.6
+    reported_by: vendor
+    source: https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B
+highlights:
+  - 7 月 19 日 Qoder 已提供预览，8 月 2 日百炼上架正式版，8 月 5 日起百炼预览 ID 自动转至正式版
+  - Max 提供图像、视频输入和非思考模式。8 月公开的 2.4T-A95B 权重只接受文本且必须思考
+sources:
+  - https://www.alibabacloud.com/blog/alibaba-unveils-qwen3-8-27b_603463
+  - https://qwen.ai/blog?id=qwen3.8
+  - https://help.aliyun.com/en/lingma/qwen3-8-max-preview-limited-time-offer
+  - https://help.aliyun.com/zh/model-studio/newly-released-models
+  - https://help.aliyun.com/zh/model-studio/model-depreciation
+  - https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B
+  - https://www.alibabacloud.com/help/en/model-studio/qwen3-8-max
+  - https://docs.qwencloud.com/changelog/models
+verified_at: 2026-09-25

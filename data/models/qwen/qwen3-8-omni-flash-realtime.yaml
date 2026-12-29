@@ -1,0 +1,33 @@
+id: qwen3-8-omni-flash-realtime
+name: Qwen3.8-Omni-Flash-Realtime
+vendor: qwen
+family: qwen-omni
+tier: small
+generation: "3.8"
+predecessor: null
+open_weights: false
+dates:
+  announced: 2026-09-21
+  ga: 2026-09-21
+  deprecated: null
+  retired: null
+specs:
+  context_window: null
+  max_output: 65536
+  modalities_in: [text, image, audio, video]
+  modalities_out: [text, audio]
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+  - 支持实时双向音视频交互、语音打断和远程 MCP 工具，可返回文字及语音
+  - 视频以连续画面输入，单次最多输入 196,608 个 token，音视频历史另有时长限制
+sources:
+  - https://help.aliyun.com/zh/model-studio/newly-released-models
+  - https://docs.qwencloud.com/changelog/models
+  - https://docs.modelstudio.console.alibabacloud.com/en/model-studio/qwen3-8-omni-flash-realtime
+  - https://www.alibabacloud.com/help/en/model-studio/realtime
+verified_at: 2026-12-29

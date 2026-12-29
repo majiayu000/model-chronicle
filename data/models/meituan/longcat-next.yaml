@@ -1,0 +1,42 @@
+id: longcat-next
+name: LongCat-Next
+vendor: meituan
+family: longcat-omni
+tier: small
+generation: Next
+predecessor: null
+open_weights: true
+dates:
+  announced: 2026-03
+  ga: 2026-03
+  deprecated: null
+  retired: null
+specs:
+  context_window: 131072
+  max_output: null
+  modalities_in:
+    - text
+    - image
+    - audio
+  modalities_out:
+    - text
+    - image
+    - audio
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  active: 3
+  source: https://huggingface.co/meituan-longcat/LongCat-Next
+benchmarks: []
+highlights:
+  - 将文本、图像与音频转为离散词元，使用同一个自回归目标训练。
+  - 一套权重可进行文字对话、看图问答、图像生成和语音对话。
+sources:
+  - https://huggingface.co/meituan-longcat/LongCat-Next
+  - https://github.com/meituan-longcat/LongCat-Next/commit/c0e737af485cf66d0858a6fa11b9149a8640718b
+  - https://huggingface.co/meituan-longcat/LongCat-Next/blob/main/config.json
+verified_at: 2026-12-29

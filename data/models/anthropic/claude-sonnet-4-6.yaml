@@ -13,23 +13,69 @@ dates:
   deprecated: null
   retired: null
 specs:
-  context_window: null
-  max_output: null
+  context_window: 1000000
+  max_output: 128000
   modalities_in:
     - text
+    - image
     - pdf
   modalities_out:
     - text
-  knowledge_cutoff: null
+  knowledge_cutoff: 2025-08
   params_b: null
   pricing:
     input_per_mtok: 3
     output_per_mtok: 15
-benchmarks: []
-highlights: []
+price_history:
+  - observed_at: 2026-02-17
+    input_per_mtok: 3
+    output_per_mtok: 15
+    source: https://www.anthropic.com/news/claude-sonnet-4-6
+    note: Claude API 标准文本发布价
+  - observed_at: 2026-12-29
+    input_per_mtok: 3
+    output_per_mtok: 15
+    source: https://platform.claude.com/docs/en/about-claude/pricing
+    note: Claude API 标准非缓存文本价
+benchmarks:
+  - name: SWE-bench Verified
+    score: 79.6
+    reported_by: vendor
+    source: https://www.anthropic.com/claude-sonnet-4-6-system-card
+    evaluation:
+      benchmark_version: SWE-bench Verified full 500 problems
+      reasoning_effort: 自适应思考，max
+      harness: 默认采样，10 次取均值
+  - name: GPQA Diamond
+    score: 89.9
+    reported_by: vendor
+    source: https://www.anthropic.com/claude-sonnet-4-6-system-card
+    evaluation:
+      benchmark_version: GPQA Diamond，198 题
+      reasoning_effort: 自适应思考，max
+      harness: 默认采样，10 次取均值
+  - name: AIME 2025
+    score: 95.6
+    reported_by: vendor
+    source: https://www.anthropic.com/claude-sonnet-4-6-system-card
+    evaluation:
+      benchmark_version: AIME 2025
+      tools: false
+      reasoning_effort: 自适应思考，max
+      harness: 10 次取均值，厂商提示训练数据污染可能抬高分数
+highlights:
+  - 改进电脑操作和长文推理，百万上下文于 2026 年 3 月 13 日正式开放
+  - 截至 2026 年 12 月 29 日，Claude API 同步请求的最大输出为 128K token
+  - 知识截止采用 API 规格页的 2025 年 8 月，透明度中心另列为 5 月
 sources:
   - https://www.anthropic.com/news/claude-sonnet-4-6
   # PDF 输入能力专项核对于 2026-12-24，不代表重新核对整条记录或确认首发即支持。
   - https://platform.claude.com/docs/en/build-with-claude/pdf-support
   - https://platform.claude.com/docs/en/about-claude/model-deprecations
+  - https://platform.claude.com/docs/en/models/sonnet-4-6/overview
+  - https://platform.claude.com/docs/en/models/overview
+  - https://platform.claude.com/docs/en/release-notes/overview
+  - https://platform.claude.com/docs/en/about-claude/pricing
+  - https://www.anthropic.com/claude-sonnet-4-6-system-card
+  - https://www.anthropic.com/transparency
 verified_at: 2026-09-25

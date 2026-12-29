@@ -10,23 +10,67 @@ reasoning: true
 dates:
   announced: 2025-09-29
   ga: 2025-09-29
-  deprecated: null
-  retired: null
+  deprecated: 2026-09-30
+  retired: 2026-11-30
 specs:
   context_window: 200000
-  max_output: null
+  max_output: 64000
   modalities_in:
     - text
     - image
+    - pdf
   modalities_out:
     - text
-  knowledge_cutoff: null
+  knowledge_cutoff: 2025-01
   params_b: null
   pricing:
     input_per_mtok: 3
     output_per_mtok: 15
-benchmarks: []
-highlights: []
+price_history:
+  - observed_at: 2025-09-29
+    input_per_mtok: 3
+    output_per_mtok: 15
+    source: https://www.anthropic.com/news/claude-sonnet-4-5
+    note: Claude API 标准文本发布价
+benchmarks:
+  - name: SWE-bench Verified
+    score: 77.2
+    reported_by: vendor
+    source: https://www.anthropic.com/news/claude-sonnet-4-5
+    evaluation:
+      benchmark_version: SWE-bench Verified full 500 problems
+      tools: true
+      reasoning_effort: 200K 思考预算
+      harness: Bash 与字符串替换编辑工具，附加提示，10 次取均值，未筛选并行候选
+  - name: GPQA Diamond
+    score: 83.4
+    reported_by: vendor
+    source: https://www.anthropic.com/news/claude-sonnet-4-5
+    evaluation:
+      benchmark_version: GPQA Diamond
+  - name: MMMU
+    score: 77.8
+    reported_by: vendor
+    source: https://www.anthropic.com/news/claude-sonnet-4-5
+    evaluation:
+      benchmark_version: MMMU validation
+  - name: AIME 2025
+    score: 87
+    reported_by: vendor
+    source: https://www.anthropic.com/news/claude-sonnet-4-5
+    evaluation:
+      benchmark_version: AIME 2025
+      tools: false
+      harness: 温度为 1
+highlights:
+  - 改进长时间编程和电脑操作能力，SWE-bench Verified 主结果采用 200K 上下文
+  - 百万上下文测试于 2026 年 4 月 30 日结束
+  - Claude API 于 11 月 30 日停用该型号，Amazon Bedrock 的 bedrock-runtime 另行安排
 sources:
   - https://www.anthropic.com/news/claude-sonnet-4-5
+  - https://platform.claude.com/docs/en/models/overview
+  - https://platform.claude.com/docs/en/about-claude/model-deprecations
+  - https://platform.claude.com/docs/en/release-notes/overview
+  - https://www.anthropic.com/transparency
+  - https://github.com/anthropics/claude-cookbooks/blob/2e7b63258d512376d2e8fd4f54241a3dbe6b07a2/misc/pdf_upload_summarization.ipynb
 verified_at: 2026-09-25

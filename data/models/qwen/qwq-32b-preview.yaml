@@ -3,29 +3,39 @@ name: QwQ-32B-Preview
 vendor: qwen
 family: qwq
 tier: mid
-generation: preview
+generation: "preview"
 predecessor: null
 open_weights: true
 reasoning: true
 dates:
   announced: 2024-11-28
-  ga: 2024-11-28
+  ga: null
   deprecated: null
-  retired: null
+  retired: 2026-05-13
 specs:
-  context_window: null
+  context_window: 32768
   max_output: null
-  modalities_in:
-    - text
-  modalities_out:
-    - text
+  modalities_in: [text]
+  modalities_out: [text]
   knowledge_cutoff: null
-  params_b: null
+  params_b: 32.5
   pricing:
     input_per_mtok: null
     output_per_mtok: null
+arch:
+  type: dense
+  total: 32.5
+  layers: 64
+  heads: 40
+  kv: 8
+  attn: GQA
+  source: https://huggingface.co/Qwen/QwQ-32B-Preview
 benchmarks: []
-highlights: []
+highlights:
+  - 以数学和编程为重点的实验性推理预览，公开研究权重
+  - 百炼已停用 qwq-32b-preview 接口，公开权重仍可下载
 sources:
   - https://qwenlm.github.io/blog/qwq-32b-preview/
+  - https://huggingface.co/Qwen/QwQ-32B-Preview
+  - https://help.aliyun.com/zh/model-studio/model-depreciation
 verified_at: 2026-09-25

@@ -1,0 +1,51 @@
+id: molmoe-1b
+name: MolmoE-1B
+vendor: allenai
+family: molmo
+tier: small
+generation: '1'
+predecessor: null
+open_weights: true
+dates:
+  announced: '2024-09-25'
+  ga: null
+  deprecated: null
+  retired: null
+specs:
+  context_window: 4096
+  max_output: null
+  modalities_in:
+  - text
+  - image
+  modalities_out:
+  - text
+  knowledge_cutoff: null
+  params_b: 7.2
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks:
+- name: MMMU
+  score: 34.9
+  reported_by: vendor
+  source: https://arxiv.org/html/2409.17146v1
+  evaluation:
+    benchmark_version: MMMU val
+highlights:
+- 在 OLMoE 上接入视觉编码器，模型卡列出 72 亿总参数、15 亿激活参数
+- 首批公开权重标为预览版
+sources:
+- https://allenai.org/blog/molmo
+- https://huggingface.co/allenai/MolmoE-1B-0924
+- https://huggingface.co/allenai/MolmoE-1B-0924/blob/main/config.json
+- https://arxiv.org/html/2409.17146v1
+verified_at: '2026-12-29'
+arch:
+  type: moe
+  source: https://huggingface.co/allenai/MolmoE-1B-0924/blob/main/config.json
+  layers: 16
+  d: 2048
+  heads: 16
+  experts: 64
+  topk: 8
+  vocab: 50280

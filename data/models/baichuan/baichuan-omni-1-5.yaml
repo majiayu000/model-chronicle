@@ -1,0 +1,60 @@
+id: baichuan-omni-1-5
+name: Baichuan-Omni-1.5
+vendor: baichuan
+family: baichuan-omni
+tier: small
+generation: '1.5'
+predecessor: null
+open_weights: true
+dates:
+  announced: '2025-01-25'
+  ga: '2025-01-26'
+  deprecated: null
+  retired: null
+specs:
+  context_window: 65536
+  max_output: null
+  modalities_in:
+  - text
+  - image
+  - audio
+  - video
+  modalities_out:
+  - text
+  - audio
+  knowledge_cutoff: null
+  params_b: 7
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks:
+- name: MMLU
+  score: 72.2
+  reported_by: vendor
+  source: https://huggingface.co/baichuan-inc/Baichuan-Omni-1d5
+  evaluation:
+    harness: 准确率
+- name: MMMU
+  score: 53.9
+  reported_by: vendor
+  source: https://huggingface.co/baichuan-inc/Baichuan-Omni-1d5
+  evaluation:
+    harness: 准确率
+    benchmark_version: MMMU val
+highlights:
+- 可同时理解文字、图像、视频与声音，支持实时语音交互
+- 1 月 25 日公布，次日开放基座与对齐版本权重
+sources:
+- https://github.com/baichuan-inc/Baichuan-Omni-1.5
+- https://github.com/westlake-baichuan-mllm/bc-omni
+- https://huggingface.co/baichuan-inc/Baichuan-Omni-1d5
+- https://huggingface.co/baichuan-inc/Baichuan-Omni-1d5/blob/main/config.json
+verified_at: '2026-12-29'
+arch:
+  type: dense
+  source: https://huggingface.co/baichuan-inc/Baichuan-Omni-1d5/blob/main/config.json
+  layers: 28
+  d: 3584
+  heads: 28
+  kv: 4
+  vocab: 152064

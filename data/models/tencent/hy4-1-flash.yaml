@@ -1,0 +1,57 @@
+id: hy4-1-flash
+name: Hy4.1 flash
+vendor: tencent
+family: hy
+tier: small
+generation: "4.1"
+predecessor: hy4-flash
+open_weights: true
+reasoning: true
+dates:
+  announced: 2026-12-21
+  ga: 2026-12-24
+  deprecated: null
+  retired: null
+specs:
+  context_window: 1048576
+  max_output: 64000
+  modalities_in:
+    - text
+    - image
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 220
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+price_history:
+  - observed_at: 2026-12-29
+    input_per_mtok: 0.07
+    output_per_mtok: 0.281
+    source: https://indonesia.tencentcloud.com/document/product/1300/78937
+    note: 腾讯云国际站 TokenHub 新加坡区，非缓存文本推理美元标价
+arch:
+  type: moe
+  total: 220
+  active: 12
+  layers: 42
+  d: 3072
+  vocab: 120832
+  experts: 512
+  topk: 16
+  shared: 1
+  vision: adapter
+  source: https://huggingface.co/tencent/Hy4.1-flash
+benchmarks: []
+highlights:
+  - 12 月 21 日开放公测，24 日正式发布并开放权重，沿用 hy4-flash 接口及原定价
+  - 扩大后训练规模，提升日常办公、前端开发和电脑操作能力
+  - 总参数包含约 64B Engram 参数，每个 token 激活约 12B 参数
+sources:
+  - https://science.tencent.com/dayanAI4S/news/
+  - https://huggingface.co/tencent/Hy4.1-flash
+  - https://cloud.tencent.com/document/product/1823/130675
+  - https://cloud.tencent.com/document/product/1823/130051
+  - https://indonesia.tencentcloud.com/document/product/1300/78937
+verified_at: 2026-12-29

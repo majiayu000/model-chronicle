@@ -18,16 +18,28 @@ specs:
   modalities_in:
     - text
     - image
+    - pdf
   modalities_out:
     - text
-  knowledge_cutoff: null
+  knowledge_cutoff: 2025-12
   params_b: null
   pricing:
     input_per_mtok: 5
     output_per_mtok: 30
-benchmarks: []
-highlights: []
+benchmarks:
+  - name: GPQA Diamond
+    score: 93.6
+    reported_by: vendor
+    source: https://openai.com/index/introducing-gpt-5-5/
+    evaluation:
+      benchmark_version: GPQA Diamond
+      reasoning_effort: xhigh
+highlights:
+  - 加强跨工具的编程和专业工作能力，支持在执行过程中检查并修正结果
+  - 4 月 23 日在 ChatGPT 和 Codex 推出，次日开放 API
 sources:
   - https://openai.com/index/introducing-gpt-5-5/
   - https://developers.openai.com/api/docs/models/gpt-5.5
+  - https://developers.openai.com/api/docs/guides/file-inputs
+  - https://developers.openai.com/api/docs/changelog
 verified_at: 2026-09-25

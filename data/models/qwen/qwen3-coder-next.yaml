@@ -1,0 +1,50 @@
+id: qwen3-coder-next
+name: Qwen3-Coder-Next
+vendor: qwen
+family: qwen-coder
+tier: mid
+generation: "3 Next"
+predecessor: qwen3-coder-30b-a3b
+open_weights: true
+reasoning: false
+dates:
+  announced: 2026-02-03
+  ga: 2026-02-03
+  deprecated: null
+  retired: 2026-10-10
+specs:
+  context_window: 262144
+  max_output: null
+  modalities_in: [text]
+  modalities_out: [text]
+  knowledge_cutoff: null
+  params_b: 80
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  total: 80
+  active: 3
+  layers: 48
+  d: 2048
+  heads: 16
+  kv: 2
+  experts: 512
+  topk: 10
+  shared: 1
+  source: https://huggingface.co/Qwen/Qwen3-Coder-Next
+benchmarks: []
+highlights:
+  - 基于 Qwen3-Next 的混合注意力架构，训练重点是长程编程、多轮工具调用和执行失败后的恢复
+  - 仅支持非思考模式。百炼北京 2 月 19 日、国际 2 月 20 日提供同名接口
+  - 百炼已停用 qwen3-coder-next 接口，公开权重仍可下载
+sources:
+  - https://github.com/QwenLM/Qwen3-Coder
+  - https://huggingface.co/Qwen/Qwen3-Coder-Next/commit/867c91e9af29916f67143d33a79588e16d8fed20
+  - https://qwen.ai/blog?id=qwen3-coder-next
+  - https://help.aliyun.com/zh/model-studio/newly-released-models
+  - https://huggingface.co/Qwen/Qwen3-Coder-Next
+  - https://help.aliyun.com/zh/model-studio/model-depreciation
+  - https://www.alibabacloud.com/help/en/model-studio/model-depreciation
+verified_at: 2026-12-29

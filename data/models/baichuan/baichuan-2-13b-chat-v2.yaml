@@ -12,7 +12,7 @@ dates:
   deprecated: null
   retired: null
 specs:
-  context_window: null
+  context_window: 8192
   max_output: null
   modalities_in:
   - text
@@ -25,7 +25,17 @@ specs:
     output_per_mtok: null
 benchmarks: []
 highlights:
-- 官方单独发布的 Chat v2 权重版本
+- 提升数学、逻辑推理和复杂指令跟随能力
+- v2.0 权重的上下文窗口从 4,096 增至 8,192 个 token
 sources:
 - https://github.com/baichuan-inc/Baichuan2
+- https://huggingface.co/baichuan-inc/Baichuan2-13B-Chat/blob/main/config.json
+- https://huggingface.co/baichuan-inc/Baichuan2-13B-Chat/blob/v2.0/config.json
 verified_at: '2026-09-30'
+arch:
+  type: dense
+  source: https://huggingface.co/baichuan-inc/Baichuan2-13B-Chat/blob/v2.0/config.json
+  layers: 40
+  d: 5120
+  heads: 40
+  vocab: 125696

@@ -1,0 +1,38 @@
+id: qwen-flash
+name: Qwen-Flash
+vendor: qwen
+family: qwen
+tier: small
+generation: "3"
+predecessor: null
+open_weights: false
+reasoning: true
+dates:
+  announced: 2025-08-01
+  ga: 2025-08-01
+  deprecated: null
+  retired: null
+specs:
+  context_window: 1000000
+  max_output: 32768
+  modalities_in: [text]
+  modalities_out: [text]
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+price_history:
+  - observed_at: 2026-12-29
+    input_per_mtok: 0.05
+    output_per_mtok: 0.4
+    source: https://www.alibabacloud.com/help/en/model-studio/qwen-flash
+    note: 百炼新加坡国际部署，qwen-flash 标准非缓存文本价，单次输入不超过 256K
+benchmarks: []
+highlights:
+  - Qwen3 系列的 Flash 托管型号，支持在同一对话中切换思考模式
+  - 国际部署 8 月 1 日上架，北京于 8 月 5 日开放
+sources:
+  - https://help.aliyun.com/zh/model-studio/newly-released-models
+  - https://www.alibabacloud.com/help/en/model-studio/qwen-flash
+verified_at: 2026-12-29

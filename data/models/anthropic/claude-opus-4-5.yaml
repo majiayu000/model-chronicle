@@ -10,22 +10,78 @@ reasoning: true
 dates:
   announced: 2025-11-24
   ga: 2025-11-24
-  deprecated: null
-  retired: null
+  deprecated: 2026-11-23
+  retired: 2027-01-22
 specs:
-  context_window: null
-  max_output: null
+  context_window: 200000
+  max_output: 64000
   modalities_in:
     - text
+    - image
+    - pdf
   modalities_out:
     - text
-  knowledge_cutoff: null
+  knowledge_cutoff: 2025-05
   params_b: null
   pricing:
     input_per_mtok: 5
     output_per_mtok: 25
-benchmarks: []
-highlights: []
+price_history:
+  - observed_at: 2025-11-24
+    input_per_mtok: 5
+    output_per_mtok: 25
+    source: https://www.anthropic.com/news/claude-opus-4-5
+    note: Claude API 标准文本发布价
+  - observed_at: 2026-12-29
+    input_per_mtok: 5
+    output_per_mtok: 25
+    source: https://platform.claude.com/docs/en/about-claude/pricing
+    note: Claude API 标准非缓存文本价
+benchmarks:
+  - name: SWE-bench Verified
+    score: 80.9
+    reported_by: vendor
+    source: https://www.anthropic.com/claude-opus-4-5-system-card
+    evaluation:
+      benchmark_version: SWE-bench Verified full 500 problems
+      reasoning_effort: 无扩展思考
+      harness: 200K 上下文，5 次取均值
+  - name: GPQA Diamond
+    score: 86.95
+    reported_by: vendor
+    source: https://www.anthropic.com/claude-opus-4-5-system-card
+    evaluation:
+      benchmark_version: GPQA Diamond，198 题
+      reasoning_effort: high，64K 思考预算
+      harness: 200K 上下文，交错思考，5 次取均值
+  - name: MMMU
+    score: 80.72
+    reported_by: vendor
+    source: https://www.anthropic.com/claude-opus-4-5-system-card
+    evaluation:
+      benchmark_version: MMMU validation
+      reasoning_effort: high，64K 思考预算
+      harness: 200K 上下文，交错思考，5 次取均值
+  - name: AIME 2025
+    score: 92.77
+    reported_by: vendor
+    source: https://www.anthropic.com/claude-opus-4-5-system-card
+    evaluation:
+      benchmark_version: AIME 2025
+      tools: false
+      reasoning_effort: high，64K 思考预算
+      harness: 5 次取均值，厂商提示训练数据污染可能抬高分数
+highlights:
+  - 新增 effort 参数，可按任务调节推理与输出开销
+  - Claude API 于 2026 年 11 月 23 日宣布弃用，计划 2027 年 1 月 22 日停用
 sources:
   - https://www.anthropic.com/news/claude-opus-4-5
+  - https://platform.claude.com/docs/en/models/overview
+  - https://platform.claude.com/docs/en/about-claude/model-deprecations
+  - https://platform.claude.com/docs/en/release-notes/overview
+  - https://platform.claude.com/docs/en/models/opus-4-5/overview
+  - https://platform.claude.com/docs/en/build-with-claude/pdf-support
+  - https://platform.claude.com/docs/en/about-claude/pricing
+  - https://platform.claude.com/docs/en/build-with-claude/pdf-support.md
+  - https://www.anthropic.com/claude-opus-4-5-system-card
 verified_at: 2026-09-25

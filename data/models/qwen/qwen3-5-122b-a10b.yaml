@@ -8,31 +8,64 @@ predecessor: null
 open_weights: true
 reasoning: true
 dates:
-  announced: 2026-02-24
-  ga: 2026-02-24
+  announced: 2026-02-23
+  ga: 2026-02-23
   deprecated: null
   retired: null
 specs:
   context_window: 262144
-  max_output: null
-  modalities_in:
-    - text
-    - image
-  modalities_out:
-    - text
+  max_output: 65536
+  modalities_in: [text, image, video]
+  modalities_out: [text]
   knowledge_cutoff: null
   params_b: 122
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
-highlights: []
-sources:
-  - https://github.com/QwenLM/Qwen3.8/blob/main/README.md
-  - https://huggingface.co/Qwen/Qwen3.5-122B-A10B
-verified_at: 2026-09-25
+price_history:
+  - observed_at: 2026-12-29
+    input_per_mtok: 0.4
+    output_per_mtok: 3.2
+    source: https://www.alibabacloud.com/help/en/model-studio/qwen3-5-122b-a10b
+    note: 百炼新加坡国际部署，qwen3.5-122b-a10b 标准非缓存文本价
 arch:
   type: moe
   total: 122
+  layers: 48
+  d: 3072
+  heads: 32
+  kv: 2
+  mtp: true
   active: 10
+  experts: 256
+  topk: 8
+  shared: 1
   source: https://huggingface.co/Qwen/Qwen3.5-122B-A10B
+benchmarks:
+  - name: MMLU-Pro
+    score: 86.7
+    reported_by: vendor
+    source: https://huggingface.co/Qwen/Qwen3.5-122B-A10B
+  - name: GPQA Diamond
+    score: 86.6
+    reported_by: vendor
+    source: https://huggingface.co/Qwen/Qwen3.5-122B-A10B
+  - name: SWE-bench Verified
+    score: 72
+    reported_by: vendor
+    source: https://huggingface.co/Qwen/Qwen3.5-122B-A10B
+  - name: MMMU
+    score: 83.9
+    reported_by: vendor
+    source: https://huggingface.co/Qwen/Qwen3.5-122B-A10B
+highlights:
+  - 百炼北京 2 月 23 日上架，官方仓库 2 月 24 日公布开放权重
+  - 图像和视频可以直接作为输入，原生窗口为 262,144 token，额外配置可扩展至 1,010,000
+  - 百炼计划于 2027 年 3 月 1 日停用同名接口，以实际变更为准
+sources:
+  - https://github.com/QwenLM/Qwen3.8/blob/main/README.md
+  - https://huggingface.co/Qwen/Qwen3.5-122B-A10B
+  - https://help.aliyun.com/zh/model-studio/newly-released-models
+  - https://www.alibabacloud.com/help/en/model-studio/qwen3-5-122b-a10b
+  - https://help.aliyun.com/zh/model-studio/model-depreciation
+verified_at: 2026-09-25

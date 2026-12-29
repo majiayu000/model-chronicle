@@ -4,7 +4,7 @@ vendor: deepseek
 family: deepseek-v
 tier: flagship
 generation: V3
-predecessor: deepseek-v2-5
+predecessor: deepseek-v2-5-1210
 open_weights: true
 dates:
   announced: 2024-12-26
@@ -23,15 +23,57 @@ specs:
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
-highlights: []
-sources:
-  - https://api-docs.deepseek.com/news/news1226/
-  - https://github.com/deepseek-ai/DeepSeek-V3
-verified_at: 2026-09-25
 arch:
   type: moe
+  layers: 61
+  d: 7168
+  heads: 128
+  vocab: 129280
+  experts: 256
+  topk: 8
+  shared: 1
   total: 671
   active: 37
   attn: MLA
-  source: https://github.com/deepseek-ai/DeepSeek-V3
+  tokens: 14.8
+  mtp: true
+  source: https://huggingface.co/deepseek-ai/DeepSeek-V3/raw/main/config.json
+benchmarks:
+  - name: MMLU
+    score: 88.5
+    reported_by: vendor
+    source: https://github.com/deepseek-ai/DeepSeek-V3
+    evaluation:
+      benchmark_version: MMLU（Chat，EM）
+  - name: MMLU-Pro
+    score: 75.9
+    reported_by: vendor
+    source: https://github.com/deepseek-ai/DeepSeek-V3
+    evaluation:
+      benchmark_version: MMLU-Pro（Chat，EM）
+  - name: GPQA Diamond
+    score: 59.1
+    reported_by: vendor
+    source: https://github.com/deepseek-ai/DeepSeek-V3
+    evaluation:
+      benchmark_version: GPQA Diamond（Pass@1）
+  - name: AIME 2024
+    score: 39.2
+    reported_by: vendor
+    source: https://github.com/deepseek-ai/DeepSeek-V3
+    evaluation:
+      benchmark_version: AIME 2024（Pass@1）
+  - name: SWE-bench Verified
+    score: 42
+    reported_by: vendor
+    source: https://github.com/deepseek-ai/DeepSeek-V3
+    evaluation:
+      benchmark_version: SWE Verified（Resolved）
+highlights:
+  - 使用 14.8 万亿 token 预训练，引入多 token 预测和无辅助损失的负载均衡策略
+  - 首发沿用 V2 价格，公告列出 2025 年 2 月 8 日起的标准价，每百万 token 非缓存输入 0.27 美元、输出 1.10 美元
+sources:
+  - https://api-docs.deepseek.com/news/news1226/
+  - https://github.com/deepseek-ai/DeepSeek-V3
+  - https://huggingface.co/deepseek-ai/DeepSeek-V3/raw/main/config.json
+verified_at: 2026-09-25

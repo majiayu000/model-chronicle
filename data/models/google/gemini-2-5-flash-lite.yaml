@@ -6,6 +6,7 @@ tier: small
 generation: "2.5"
 predecessor: gemini-2-0-flash-lite
 open_weights: false
+reasoning: true
 dates:
   announced: 2025-06-17
   ga: 2025-07-22
@@ -19,6 +20,7 @@ specs:
     - image
     - video
     - audio
+    - pdf
   modalities_out:
     - text
   knowledge_cutoff: 2025-01
@@ -26,10 +28,23 @@ specs:
   pricing:
     input_per_mtok: 0.1
     output_per_mtok: 0.4
-benchmarks: []
-highlights: []
+benchmarks:
+  - name: GPQA Diamond
+    score: 66.7
+    reported_by: vendor
+    source: https://deepmind.google/models/model-cards/gemini-3-1-flash-lite/
+    evaluation:
+      tools: false
+      reasoning_effort: Dynamic
+highlights:
+  - 默认关闭思考，开发者可调整思考预算，支持搜索、代码执行和网址上下文
+  - 2.5 Pro 和 2.5 Flash 进入转发阶段后，Flash-Lite 仍可通过 Gemini API 调用，要求此前用过 Gemini 2.5 系列
 sources:
   - https://blog.google/products-and-platforms/products/gemini/gemini-2-5-model-family-expands/
   - https://ai.google.dev/gemini-api/docs/models/gemini-2.5-flash-lite
   - https://developers.googleblog.com/en/gemini-25-flash-lite-is-now-stable-and-generally-available/
+  - https://aistudio.google.com/docs/deprecations
+  - https://aistudio.google.com/docs/models/gemini-2.5-flash-lite
+  - https://developers.googleblog.com/gemini-2-5-thinking-model-updates/
+  - https://deepmind.google/models/model-cards/gemini-3-1-flash-lite/
 verified_at: 2026-09-25

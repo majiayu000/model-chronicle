@@ -1,0 +1,56 @@
+id: ernie-4-5-vl-424b-a47b
+name: ERNIE-4.5-VL-424B-A47B
+vendor: baidu
+family: ernie-open-vl
+tier: flagship
+generation: "4.5"
+predecessor: null
+open_weights: true
+reasoning: true
+dates:
+  announced: 2025-06-30
+  ga: 2025-06-30
+  deprecated: null
+  retired: null
+specs:
+  context_window: 131072
+  max_output: null
+  modalities_in:
+    - text
+    - image
+    - video
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 424
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  total: 424
+  active: 47
+  topk: 8
+  layers: 54
+  d: 8192
+  heads: 64
+  kv: 8
+  vocab: 103424
+  source: https://huggingface.co/baidu/ERNIE-4.5-VL-424B-A47B-PT/blob/main/config.json
+benchmarks:
+  - name: MMMU
+    score: 70
+    reported_by: vendor
+    source: https://ernie.baidu.com/blog/publication/ERNIE_Technical_Report.pdf
+    evaluation:
+      reasoning_effort: 思考模式
+      harness: 0-shot
+highlights:
+  - 将文本和视觉专家分开路由，支持图表问答与视频理解
+  - 可切换思考与非思考模式，MMMU 采用开启思考时的成绩
+sources:
+  - https://ernie.baidu.com/zh/research/posts/ernie4.5/
+  - https://huggingface.co/baidu/ERNIE-4.5-VL-424B-A47B-PT
+  - https://huggingface.co/baidu/ERNIE-4.5-VL-424B-A47B-PT/blob/main/config.json
+  - https://ernie.baidu.com/blog/publication/ERNIE_Technical_Report.pdf
+verified_at: 2026-12-29

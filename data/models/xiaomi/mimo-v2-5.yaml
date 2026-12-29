@@ -1,0 +1,63 @@
+id: mimo-v2-5
+name: MiMo-V2.5
+vendor: xiaomi
+family: mimo
+tier: mid
+generation: V2.5
+predecessor: mimo-v2-omni
+open_weights: true
+reasoning: true
+dates:
+  announced: 2026-04-22
+  ga: 2026-04-27
+  deprecated: null
+  retired: 2026-10-21
+specs:
+  context_window: 1048576
+  max_output: null
+  modalities_in:
+    - text
+    - image
+    - audio
+    - video
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 310
+  pricing:
+    input_per_mtok: 0.4
+    output_per_mtok: 2
+price_history:
+  - observed_at: 2026-05-27
+    input_per_mtok: 0.14
+    output_per_mtok: 0.28
+    source: https://mimo.mi.com/docs/en-US/news/latest/v2.5-price-update
+    note: 2026 年 5 月 27 日起海外 API 取消长度分档，表中列出非缓存输入及输出。
+arch:
+  type: moe
+  active: 15
+  layers: 48
+  d: 4096
+  heads: 64
+  experts: 256
+  topk: 8
+  mtp: true
+  total: 310
+  source: https://huggingface.co/XiaomiMiMo/MiMo-V2.5
+benchmarks: []
+highlights:
+  - 官网于 4 月 22 日公布，4 月 23 日开启公测，随后和 Pro 一起开放权重。
+  - 视觉和音频编码器接入混合注意力主干，支持在同一上下文中处理文本、图片、视频与音频。
+  - 首发价取不超过 256K 的档位，长上下文档每百万词元输入 0.80 美元、输出 4 美元。
+  - 小米 API 自 2026 年 10 月 14 日起转发至 MiMo-V2.6-Flash，10 月 21 日旧名称失效。
+sources:
+  - https://huggingface.co/XiaomiMiMo/MiMo-V2.5
+  - https://mimo.xiaomi.com/mimo-v2-5
+  - https://mimo.mi.com/docs/zh-CN/updates/model
+  - https://mimo.mi.com/docs/zh-CN/news/latest/v2.5-open-sourced
+  - https://mimo.xiaomi.com/mimo-v2-5-pro
+  - https://mimo.mi.com/docs/zh-CN/updates/deprecate
+  - https://huggingface.co/XiaomiMiMo/MiMo-V2.5/blob/main/config.json
+  - https://mimo.mi.com/docs/en-US/news/latest/v2.5-price-update
+  - https://huggingface.co/XiaomiMiMo/MiMo-V2.5/blob/main/tokenizer_config.json
+verified_at: 2026-12-29

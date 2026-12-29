@@ -1,0 +1,36 @@
+id: pangu-pro-moe-72b
+name: 盘古 Pro MoE 72B
+vendor: huawei
+family: openpangu
+tier: mid
+generation: Pro MoE 72B
+predecessor: null
+open_weights: true
+dates:
+  announced: 2025-06-30
+  ga: 2025-06-30
+  deprecated: null
+  retired: null
+specs:
+  context_window: null
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 72
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  total: 72
+  source: https://www.huawei.com/cn/news/2025/7/pangu-opensource
+benchmarks: []
+highlights:
+  - 华为在 6 月 30 日开放 720 亿参数混合专家模型的权重和基础推理代码。
+  - 同日公告将 7B 稠密模型列为后续开放项目。
+sources:
+  - https://www.huawei.com/cn/news/2025/7/pangu-opensource
+verified_at: 2026-12-29

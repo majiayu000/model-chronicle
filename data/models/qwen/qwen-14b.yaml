@@ -10,16 +10,14 @@ dates:
   announced: 2023-09-25
   ga: 2023-09-25
   deprecated: null
-  retired: null
+  retired: 2025-05-08
 specs:
   context_window: 8192
   max_output: null
-  modalities_in:
-    - text
-  modalities_out:
-    - text
+  modalities_in: [text]
+  modalities_out: [text]
   knowledge_cutoff: null
-  params_b: null
+  params_b: 14
   pricing:
     input_per_mtok: null
     output_per_mtok: null
@@ -34,6 +32,8 @@ benchmarks:
     source: https://github.com/QwenLM/Qwen
 highlights:
   - 与 Qwen-14B-Chat 同日开源，发布于 ModelScope 和 Hugging Face
+  - 百炼已停用 qwen-14b-chat 接口，公开权重仍可下载
 sources:
   - https://github.com/QwenLM/Qwen
+  - https://help.aliyun.com/zh/model-studio/model-depreciation
 verified_at: 2026-10-20

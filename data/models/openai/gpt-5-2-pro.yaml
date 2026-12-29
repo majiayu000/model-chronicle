@@ -4,8 +4,9 @@ vendor: openai
 family: gpt-pro
 tier: flagship
 generation: "5.2"
-predecessor: null
+predecessor: gpt-5-1-pro
 open_weights: false
+reasoning: true
 dates:
   announced: 2025-12-11
   ga: 2025-12-11
@@ -17,17 +18,35 @@ specs:
   modalities_in:
     - text
     - image
+    - pdf
   modalities_out:
     - text
-  knowledge_cutoff: null
+  knowledge_cutoff: 2025-08
   params_b: null
   pricing:
     input_per_mtok: 21
     output_per_mtok: 168
-benchmarks: []
-highlights: []
+benchmarks:
+  - name: GPQA Diamond
+    score: 93.2
+    reported_by: vendor
+    source: https://openai.com/index/introducing-gpt-5-2/
+    evaluation:
+      benchmark_version: GPQA Diamond
+      tools: false
+      reasoning_effort: xhigh
+  - name: AIME 2025
+    score: 100
+    reported_by: vendor
+    source: https://openai.com/index/introducing-gpt-5-2/
+    evaluation:
+      benchmark_version: AIME 2025
+      tools: false
+      reasoning_effort: xhigh
+highlights:
+  - 通过 Responses API 提供，可调节推理强度，最高支持 xhigh
 sources:
   - https://openai.com/index/introducing-gpt-5-2/
   - https://developers.openai.com/api/docs/models/gpt-5.2-pro
+  - https://developers.openai.com/api/docs/guides/file-inputs
 verified_at: 2026-09-25
-reasoning: true

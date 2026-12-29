@@ -12,20 +12,43 @@ dates:
   deprecated: null
   retired: null
 specs:
-  context_window: null
+  context_window: 4096
   max_output: null
   modalities_in:
   - text
   modalities_out:
   - text
-  knowledge_cutoff: null
+  knowledge_cutoff: '2023-06'
   params_b: 9
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
+benchmarks:
+- name: MMLU
+  score: 68.4
+  reported_by: vendor
+  source: https://arxiv.org/html/2403.04652v1
+  evaluation:
+    harness: 5-shot
+- name: HumanEval
+  score: 39
+  reported_by: vendor
+  source: https://arxiv.org/html/2403.04652v1
+  evaluation:
+    harness: pass@1
 highlights:
-- 开放的 9B 参数基座模型
+- 以 Yi-6B 为起点，将中间层复制扩展到 48 层，再继续预训练
 sources:
 - https://github.com/01-ai/Yi
+- https://huggingface.co/01-ai/Yi-9B
+- https://huggingface.co/01-ai/Yi-9B/blob/main/config.json
+- https://arxiv.org/html/2403.04652v1
 verified_at: '2026-09-30'
+arch:
+  type: dense
+  source: https://huggingface.co/01-ai/Yi-9B/blob/main/config.json
+  layers: 48
+  d: 4096
+  heads: 32
+  kv: 4
+  vocab: 64000

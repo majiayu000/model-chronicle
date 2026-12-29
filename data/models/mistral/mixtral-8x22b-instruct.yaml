@@ -7,30 +7,42 @@ generation: 8x22B
 predecessor: mixtral-8x7b
 open_weights: true
 dates:
-  announced: '2024-04-17'
-  ga: '2024-04-17'
-  deprecated: null
-  retired: null
+  announced: 2024-04-17
+  ga: 2024-04-17
+  deprecated: 2024-11-30
+  retired: 2025-03-30
 specs:
   context_window: 64000
   max_output: null
   modalities_in:
-  - text
+    - text
   modalities_out:
-  - text
+    - text
   knowledge_cutoff: null
   params_b: 141
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
-highlights:
-- Apache 2.0 开放权重；141B 总参数、39B 激活参数
-sources:
-- https://mistral.ai/news/mixtral-8x22b
-verified_at: '2026-09-30'
 arch:
   type: moe
   total: 141
   active: 39
-  source: https://mistral.ai/news/mixtral-8x22b
+  layers: 56
+  d: 6144
+  heads: 48
+  kv: 8
+  vocab: 32768
+  experts: 8
+  topk: 2
+  source: https://huggingface.co/mistralai/Mixtral-8x22B-Instruct-v0.1/raw/main/config.json
+benchmarks: []
+highlights:
+  - 将上下文扩展到 64K，141B 参数中每个 token 激活约 39B
+  - 指令版以 Apache 2.0 许可开放权重，可调用外部工具
+sources:
+  - https://mistral.ai/news/mixtral-8x22b
+  - https://docs.mistral.ai/resources/release-notes/2024-04-17-mixtral-8x22b-release
+  - https://huggingface.co/mistralai/Mixtral-8x22B-Instruct-v0.1
+  - https://docs.mistral.ai/models/mixtral-8x22b-0-1-0-3
+  - https://huggingface.co/mistralai/Mixtral-8x22B-Instruct-v0.1/raw/main/config.json
+verified_at: 2026-09-30

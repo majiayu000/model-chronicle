@@ -1,0 +1,58 @@
+id: ministral-8b
+name: Ministral 8B
+vendor: mistral
+family: ministral
+tier: mid
+generation: "24.10"
+predecessor: null
+open_weights: true
+dates:
+  announced: 2024-10-09
+  ga: 2024-10-16
+  deprecated: 2025-12-02
+  retired: 2025-12-31
+specs:
+  context_window: 128000
+  max_output: null
+  modalities_in:
+    - text
+    - pdf
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 8
+  pricing:
+    input_per_mtok: 0.1
+    output_per_mtok: 0.1
+arch:
+  type: dense
+  layers: 36
+  d: 4096
+  heads: 32
+  kv: 8
+  vocab: 131072
+  source: https://huggingface.co/mistralai/Ministral-8B-Instruct-2410/raw/main/config.json
+benchmarks:
+  - name: MMLU
+    score: 65
+    reported_by: vendor
+    source: https://huggingface.co/mistralai/Ministral-8B-Instruct-2410
+    evaluation:
+      harness: 基础版
+  - name: HumanEval
+    score: 76.8
+    reported_by: vendor
+    source: https://huggingface.co/mistralai/Ministral-8B-Instruct-2410
+    evaluation:
+      harness: 指令版，pass@1
+highlights:
+  - 采用交错滑动窗口注意力，指令版权重按研究许可开放
+  - 模型卡与发布日志列出 10 月 9 日，10 月 16 日公告确认 API 已开放
+sources:
+  - https://docs.mistral.ai/resources/release-notes/2024-10-09-ministral-3b-and-8b-release
+  - https://mistral.ai/news/ministraux/
+  - https://docs.mistral.ai/models/ministral-8b-24-1
+  - https://huggingface.co/mistralai/Ministral-8B-Instruct-2410/raw/main/config.json
+  - https://huggingface.co/mistralai/Ministral-8B-Instruct-2410
+  - https://docs.mistral.ai/studio/document-processing/document-qna
+verified_at: 2026-12-29

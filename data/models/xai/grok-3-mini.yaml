@@ -1,0 +1,67 @@
+id: grok-3-mini
+name: Grok 3 mini
+vendor: xai
+family: grok
+tier: small
+generation: 3 mini
+predecessor: grok-2-mini
+open_weights: false
+reasoning: true
+dates:
+  announced: 2025-02-19
+  ga: 2025-04-03
+  deprecated: null
+  retired: null
+specs:
+  context_window: null
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks:
+  - name: AIME 2024
+    score: 89.5
+    reported_by: vendor
+    source: https://x.ai/news/grok-3
+    evaluation:
+      reasoning_effort: Beta 版 Think
+      harness: 发布报告 Score 栏，未采用 cons@64
+  - name: AIME 2025
+    score: 82
+    reported_by: vendor
+    source: https://x.ai/news/grok-3
+    evaluation:
+      reasoning_effort: Beta 版 Think
+      harness: 发布报告 Score 栏，未采用 cons@64
+  - name: GPQA Diamond
+    score: 80.3
+    reported_by: vendor
+    source: https://x.ai/news/grok-3
+    evaluation:
+      reasoning_effort: Beta 版 Think
+      harness: 发布报告 Score 栏，未采用 cons@64
+  - name: MMLU-Pro
+    score: 78.9
+    reported_by: vendor
+    source: https://x.ai/news/grok-3
+    evaluation:
+      reasoning_effort: Beta 版关闭推理
+  - name: MMMU
+    score: 69.4
+    reported_by: vendor
+    source: https://x.ai/news/grok-3
+    evaluation:
+      reasoning_effort: Beta 版关闭推理
+highlights:
+  - 与 Grok 3 同期公布的轻量推理模型，侧重数学、科学和代码任务
+  - Think 模式通过强化学习训练，发布评测分别报告单次得分与 64 次采样的一致性结果
+sources:
+  - https://x.ai/news/grok-3
+  - https://docs.grok.com/developers/release-notes
+verified_at: 2026-12-29

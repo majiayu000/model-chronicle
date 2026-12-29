@@ -12,7 +12,7 @@ dates:
   deprecated: null
   retired: null
 specs:
-  context_window: null
+  context_window: 4096
   max_output: null
   modalities_in:
   - text
@@ -23,9 +23,26 @@ specs:
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
+benchmarks:
+- name: MMLU
+  score: 77.3
+  reported_by: vendor
+  source: https://huggingface.co/allenai/OLMo-2-0325-32B-Instruct
+  evaluation:
+    harness: OLMES
 highlights:
-- 开放权重的 OLMo 2 指令模型
+- 从 32B 基座出发，依次进行监督微调、偏好优化和可验证奖励强化学习
 sources:
 - https://allenai.org/blog/olmo2-32B
+- https://docs.allenai.org/release_notes/olmo-release-notes
+- https://huggingface.co/allenai/OLMo-2-0325-32B-Instruct
+- https://huggingface.co/allenai/OLMo-2-0325-32B-Instruct/blob/main/config.json
 verified_at: '2026-09-30'
+arch:
+  type: dense
+  source: https://huggingface.co/allenai/OLMo-2-0325-32B-Instruct/blob/main/config.json
+  layers: 64
+  d: 5120
+  heads: 40
+  kv: 8
+  vocab: 100352

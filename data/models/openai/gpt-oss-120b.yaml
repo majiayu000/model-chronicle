@@ -19,14 +19,70 @@ specs:
     - text
   modalities_out:
     - text
-  knowledge_cutoff: null
-  params_b: null
+  knowledge_cutoff: 2024-06
+  params_b: 116.83
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
-highlights: []
+arch:
+  type: moe
+  source: https://arxiv.org/pdf/2508.10925
+  total: 116.83
+  active: 5.13
+  experts: 128
+  topk: 4
+  layers: 36
+  d: 2880
+  heads: 64
+  kv: 8
+  attn: GQA
+  vocab: 201088
+benchmarks:
+  - name: AIME 2024
+    score: 95.8
+    reported_by: vendor
+    source: https://arxiv.org/pdf/2508.10925
+    evaluation:
+      benchmark_version: AIME 2024
+      tools: false
+      reasoning_effort: high
+  - name: AIME 2025
+    score: 92.5
+    reported_by: vendor
+    source: https://arxiv.org/pdf/2508.10925
+    evaluation:
+      benchmark_version: AIME 2025
+      tools: false
+      reasoning_effort: high
+  - name: GPQA Diamond
+    score: 80.1
+    reported_by: vendor
+    source: https://arxiv.org/pdf/2508.10925
+    evaluation:
+      benchmark_version: GPQA Diamond
+      tools: false
+      reasoning_effort: high
+  - name: MMLU
+    score: 90
+    reported_by: vendor
+    source: https://arxiv.org/pdf/2508.10925
+    evaluation:
+      benchmark_version: MMLU
+      reasoning_effort: high
+  - name: SWE-bench Verified
+    score: 62.4
+    reported_by: vendor
+    source: https://arxiv.org/pdf/2508.10925
+    evaluation:
+      benchmark_version: SWE-bench Verified（477 题）
+      tools: true
+      reasoning_effort: high
+      harness: OpenAI 模型卡表 3，pass@1
+highlights:
+  - 以 Apache 2.0 许可开放权重，支持低、中、高三档推理强度
+  - 每层从 128 个专家中选择 4 个处理当前 token，局部窗口注意力与全局注意力交替使用
 sources:
   - https://openai.com/index/introducing-gpt-oss/
   - https://developers.openai.com/api/docs/models/gpt-oss-120b
+  - https://arxiv.org/pdf/2508.10925
 verified_at: 2026-09-25

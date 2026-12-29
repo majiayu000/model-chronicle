@@ -1,0 +1,60 @@
+id: longcat-flash-thinking-2601
+name: LongCat-Flash-Thinking-2601
+vendor: meituan
+family: longcat-thinking
+tier: flagship
+generation: Flash Thinking 2601
+predecessor: longcat-flash-thinking
+open_weights: true
+reasoning: true
+dates:
+  announced: 2026-01-14
+  ga: 2026-01-14
+  deprecated: null
+  retired: 2026-05-29
+specs:
+  context_window: null
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 560
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  active: 27
+  total: 560
+  source: https://huggingface.co/meituan-longcat/LongCat-Flash-Thinking-2601
+benchmarks:
+  - name: AIME 2025
+    score: 99.6
+    reported_by: vendor
+    source: https://huggingface.co/meituan-longcat/LongCat-Flash-Thinking-2601
+    evaluation:
+      harness: Avg@16
+      reasoning_effort: 常规思考
+  - name: GPQA Diamond
+    score: 80.5
+    reported_by: vendor
+    source: https://huggingface.co/meituan-longcat/LongCat-Flash-Thinking-2601
+    evaluation:
+      harness: Avg@16
+      reasoning_effort: 常规思考
+  - name: SWE-bench Verified
+    score: 70
+    reported_by: vendor
+    source: https://huggingface.co/meituan-longcat/LongCat-Flash-Thinking-2601
+    evaluation:
+      harness: Avg@5
+highlights:
+  - 独立发布的推理升级版，使用多环境强化学习训练工具调用，并引入并行推理与递归总结。
+  - 表中保留常规思考成绩，Heavy Thinking 下 AIME 2025 为 100，GPQA Diamond 为 85.2。
+  - 原厂 API 于 2026 年 5 月 29 日停用，公开权重仍可下载。
+sources:
+  - https://huggingface.co/meituan-longcat/LongCat-Flash-Thinking-2601
+  - https://longcat.ai/platform/docs/ChangeLog.html
+verified_at: 2026-12-29

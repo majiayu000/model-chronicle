@@ -4,34 +4,70 @@ vendor: qwen
 family: qwen
 tier: small
 generation: "3.8"
-predecessor: null
+predecessor: qwen3-7-flash
 open_weights: true
 reasoning: true
 dates:
-  announced: 2026-08-27
-  ga: 2026-08-27
+  announced: 2026-08-26
+  ga: 2026-08-26
   deprecated: null
   retired: null
 specs:
   context_window: 262144
-  max_output: null
-  modalities_in:
-    - text
-    - image
-    - video
-  modalities_out:
-    - text
+  max_output: 131072
+  modalities_in: [text, image, video]
+  modalities_out: [text]
   knowledge_cutoff: null
-  params_b: null
+  params_b: 125
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
-highlights: []
-sources:
-  - https://www.alibabacloud.com/blog/qwen3-8-flash-next-a-new-architecture-towardsultimate-cost-efficiency_603501
-verified_at: 2026-09-25
+price_history:
+  - observed_at: 2026-12-29
+    input_per_mtok: 0.15
+    output_per_mtok: 0.47
+    source: https://www.alibabacloud.com/help/en/model-studio/qwen3-8-flash
+    note: 百炼新加坡国际部署，qwen3.8-flash 标准非缓存文本价
 arch:
   type: moe
+  total: 125
+  layers: 48
+  d: 2560
+  heads: 24
+  kv: 2
   active: 6
-  source: https://www.alibabacloud.com/blog/qwen3-8-flash-next-a-new-architecture-towardsultimate-cost-efficiency_603501
+  experts: 512
+  topk: 10
+  shared: 1
+  mtp: true
+  source: https://huggingface.co/Qwen/Qwen3.8-Flash-Next
+benchmarks:
+  - name: GPQA Diamond
+    score: 91.7
+    reported_by: vendor
+    source: https://huggingface.co/Qwen/Qwen3.8-Flash-Next
+  - name: MMLU
+    score: 90.36
+    reported_by: vendor
+    source: https://github.com/QwenLM/Qwen4/blob/main/tech_report.pdf
+    evaluation:
+      harness: 基础模型，5-shot，技术报告表 11
+  - name: MMLU-Pro
+    score: 73.23
+    reported_by: vendor
+    source: https://github.com/QwenLM/Qwen4/blob/main/tech_report.pdf
+    evaluation:
+      harness: 基础模型，5-shot，采用思维链提示，技术报告表 11
+highlights:
+  - 8 月 26 日发布，采用线性注意力与稀疏注意力混合的 Qwen4 先行架构
+  - 主体 125B，每步激活 6B。模型卡另列 51B 的 n-gram 嵌入与 4B 的多词元预测模块
+  - 开放权重原生窗口为 262,144 token。百炼同日上线托管版 Qwen3.8-Flash，窗口为 1,000,000
+sources:
+  - https://www.alibabacloud.com/blog/qwen3-8-flash-next-a-new-architecture-towardsultimate-cost-efficiency_603501
+  - https://github.com/QwenLM/Qwen4
+  - https://huggingface.co/Qwen/Qwen3.8-Flash-Next
+  - https://help.aliyun.com/zh/model-studio/newly-released-models
+  - https://www.alibabacloud.com/help/en/model-studio/qwen3-8-flash
+  - https://github.com/QwenLM/Qwen4/blob/main/tech_report.pdf
+  - https://docs.qwencloud.com/changelog/models
+verified_at: 2026-09-25

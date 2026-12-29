@@ -1,0 +1,60 @@
+id: deepseek-r1-distill-llama-8b
+name: DeepSeek-R1-Distill-Llama-8B
+vendor: deepseek
+family: deepseek-r-distill
+tier: small
+generation: R1
+predecessor: null
+open_weights: true
+reasoning: true
+dates:
+  announced: 2025-01-20
+  ga: 2025-01-20
+  deprecated: null
+  retired: null
+specs:
+  context_window: 131072
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 8
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  layers: 32
+  d: 4096
+  heads: 32
+  kv: 8
+  vocab: 128256
+  total: 8
+  attn: GQA
+  source: https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Llama-8B/raw/main/config.json
+benchmarks:
+  - name: AIME 2024
+    score: 50.4
+    reported_by: vendor
+    source: https://github.com/deepseek-ai/DeepSeek-R1
+    evaluation:
+      benchmark_version: AIME 2024（Pass@1）
+      harness: 官方蒸馏模型评测表
+  - name: GPQA Diamond
+    score: 49
+    reported_by: vendor
+    source: https://github.com/deepseek-ai/DeepSeek-R1
+    evaluation:
+      benchmark_version: GPQA Diamond（Pass@1）
+      harness: 官方蒸馏模型评测表
+highlights:
+  - 以 Llama-3.1-8B 为起点，用 DeepSeek-R1 生成的推理样本微调
+  - 独立开放稠密模型权重，配置和分词器有调整
+sources:
+  - https://api-docs.deepseek.com/zh-cn/news/news250120/
+  - https://github.com/deepseek-ai/DeepSeek-R1
+  - https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Llama-8B
+  - https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Llama-8B/raw/main/config.json
+verified_at: 2026-12-29

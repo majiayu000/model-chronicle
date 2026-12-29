@@ -1,0 +1,42 @@
+id: internlm-xcomposer2-vl-1-8b
+name: InternLM-XComposer2-VL-1.8B
+vendor: internlm
+family: internlm-xcomposer
+tier: small
+generation: 2 VL
+predecessor: null
+open_weights: true
+dates:
+  announced: '2024-04-09'
+  ga: '2024-04-09'
+  deprecated: null
+  retired: null
+specs:
+  context_window: 32768
+  max_output: null
+  modalities_in:
+  - text
+  - image
+  modalities_out:
+  - text
+  knowledge_cutoff: null
+  params_b: 1.8
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+- 将第二代视觉问答模型缩小到 18 亿参数的语言基座
+sources:
+- https://github.com/InternLM/InternLM-XComposer
+- https://huggingface.co/internlm/internlm-xcomposer2-vl-1_8b
+- https://huggingface.co/internlm/internlm-xcomposer2-vl-1_8b/blob/main/config.json
+verified_at: '2026-12-29'
+arch:
+  type: dense
+  source: https://huggingface.co/internlm/internlm-xcomposer2-vl-1_8b/blob/main/config.json
+  layers: 24
+  d: 2048
+  heads: 16
+  kv: 8
+  vocab: 92544

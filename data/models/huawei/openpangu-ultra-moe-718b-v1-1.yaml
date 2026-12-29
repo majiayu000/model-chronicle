@@ -1,0 +1,70 @@
+id: openpangu-ultra-moe-718b-v1-1
+name: openPangu-Ultra-MoE-718B-V1.1
+vendor: huawei
+family: openpangu
+tier: flagship
+generation: Ultra MoE 718B V1.1
+predecessor: openpangu-ultra-moe-718b
+open_weights: true
+reasoning: true
+dates:
+  announced: 2025-10-15
+  ga: 2025-10-15
+  deprecated: null
+  retired: null
+specs:
+  context_window: 131072
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 718
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  active: 39
+  attn: MLA
+  mtp: true
+  total: 718
+  source: https://gitcode.com/openpangu/openPangu-Ultra-MoE-718B-V1.1
+benchmarks:
+  - name: MMLU-Pro
+    score: 84.84
+    reported_by: vendor
+    source: https://gitcode.com/openpangu/openPangu-Ultra-MoE-718B-V1.1
+    evaluation:
+      reasoning_effort: 慢思考
+      harness: Exact Match
+  - name: GPQA Diamond
+    score: 77.95
+    reported_by: vendor
+    source: https://gitcode.com/openpangu/openPangu-Ultra-MoE-718B-V1.1
+    evaluation:
+      reasoning_effort: 慢思考
+      harness: Avg@4
+  - name: AIME 2025
+    score: 77.5
+    reported_by: vendor
+    source: https://gitcode.com/openpangu/openPangu-Ultra-MoE-718B-V1.1
+    evaluation:
+      reasoning_effort: 慢思考
+      harness: Avg@16
+  - name: AIME 2024
+    score: 82.08
+    reported_by: vendor
+    source: https://gitcode.com/openpangu/openPangu-Ultra-MoE-718B-V1.1
+    evaluation:
+      reasoning_effort: 慢思考
+      harness: Avg@16
+highlights:
+  - 保留快慢思考切换，重点优化工具调用并减少幻觉。
+  - 官方模型卡分别报告两种模式的结果，此处记录慢思考成绩。
+sources:
+  - https://gitcode.com/openpangu/openPangu-Ultra-MoE-718B-V1.1
+  - https://www.hiascend.com/developer/techArticles/20251015-5
+  - https://huggingface.co/openpangu/openPangu-Ultra-MoE-718B-V1.1/blob/main/config.json
+verified_at: 2026-12-29

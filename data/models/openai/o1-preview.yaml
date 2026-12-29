@@ -9,7 +9,7 @@ open_weights: false
 reasoning: true
 dates:
   announced: 2024-09-12
-  ga: 2024-09-12
+  ga: null
   deprecated: 2025-04-28
   retired: 2025-07-28
 specs:
@@ -24,10 +24,47 @@ specs:
   pricing:
     input_per_mtok: 15
     output_per_mtok: 60
-benchmarks: []
-highlights: []
+benchmarks:
+  - name: MMLU
+    score: 90.8
+    reported_by: vendor
+    source: https://openai.com/index/openai-o1-mini-advancing-cost-efficient-reasoning/
+    evaluation:
+      benchmark_version: MMLU
+      harness: 0-shot CoT
+  - name: GPQA Diamond
+    score: 73.3
+    reported_by: vendor
+    source: https://openai.com/index/openai-o1-mini-advancing-cost-efficient-reasoning/
+    evaluation:
+      benchmark_version: GPQA Diamond
+      harness: 0-shot CoT
+  - name: HumanEval
+    score: 92.4
+    reported_by: vendor
+    source: https://openai.com/index/openai-o1-mini-advancing-cost-efficient-reasoning/
+    evaluation:
+      benchmark_version: HumanEval
+  - name: SWE-bench Verified
+    score: 41.3
+    reported_by: vendor
+    source: https://openai.com/index/o1-and-new-tools-for-developers/
+    evaluation:
+      benchmark_version: SWE-bench Verified
+  - name: AIME 2024
+    score: 42
+    reported_by: vendor
+    source: https://openai.com/index/o1-and-new-tools-for-developers/
+    evaluation:
+      benchmark_version: AIME 2024
+      harness: pass@1
+highlights:
+  - 首批 o 系列推理预览模型，通过强化学习训练模型在回答前尝试多种解法
+  - 预览 API 停用时，官方建议改用 o3
 sources:
   - https://openai.com/index/introducing-openai-o1-preview/
   - https://developers.openai.com/api/docs/models/o1-preview
   - https://developers.openai.com/api/docs/deprecations
+  - https://openai.com/index/openai-o1-mini-advancing-cost-efficient-reasoning/
+  - https://openai.com/index/o1-and-new-tools-for-developers/
 verified_at: 2026-09-25

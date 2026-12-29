@@ -1,0 +1,35 @@
+id: mimo-v2-pro
+name: MiMo-V2-Pro
+vendor: xiaomi
+family: mimo
+tier: flagship
+generation: V2 Pro
+predecessor: null
+open_weights: false
+dates:
+  announced: 2026-03-18
+  ga: 2026-03-18
+  deprecated: null
+  retired: 2026-06-30
+specs:
+  context_window: 1000000
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: 1
+    output_per_mtok: 3
+benchmarks: []
+highlights:
+  - 参数规模超过一万亿，每个词元激活约 420 亿参数，窗口可达 100 万词元。
+  - 首发价对应不超过 256K 的请求，256K 至 1M 档每百万词元输入 2 美元、输出 6 美元。
+  - 小米 API 自 2026 年 6 月 1 日起转发至 MiMo-V2.5-Pro，6 月 30 日旧名称失效。
+sources:
+  - https://mimo.xiaomi.com/mimo-v2-pro
+  - https://mimo.mi.com/docs/zh-CN/updates/model
+  - https://mimo.mi.com/docs/zh-CN/updates/deprecate
+verified_at: 2026-12-29

@@ -1,0 +1,67 @@
+id: deepseek-r1-0528-qwen3-8b
+name: DeepSeek-R1-0528-Qwen3-8B
+vendor: deepseek
+family: deepseek-r-distill
+tier: small
+generation: R1-0528
+predecessor: deepseek-r1-distill-qwen-7b
+open_weights: true
+reasoning: true
+dates:
+  announced: 2025-05-29
+  ga: 2025-05-29
+  deprecated: null
+  retired: null
+specs:
+  context_window: 131072
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 8
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  layers: 36
+  d: 4096
+  heads: 32
+  kv: 8
+  vocab: 151936
+  total: 8
+  attn: GQA
+  source: https://huggingface.co/deepseek-ai/DeepSeek-R1-0528-Qwen3-8B/raw/main/config.json
+benchmarks:
+  - name: AIME 2024
+    score: 86
+    reported_by: vendor
+    source: https://huggingface.co/deepseek-ai/DeepSeek-R1-0528
+    evaluation:
+      benchmark_version: AIME 2024
+      harness: 官方 Qwen3-8B 蒸馏模型评测表
+  - name: AIME 2025
+    score: 76.3
+    reported_by: vendor
+    source: https://huggingface.co/deepseek-ai/DeepSeek-R1-0528
+    evaluation:
+      benchmark_version: AIME 2025
+      harness: 官方 Qwen3-8B 蒸馏模型评测表
+  - name: GPQA Diamond
+    score: 61.1
+    reported_by: vendor
+    source: https://huggingface.co/deepseek-ai/DeepSeek-R1-0528
+    evaluation:
+      benchmark_version: GPQA Diamond
+      harness: 官方 Qwen3-8B 蒸馏模型评测表
+highlights:
+  - 从 R1-0528 蒸馏思维链，用于 Qwen3-8B 基座的后训练
+  - 架构沿用 Qwen3-8B，分词配置与 R1-0528 一致
+sources:
+  - https://huggingface.co/deepseek-ai/DeepSeek-R1-0528
+  - https://huggingface.co/deepseek-ai/DeepSeek-R1-0528-Qwen3-8B
+  - https://huggingface.co/deepseek-ai/DeepSeek-R1-0528-Qwen3-8B/commits/main
+  - https://huggingface.co/deepseek-ai/DeepSeek-R1-0528-Qwen3-8B/raw/main/config.json
+verified_at: 2026-12-29

@@ -4,35 +4,69 @@ vendor: qwen
 family: qwen
 tier: mid
 generation: "3.5"
-predecessor: null
+predecessor: qwen3-30b-a3b
 open_weights: true
 reasoning: true
 dates:
-  announced: 2026-02-24
-  ga: 2026-02-24
+  announced: 2026-02-23
+  ga: 2026-02-23
   deprecated: null
   retired: null
 specs:
   context_window: 262144
-  max_output: null
-  modalities_in:
-    - text
-    - image
-  modalities_out:
-    - text
+  max_output: 65536
+  modalities_in: [text, image, video]
+  modalities_out: [text]
   knowledge_cutoff: null
   params_b: 35
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
-highlights: []
-sources:
-  - https://github.com/QwenLM/Qwen3.8/blob/main/README.md
-  - https://huggingface.co/Qwen/Qwen3.5-35B-A3B
-verified_at: 2026-09-25
+price_history:
+  - observed_at: 2026-12-29
+    input_per_mtok: 0.25
+    output_per_mtok: 2
+    source: https://www.alibabacloud.com/help/en/model-studio/qwen3-5-35b-a3b
+    note: 百炼新加坡国际部署，qwen3.5-35b-a3b 标准非缓存文本价
 arch:
   type: moe
   total: 35
+  layers: 40
+  d: 2048
+  heads: 16
+  kv: 2
+  mtp: true
   active: 3
+  experts: 256
+  topk: 8
+  shared: 1
   source: https://huggingface.co/Qwen/Qwen3.5-35B-A3B
+benchmarks:
+  - name: MMLU-Pro
+    score: 85.3
+    reported_by: vendor
+    source: https://huggingface.co/Qwen/Qwen3.5-35B-A3B
+  - name: GPQA Diamond
+    score: 84.2
+    reported_by: vendor
+    source: https://huggingface.co/Qwen/Qwen3.5-35B-A3B
+  - name: SWE-bench Verified
+    score: 69.2
+    reported_by: vendor
+    source: https://huggingface.co/Qwen/Qwen3.5-35B-A3B
+  - name: MMMU
+    score: 81.4
+    reported_by: vendor
+    source: https://huggingface.co/Qwen/Qwen3.5-35B-A3B
+highlights:
+  - 百炼北京 2 月 23 日上架，官方仓库 2 月 24 日公布开放权重
+  - 托管版 Qwen3.5-Flash 默认提供百万 token 窗口和内置工具。价格记录采用同名 35B 接口
+  - 百炼计划于 2027 年 3 月 1 日停用同名接口，以实际变更为准
+sources:
+  - https://github.com/QwenLM/Qwen3.8/blob/main/README.md
+  - https://huggingface.co/Qwen/Qwen3.5-35B-A3B
+  - https://help.aliyun.com/zh/model-studio/newly-released-models
+  - https://www.alibabacloud.com/help/en/model-studio/qwen3-5-flash
+  - https://www.alibabacloud.com/help/en/model-studio/qwen3-5-35b-a3b
+  - https://help.aliyun.com/zh/model-studio/model-depreciation
+verified_at: 2026-09-25

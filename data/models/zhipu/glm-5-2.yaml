@@ -3,30 +3,61 @@ name: GLM-5.2
 vendor: zhipu
 family: glm
 tier: flagship
-generation: '5.2'
+generation: "5.2"
 predecessor: glm-5-1
 open_weights: true
 reasoning: true
 dates:
-  announced: '2026-06-16'
-  ga: '2026-06-16'
+  announced: 2026-06-16
+  ga: 2026-06-16
   deprecated: null
   retired: null
 specs:
   context_window: 1000000
-  max_output: null
+  max_output: 128000
   modalities_in:
-  - text
+    - text
   modalities_out:
-  - text
+    - text
   knowledge_cutoff: null
-  params_b: null
+  params_b: 744
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
+price_history:
+  - observed_at: 2026-12-29
+    input_per_mtok: 1.4
+    output_per_mtok: 4.4
+    source: https://docs.z.ai/guides/overview/pricing
+    note: Z.ai 国际站标准文本 API 非缓存价
+arch:
+  type: moe
+  layers: 78
+  d: 6144
+  heads: 64
+  vocab: 154880
+  experts: 256
+  topk: 8
+  shared: 1
+  total: 744
+  active: 40
+  source: https://huggingface.co/zai-org/GLM-5.2/raw/main/config.json
+benchmarks:
+  - name: GPQA Diamond
+    score: 91.2
+    reported_by: vendor
+    source: https://huggingface.co/zai-org/GLM-5.2
+    evaluation:
+      benchmark_version: GPQA Diamond
+      harness: 推理任务使用温度 1.0、top_p 0.95，最多生成 163,840 token
 highlights:
-- 百万 token 上下文，支持可调思考强度
+  - 上下文扩展至 100 万 token，支持调节思考强度
+  - 每四层稀疏注意力复用同一索引器，并更新多 token 预测层
 sources:
-- https://z.ai/blog/glm-5.2
-verified_at: '2026-09-26'
+  - https://z.ai/blog/glm-5.2
+  - https://huggingface.co/zai-org/GLM-5.2
+  - https://github.com/zai-org/GLM-5
+  - https://docs.z.ai/guides/llm/glm-5.2
+  - https://huggingface.co/zai-org/GLM-5.2/raw/main/config.json
+  - https://docs.z.ai/guides/overview/pricing
+verified_at: 2026-09-26

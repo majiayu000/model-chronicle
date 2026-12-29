@@ -7,29 +7,52 @@ generation: 7B
 predecessor: null
 open_weights: true
 dates:
-  announced: '2023-09-27'
-  ga: '2023-09-27'
-  deprecated: null
-  retired: null
+  announced: 2023-09-27
+  ga: 2023-09-27
+  deprecated: 2024-11-30
+  retired: 2025-03-30
 specs:
-  context_window: null
+  context_window: 8000
   max_output: null
   modalities_in:
-  - text
+    - text
   modalities_out:
-  - text
+    - text
   knowledge_cutoff: null
   params_b: 7.3
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
-highlights:
-- 首个 Mistral 开放权重模型，采用分组查询注意力
-sources:
-- https://mistral.ai/news/announcing-mistral-7b/
-verified_at: '2026-09-26'
 arch:
   type: dense
   attn: GQA
-  source: https://mistral.ai/news/announcing-mistral-7b/
+  layers: 32
+  d: 4096
+  heads: 32
+  kv: 8
+  vocab: 32000
+  source: https://huggingface.co/mistralai/Mistral-7B-v0.1/raw/main/config.json
+benchmarks:
+  - name: MMLU
+    score: 60.1
+    reported_by: vendor
+    source: https://arxiv.org/pdf/2310.06825
+    evaluation:
+      harness: 原论文表 2，预训练模型，5-shot
+  - name: HumanEval
+    score: 30.5
+    reported_by: vendor
+    source: https://arxiv.org/pdf/2310.06825
+    evaluation:
+      harness: 原论文表 2，预训练模型，0-shot
+highlights:
+  - 首版 0.1 采用分组查询注意力和滑动窗口注意力，支持 8K 上下文
+  - Mistral 已停用 7B 系列托管服务，Apache 2.0 权重仍可自行部署
+sources:
+  - https://mistral.ai/news/announcing-mistral-7b/
+  - https://huggingface.co/mistralai/Mistral-7B-v0.1
+  - https://docs.mistral.ai/models
+  - https://docs.mistral.ai/models/mistral-7b-0-1
+  - https://huggingface.co/mistralai/Mistral-7B-v0.1/raw/main/config.json
+  - https://arxiv.org/pdf/2310.06825
+verified_at: 2026-09-26

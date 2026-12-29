@@ -1,0 +1,53 @@
+id: qwen2-5-omni-3b
+name: Qwen2.5-Omni-3B
+vendor: qwen
+family: qwen-omni
+tier: small
+generation: "2.5"
+predecessor: null
+open_weights: true
+dates:
+  announced: 2025-04-30
+  ga: 2025-04-30
+  deprecated: null
+  retired: null
+specs:
+  context_window: 32768
+  max_output: null
+  modalities_in: [text, image, audio, video]
+  modalities_out: [text, audio]
+  knowledge_cutoff: null
+  params_b: 3
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  layers: 36
+  d: 2048
+  heads: 16
+  kv: 2
+  source: https://huggingface.co/Qwen/Qwen2.5-Omni-3B/blob/main/config.json
+benchmarks:
+  - name: MMMU
+    score: 53.1
+    reported_by: vendor
+    source: https://huggingface.co/Qwen/Qwen2.5-Omni-3B
+    evaluation:
+      benchmark_version: MMMU 验证集
+  - name: MMLU-Pro
+    score: 40.4
+    reported_by: vendor
+    source: https://huggingface.co/Qwen/Qwen2.5-Omni-3B
+  - name: HumanEval
+    score: 70.7
+    reported_by: vendor
+    source: https://huggingface.co/Qwen/Qwen2.5-Omni-3B
+highlights:
+  - Thinker 负责理解文字、图像、音频和视频，Talker 根据中间表示生成语音
+  - 语言部分的配置窗口为 32,768 token，可只生成文本或同时返回语音
+sources:
+  - https://github.com/QwenLM/Qwen2.5-Omni
+  - https://huggingface.co/Qwen/Qwen2.5-Omni-3B
+  - https://huggingface.co/Qwen/Qwen2.5-Omni-3B/blob/main/config.json
+verified_at: 2026-12-29

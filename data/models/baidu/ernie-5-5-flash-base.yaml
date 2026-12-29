@@ -1,0 +1,58 @@
+id: ernie-5-5-flash-base
+name: ERNIE 5.5 Flash Base
+vendor: baidu
+family: ernie-open
+tier: mid
+generation: "5.5"
+predecessor: null
+open_weights: true
+dates:
+  announced: 2026-11-05
+  ga: 2026-11-05
+  deprecated: null
+  retired: null
+specs:
+  context_window: 1048576
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 280
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  total: 280
+  active: 14
+  layers: 43
+  d: 4096
+  heads: 64
+  experts: 512
+  topk: 10
+  shared: 1
+  vocab: 201216
+  ctxTrain: 131072
+  source: https://huggingface.co/baidu/ERNIE-5.5-Flash-Base
+benchmarks:
+  - name: MMLU
+    score: 93.3
+    reported_by: vendor
+    source: https://huggingface.co/baidu/ERNIE-5.5-Flash-Base
+    evaluation:
+      harness: 5-shot，精确匹配（EM）
+  - name: MMLU-Pro
+    score: 78.4
+    reported_by: vendor
+    source: https://huggingface.co/baidu/ERNIE-5.5-Flash-Base
+    evaluation:
+      harness: 5-shot，精确匹配（EM）
+highlights:
+  - 公开 33.5 万亿 token 预训练完成时的基础权重，尚未经过中期训练和后训练
+  - 采用混合稀疏注意力，预训练窗口为 131,072，微调和推理可扩展至 1,048,576 token
+sources:
+  - https://ernie.baidu.com/zh/release/ernie-5-5-flash-base/
+  - https://huggingface.co/baidu/ERNIE-5.5-Flash-Base
+verified_at: 2026-12-29

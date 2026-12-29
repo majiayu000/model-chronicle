@@ -9,12 +9,12 @@ open_weights: true
 reasoning: true
 dates:
   announced: 2026-04-24
-  ga: 2026-04-24
+  ga: 2026-08-13
   deprecated: null
   retired: null
 specs:
   context_window: 1000000
-  max_output: null
+  max_output: 384000
   modalities_in:
     - text
   modalities_out:
@@ -24,13 +24,37 @@ specs:
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
-highlights: []
-sources:
-  - https://api-docs.deepseek.com/news/news260424/
-verified_at: 2026-09-25
+price_history:
+  - observed_at: 2026-12-29
+    input_per_mtok: 1.32
+    output_per_mtok: 3.96
+    source: https://api-docs.deepseek.com/quick_start/pricing/
+    note: deepseek-v4-pro 高峰时段非缓存文本价，非高峰时段半价
 arch:
   type: moe
+  layers: 61
+  d: 7168
+  heads: 128
+  kv: 1
+  vocab: 129280
+  experts: 384
+  topk: 6
+  shared: 1
   total: 1600
   active: 49
-  source: https://api-docs.deepseek.com/news/news260424/
+  source: https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro-0813/raw/main/config.json
+benchmarks: []
+highlights:
+  - 4 月 24 日发布预览版，8 月 13 日正式版同步登陆 App、网页与 API
+  - 正式版加入 DSpark 推测解码模块，支持 low、high、max 三档推理强度
+  - 8 月 17 日零时起按北京时间执行峰谷定价，非高峰时段半价
+  - 9 月 10 日公告一度计划将 Pro 请求转至 Flash，后续更新确认 9 月 14 日后仍提供 Pro 服务
+sources:
+  - https://api-docs.deepseek.com/news/news260424/
+  - https://api-docs.deepseek.com/news/news260813/
+  - https://api-docs.deepseek.com/zh-cn/updates/
+  - https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro-0813
+  - https://api-docs.deepseek.com/quick_start/pricing/
+  - https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro-0813/raw/main/config.json
+  - https://api-docs.deepseek.com/news/news260910/
+verified_at: 2026-09-25

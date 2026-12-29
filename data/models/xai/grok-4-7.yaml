@@ -18,17 +18,23 @@ specs:
   modalities_in:
   - text
   - image
+  - pdf
   modalities_out:
   - text
-  knowledge_cutoff: null
+  knowledge_cutoff: 2026-05
   params_b: null
   pricing:
     input_per_mtok: 2
     output_per_mtok: 6
 benchmarks: []
 highlights:
-- 升级基础模型并加强长程代码任务
+- 升级基础模型并加强长程代码任务，50 万 token 窗口内没有独立的文本输出上限
+- 提示超过 20 万 token 时，发布价升至每百万输入 4 美元、输出 12 美元
+- Grok 4.7 Fast 在 Grok Build 内用更快的计算资源运行同一模型
 sources:
 - https://x.ai/news/grok-4-7
 - https://docs.x.ai/developers/models
+- https://docs.grok.com/developers/release-notes
+- https://docs.grok.com/developers/grok-4-7
+- https://docs.grok.com/developers/files
 verified_at: '2026-09-26'

@@ -12,7 +12,7 @@ dates:
   deprecated: null
   retired: null
 specs:
-  context_window: null
+  context_window: 65536
   max_output: null
   modalities_in:
   - text
@@ -23,10 +23,32 @@ specs:
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
+benchmarks:
+- name: MMLU
+  score: 80.9
+  reported_by: vendor
+  source: https://huggingface.co/allenai/Olmo-3.1-32B-Instruct
+- name: AIME 2024
+  score: 67.8
+  reported_by: vendor
+  source: https://huggingface.co/allenai/Olmo-3.1-32B-Instruct
+- name: AIME 2025
+  score: 57.9
+  reported_by: vendor
+  source: https://huggingface.co/allenai/Olmo-3.1-32B-Instruct
 highlights:
-- Olmo 3 后续发布的 32B 指令版本
+- 将 Olmo 3 7B Instruct 的后训练方法扩展到 32B，支持多轮对话与工具调用
 sources:
 - https://allenai.org/blog/olmo3
+- https://huggingface.co/allenai/Olmo-3.1-32B-Instruct
+- https://huggingface.co/allenai/Olmo-3.1-32B-Instruct/blob/main/config.json
 verified_at: '2026-09-30'
 reasoning: false
+arch:
+  type: dense
+  source: https://huggingface.co/allenai/Olmo-3.1-32B-Instruct/blob/main/config.json
+  layers: 64
+  d: 5120
+  heads: 40
+  kv: 8
+  vocab: 100278

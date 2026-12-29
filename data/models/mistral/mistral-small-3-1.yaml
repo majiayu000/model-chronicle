@@ -3,30 +3,89 @@ name: Mistral Small 3.1
 vendor: mistral
 family: mistral-small
 tier: small
-generation: '3.1'
+generation: "3.1"
 predecessor: mistral-small-3
 open_weights: true
 dates:
-  announced: '2025-03-17'
-  ga: '2025-03-17'
-  deprecated: null
-  retired: null
+  announced: 2025-03-17
+  ga: 2025-03-17
+  deprecated: 2025-11-06
+  retired: 2025-11-30
 specs:
   context_window: 128000
   max_output: null
   modalities_in:
-  - text
-  - image
+    - text
+    - image
+    - pdf
   modalities_out:
-  - text
-  knowledge_cutoff: null
-  params_b: null
+    - text
+  knowledge_cutoff: 2023-10
+  params_b: 24
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
+price_history:
+  - observed_at: 2025-05-21
+    input_per_mtok: 0.1
+    output_per_mtok: 0.3
+    source: https://mistral.ai/news/devstral/
+    note: Devstral 首发公告明确列出 Small 3.1 同价
+  - observed_at: 2025-07-10
+    input_per_mtok: 0.1
+    output_per_mtok: 0.3
+    source: https://mistral.ai/news/devstral-2507/
+    note: Devstral Small 1.1 公告再次确认 Small 3.1 同价
+arch:
+  type: dense
+  layers: 40
+  d: 5120
+  heads: 32
+  kv: 8
+  vocab: 131072
+  source: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/raw/main/config.json
+benchmarks:
+  - name: MMLU
+    score: 80.62
+    reported_by: vendor
+    source: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503
+    evaluation:
+      harness: 指令版
+  - name: MMLU-Pro
+    score: 66.76
+    reported_by: vendor
+    source: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503
+    evaluation:
+      harness: 指令版，5-shot CoT
+  - name: GPQA Diamond
+    score: 45.96
+    reported_by: vendor
+    source: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503
+    evaluation:
+      harness: 指令版，5-shot CoT
+  - name: HumanEval
+    score: 88.41
+    reported_by: vendor
+    source: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503
+    evaluation:
+      harness: 指令版
+  - name: MMMU
+    score: 64
+    reported_by: vendor
+    source: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503
+    evaluation:
+      harness: 指令版
 highlights:
-- 加入图像理解并将上下文扩展到 128K
+  - 在 24B 参数规模下加入图像理解并将上下文从 32K 扩展到 128K
+  - 原厂托管 API 已退役，仍可下载 Apache 2.0 权重
 sources:
-- https://mistral.ai/news/mistral-small-3-1/
-verified_at: '2026-09-26'
+  - https://mistral.ai/news/mistral-small-3-1/
+  - https://docs.mistral.ai/resources/release-notes/2025-03-17-mistral-small-3-1-release
+  - https://docs.mistral.ai/models/mistral-small-3-1-25-03
+  - https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/raw/main/config.json
+  - https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503
+  - https://mistral.ai/news/devstral/
+  - https://mistral.ai/news/devstral-2507/
+  - https://docs.mistral.ai/studio/document-processing/document-qna
+  - https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/raw/main/SYSTEM_PROMPT.txt
+verified_at: 2026-09-26

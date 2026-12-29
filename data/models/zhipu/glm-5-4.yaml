@@ -5,7 +5,7 @@ family: glm
 tier: flagship
 generation: "5.4"
 predecessor: glm-5-3
-open_weights: false
+open_weights: true
 reasoning: true
 dates:
   announced: 2026-11-23
@@ -14,22 +14,52 @@ dates:
   retired: null
 specs:
   context_window: 1000000
-  max_output: null
+  max_output: 128000
   modalities_in:
     - text
     - image
+    - video
+    - pdf
   modalities_out:
     - text
   knowledge_cutoff: null
-  params_b: null
+  params_b: 744
   pricing:
     input_per_mtok: null
     output_per_mtok: null
+price_history:
+  - observed_at: 2026-12-29
+    input_per_mtok: 1.4
+    output_per_mtok: 4.4
+    source: https://docs.z.ai/guides/overview/pricing
+    note: Z.ai 国际站标准文本 API 非缓存价
+arch:
+  type: moe
+  layers: 78
+  d: 6144
+  heads: 64
+  vocab: 154880
+  experts: 256
+  topk: 8
+  shared: 1
+  total: 744
+  active: 40
+  source: https://huggingface.co/zai-org/GLM-5.4/raw/main/config.json
 benchmarks: []
 highlights:
-  - 首款采用 Loop Transformer 的 GLM 旗舰版本，通过多次执行共享层组增加推理深度
-  - 首发可通过 GLM Coding Plan、ZCode 和 Z.ai Chat 使用；通用 API 与权重待发布
+  - 首个采用 Loop Transformer 的 GLM 旗舰模型，复用 28 层网络进行两轮计算
+  - 11 月 23 日面向 Coding Plan、ZCode 和 Z.ai Chat 上线，12 月 2 日国内通用 API 开放
+  - 支持图像、视频和文件输入，最长输出 128K token
+  - 已开放 MXFP8、FP8 和 BF16 权重，支持本地部署
 sources:
   - https://z.ai/blog/glm-5.4
   - https://zcode.z.ai/en/docs/qa
+  - https://huggingface.co/zai-org/GLM-5.4
+  - https://github.com/zai-org/GLM-5
+  - https://docs.z.ai/guides/llm/glm-5.4
+  - https://huggingface.co/zai-org/GLM-5.4/raw/main/config.json
+  - https://docs.z.ai/guides/overview/pricing
+  - https://docs.bigmodel.cn/cn/update/new-releases
+  - https://docs.bigmodel.cn/cn/guide/models/glm-5.4
+  - https://docs.bigmodel.cn/api-reference/模型-api/对话补全
 verified_at: 2026-11-24

@@ -8,7 +8,7 @@ predecessor: null
 open_weights: false
 reasoning: true
 dates:
-  announced: 2025-01
+  announced: 2025-01-20
   ga: null
   deprecated: null
   retired: null
@@ -25,11 +25,35 @@ specs:
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
+benchmarks:
+  - name: AIME 2024
+    score: 77.5
+    reported_by: vendor
+    source: https://arxiv.org/html/2501.12599v1
+    evaluation:
+      reasoning_effort: long-CoT
+      harness: Pass@1
+  - name: MMMU
+    score: 70
+    reported_by: vendor
+    source: https://arxiv.org/html/2501.12599v1
+    evaluation:
+      benchmark_version: MMMU 验证集
+      reasoning_effort: long-CoT
+      harness: Pass@1
+  - name: MMLU
+    score: 87.4
+    reported_by: vendor
+    source: https://arxiv.org/html/2501.12599v1
+    evaluation:
+      reasoning_effort: short-CoT
+      harness: 精确匹配
 highlights:
   - 文本与视觉联合训练的多模态思考模型，同时公开训练技术报告
-  - 强化学习上下文扩展到 128K，提供 long-CoT 与 short-CoT 两种模式
+  - 强化学习阶段的上下文扩展到 128K，报告分别评测长推理链和短推理链模型
 sources:
   - https://github.com/MoonshotAI/Kimi-k1.5
   - https://arxiv.org/abs/2501.12599
+  - https://www.kimi.com/en/blog/
+  - https://arxiv.org/html/2501.12599v1
 verified_at: 2026-10-20

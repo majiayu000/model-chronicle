@@ -4,7 +4,7 @@ vendor: anthropic
 family: mythos
 tier: flagship
 generation: "5"
-predecessor: null
+predecessor: claude-mythos-preview
 open_weights: false
 reasoning: true
 dates:
@@ -18,6 +18,7 @@ specs:
   modalities_in:
     - text
     - image
+    - pdf
   modalities_out:
     - text
   knowledge_cutoff: 2026-01
@@ -25,11 +26,44 @@ specs:
   pricing:
     input_per_mtok: 10
     output_per_mtok: 50
-benchmarks: []
+price_history:
+  - observed_at: 2026-06-09
+    input_per_mtok: 10
+    output_per_mtok: 50
+    source: https://www.anthropic.com/news/claude-fable-5-mythos-5
+    note: 受限组织的标准 API 发布价
+  - observed_at: 2026-12-29
+    input_per_mtok: 10
+    output_per_mtok: 50
+    source: https://platform.claude.com/docs/en/about-claude/pricing
+    note: 经验证机构使用 Claude API 的标准非缓存文本价
+benchmarks:
+  - name: SWE-bench Verified
+    score: 95.5
+    reported_by: vendor
+    source: https://www.anthropic.com/claude-fable-5-mythos-5-system-card
+    evaluation:
+      benchmark_version: SWE-bench Verified full 500 problems
+      reasoning_effort: 自适应思考，max
+      harness: 默认采样，5 次取均值
+  - name: GPQA Diamond
+    score: 94.1
+    reported_by: vendor
+    source: https://www.anthropic.com/claude-fable-5-mythos-5-system-card
+    evaluation:
+      benchmark_version: GPQA Diamond，198 题
+      reasoning_effort: 自适应思考，max
+      harness: 默认采样，5 次取均值
 highlights:
-  - 与 Claude Fable 5 同日发布，首发面向受邀组织
-  - 支持图文输入、百万 token 上下文和常开自适应思考
+  - 与 Fable 5 共享基础模型，首发仅向 Project Glasswing 受邀组织开放
+  - 接替 Mythos Preview，支持百万 token 上下文和常开自适应思考
+  - 2026 年 6 月 12 日一度暂停访问，7 月 1 日恢复
 sources:
   - https://www.anthropic.com/news/claude-fable-5-mythos-5
   - https://platform.claude.com/docs/en/models/mythos-5/overview
+  - https://platform.claude.com/docs/en/about-claude/model-deprecations
+  - https://platform.claude.com/docs/en/build-with-claude/pdf-support
+  - https://platform.claude.com/docs/en/release-notes/overview
+  - https://platform.claude.com/docs/en/about-claude/pricing
+  - https://www.anthropic.com/claude-fable-5-mythos-5-system-card
 verified_at: 2026-11-25

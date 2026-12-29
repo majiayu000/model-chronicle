@@ -1,0 +1,57 @@
+id: devstral-2
+name: Devstral 2
+vendor: mistral
+family: devstral
+tier: mid
+generation: "2"
+predecessor: devstral-medium-1
+open_weights: true
+dates:
+  announced: 2025-12-09
+  ga: 2026-01-27
+  deprecated: 2026-05-22
+  retired: 2026-07-31
+specs:
+  context_window: 256000
+  max_output: null
+  modalities_in:
+    - text
+    - pdf
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 123
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+price_history:
+  - observed_at: 2026-01-27
+    input_per_mtok: 0.4
+    output_per_mtok: 2
+    source: https://mistral.ai/news/devstral-2-vibe-cli/
+    note: 首发公告列出免费期后的标准价，1 月 27 日发布日志确认 API 转为计费
+arch:
+  type: dense
+  layers: 88
+  d: 12288
+  heads: 96
+  kv: 8
+  vocab: 131072
+  source: https://huggingface.co/mistralai/Devstral-2-123B-Instruct-2512/raw/main/config.json
+benchmarks:
+  - name: SWE-bench Verified
+    score: 72.2
+    reported_by: vendor
+    source: https://mistral.ai/news/devstral-2-vibe-cli/
+highlights:
+  - 123B 稠密模型，支持 256K 上下文，可在 Vibe 中调用工具修改整个代码库
+  - 12 月开放权重和免费 API 预览，次年 1 月 27 日开始按标准价格计费
+sources:
+  - https://mistral.ai/news/devstral-2-vibe-cli/
+  - https://docs.mistral.ai/resources/release-notes/2025-12-09-devstral-2-and-devstral-small-2-release
+  - https://docs.mistral.ai/resources/release-notes/2026-01-27-vibe-2-0-and-devstral-2-paid-api
+  - https://huggingface.co/mistralai/Devstral-2-123B-Instruct-2512
+  - https://docs.mistral.ai/models/devstral-2-25-12
+  - https://huggingface.co/mistralai/Devstral-2-123B-Instruct-2512/raw/main/config.json
+  - https://docs.mistral.ai/studio/document-processing/document-qna
+verified_at: 2026-12-29

@@ -8,32 +8,77 @@ predecessor: null
 open_weights: true
 reasoning: true
 dates:
-  announced: '2025-06-16'
-  ga: '2025-06-16'
+  announced: 2025-06-16
+  ga: 2025-06-16
   deprecated: null
   retired: null
 specs:
   context_window: 1000000
   max_output: 80000
   modalities_in:
-  - text
+    - text
   modalities_out:
-  - text
+    - text
   knowledge_cutoff: null
   params_b: 456
   pricing:
     input_per_mtok: 0.4
     output_per_mtok: 2.2
-benchmarks: []
-highlights:
-- 混合注意力推理模型，支持百万 token 上下文
-sources:
-- https://www.minimax.io/news/minimaxm1
-- https://www.minimax.io/news/minimax-m1-technical-seminar-2
-verified_at: '2026-09-26'
 arch:
   type: moe
   total: 456
   active: 45.9
   experts: 32
   source: https://www.minimax.io/news/minimax-m1-technical-seminar-2
+  layers: 80
+  d: 6144
+  heads: 64
+  kv: 8
+  topk: 2
+  vocab: 200064
+benchmarks:
+  - name: AIME 2024
+    score: 86
+    reported_by: vendor
+    source: https://huggingface.co/MiniMaxAI/MiniMax-M1-80k
+    evaluation:
+      reasoning_effort: M1-80K
+      harness: temperature 1.0，top_p 0.95
+  - name: AIME 2025
+    score: 76.9
+    reported_by: vendor
+    source: https://huggingface.co/MiniMaxAI/MiniMax-M1-80k
+    evaluation:
+      reasoning_effort: M1-80K
+      harness: temperature 1.0，top_p 0.95
+  - name: GPQA Diamond
+    score: 70
+    reported_by: vendor
+    source: https://huggingface.co/MiniMaxAI/MiniMax-M1-80k
+    evaluation:
+      reasoning_effort: M1-80K
+      harness: temperature 1.0，top_p 0.95
+  - name: MMLU-Pro
+    score: 81.1
+    reported_by: vendor
+    source: https://huggingface.co/MiniMaxAI/MiniMax-M1-80k
+    evaluation:
+      reasoning_effort: M1-80K
+      harness: temperature 1.0，top_p 0.95
+  - name: SWE-bench Verified
+    score: 56
+    reported_by: vendor
+    source: https://huggingface.co/MiniMaxAI/MiniMax-M1-80k
+    evaluation:
+      benchmark_version: Verified 中可运行的 486 题
+      reasoning_effort: M1-80K
+      harness: Agentless，分两阶段定位代码
+highlights:
+  - 基于 MiniMax-Text-01 训练，提供 40K 和 80K 两种思考预算的权重
+  - 发布价对应 20 万 token 以内的输入，更长输入为每百万 token 1.30 美元
+sources:
+  - https://www.minimax.io/news/minimaxm1
+  - https://www.minimax.io/news/minimax-m1-technical-seminar-2
+  - https://huggingface.co/MiniMaxAI/MiniMax-M1-80k
+  - https://huggingface.co/MiniMaxAI/MiniMax-M1-80k/raw/main/config.json
+verified_at: 2026-09-26

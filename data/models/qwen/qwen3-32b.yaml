@@ -4,35 +4,53 @@ vendor: qwen
 family: qwen
 tier: mid
 generation: "3"
-predecessor: null
+predecessor: qwen2-5-32b
 open_weights: true
 reasoning: true
 dates:
   announced: 2025-04-29
   ga: 2025-04-29
   deprecated: null
-  retired: null
+  retired: 2026-10-10
 specs:
-  context_window: 131072
+  context_window: 32768
   max_output: null
-  modalities_in:
-    - text
-  modalities_out:
-    - text
+  modalities_in: [text]
+  modalities_out: [text]
   knowledge_cutoff: null
-  params_b: 32
+  params_b: 32.8
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
-highlights: []
-sources:
-  - https://qwenlm.github.io/blog/qwen3/
-verified_at: 2026-09-25
 arch:
   type: dense
-  total: 32
+  total: 32.8
   layers: 64
   heads: 64
   kv: 8
-  source: https://qwenlm.github.io/blog/qwen3/
+  attn: GQA
+  source: https://huggingface.co/Qwen/Qwen3-32B
+benchmarks:
+  - name: MMLU-Pro
+    score: 79.1
+    reported_by: vendor
+    source: https://huggingface.co/Qwen/Qwen3-Next-80B-A3B-Thinking
+    evaluation:
+      reasoning_effort: 思考模式
+  - name: AIME 2025
+    score: 72.9
+    reported_by: vendor
+    source: https://huggingface.co/Qwen/Qwen3-Next-80B-A3B-Thinking
+    evaluation:
+      reasoning_effort: 思考模式
+highlights:
+  - 同一套权重可切换思考与非思考模式
+  - 原生窗口为 32,768 token，启用 YaRN 后可扩展至 131,072 token
+  - 百炼已停用 qwen3-32b 接口，公开权重仍可下载
+sources:
+  - https://qwenlm.github.io/blog/qwen3/
+  - https://huggingface.co/Qwen/Qwen3-32B
+  - https://help.aliyun.com/zh/model-studio/model-depreciation
+  - https://www.alibabacloud.com/help/en/model-studio/model-depreciation
+  - https://huggingface.co/Qwen/Qwen3-Next-80B-A3B-Thinking
+verified_at: 2026-09-25

@@ -1,0 +1,40 @@
+id: ling-1t
+name: Ling-1T
+vendor: inclusionai
+family: ling
+tier: flagship
+generation: 2.0 1T
+predecessor: ling-plus
+open_weights: true
+reasoning: false
+dates:
+  announced: 2025-10
+  ga: 2025-10
+  deprecated: null
+  retired: null
+specs:
+  context_window: 131072
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 1000
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  active: 50
+  total: 1000
+  source: https://huggingface.co/inclusionAI/Ling-1T
+benchmarks: []
+highlights:
+  - 百灵 2.0 首款万亿参数非思考旗舰，采用演进式思维链训练。
+  - 单个词元激活约 500 亿参数，使用 YaRN 时上下文可达 128K。
+sources:
+  - https://huggingface.co/inclusionAI/Ling-1T
+  - https://huggingface.co/inclusionAI/Ling-1T/commits/main
+  - https://www.antgroup.com/en/technology/new-tech-Technology-Antfocuses-Tabcomnent-detail/20241028001
+verified_at: 2026-12-29

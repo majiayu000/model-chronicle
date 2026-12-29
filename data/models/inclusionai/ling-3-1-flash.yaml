@@ -1,0 +1,46 @@
+id: ling-3-1-flash
+name: Ling-3.1-flash
+vendor: inclusionai
+family: ling
+tier: mid
+generation: 3.1 Flash
+predecessor: ling-3-0-flash
+open_weights: true
+reasoning: true
+dates:
+  announced: 2026-10
+  ga: 2026-10
+  deprecated: null
+  retired: null
+specs:
+  context_window: 1048576
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 560
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  active: 25
+  layers: 72
+  d: 4096
+  heads: 64
+  experts: 512
+  topk: 8
+  shared: 1
+  vocab: 157184
+  total: 560
+  source: https://huggingface.co/inclusionAI/Ling-3.1-flash
+benchmarks: []
+highlights:
+  - 混合推理主干扩展到 72 层，63 层 KDA 与 9 层门控 MLA 交替工作。
+  - 支持 1M 上下文，重点优化搜索、办公和软件工程任务。
+sources:
+  - https://huggingface.co/inclusionAI/Ling-3.1-flash
+  - https://huggingface.co/inclusionAI/Ling-3.1-flash/commits/main
+verified_at: 2026-12-29

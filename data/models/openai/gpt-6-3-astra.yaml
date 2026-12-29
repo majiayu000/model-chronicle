@@ -1,0 +1,46 @@
+id: gpt-6-3-astra
+name: GPT-6.3 Astra
+vendor: openai
+family: gpt
+tier: flagship
+generation: "6.3"
+predecessor: gpt-6-2-astra
+open_weights: false
+reasoning: true
+dates:
+  announced: 2026-12-11
+  ga: 2026-12-11
+  deprecated: null
+  retired: null
+specs:
+  context_window: 1050000
+  max_output: 128000
+  modalities_in:
+    - text
+    - image
+    - audio
+    - pdf
+  modalities_out:
+    - text
+  knowledge_cutoff: 2026-05
+  params_b: null
+  pricing:
+    input_per_mtok: 8
+    output_per_mtok: 40
+price_history:
+  - observed_at: 2026-12-11
+    input_per_mtok: 8
+    output_per_mtok: 40
+    source: https://openai.com/index/introducing-gpt-6-3-astra/
+    note: 首发标准文本价，输入不超过 272,000 token
+benchmarks: []
+highlights:
+  - Responses API 可直接接收音频，分析视频时通过 video_read 工具选取片段
+  - 支持持久推理测试版，可在一次请求中反复调用工具并核对结果
+  - 标准文本价适用于输入不超过 272,000 token 的请求，超出后整次请求按长上下文计价
+sources:
+  - https://openai.com/index/introducing-gpt-6-3-astra/
+  - https://developers.openai.com/api/docs/models/gpt-6.3-astra
+  - https://developers.openai.com/api/docs/changelog
+  - https://developers.openai.com/api/docs/guides/file-inputs
+verified_at: 2026-12-29

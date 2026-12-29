@@ -1,0 +1,48 @@
+id: jamba-1-7-large
+name: Jamba Large 1.7
+vendor: ai21
+family: jamba
+tier: flagship
+generation: "1.7"
+predecessor: jamba-1-6-large
+open_weights: true
+dates:
+  announced: 2025-07-03
+  ga: 2025-07-03
+  deprecated: null
+  retired: null
+specs:
+  context_window: 256000
+  max_output: 4096
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: 2024-08
+  params_b: 398
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+price_history:
+  - observed_at: 2026-12-29
+    input_per_mtok: 2
+    output_per_mtok: 8
+    source: https://www.ai21.com/pricing/
+    note: AI21 Studio 标准文本价。模型文档当日将 jamba-large 指向此版本。
+arch:
+  type: moe
+  total: 398
+  active: 94
+  source: https://huggingface.co/ai21labs/AI21-Jamba-Large-1.7
+benchmarks: []
+highlights:
+  - 增强对给定资料的利用和指令遵循，支持私有部署
+  - AI21 发布日志列明 7 月 3 日已在 Studio 和 Hugging Face 同步开放
+  - AI21 Studio 的 jamba-large 别名指向 1.7，单次 API 输出上限为 4,096 个 token
+sources:
+  - https://docs.ai21.com/changelog
+  - https://huggingface.co/ai21labs/AI21-Jamba-Large-1.7
+  - https://docs.ai21.com/docs/jamba-foundation-models
+  - https://docs.ai21.com/reference/jamba-1-6-api-ref
+  - https://www.ai21.com/pricing/
+verified_at: 2026-12-29

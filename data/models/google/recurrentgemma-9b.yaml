@@ -1,0 +1,47 @@
+id: recurrentgemma-9b
+name: RecurrentGemma 9B
+vendor: google
+family: recurrentgemma
+tier: flagship
+generation: "1"
+predecessor: null
+open_weights: true
+dates:
+  announced: 2024-06-11
+  ga: 2024-06-11
+  deprecated: null
+  retired: null
+specs:
+  context_window: null
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 8.58
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks:
+  - name: MMLU
+    score: 60.5
+    reported_by: vendor
+    source: https://gemma.ai/models/recurrentgemma/model-card/
+    evaluation:
+      harness: 5-shot，top-1
+  - name: HumanEval
+    score: 31.1
+    reported_by: vendor
+    source: https://gemma.ai/models/recurrentgemma/model-card/
+    evaluation:
+      harness: pass@1
+highlights:
+  - 采用 Griffin 架构，将门控线性递归与局部滑动窗口注意力结合，减少生成长文本时的内存占用
+  - 预训练序列长 8,192 token，局部注意力窗口为 2,048 token
+sources:
+  - https://gemma.ai/models/releases/
+  - https://gemma.ai/models/recurrentgemma/model-card/
+  - https://arxiv.org/html/2404.07839v2
+  - https://gemma.ai/models/recurrentgemma/
+verified_at: 2026-12-29

@@ -3,12 +3,13 @@ name: ERNIE 5.0
 vendor: baidu
 family: ernie
 tier: flagship
-generation: '5.0'
-predecessor: ernie-4-5
+generation: "5.0"
+predecessor: ernie-4-5-turbo
 open_weights: false
+reasoning: true
 dates:
-  announced: '2026-02-06'
-  ga: null
+  announced: 2025-11-07
+  ga: 2026-01-22
   deprecated: null
   retired: null
 specs:
@@ -21,14 +22,41 @@ specs:
   - video
   modalities_out:
   - text
+  - image
+  - audio
+  - video
   knowledge_cutoff: null
   params_b: 2400
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
+arch:
+  type: moe
+  total: 2400
+  mtp: true
+  ctxTrain: 128000
+  source: https://ernie.baidu.com/blog/zh/posts/ernie5.0/
+benchmarks:
+- name: MMLU-Pro
+  score: 83.8
+  reported_by: vendor
+  source: https://arxiv.org/pdf/2602.04705
+- name: GPQA Diamond
+  score: 86.36
+  reported_by: vendor
+  source: https://arxiv.org/pdf/2602.04705
+- name: AIME 2025
+  score: 89.06
+  reported_by: vendor
+  source: https://arxiv.org/pdf/2602.04705
 highlights:
-- 原生统一建模文本、图像、音频和视频
+- 2025 年 11 月 7 日公布预览版，2026 年 1 月 22 日正式版上线文心和千帆
+- 统一处理与生成文本、图像、音频和视频，让不同模态共用专家池
+- 采用可变路由和弹性训练，训练上下文逐步扩展到 128K
 sources:
 - https://ernie.baidu.com/blog/zh/posts/ernie5.0/
-verified_at: '2026-09-26'
+- https://ernie.baidu.com/zh/research/posts/ernie-5.0-preview-1022-release-on-lmarena/
+- https://cloud.baidu.com/news/news_eacd5e1a-b6ad-4874-b920-15390d26e656
+- https://home.baidu.com/home/index/news_detail/id/18049
+- https://arxiv.org/pdf/2602.04705
+verified_at: 2026-09-26

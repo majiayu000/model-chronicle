@@ -18,16 +18,20 @@ specs:
   modalities_in:
     - text
     - image
+    - pdf
   modalities_out:
     - text
-  knowledge_cutoff: null
+  knowledge_cutoff: 2026-05
   params_b: null
   pricing:
     input_per_mtok: 0.1
     output_per_mtok: 0.5
 benchmarks: []
-highlights: []
+highlights:
+  - 针对高频任务降低单价，标准文本输入每百万 token 为 0.10 美元，输出为 0.50 美元
+  - 可按任务在 none、low、medium、high、xhigh 和 max 间调整推理强度
 sources:
   - https://openai.com/index/introducing-gpt-6-sol-and-luna/
   - https://developers.openai.com/api/docs/models/gpt-6-luna
+  - https://developers.openai.com/api/docs/guides/file-inputs
 verified_at: 2026-09-25

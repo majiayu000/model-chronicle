@@ -1,0 +1,72 @@
+id: longcat-flash-omni
+name: LongCat-Flash-Omni
+vendor: meituan
+family: longcat-omni
+tier: flagship
+generation: Flash Omni
+predecessor: null
+open_weights: true
+dates:
+  announced: 2025-11-03
+  ga: 2025-11-03
+  deprecated: null
+  retired: null
+specs:
+  context_window: 131072
+  max_output: null
+  modalities_in:
+    - text
+    - image
+    - audio
+    - video
+  modalities_out:
+    - text
+    - audio
+  knowledge_cutoff: null
+  params_b: 560
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  active: 27
+  total: 560
+  source: https://huggingface.co/meituan-longcat/LongCat-Flash-Omni
+benchmarks:
+  - name: MMMU
+    score: 70.7
+    reported_by: vendor
+    source: https://huggingface.co/meituan-longcat/LongCat-Flash-Omni
+    evaluation:
+      benchmark_version: validation
+  - name: MMLU
+    score: 90.3
+    reported_by: vendor
+    source: https://huggingface.co/meituan-longcat/LongCat-Flash-Omni
+    evaluation:
+      harness: Accuracy
+  - name: MMLU-Pro
+    score: 82.73
+    reported_by: vendor
+    source: https://huggingface.co/meituan-longcat/LongCat-Flash-Omni
+    evaluation:
+      harness: Accuracy
+  - name: AIME 2024
+    score: 72.92
+    reported_by: vendor
+    source: https://huggingface.co/meituan-longcat/LongCat-Flash-Omni
+    evaluation:
+      harness: Avg@10
+  - name: GPQA Diamond
+    score: 74.41
+    reported_by: vendor
+    source: https://huggingface.co/meituan-longcat/LongCat-Flash-Omni
+    evaluation:
+      harness: Accuracy
+highlights:
+  - 在 Flash 的混合专家主干上增加感知编码器和语音重建模块，支持流式音视频对话。
+  - 可同时处理多幅图像、文本、视频与声音，生成文本或语音。
+sources:
+  - https://huggingface.co/meituan-longcat/LongCat-Flash-Omni
+  - https://tech.meituan.com/2025/11/03/LongCat-Flash-Omni.html
+verified_at: 2026-12-29

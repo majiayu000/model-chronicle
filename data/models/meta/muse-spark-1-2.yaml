@@ -1,0 +1,45 @@
+id: muse-spark-1-2
+name: Muse Spark 1.2
+vendor: meta
+family: muse-spark
+tier: flagship
+generation: "1.2"
+predecessor: muse-spark-1-1
+open_weights: false
+reasoning: true
+dates:
+  announced: 2026-08-05
+  ga: null
+  deprecated: null
+  retired: null
+specs:
+  context_window: 1048576
+  max_output: null
+  modalities_in:
+    - text
+    - image
+    - video
+    - audio
+    - pdf
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: 1.25
+    output_per_mtok: 4.25
+price_history:
+  - observed_at: 2026-12-29
+    input_per_mtok: 1.25
+    output_per_mtok: 4.25
+    source: https://dev.meta.ai/docs/pricing-rate-limits
+    note: Meta Model API 标准按量价，不含缓存与订阅优惠
+benchmarks: []
+highlights:
+  - 随 Muse Code 发布并扩大公开预览范围，改进代码编写、审查和多步工具调用
+sources:
+  - https://dev.meta.ai/resources/blog/build-with-muse-code
+  - https://dev.meta.ai/docs/muse-spark
+  - https://dev.meta.ai/models/muse-spark-1-2
+  - https://dev.meta.ai/docs/pricing-rate-limits
+verified_at: 2026-12-29

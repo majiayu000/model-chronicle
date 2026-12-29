@@ -20,18 +20,41 @@ specs:
   modalities_out:
     - text
   knowledge_cutoff: null
-  params_b: null
+  params_b: 744
   pricing:
     input_per_mtok: null
     output_per_mtok: null
+price_history:
+  - observed_at: 2026-12-29
+    input_per_mtok: 1.4
+    output_per_mtok: 4.4
+    source: https://docs.z.ai/guides/overview/pricing
+    note: Z.ai 国际站标准文本 API 非缓存价
+arch:
+  type: moe
+  layers: 78
+  d: 6144
+  heads: 64
+  vocab: 154880
+  experts: 256
+  topk: 8
+  shared: 1
+  total: 744
+  active: 40
+  source: https://huggingface.co/zai-org/GLM-5.3/raw/main/config.json
 benchmarks: []
 highlights:
   - 沿用 GLM-5.2 基座，通过扩展后训练提升代码与长程任务能力
   - 始终启用推理，支持 low、high、max 三档强度
-  - 官方已发布模型权重，支持本地部署
+  - 8 月 14 日向全体 Coding Plan 用户开放，国际站与国内 API 日志分别记为 8 月 18 日和 19 日上线
 sources:
   - https://z.ai/blog/glm-5.3
   - https://docs.z.ai/release-notes/new-released
   - https://docs.z.ai/guides/llm/glm-5.3
   - https://huggingface.co/zai-org/GLM-5.3
+  - https://github.com/zai-org/GLM-5
+  - https://huggingface.co/zai-org/GLM-5.3/raw/main/config.json
+  - https://docs.z.ai/guides/overview/pricing
+  - https://docs.bigmodel.cn/cn/update/new-releases
+  - https://www.zhipuai.cn/zh/research/162
 verified_at: 2026-09-30

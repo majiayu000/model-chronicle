@@ -1,0 +1,39 @@
+id: codestral-mamba-7b
+name: Codestral Mamba 7B
+vendor: mistral
+family: codestral
+tier: small
+generation: Mamba 7B
+predecessor: null
+open_weights: true
+dates:
+  announced: 2024-07-16
+  ga: 2024-07-16
+  deprecated: 2025-06-06
+  retired: 2025-06-06
+specs:
+  context_window: 256000
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 7.285403648
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks:
+  - name: HumanEval
+    score: 75
+    reported_by: vendor
+    source: https://huggingface.co/mistralai/Mamba-Codestral-7B-v0.1
+highlights:
+  - 采用 Mamba 2 状态空间架构，长代码序列的推理时间随长度线性增长
+  - 官方测试了最长 256K 的上下文检索，指令版按 Apache 2.0 开放权重
+sources:
+  - https://mistral.ai/news/codestral-mamba/
+  - https://docs.mistral.ai/resources/release-notes/2024-07-16-codestral-mamba-and-mathstral-release
+  - https://docs.mistral.ai/models/codestral-mamba-7b-0-1
+  - https://huggingface.co/mistralai/Mamba-Codestral-7B-v0.1
+verified_at: 2026-12-29
