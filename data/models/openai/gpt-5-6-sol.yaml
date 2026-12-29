@@ -52,6 +52,7 @@ benchmarks:
 highlights:
   - 旗舰版本支持以程序协调多个工具，并在多轮调用间保留推理状态
   - 2026 年 12 月 23 日部分 ChatGPT 与 Codex 用户停止使用此型号，该调整不影响 OpenAI API
+  - 输入超过 272,000 token 时，整次请求的输入和输出单价分别为标准价的 2 倍和 1.5 倍
 sources:
   - https://openai.com/index/gpt-5-6/
   - https://developers.openai.com/api/docs/models/gpt-5.6-sol
@@ -59,4 +60,4 @@ sources:
   - https://openai.com/index/previewing-gpt-5-6-sol/
   - https://developers.openai.com/api/docs/changelog
   - https://help.openai.com/en/articles/9624314-model-release-notes
-verified_at: 2026-09-25
+verified_at: 2026-12-29

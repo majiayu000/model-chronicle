@@ -50,13 +50,13 @@ benchmarks:
   reported_by: vendor
   source: https://lf3-static.bytednsdoc.com/obj/eden-cn/lapzild-tss/ljhwZthlaukjlkulzlp/seed2/0214/Seed2.0%20Model%20Card.pdf
 highlights:
-- 面向长流程任务与复杂推理，能结合文本、图表和视频内容操作工具
-- 方舟公告计划于 2027 年 1 月 22 日停用 260215 版
+- 旗舰版可结合文本、图像、视频执行多步任务，2 月 14 日在豆包与火山方舟开放
+- 方舟计划于 2027 年 1 月 22 日停用 260215 版，建议迁往 Seed 2.1 Lite，自动替换的目标型号尚未公布
 sources:
-- https://seed.bytedance.com/en/model_cards
 - https://seed.bytedance.com/en/blog/seed-2-0-official-launch
 - https://console.volcengine.com/ark/region%3Acn-beijing/docs/model-release-announcement
 - https://console.volcengine.com/ark/region%3Acn-beijing/model/detail?Id=doubao-seed-2-0-pro
 - https://lf3-static.bytednsdoc.com/obj/eden-cn/lapzild-tss/ljhwZthlaukjlkulzlp/seed2/0214/Seed2.0%20Model%20Card.pdf
 - https://docs.volcengine.com/docs/ark/model-deprecation-notice?lang=zh
-verified_at: 2026-09-26
+- https://seed.bytedance.com/zh/seed_model_portfolio
+verified_at: 2026-12-29

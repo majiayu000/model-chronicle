@@ -39,6 +39,24 @@ benchmarks:
     source: https://huggingface.co/mistralai/Mistral-Small-24B-Instruct-2501
     evaluation:
       harness: 指令版，5-shot CoT
+  - name: HumanEval
+    score: 84.8
+    reported_by: vendor
+    source: https://huggingface.co/mistralai/Mistral-Small-24B-Instruct-2501
+    evaluation:
+      harness: 指令版，pass@1
+  - name: MMLU
+    score: 80.73
+    reported_by: vendor
+    source: https://huggingface.co/mistralai/Mistral-Small-24B-Base-2501
+    evaluation:
+      harness: 基础版，5-shot
+  - name: MMLU-Pro
+    score: 54.37
+    reported_by: vendor
+    source: https://huggingface.co/mistralai/Mistral-Small-24B-Base-2501
+    evaluation:
+      harness: 基础版，5-shot CoT
 highlights:
   - 24B 参数的低延迟模型，基础版和指令版都采用 Apache 2.0 许可
   - 原厂托管 API 已退役，开放权重仍可本地部署
@@ -50,4 +68,5 @@ sources:
   - https://huggingface.co/mistralai/Mistral-Small-24B-Instruct-2501
   - https://docs.mistral.ai/studio/document-processing/document-qna
   - https://huggingface.co/mistralai/Mistral-Small-24B-Instruct-2501/raw/main/SYSTEM_PROMPT.txt
-verified_at: 2026-09-26
+  - https://huggingface.co/mistralai/Mistral-Small-24B-Base-2501
+verified_at: 2026-12-29

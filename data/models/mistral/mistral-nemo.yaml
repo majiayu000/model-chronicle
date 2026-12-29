@@ -44,9 +44,9 @@ benchmarks:
   - name: MMLU
     score: 68
     reported_by: vendor
-    source: https://huggingface.co/mistralai/Mistral-Nemo-Instruct-2407
+    source: https://mistral.ai/news/mistral-nemo/
     evaluation:
-      harness: 官方模型卡，5-shot
+      harness: 基础版，首发公告表 1，5-shot
 highlights:
   - 与 NVIDIA 合作开发，12B 参数，支持 128K 上下文
   - 采用面向多种语言和代码的 Tekken 分词器，基础版和指令版均按 Apache 2.0 发布
@@ -58,4 +58,4 @@ sources:
   - https://huggingface.co/mistralai/Mistral-Nemo-Instruct-2407
   - https://mistral.ai/news/september-24-release/
   - https://docs.mistral.ai/studio/document-processing/document-qna
-verified_at: 2026-09-26
+verified_at: 2026-12-29

@@ -25,31 +25,40 @@ specs:
   pricing:
     input_per_mtok: 10
     output_per_mtok: 30
+price_history:
+  - observed_at: 2023-11-06
+    input_per_mtok: 10
+    output_per_mtok: 30
+    source: https://openai.com/index/new-models-and-developer-products-announced-at-devday/
+    note: DevDay 公布的 GPT-4 Turbo 预览标准文本价，按每千 token 报价换算
 benchmarks:
   - name: MMLU
     score: 86.7
     reported_by: vendor
-    source: https://github.com/openai/simple-evals
+    source: https://github.com/openai/simple-evals/blob/245dba1f578c15e7ef1e7a040e99a4068436d3bb/README.md#benchmark-results
     evaluation:
       benchmark_version: MMLU
-      harness: OpenAI simple-evals，gpt-4-turbo-2024-04-09
+      harness: OpenAI simple-evals 245dba1f
+    model_snapshot: gpt-4-turbo-2024-04-09
   - name: GPQA Diamond
     score: 49.3
     reported_by: vendor
-    source: https://github.com/openai/simple-evals
+    source: https://github.com/openai/simple-evals/blob/245dba1f578c15e7ef1e7a040e99a4068436d3bb/README.md#benchmark-results
     evaluation:
       benchmark_version: GPQA Diamond
-      harness: OpenAI simple-evals，gpt-4-turbo-2024-04-09
+      harness: OpenAI simple-evals 245dba1f
+    model_snapshot: gpt-4-turbo-2024-04-09
   - name: HumanEval
     score: 88.2
     reported_by: vendor
-    source: https://github.com/openai/simple-evals
+    source: https://github.com/openai/simple-evals/blob/245dba1f578c15e7ef1e7a040e99a4068436d3bb/README.md#benchmark-results
     evaluation:
       benchmark_version: HumanEval
-      harness: OpenAI simple-evals，gpt-4-turbo-2024-04-09
+      harness: OpenAI simple-evals 245dba1f
+    model_snapshot: gpt-4-turbo-2024-04-09
 highlights:
-  - 2023 年 11 月发布预览，2024 年 4 月 9 日含视觉输入的版本在 API 正式可用
-  - 上下文扩至 128,000 token，支持并行调用多个函数
+  - 2023 年 11 月 6 日发布预览，2024 年 4 月 9 日含视觉输入的版本在 API 正式可用
+  - 正式版 gpt-4-turbo-2024-04-09 支持 128,000 token 上下文和 4,096 token 最大输出
   - API 停用时，官方建议改用 GPT-5.6 Sol
 sources:
   - https://openai.com/index/new-models-and-developer-products-announced-at-devday/
@@ -59,4 +68,5 @@ sources:
   - https://developers.openai.com/api/docs/changelog
   - https://github.com/openai/simple-evals
   - https://github.com/openai/simple-evals/blob/main/gpqa_eval.py
-verified_at: 2026-09-25
+  - https://github.com/openai/simple-evals/blob/245dba1f578c15e7ef1e7a040e99a4068436d3bb/README.md#benchmark-results
+verified_at: 2026-12-29

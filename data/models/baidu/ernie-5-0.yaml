@@ -51,12 +51,12 @@ benchmarks:
   source: https://arxiv.org/pdf/2602.04705
 highlights:
 - 2025 年 11 月 7 日公布预览版，2026 年 1 月 22 日正式版上线文心和千帆
-- 统一处理与生成文本、图像、音频和视频，让不同模态共用专家池
-- 采用可变路由和弹性训练，训练上下文逐步扩展到 128K
+- 统一理解与生成文本、图像、音频和视频，所有模态共享专家池
+- 使用多 token 预测与弹性训练，训练窗口分阶段扩展至 128K
 sources:
 - https://ernie.baidu.com/blog/zh/posts/ernie5.0/
 - https://ernie.baidu.com/zh/research/posts/ernie-5.0-preview-1022-release-on-lmarena/
 - https://cloud.baidu.com/news/news_eacd5e1a-b6ad-4874-b920-15390d26e656
 - https://home.baidu.com/home/index/news_detail/id/18049
 - https://arxiv.org/pdf/2602.04705
-verified_at: 2026-09-26
+verified_at: 2026-12-29

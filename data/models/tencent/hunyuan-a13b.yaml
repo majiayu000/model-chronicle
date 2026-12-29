@@ -13,7 +13,7 @@ dates:
   deprecated: null
   retired: null
 specs:
-  context_window: 256000
+  context_window: 262144
   max_output: 32000
   modalities_in:
   - text
@@ -37,6 +37,7 @@ arch:
   kv: 8
   vocab: 128167
   source: https://huggingface.co/tencent/Hunyuan-A13B-Instruct/blob/main/config.json
+  shared: 1
 benchmarks:
 - name: AIME 2024
   score: 87.3
@@ -51,12 +52,13 @@ benchmarks:
   reported_by: vendor
   source: https://huggingface.co/tencent/Hunyuan-A13B-Instruct
 highlights:
-- 采用细粒度混合专家结构，支持快慢思考切换，可处理 256K 上下文
+- 80B 混合专家模型，每个 token 激活 13B 参数，可切换快慢思考
+- 官方权重默认配置为 32,768 token，上调配置后支持 262,144 token 上下文
 - 腾讯云迁移指南注明 TokenHub 不再支持 hunyuan-a13b，公开权重仍可下载
 sources:
 - https://developer.cloud.tencent.com/article/2536652?policyId=1003
-- https://cloud.tencent.com/document/product/1729/104753
 - https://huggingface.co/tencent/Hunyuan-A13B-Instruct
 - https://huggingface.co/tencent/Hunyuan-A13B-Instruct/blob/main/config.json
 - https://cloud.tencent.com/document/product/1729/131925
+- https://cloud.tencent.com/document/product/1729/105701
 verified_at: 2026-09-26

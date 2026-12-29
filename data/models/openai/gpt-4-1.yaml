@@ -107,6 +107,13 @@ benchmarks:
       reasoning_effort: 0-shot，直接作答，温度 0，top_p 1，最多 4096 token
       harness: Stanford HELM Capabilities v1.15.0 · 每题 1 个回答，按逐题明细重算 prompt-level strict（全部指令通过的题数 / 541）
     comparison_group: Stanford HELM · IFEval · 541 题 · 4096 tokens
+  - name: IFEval
+    score: 87.4
+    reported_by: vendor
+    source: https://openai.com/index/gpt-4-1/
+    evaluation:
+      benchmark_version: IFEval
+      harness: OpenAI GPT-4.1 发布附表，未标明严格或宽松评分方式
 highlights:
   - 将上下文扩展至约 100 万 token，重点改善代码修改、指令遵循与长文检索
   - API 计划于 2027 年 1 月 14 日停用，官方建议改用 GPT-6 Luna
@@ -120,4 +127,4 @@ sources:
   - https://github.com/openai/simple-evals/blob/245dba1f578c15e7ef1e7a040e99a4068436d3bb/README.md#benchmark-results
   - https://storage.googleapis.com/crfm-helm-public/capabilities/benchmark_output/runs/v1.3.0/mmlu_pro:subset=all,use_chain_of_thought=true,use_few_shot=false,model=openai_gpt-4.1-2025-04-14/stats.json
   - https://storage.googleapis.com/crfm-helm-public/capabilities/benchmark_output/runs/v1.3.0/ifeval:model=openai_gpt-4.1-2025-04-14/display_predictions.json
-verified_at: 2026-09-25
+verified_at: 2026-12-29

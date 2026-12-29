@@ -26,10 +26,12 @@ specs:
     output_per_mtok: null
 benchmarks: []
 highlights:
-- 在文心 4.5 基础上训练深度思考能力，可自主调用搜索、图像理解和代码解释工具
+- 基于文心 4.5 训练的深度思考模型，支持调用搜索、图像理解和代码解释工具
 - 3 月 16 日在文心一言免费开放，千帆 4 月 1 日上架预览接口，4 月 15 日上架正式接口
+- 3 月发布稿预告千帆每百万 token 输入 2 元起、输出 8 元起
 sources:
 - https://home.baidu.com/home/index/news_detail/id/18020
 - https://ai.baidu.com/ai-doc/WENXINWORKSHOP/flxu4ej5u
 - https://home.baidu.com/home/index/news_detail/id/18038
-verified_at: 2026-09-26
+- https://www.prnewswire.com/news-releases/baidu-unveils-ernie-4-5-and-reasoning-model-ernie-x1--makes-ernie-bot-free-ahead-of-schedule-302402490.html
+verified_at: 2026-12-29

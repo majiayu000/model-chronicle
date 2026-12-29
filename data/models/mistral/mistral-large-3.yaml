@@ -44,7 +44,25 @@ arch:
   topk: 4
   shared: 1
   source: https://huggingface.co/mistralai/Mistral-Large-3-675B-Instruct-2512/raw/main/params.json
-benchmarks: []
+benchmarks:
+  - name: GPQA Diamond
+    score: 43.9
+    reported_by: vendor
+    source: https://mistral.ai/news/mistral-3/
+    evaluation:
+      harness: 基础版，5-shot，不使用思维链
+  - name: GPQA Diamond
+    score: 64.1
+    reported_by: vendor
+    source: https://mistral.ai/news/mistral-small-4/
+    evaluation:
+      harness: Small 4 发布时的内部评测，Large 3 对照列
+  - name: MMLU-Pro
+    score: 80.9
+    reported_by: vendor
+    source: https://mistral.ai/news/mistral-small-4/
+    evaluation:
+      harness: Small 4 发布时的内部评测，Large 3 对照列
 highlights:
   - 改用稀疏混合专家架构，675B 参数中每个 token 激活约 41B
   - 可在 256K 上下文中处理图像和文本，基础版、指令版均按 Apache 2.0 发布
@@ -57,4 +75,5 @@ sources:
   - https://huggingface.co/mistralai/Mistral-Large-3-675B-Instruct-2512/raw/main/params.json
   - https://docs.mistral.ai/studio/document-processing/document-qna
   - https://huggingface.co/mistralai/Mistral-Large-3-675B-Instruct-2512/raw/main/SYSTEM_PROMPT.txt
-verified_at: 2026-09-26
+  - https://mistral.ai/news/mistral-small-4/
+verified_at: 2026-12-29

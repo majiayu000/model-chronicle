@@ -35,7 +35,7 @@ benchmarks:
       benchmark_version: SWE-bench Verified（477 题）
       tools: true
       reasoning_effort: high
-      harness: OpenAI 内部工具框架，pass@1
+      harness: OpenAI 内部工具框架，pass@1，评测上下文上限为 256K
   - name: GPQA Diamond
     score: 81.4
     reported_by: vendor
@@ -111,4 +111,6 @@ sources:
   - https://arxiv.org/pdf/2508.10925
   - https://github.com/openai/simple-evals
   - https://github.com/openai/simple-evals/blob/245dba1f578c15e7ef1e7a040e99a4068436d3bb/README.md#benchmark-results
+  - https://community.openai.com/t/this-weeks-launches-o3-o4-mini-gpt-4-1-and-codex-cli/1230312
+  - https://developers.openai.com/api/docs/changelog
 verified_at: 2026-09-25

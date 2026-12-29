@@ -9,7 +9,7 @@ open_weights: false
 reasoning: true
 dates:
   announced: 2026-09-03
-  ga: 2026-09-03
+  ga: 2026-09-04
   deprecated: null
   retired: null
 specs:
@@ -36,10 +36,14 @@ benchmarks:
       reasoning_effort: 各推理强度中的最高分
 highlights:
   - GPT-6 系列首个旗舰型号，面向跨工具的复杂专业工作、编程和科学研究
+  - 9 月 3 日仅向部分组织开放，9 月 4 日确认 API 以及 ChatGPT Work 和 Codex 的 Pro 等用户已可使用
   - 支持 105 万 token 上下文，标准文本价与 Fast 模式分开计费
+  - 输入超过 272,000 token 时，整次请求的输入和输出单价分别为标准价的 2 倍和 1.5 倍
 sources:
   - https://openai.com/index/gpt-6-astra/
   - https://developers.openai.com/api/docs/models/gpt-6-astra
   - https://developers.openai.com/api/docs/guides/file-inputs
   - https://developers.openai.com/api/docs/changelog
-verified_at: 2026-09-25
+  - https://help.openai.com/en/articles/6825453-chatgpt-release-notes
+  - https://community.openai.com/t/introducing-gpt-6-astra-the-most-intelligent-and-aligned-model-in-the-world/1394703
+verified_at: 2026-12-29

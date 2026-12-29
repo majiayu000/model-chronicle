@@ -26,16 +26,41 @@ specs:
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
+arch:
+  type: moe
+  ctxTrain: 262144
+  source: https://seed.bytedance.com/zh/blog/introduction-to-techniques-used-in-seed1-6
+benchmarks:
+- name: MMLU
+  score: 91
+  reported_by: vendor
+  source: https://lf3-static.bytednsdoc.com/obj/eden-cn/lapzild-tss/ljhwZthlaukjlkulzlp/user-upload/4og2ymcbm2sp1.png
+  evaluation:
+    reasoning_effort: 自适应思考（AdaCoT）
+- name: MMLU-Pro
+  score: 86.4
+  reported_by: vendor
+  source: https://lf3-static.bytednsdoc.com/obj/eden-cn/lapzild-tss/ljhwZthlaukjlkulzlp/user-upload/4og2ymcbm2sp1.png
+  evaluation:
+    reasoning_effort: 自适应思考（AdaCoT）
+- name: AIME 2024
+  score: 92
+  reported_by: vendor
+  source: https://lf3-static.bytednsdoc.com/obj/eden-cn/lapzild-tss/ljhwZthlaukjlkulzlp/user-upload/4og2ymcbm2sp1.png
+  evaluation:
+    reasoning_effort: 自适应思考（AdaCoT）
 highlights:
-- 6 月 11 日与 Thinking、Flash 同场发布，6 月 25 日 Seed 团队发表技术介绍
-- 支持直接回答、深度思考和自适应思考三种模式，可结合图像、视频与文字处理任务
+- 6 月 11 日与 Thinking、Flash 同场发布。团队披露预训练采用 230B 总参、23B 激活的混合专家架构
+- 250615 版支持直接回答、深度思考和自适应思考，251015 版提供四档思考强度。评测取自 6 月的自适应思考版本
+- 方舟的两版规格表均列最大输出 64K、最大思考内容 32K，页面概述另写输出 32K
 - 方舟于 2026 年 9 月 21 日停用原模型，存量在线接入点转至 Seed 2.0 Lite（260428 LTS）
 sources:
 - https://seed.bytedance.com/en/blog/introduction-to-techniques-used-in-seed1-6
-- https://seed.bytedance.com/en/model_cards
 - https://developer.volcengine.com/articles/7518983626017472553
 - https://seed.bytedance.com/zh/blog/introduction-to-techniques-used-in-seed1-6
 - https://console.volcengine.com/ark/region%3Acn-beijing/model/detail?Id=doubao-seed-1-6
 - https://docs.volcengine.com/docs/ark/model-deprecation-notice?lang=zh
-verified_at: 2026-09-26
+- https://seed.bytedance.com/zh/seed_model_portfolio
+- https://docs.volcengine.com/docs/ark/model-release-announcement-2025?lang=zh
+- https://lf3-static.bytednsdoc.com/obj/eden-cn/lapzild-tss/ljhwZthlaukjlkulzlp/user-upload/4og2ymcbm2sp1.png
+verified_at: 2026-12-29

@@ -12,7 +12,7 @@ dates:
   deprecated: null
   retired: null
 specs:
-  context_window: 8000
+  context_window: 8192
   max_output: null
   modalities_in:
     - text
@@ -79,7 +79,7 @@ benchmarks:
       harness: HF Open LLM Leaderboard v2 · lm-eval 8f1dc26 / Transformers 4.41.2 · BF16 · batch 16 · 无对话模板 · prompt-level strict · 35b1a968
     comparison_group: HF v2 · IFEval · Mistral / Yi 基座
 highlights:
-  - 首版 0.1 采用分组查询注意力和滑动窗口注意力，支持 8K 上下文
+  - 首版 0.1 采用分组查询注意力和滑动窗口注意力，论文表 1 列出 8,192 个 token 的上下文
   - 这里记录预训练权重。同期的指令微调版本独立收录
 sources:
   - https://mistral.ai/news/announcing-mistral-7b/
@@ -89,4 +89,4 @@ sources:
   - https://huggingface.co/mistralai/Mistral-7B-v0.1/raw/main/config.json
   - https://arxiv.org/pdf/2310.06825
   - https://huggingface.co/datasets/open-llm-leaderboard/results/raw/aa81ecc38fdc5708254b833923368970efdf5ef5/mistralai/Mistral-7B-v0.1/results_2024-06-16T16-57-41.377142.json
-verified_at: 2026-09-26
+verified_at: 2026-12-29

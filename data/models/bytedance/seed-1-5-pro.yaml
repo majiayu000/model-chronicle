@@ -26,15 +26,25 @@ specs:
 arch:
   type: moe
   source: https://seed.bytedance.com/zh/special/doubao_1_5_pro
-benchmarks: []
+benchmarks:
+- name: MMLU
+  score: 88.6
+  reported_by: vendor
+  source: https://developer.volcengine.com/articles/7462939272262189083
+- name: MMLU-Pro
+  score: 80.1
+  reported_by: vendor
+  source: https://developer.volcengine.com/articles/7462939272262189083
 highlights:
-- 使用稀疏混合专家架构，方舟同步提供 32K 和 256K 版本，后者最多输出 12K token
+- 使用稀疏混合专家架构，方舟提供 32K 和 256K 版本，后者最多输出 12K token
 - 方舟于 2025 年 11 月 27 日将 256K 版转至 Seed 1.6，2026 年 9 月 21 日将 32K 版转至 Seed 2.0 Lite
 sources:
-- https://seed.bytedance.com/en/model_cards
 - https://developer.volcengine.com/articles/7462939272262189083
 - https://seed.bytedance.com/zh/special/doubao_1_5_pro
 - https://docs.volcengine.com/docs/ark/model-release-announcement-2025?lang=zh
 - https://docs.volcengine.com/docs/ark/model-deprecation-notice?lang=zh
 - https://docs.volcengine.com/docs/ark/model-deprecation-announcement-2025?lang=zh
-verified_at: 2026-09-26
+- https://seed.bytedance.com/zh/seed_model_portfolio
+- https://console.volcengine.com/ark/region%3Acn-beijing/model/detail?Id=doubao-1-5-pro-256k
+- https://console.volcengine.com/ark/region%3Acn-beijing/model/detail?Id=doubao-1-5-pro-32k
+verified_at: 2026-12-29

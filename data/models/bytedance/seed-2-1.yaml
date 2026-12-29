@@ -30,10 +30,12 @@ benchmarks: []
 highlights:
 - 6 月 23 日与 Turbo 同步在豆包、TRAE 和火山方舟开放，支持跨文件检索、工具调用和长任务执行
 - 6 月版上下文为 256K，9 月的 260915 版扩展到 1M，最大输出均为 256K
+- 方舟的 260915 版支持四档思考强度，可处理文本、图片和视频，输出文本
 sources:
-- https://seed.bytedance.com/en/model_cards
 - https://seed.bytedance.com/zh/blog/seed2-1-officially-released-advancing-ai-productivity
 - https://seed.bytedance.com/zh/seed2_1/
 - https://console.volcengine.com/ark/region%3Acn-beijing/docs/model-release-announcement
 - https://console.volcengine.com/ark/region%3Acn-beijing/model/detail?Id=doubao-seed-2-1-pro
-verified_at: 2026-09-26
+- https://seed.bytedance.com/zh/seed_model_portfolio
+- https://lf3-static.bytednsdoc.com/obj/eden-cn/lapzild-tss/ljhwZthlaukjlkulzlp/seed2.1/Seed2_1_Model_Card.pdf
+verified_at: 2026-12-29

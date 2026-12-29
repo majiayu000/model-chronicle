@@ -25,6 +25,12 @@ specs:
   pricing:
     input_per_mtok: 0.15
     output_per_mtok: 0.6
+price_history:
+  - observed_at: 2024-10-01
+    input_per_mtok: 0.15
+    output_per_mtok: 0.6
+    source: https://openai.com/index/api-prompt-caching/
+    note: 提示缓存公告中的 gpt-4o-mini-2024-07-18 非缓存文本价
 benchmarks:
   - name: MMLU
     score: 82
@@ -82,6 +88,13 @@ benchmarks:
       reasoning_effort: 0-shot，直接作答，温度 0，top_p 1，最多 4096 token
       harness: Stanford HELM Capabilities v1.15.0 · 每题 1 个回答，按逐题明细重算 prompt-level strict（全部指令通过的题数 / 541）
     comparison_group: Stanford HELM · IFEval · 541 题 · 4096 tokens
+  - name: IFEval
+    score: 78.4
+    reported_by: vendor
+    source: https://openai.com/index/gpt-4-1/
+    evaluation:
+      benchmark_version: IFEval
+      harness: OpenAI GPT-4.1 发布附表，未标明严格或宽松评分方式
 highlights:
   - 首发支持文本和视觉输入，128,000 token 上下文，面向大量并行请求和低延迟应用
   - API 计划于 2027 年 1 月 14 日停用，官方建议改用 GPT-6 Luna
@@ -93,4 +106,5 @@ sources:
   - https://openai.com/index/gpt-4-1/
   - https://storage.googleapis.com/crfm-helm-public/capabilities/benchmark_output/runs/v1.0.0/mmlu_pro:subset=all,use_chain_of_thought=true,use_few_shot=false,model=openai_gpt-4o-mini-2024-07-18/stats.json
   - https://storage.googleapis.com/crfm-helm-public/capabilities/benchmark_output/runs/v1.0.0/ifeval:model=openai_gpt-4o-mini-2024-07-18/display_predictions.json
-verified_at: 2026-09-25
+  - https://openai.com/index/api-prompt-caching/
+verified_at: 2026-12-29

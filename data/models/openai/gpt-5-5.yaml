@@ -37,9 +37,11 @@ benchmarks:
 highlights:
   - 加强跨工具的编程和专业工作能力，支持在执行过程中检查并修正结果
   - 4 月 23 日在 ChatGPT 和 Codex 推出，次日开放 API
+  - API 上下文为 105 万 token，首发 Codex 上下文为 40 万 token，二者限额不同
+  - 输入超过 272,000 token 后，标准输入和输出分别按短上下文价格的 2 倍和 1.5 倍计费
 sources:
   - https://openai.com/index/introducing-gpt-5-5/
   - https://developers.openai.com/api/docs/models/gpt-5.5
   - https://developers.openai.com/api/docs/guides/file-inputs
   - https://developers.openai.com/api/docs/changelog
-verified_at: 2026-09-25
+verified_at: 2026-12-29

@@ -52,7 +52,8 @@ benchmarks:
     evaluation:
       benchmark_version: HumanEval
 highlights:
-  - 与 o1-preview 同日开放早期预览，面向数学和编程，首发成本低 80%
+  - 与 o1-preview 同日开放早期预览，面向数学和编程任务
+  - 首发 80% 的价差以 o1-preview 为基准，后期模型页所列价格低于 2024 年 10 月的公告价
   - API 停用时，官方建议改用 o4-mini
 sources:
   - https://openai.com/index/openai-o1-mini-advancing-cost-efficient-reasoning/
@@ -60,4 +61,6 @@ sources:
   - https://developers.openai.com/api/docs/deprecations
   - https://openai.com/index/api-prompt-caching/
   - https://openai.com/index/introducing-openai-o1-preview/
+  - https://community.openai.com/t/new-reasoning-models-openai-o1-preview-and-o1-mini/938081
+  - https://developers.openai.com/api/docs/changelog
 verified_at: 2026-09-25

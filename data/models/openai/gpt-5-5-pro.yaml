@@ -30,9 +30,10 @@ benchmarks: []
 highlights:
   - 面向更复杂的专业问题，在 Responses API 和批处理请求中提供
   - 4 月 23 日在 ChatGPT 推出，次日开放 API
+  - 所列金额为标准短上下文价格，模型页未提供缓存输入折扣
 sources:
   - https://openai.com/index/introducing-gpt-5-5/
   - https://developers.openai.com/api/docs/models/gpt-5.5-pro
   - https://developers.openai.com/api/docs/guides/file-inputs
   - https://developers.openai.com/api/docs/changelog
-verified_at: 2026-09-25
+verified_at: 2026-12-29

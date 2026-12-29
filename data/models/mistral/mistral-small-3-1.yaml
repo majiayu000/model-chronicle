@@ -97,6 +97,24 @@ benchmarks:
       reasoning_effort: 0-shot，直接作答，温度 0，top_p 1，最多 4096 token
       harness: Stanford HELM Capabilities v1.15.0 · 每题 1 个回答，按逐题明细重算 prompt-level strict（全部指令通过的题数 / 541）
     comparison_group: Stanford HELM · IFEval · 541 题 · 4096 tokens
+  - name: MMLU
+    score: 81.01
+    reported_by: vendor
+    source: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503
+    evaluation:
+      harness: 基础版，5-shot
+  - name: MMLU-Pro
+    score: 56.03
+    reported_by: vendor
+    source: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503
+    evaluation:
+      harness: 基础版，5-shot CoT
+  - name: MMMU
+    score: 59.27
+    reported_by: vendor
+    source: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503
+    evaluation:
+      harness: 基础版
 highlights:
   - 在 24B 参数规模下加入图像理解并将上下文从 32K 扩展到 128K
   - 原厂托管 API 已退役，仍可下载 Apache 2.0 权重
@@ -112,4 +130,4 @@ sources:
   - https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/raw/main/SYSTEM_PROMPT.txt
   - https://storage.googleapis.com/crfm-helm-public/capabilities/benchmark_output/runs/v1.1.0/mmlu_pro:subset=all,use_chain_of_thought=true,use_few_shot=false,model=mistralai_mistral-small-2503/stats.json
   - https://storage.googleapis.com/crfm-helm-public/capabilities/benchmark_output/runs/v1.1.0/ifeval:model=mistralai_mistral-small-2503/display_predictions.json
-verified_at: 2026-09-26
+verified_at: 2026-12-29

@@ -47,6 +47,7 @@ benchmarks:
 highlights:
   - 定位在 Sol 与 Luna 之间，兼顾日常任务质量和调用成本
   - 2026 年 12 月 23 日部分 ChatGPT 与 Codex 用户停止使用此型号，该调整不影响 OpenAI API
+  - 输入超过 272,000 token 时，整次请求的输入和输出单价分别为标准价的 2 倍和 1.5 倍
 sources:
   - https://openai.com/index/gpt-5-6/
   - https://developers.openai.com/api/docs/models/gpt-5.6-terra
@@ -55,4 +56,4 @@ sources:
   - https://developers.openai.com/api/docs/changelog
   - https://openai.com/index/advancing-the-price-performance-frontier-with-gpt-5-6/
   - https://help.openai.com/en/articles/9624314-model-release-notes
-verified_at: 2026-09-25
+verified_at: 2026-12-29

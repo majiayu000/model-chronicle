@@ -26,6 +26,12 @@ specs:
   pricing:
     input_per_mtok: 1.25
     output_per_mtok: 10
+price_history:
+  - observed_at: 2025-12-11
+    input_per_mtok: 1.25
+    output_per_mtok: 10
+    source: https://openai.com/index/introducing-gpt-5-2/
+    note: GPT-5.2 发布页的 GPT-5.1 标准文本价，与首发说明中的 GPT-5 同价
 benchmarks:
   - name: SWE-bench Verified
     score: 76.3
@@ -70,4 +76,7 @@ sources:
   - https://developers.openai.com/api/docs/guides/file-inputs
   - https://openai.com/index/gpt-5-1/
   - https://openai.com/index/gpt-5-1-for-developers/
-verified_at: 2026-09-25
+  - https://openai.com/index/introducing-gpt-5-for-developers/
+  - https://openai.com/index/introducing-gpt-5-2/
+  - https://developers.openai.com/api/docs/changelog
+verified_at: 2026-12-29

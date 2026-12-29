@@ -24,6 +24,12 @@ specs:
   pricing:
     input_per_mtok: 15
     output_per_mtok: 60
+price_history:
+  - observed_at: 2024-10-01
+    input_per_mtok: 15
+    output_per_mtok: 60
+    source: https://openai.com/index/api-prompt-caching/
+    note: 提示缓存公告中的非缓存文本价，日期为公告日
 benchmarks:
   - name: MMLU
     score: 90.8
@@ -67,4 +73,7 @@ sources:
   - https://developers.openai.com/api/docs/deprecations
   - https://openai.com/index/openai-o1-mini-advancing-cost-efficient-reasoning/
   - https://openai.com/index/o1-and-new-tools-for-developers/
+  - https://community.openai.com/t/new-reasoning-models-openai-o1-preview-and-o1-mini/938081
+  - https://developers.openai.com/api/docs/changelog
+  - https://openai.com/index/api-prompt-caching/
 verified_at: 2026-09-25

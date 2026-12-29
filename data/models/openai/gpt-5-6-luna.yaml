@@ -46,6 +46,7 @@ benchmarks:
       benchmark_version: GPQA Diamond
 highlights:
   - 面向高并发、低成本任务，支持从 none 到 max 的多档推理强度
+  - 输入超过 272,000 token 时，整次请求的输入和输出单价分别为标准价的 2 倍和 1.5 倍
 sources:
   - https://openai.com/index/gpt-5-6/
   - https://developers.openai.com/api/docs/models/gpt-5.6-luna
@@ -53,4 +54,4 @@ sources:
   - https://openai.com/index/previewing-gpt-5-6-sol/
   - https://developers.openai.com/api/docs/changelog
   - https://openai.com/index/advancing-the-price-performance-frontier-with-gpt-5-6/
-verified_at: 2026-09-25
+verified_at: 2026-12-29

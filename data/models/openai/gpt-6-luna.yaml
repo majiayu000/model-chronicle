@@ -30,8 +30,11 @@ benchmarks: []
 highlights:
   - 针对高频任务降低单价，标准文本输入每百万 token 为 0.10 美元，输出为 0.50 美元
   - 可按任务在 none、low、medium、high、xhigh 和 max 间调整推理强度
+  - 输入超过 272,000 token 时，整次请求的输入和输出单价分别为标准价的 2 倍和 1.5 倍
+  - 9 月 22 日在 ChatGPT Work、Codex 和 API 首发，普通聊天入口当日尚未开放
 sources:
   - https://openai.com/index/introducing-gpt-6-sol-and-luna/
   - https://developers.openai.com/api/docs/models/gpt-6-luna
   - https://developers.openai.com/api/docs/guides/file-inputs
-verified_at: 2026-09-25
+  - https://developers.openai.com/api/docs/changelog
+verified_at: 2026-12-29

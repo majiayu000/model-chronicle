@@ -31,7 +31,31 @@ price_history:
     output_per_mtok: 2
     source: https://mistral.ai/news/devstral-2507/
     note: Devstral Medium 公告明确同时列出 Medium 3 的标准价
-benchmarks: []
+benchmarks:
+  - name: HumanEval
+    score: 92.1
+    reported_by: vendor
+    source: https://mistral.ai/news/mistral-medium-3/
+    evaluation:
+      harness: Mistral 内部评测，0-shot
+  - name: GPQA Diamond
+    score: 57.1
+    reported_by: vendor
+    source: https://mistral.ai/news/mistral-medium-3/
+    evaluation:
+      harness: Mistral 内部评测，5-shot CoT
+  - name: MMLU-Pro
+    score: 77.2
+    reported_by: vendor
+    source: https://mistral.ai/news/mistral-medium-3/
+    evaluation:
+      harness: Mistral 内部评测，5-shot CoT
+  - name: MMMU
+    score: 66.1
+    reported_by: vendor
+    source: https://mistral.ai/news/mistral-medium-3/
+    evaluation:
+      harness: Mistral 内部评测，0-shot
 highlights:
   - 支持 128K 图文上下文，面向编程和企业文档理解
   - 支持云上和企业内网部署，也可按业务需求继续训练
@@ -41,4 +65,4 @@ sources:
   - https://docs.mistral.ai/models/mistral-medium-3-25-05
   - https://mistral.ai/news/devstral-2507/
   - https://docs.mistral.ai/studio/document-processing/document-qna
-verified_at: 2026-09-26
+verified_at: 2026-12-29

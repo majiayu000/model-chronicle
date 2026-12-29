@@ -26,6 +26,12 @@ specs:
   pricing:
     input_per_mtok: 75
     output_per_mtok: 150
+price_history:
+  - observed_at: 2025-02-28
+    input_per_mtok: 75
+    output_per_mtok: 150
+    source: https://community.openai.com/t/gpt-4-5-is-live-in-the-api/1131571
+    note: API 团队发布帖所列非缓存文本价，日期按该帖 UTC 时间记录
 benchmarks:
   - name: GPQA Diamond
     score: 69.5
@@ -70,10 +76,18 @@ benchmarks:
   - name: HumanEval
     score: 88.6
     reported_by: vendor
-    source: https://github.com/openai/simple-evals
+    source: https://github.com/openai/simple-evals/blob/245dba1f578c15e7ef1e7a040e99a4068436d3bb/README.md#benchmark-results
     evaluation:
       benchmark_version: HumanEval
-      harness: OpenAI simple-evals，gpt-4.5-preview-2025-02-27
+      harness: OpenAI simple-evals 245dba1f
+    model_snapshot: gpt-4.5-preview-2025-02-27
+  - name: IFEval
+    score: 88.2
+    reported_by: vendor
+    source: https://openai.com/index/gpt-4-1/
+    evaluation:
+      benchmark_version: IFEval
+      harness: OpenAI GPT-4.1 发布附表，未标明严格或宽松评分方式
 highlights:
   - 以研究预览形式开放，通过扩大无监督学习规模改进对话、写作和用户意图理解
   - gpt-4.5-preview API 停用时，官方建议改用 GPT-4.1
@@ -85,4 +99,5 @@ sources:
   - https://openai.com/index/gpt-4-1/
   - https://github.com/openai/simple-evals
   - https://github.com/openai/simple-evals/blob/245dba1f578c15e7ef1e7a040e99a4068436d3bb/README.md#benchmark-results
-verified_at: 2026-09-25
+  - https://community.openai.com/t/gpt-4-5-is-live-in-the-api/1131571
+verified_at: 2026-12-29

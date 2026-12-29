@@ -6,6 +6,7 @@ tier: flagship
 generation: "4.5"
 predecessor: null
 open_weights: true
+reasoning: false
 dates:
   announced: 2025-06-30
   ga: 2025-06-30
@@ -13,7 +14,7 @@ dates:
   retired: null
 specs:
   context_window: 131072
-  max_output: null
+  max_output: 12288
   modalities_in:
   - text
   modalities_out:
@@ -36,6 +37,8 @@ arch:
   kv: 8
   vocab: 103424
   source: https://huggingface.co/baidu/ERNIE-4.5-300B-A47B-PT/blob/main/config.json
+  attn: GQA
+  mtp: true
 benchmarks:
 - name: MMLU
   score: 86.5
@@ -54,8 +57,9 @@ benchmarks:
   reported_by: vendor
   source: https://ernie.baidu.com/blog/publication/ERNIE_Technical_Report.pdf
 highlights:
-- 文心 4.5 开源系列的文本旗舰，每个 token 激活 47B 参数
-- 基准取自发布报告的后训练模型评测
+- 开源文本后训练版采用非思考模式，每个 token 激活 47B 参数，支持多 token 预测
+- 权重配置的上下文为 131,072 token，星河将此模型映射到 ernie-4.5-turbo-128k-preview，最大输出 12,288 token
+- 四项成绩取自技术报告的后训练评测，未使用 Base 版成绩
 sources:
 - https://ernie.baidu.com/blog/posts/ernie4.5/
 - https://ernie.baidu.com/blog/posts/plas/
@@ -63,4 +67,5 @@ sources:
 - https://huggingface.co/baidu/ERNIE-4.5-300B-A47B-PT
 - https://huggingface.co/baidu/ERNIE-4.5-300B-A47B-PT/blob/main/config.json
 - https://ernie.baidu.com/blog/publication/ERNIE_Technical_Report.pdf
-verified_at: 2026-09-26
+- https://ai.baidu.com/ai-doc/AISTUDIO/rm344erns
+verified_at: 2026-12-29
