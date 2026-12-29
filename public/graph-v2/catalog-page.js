@@ -53,6 +53,7 @@
     const link = document.getElementById("finder-link");
     const shareStatus = document.getElementById("share-status");
     const compare = document.getElementById("compare-selection");
+    const cost = document.getElementById("price-selection");
     const shortlist = document.getElementById("shortlist");
     const picked = document.getElementById("picked");
     const clear = document.getElementById("clear-picks");
@@ -89,6 +90,8 @@
         picked.append(remove);
       }
       compare.hidden = ids.length < 2;
+      cost.hidden = picks.size < 2;
+      cost.href = "./calculator.html?cmp=" + ids.join(",");
       compare.href = "../#/compare?cmp=" + ids.join(",");
       compare.textContent = picks.size
         ? "对比已选型号 →"
@@ -194,12 +197,139 @@
     const priceSelect = calculator.elements.namedItem("price");
     const output = document.getElementById("estimate");
     const basis = document.getElementById("price-basis");
-    const available = models.filter(
-      (m) =>
-        (m.specs.pricing.input_per_mtok != null &&
-          m.specs.pricing.output_per_mtok != null) ||
-        m.price_history?.length,
-    );
+    const usageNames = ["input", "output", "requests"];
+    for (const name of usageNames)
+      if (params.has(name))
+        calculator.elements.namedItem(name).value = params.get(name);
+    calculator.addEventListener("submit", (e) => e.preventDefault());
+    const usage = () =>
+      usageNames.map(
+        (name) => calculator.elements.namedItem(name).valueAsNumber,
+      );
+    const exceedsLimit = ({ specs }, [input, output]) =>
+      (specs.context_window != null && input + output > specs.context_window) ||
+      (specs.max_output != null && output > specs.max_output);
+    const warning = "这组用量超过已记录的上下文或输出上限，金额仅作算术参考。";
+    const money = (total) => {
+      const precision =
+        total > 0 && total < 1e-6
+          ? { maximumSignificantDigits: 6 }
+          : { minimumFractionDigits: 2, maximumFractionDigits: 6 };
+      return total == null
+        ? "请输入有效的非负整数用量。"
+        : "$" + total.toLocaleString("en-US", precision) + " USD";
+    };
+    if (params.has("cmp")) {
+      calculator.classList.add("compare-cost");
+      modelSelect.closest("label").remove();
+      priceSelect.closest("label").remove();
+      const ids = params.get("cmp").split(",");
+      const selected = ids.map((id) => models.find((m) => m.id === id));
+      if (
+        ids.length < 2 ||
+        ids.length > 4 ||
+        new Set(ids).size !== ids.length ||
+        selected.some((m) => !m)
+      ) {
+        output.textContent =
+          "比较链接中的型号有误，请重新选择 2–4 个不同的型号。";
+        return;
+      }
+      const board = document.getElementById("price-comparison");
+      const edit = document.getElementById("edit-shortlist");
+      edit.href = "./finder.html?cmp=" + ids.join(",");
+      edit.textContent = "重新选取型号";
+      basis.textContent =
+        "每款按相同用量计算，单价为美元 / 百万 token。观测日期可能不同。点击金额查看依据。";
+      const element = (tag, text) => {
+        const node = document.createElement(tag);
+        node.textContent = text;
+        return node;
+      };
+      const updateBatch = () => {
+        const values = usage();
+        const query = new URLSearchParams(new FormData(calculator));
+        const valid =
+          calculator.checkValidity() && values.every(Number.isSafeInteger);
+        output.textContent = valid
+          ? selected.length + " 款型号的费用对比"
+          : money(null);
+        board.replaceChildren();
+        if (valid)
+          for (const m of selected) {
+            const article = document.createElement("article");
+            const name = element("a", m.name);
+            name.href = "./" + m.id + ".html";
+            const label = element("h3", "");
+            label.append(name);
+            article.append(label);
+            const prices = T.priceOptions(m);
+            const launch = prices.find((p) => p.key === "launch");
+            const latest = prices.filter((p) => p.key !== "launch").at(-1);
+            for (const [title, p] of [
+              ["发布价", launch],
+              ["最近观测价", latest],
+            ]) {
+              const cell = document.createElement("div");
+              cell.append(element("small", title));
+              if (!p) cell.append(element("span", "暂无完整价格"));
+              else {
+                const total = T.estimate(p, ...values);
+                const link = element(
+                  "a",
+                  total == null ? "超出试算范围" : money(total),
+                );
+                link.href =
+                  "./calculator.html?model=" +
+                  m.id +
+                  "&price=" +
+                  p.key +
+                  "&" +
+                  query;
+                link.setAttribute(
+                  "aria-label",
+                  m.name +
+                    " " +
+                    title +
+                    " " +
+                    link.textContent +
+                    "，查看试算依据",
+                );
+                const date = p.observed_at || m.dates.ga || m.dates.announced;
+                const source = element("a", date + " ↗");
+                source.href =
+                  p.key === "launch" ? "./" + m.id + ".html#sources" : p.source;
+                source.setAttribute(
+                  "aria-label",
+                  m.name + " " + title + " " + date + " 来源",
+                );
+                cell.append(
+                  link,
+                  element(
+                    "small",
+                    "输入 $" +
+                      p.input_per_mtok +
+                      " / 输出 $" +
+                      p.output_per_mtok,
+                  ),
+                  source,
+                );
+                if (p.note) cell.append(element("small", p.note));
+              }
+              article.append(cell);
+            }
+            if (exceedsLimit(m, values)) article.append(element("p", warning));
+            board.append(article);
+          }
+        query.set("cmp", ids.join(","));
+        history.replaceState({}, "", location.pathname + "?" + query);
+      };
+      calculator.addEventListener("input", updateBatch);
+      updateBatch();
+      return;
+    }
+
+    const available = models.filter((m) => T.priceOptions(m).length);
     available.sort((a, b) => a.name.localeCompare(b.name));
     modelSelect.replaceChildren(
       ...available.map((m) => new Option(m.name, m.id)),
@@ -228,35 +358,17 @@
       modelSelect.value = requestedModel;
     else if (requestedModel !== null || requestedPrice !== null)
       showPrompt(modelSelect, modelPrompt);
-    for (const name of ["input", "output", "requests"])
-      if (params.has(name))
-        calculator.elements.namedItem(name).value = params.get(name);
-    let choices;
+    let choices, selectedModel;
     const setPrices = () => {
       const m = available.find((m) => m.id === modelSelect.value);
+      selectedModel = m;
       choices = [];
       priceSelect.disabled = !m;
       if (!m) {
         priceSelect.replaceChildren();
         return;
       }
-      if (
-        m.specs.pricing.input_per_mtok != null &&
-        m.specs.pricing.output_per_mtok != null
-      )
-        choices.push({
-          ...m.specs.pricing,
-          key: "launch",
-          label: `发布价 · ${m.dates.ga || m.dates.announced}（型号发布日期）`,
-          sources: m.sources,
-        });
-      for (const p of m.price_history || [])
-        choices.push({
-          ...p,
-          key: p.observed_at,
-          label: `历史观测 · ${p.observed_at}`,
-          sources: [p.source],
-        });
+      choices = T.priceOptions(m);
       priceSelect.replaceChildren(
         ...choices.map((p) => new Option(p.label, p.key)),
       );
@@ -273,21 +385,12 @@
         basis.replaceChildren();
         return;
       }
-      const values = ["input", "output", "requests"].map(
-        (name) => calculator.elements.namedItem(name).valueAsNumber,
-      );
-      const total = calculator.checkValidity()
-        ? T.estimate(p, ...values)
-        : null;
-      // A small positive estimate should never read as a free request.
-      const precision =
-        total > 0 && total < 1e-6
-          ? { maximumSignificantDigits: 6 }
-          : { minimumFractionDigits: 2, maximumFractionDigits: 6 };
-      output.textContent =
-        total == null
-          ? "请输入有效的非负整数用量。"
-          : `$${total.toLocaleString("en-US", precision)} USD`;
+      const values = usage();
+      const total =
+        calculator.checkValidity() && values.every(Number.isSafeInteger)
+          ? T.estimate(p, ...values)
+          : null;
+      output.textContent = money(total);
       basis.replaceChildren(
         document.createTextNode(
           `${p.label}；输入 $${p.input_per_mtok} / 输出 $${p.output_per_mtok} 每百万 token。${p.note || ""} 来源：`,
@@ -301,6 +404,8 @@
         a.rel = "noopener noreferrer";
         basis.append(a);
       });
+      if (total != null && exceedsLimit(selectedModel, values))
+        basis.append(document.createTextNode(" " + warning));
       const query = new URLSearchParams(new FormData(calculator));
       history.replaceState({}, "", `${location.pathname}?${query}`);
     };
@@ -310,7 +415,6 @@
         priceSelect.value = requestedPrice;
       else showPrompt(priceSelect, pricePrompt);
     }
-    calculator.addEventListener("submit", (e) => e.preventDefault());
     calculator.addEventListener("input", (e) => {
       if (e.target === modelSelect) setPrices();
       update();

@@ -205,3 +205,28 @@ it("combines output modality with input and publication filters", () => {
   text.specs.modalities_out = ["text"];
   expect(tools.filter([audio,text], {modality:"audio",produces:"audio"})).toEqual([audio]);
 });
+
+it("keeps launch pricing separate from individually dated estimates", () => {
+  const { tools } = load();
+  const history = [
+    { observed_at: "2025-01-01", input_per_mtok: 1, output_per_mtok: 4, source: "https://example.com/a" },
+    { observed_at: "2025-02-02", input_per_mtok: 0.5, output_per_mtok: 2, source: "https://example.com/b" },
+  ];
+  const model = makeModel({ specs: { pricing: { input_per_mtok: 2, output_per_mtok: 8 } }, price_history: history });
+  const prices = tools.priceOptions(model);
+  expect(prices.map(p => p.key)).toEqual(["launch", "2025-01-01", "2025-02-02"]);
+  expect(prices.at(-1).sources).toEqual([history[1].source]);
+  expect(prices.map(p => tools.estimate(p, 3000, 1000, 1000))).toEqual([14, 7, 3.5]);
+  const partial = makeModel({ specs: { pricing: { input_per_mtok: 0, output_per_mtok: null } }, price_history: history });
+  expect(tools.priceOptions(partial).map(p => p.key)).toEqual(["2025-01-01", "2025-02-02"]);
+  expect(tools.priceOptions({ ...partial, price_history: [] })).toEqual([]);
+});
+
+it("preserves the comparison order when opening the usage calculator", () => {
+  const { mc } = load();
+  const selected = mc.models.slice(0, 4).map(m => m.id).reverse();
+  const link = cmp => mc.ext2({ ...mc.initState(), view: "compare", cmp }, () => {}).cp.priceHref;
+  expect(link(selected)).toBe("./model/calculator.html?cmp=" + selected.join(","));
+  expect(link(selected.slice(0, 1))).toBeNull();
+  expect(link([])).toBeNull();
+});

@@ -160,6 +160,22 @@ button:disabled{cursor:not-allowed}
 .finder-more{border-block:1px solid #30323a;padding-block:12px;font-size:14px}
 .finder-more summary{cursor:pointer}
 #finder-count{color:#d4f53c}
+#calculator.compare-cost{grid-template-columns:repeat(3,minmax(0,1fr))}
+#calculator.compare-cost+section>h2{display:none}
+#calculator.compare-cost+section output{font-size:clamp(20px,3vw,28px)}
+@media(max-width:640px){#calculator.compare-cost{grid-template-columns:repeat(2,minmax(0,1fr));padding:12px;gap:10px}#calculator.compare-cost label:last-child{grid-column:1/-1}#calculator.compare-cost label{font-size:12px}#calculator.compare-cost input{font-size:16px}}
+#price-comparison article{display:grid;grid-template-columns:minmax(120px,1fr) repeat(2,minmax(0,1.15fr));gap:14px;padding:20px 0;border-bottom:1px solid #30333a}
+#price-comparison h3{margin:0;font-size:17px;overflow-wrap:anywhere}
+#price-comparison h3 a{color:inherit}
+#price-comparison article>div{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0;overflow-wrap:anywhere}
+#price-comparison small,#price-comparison span{font-size:13px;color:#a8acb4}
+#price-comparison div a:first-of-type{font-size:clamp(16px,2.1vw,23px);font-weight:600;font-variant-numeric:tabular-nums;line-height:1.4;text-decoration:none}
+#price-comparison div a:hover{text-decoration:underline}
+#price-comparison div a:nth-of-type(2){font-size:13px;color:#c7cad0}
+#price-comparison p{grid-column:1/-1;margin:0;color:#ffd385;font-size:13px}
+#price-selection{padding:4px;font-size:14px}
+@media(max-width:680px){#price-comparison article{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#price-comparison h3{grid-column:1/-1}}
+
 #finder .finder-checks{display:flex;flex-wrap:wrap;gap:10px 18px}
 #finder .finder-checks label{flex-direction:row;align-items:center;cursor:pointer}
 #finder .finder-checks input{align-self:center;width:16px;height:16px;margin:2px}

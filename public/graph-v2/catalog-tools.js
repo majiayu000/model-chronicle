@@ -96,6 +96,27 @@
         return matches;
     }
   }
+  function priceOptions(m) {
+    const choices = [];
+    if (
+      m.specs.pricing.input_per_mtok != null &&
+      m.specs.pricing.output_per_mtok != null
+    )
+      choices.push({
+        ...m.specs.pricing,
+        key: "launch",
+        label: `发布价 · ${m.dates.ga || m.dates.announced}（型号发布日期）`,
+        sources: m.sources,
+      });
+    for (const p of m.price_history || [])
+      choices.push({
+        ...p,
+        key: p.observed_at,
+        label: `历史观测 · ${p.observed_at}`,
+        sources: [p.source],
+      });
+    return choices;
+  }
   function estimate(price, input, output, requests) {
     if (price.input_per_mtok == null || price.output_per_mtok == null)
       return null;
@@ -170,5 +191,13 @@
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
-  window.MCCatalog = { normalize, search, filter, estimate, csv, download };
+  window.MCCatalog = {
+    normalize,
+    search,
+    filter,
+    priceOptions,
+    estimate,
+    csv,
+    download,
+  };
 })();

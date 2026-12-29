@@ -187,6 +187,8 @@
         (m, i) => bench.filter((r) => r.cells[i].best).length,
       );
       out.cp = {
+        priceHref:
+          n >= 2 ? "./model/calculator.html?cmp=" + ids.join(",") : null,
         cols: "var(--key-width) repeat(" + Math.max(1, n) + ", minmax(0,1fr))",
         minWidth: "calc(var(--key-width) + " + n + " * var(--value-width))",
         scrollHint: n > 2,

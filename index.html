@@ -6017,6 +6017,8 @@
               >
                 只看差异</button
               ><button onClick="{{ cp.exportCsv }}">导出对比 CSV</button
+              ><sc-if value="{{ cp.priceHref }}"
+                ><a href="{{ cp.priceHref }}">对比费用</a></sc-if
               ><a href="./model/comparisons.html">精选代际对比</a
               ><span>默认示例来自已核实的同条件评测组。</span>
             </p>
