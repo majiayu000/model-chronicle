@@ -80,6 +80,7 @@
       ["arch", "架构演进"],
     ].map(([k, label]) => ({
       label,
+      view: k,
       on: s.view === k || (k === "timeline" && s.view === "detail"),
       go: go(k),
     }));
@@ -169,6 +170,40 @@
 
     // —— 时间轴（横向泳道）
     if (s.view === "timeline") {
+      // The heatmap and release list share filters across all years. Do not infer days for month-only records.
+      const cutoff = new Date(Date.parse(MC.today) - 29 * 864e5)
+        .toISOString()
+        .slice(0, 10);
+      const releases = out.heatModels
+        .filter((m) =>
+          s.month
+            ? m.month === s.month
+            : m.date.length === 10 && m.date >= cutoff,
+        )
+        .sort(
+          (a, b) =>
+            b.date.localeCompare(a.date) || a.name.localeCompare(b.name),
+        );
+      const expanded = !!s.month || !!s.expandNews;
+      out.news = {
+        title: s.month ? s.month + " 发布" : "近 30 天发布",
+        count: releases.length,
+        empty: !releases.length,
+        hasToggle: !!s.month || releases.length > 3,
+        toggleLabel: s.month ? "回到最近" : expanded ? "收起" : "展开全部",
+        toggle: () => set({ month: null, expandNews: !expanded }),
+        rows: (expanded ? releases : releases.slice(0, 3)).map((m) => ({
+          id: m.id,
+          name: m.name,
+          vendor: m.vendorLabel,
+          color: m.color,
+          href: MC.route.serialize({ ...s, view: "detail", id: m.id }),
+          date: m.date.length === 10 ? m.date.slice(5) : "仅知月份",
+          fullDate: m.date,
+          kind: m.dates.ga ? "正式可用" : "宣布",
+          open: open(m.id),
+        })),
+      };
       // Keep the time scale stable when hiding models; only the visible overlay changes.
       const forecastResult = MC.forecast(s);
       const forecastCandidates = forecastResult.available.filter((f) =>

@@ -136,6 +136,18 @@
           ms.map((m) => m.specs.modalities_in.join(" / ")),
         ),
         row(
+          "输出模态",
+          ms.map((m) => m.specs.modalities_out.join(" / ")),
+        ),
+        row(
+          "API 弃用公告",
+          ms.map((m) => m.dates.deprecated),
+        ),
+        row(
+          "API 下线日期",
+          ms.map((m) => m.dates.retired),
+        ),
+        row(
           "权重",
           ms.map((m) => (m.open_weights ? "开放权重" : "闭源")),
         ),

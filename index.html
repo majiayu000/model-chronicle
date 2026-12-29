@@ -518,76 +518,522 @@
         </style>
 
         <style>
+          .site-header nav a {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 10px;
+            font-size: 13px;
+            text-decoration: none;
+            color: #b2b4bc;
+            border-radius: 6px;
+            white-space: nowrap;
+          }
+          .site-header nav a:hover,
+          .site-header nav a[aria-current="page"] {
+            color: #f4f3f0;
+            background: #26282d;
+          }
+          .site-header kbd {
+            font:
+              10px "Geist Mono",
+              monospace;
+            padding: 1px 4px;
+            line-height: 1.3;
+            border: 1px solid #414349;
+            border-radius: 3px;
+            color: #a9abb4;
+          }
+          .site-header [aria-current="page"] kbd {
+            color: #0e0f11;
+            background: #d4f53c;
+            border-color: #d4f53c;
+          }
+          .site-header .tool-link {
+            padding: 8px 0;
+          }
+          .site-header .tool-link:hover {
+            background: none;
+            color: #d4f53c;
+          }
+          .site-header button {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex: none;
+            border: 1px solid #33363c;
+            background: #141518;
+            padding: 7px 11px;
+            color: #d0d2d6;
+            border-radius: 8px;
+            font: inherit;
+            font-size: 13px;
+            cursor: pointer;
+          }
+          .site-header button:hover {
+            border-color: #757982;
+            color: white;
+          }
+          .lens {
+            width: 12px;
+            height: 12px;
+            border: 1.5px solid currentColor;
+            border-radius: 50%;
+            position: relative;
+            margin-right: 2px;
+          }
+          .lens:after {
+            content: "";
+            position: absolute;
+            width: 6px;
+            height: 1.5px;
+            background: currentColor;
+            transform: rotate(45deg);
+            right: -5px;
+            bottom: -2px;
+          }
+          .hero {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 34px 32px 28px;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(360px, 32%);
+            gap: clamp(32px, 5vw, 76px);
+            align-items: start;
+          }
+          .view-hint {
+            margin: 0;
+            color: #b5b8c0;
+            line-height: 1.7;
+            max-width: 840px;
+          }
+          .hero-intro {
+            min-width: 0;
+          }
+          .hero-kicker {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px 14px;
+            align-items: center;
+            color: #a6a9b3;
+            font:
+              12px "Geist Mono",
+              monospace;
+          }
+          .hero-kicker b {
+            font-weight: 500;
+            color: #ecebe6;
+          }
+          .hero-kicker > span:last-child {
+            color: #a6a9b3;
+          }
+          .hero-kicker:before {
+            content: "";
+            display: block;
+            width: 7px;
+            height: 7px;
+            background: #d4f53c;
+            border-radius: 2px;
+          }
+          .hero-title {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            margin: 14px 0 24px;
+          }
+          .hero h1,
+          .view-intro h1 {
+            margin: 0;
+            font-size: clamp(36px, 4vw, 54px);
+            font-weight: 700;
+            line-height: 1.15;
+            letter-spacing: -0.035em;
+          }
+          .hero-actions {
+            display: flex;
+            gap: 10px;
+          }
+          .hero-actions a {
+            font-size: 13px;
+            color: #e3e5e8;
+            background: #18191c;
+            border: 1px solid #33363c;
+            padding: 9px 14px;
+            text-decoration: none;
+            border-radius: 7px;
+          }
+          .hero-actions a:first-child {
+            background: #d4f53c;
+            color: #141518;
+            font-weight: 600;
+            border-color: #d4f53c;
+          }
+          .hero-actions a:hover {
+            border-color: #e6ff7a;
+          }
+          .hero-actions a:first-child:hover {
+            background: #e6ff7a;
+          }
+          .news-head {
+            display: flex;
+            gap: 12px;
+            align-items: baseline;
+            padding: 0 0 10px;
+            font-size: 12px;
+            color: #9ea0a9;
+            border-bottom: 1px solid #2b2d33;
+          }
+          .news-head h2 {
+            margin: 0 auto 0 0;
+            font-size: 14px;
+            color: #ecebe6;
+          }
+          .news-head h2 b {
+            margin-left: 5px;
+            font:
+              13px "Geist Mono",
+              monospace;
+            color: #d4f53c;
+          }
+          .news-head a,
+          .news-head button,
+          .filter-link {
+            color: #bfc1c9;
+            font: inherit;
+            padding: 0;
+            border: none;
+            background: transparent;
+            text-decoration: none;
+            cursor: pointer;
+          }
+          .news-head a:hover,
+          .news-head button:hover,
+          .filter-link:hover {
+            color: #d4f53c;
+          }
+          .news-list {
+            max-height: 248px;
+            overflow-y: auto;
+            scrollbar-width: thin;
+          }
+          .news-row {
+            display: grid;
+            gap: 16px;
+            align-items: center;
+            grid-template-columns:
+              46px 8px minmax(0, 1fr) minmax(74px, 18%)
+              62px 16px;
+            font-size: 13px;
+            text-decoration: none;
+            color: #aeb0b8;
+            min-height: 46px;
+            padding: 7px 0;
+            border-bottom: 1px solid #24262b;
+          }
+          .news-row:hover,
+          .news-row:focus-visible {
+            background: #17191b;
+            outline-offset: -2px !important;
+          }
+          .news-row time {
+            font:
+              12px "Geist Mono",
+              monospace;
+          }
+          .news-row i {
+            width: 8px;
+            height: 8px;
+            border-radius: 2px;
+          }
+          .news-row strong {
+            color: #f0f0ed;
+            font-size: 15px;
+            font-weight: 550;
+            overflow-wrap: anywhere;
+          }
+          .news-row:hover strong,
+          .news-row:focus-visible strong {
+            color: #d4f53c;
+          }
+          .news-row em {
+            text-align: right;
+            font-style: normal;
+            font-size: 12px;
+          }
+          .news-row:after {
+            content: "↗";
+            text-align: right;
+          }
+          .news-list p {
+            font-size: 13px;
+            color: #b0b2ba;
+          }
+          .view-intro {
+            max-width: 1440px;
+            padding: 32px 32px 20px;
+            margin: 0 auto;
+          }
+          .view-intro h1 {
+            font-size: 32px;
+            margin-bottom: 12px;
+          }
+          .filter-bar,
+          .quick-filters,
+          .vendor-list {
+            display: flex;
+            gap: 7px;
+            flex-wrap: wrap;
+            align-items: center;
+          }
+          .filter-bar {
+            font-size: 12px;
+            gap: 12px 20px;
+            padding: 0 0 2px;
+          }
+          .filter-bar summary {
+            cursor: pointer;
+            padding: 6px 10px;
+            border-radius: 6px;
+            border: 1px solid #33363c;
+            background: #141518;
+          }
+          .filter-bar button {
+            min-height: 30px;
+          }
+          .filter-bar button:hover {
+            border-color: #a6a9b3 !important;
+          }
+          .filter-bar .filter-link {
+            color: #d4f53c;
+            padding: 4px 6px;
+          }
+          .vendor-chooser[open] {
+            flex-basis: 100%;
+          }
+          .vendor-chooser summary {
+            width: fit-content;
+          }
+          .vendor-list {
+            padding: 12px 0 0;
+          }
+          .reset-filters {
+            margin-left: auto;
+          }
+          .life-heading {
+            padding: 16px;
+            display: flex;
+            gap: 9px 18px;
+            align-items: baseline;
+            flex-wrap: wrap;
+            font-size: 12px;
+            color: #b6b8bf;
+          }
+          .life-heading h2 {
+            font-size: 16px;
+            margin: 0;
+            color: #ecebe6;
+          }
+          .life-heading h2 > span {
+            color: #f1c385;
+            font:
+              14px "Geist Mono",
+              monospace;
+          }
+          .life-row {
+            display: grid;
+            align-items: start;
+            gap: 12px;
+            grid-template-columns: minmax(148px, 1.3fr) 110px 110px 90px minmax(
+                130px,
+                1.5fr
+              );
+            padding: 13px 16px;
+            border-top: 1px solid #2b2d33;
+            font-size: 13px;
+          }
+          .life-row > span {
+            font-family: "Geist Mono", monospace;
+            font-size: 12px;
+          }
+          .life-head {
+            background: #191b1e;
+            color: #afb2bb;
+            padding-block: 8px;
+          }
+          .life-name {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #ecebe6;
+            text-decoration: none;
+            min-width: 0;
+            overflow-wrap: anywhere;
+          }
+          .life-name i {
+            width: 8px;
+            height: 8px;
+            border-radius: 2px;
+            flex: none;
+          }
+          .life-name:hover,
+          .life-row summary:hover {
+            color: #d4f53c;
+          }
+          .life-countdown {
+            color: #ff9c83;
+          }
+          .life-row summary {
+            cursor: pointer;
+            color: #c6c9d2;
+          }
+          .life-notes {
+            display: grid;
+            gap: 8px;
+            padding: 12px 0 4px;
+            overflow-wrap: anywhere;
+          }
+          .life-notes p {
+            margin: 0;
+          }
+          .life-notes a {
+            font-size: 12px;
+          }
+          @media (max-width: 760px) {
+            .filter-bar {
+              gap: 9px;
+            }
+            .quick-filters {
+              gap: 5px;
+            }
+            .filter-bar button {
+              min-height: 32px;
+              padding-inline: 9px !important;
+            }
+            .filter-bar summary {
+              padding-inline: 8px;
+            }
+            .life-row {
+              grid-template-columns: auto auto 1fr;
+              gap: 9px;
+              padding: 12px;
+            }
+            .life-head {
+              display: none;
+            }
+            .life-name,
+            .life-row details {
+              grid-column: 1/-1;
+              min-width: 0;
+            }
+            .life-row > span {
+              font-size: 11px;
+            }
+            .life-row > span:before {
+              content: attr(data-label);
+              display: block;
+              color: #a3a7b0;
+              font-size: 10px;
+              margin-bottom: 3px;
+            }
+            .life-row summary {
+              padding-block: 5px;
+            }
+            .news-head button,
+            .news-head a {
+              padding-block: 4px;
+            }
+          }
+          @media (max-width: 380px) {
+            .site-header > a:first-child > span:nth-child(2) {
+              font-size: 11px !important;
+            }
+            .site-header {
+              gap: 8px !important;
+            }
+            .site-header .tool-link {
+              font-size: 12px;
+            }
+            .hero-kicker {
+              font-size: 10px !important;
+            }
+          }
           .release-heatmap {
-            width: 380px;
-            max-width: 100%;
             min-width: 0;
             background: #141518;
-            border: 1px solid #26282d;
+            border: 1px solid #2b2d33;
             border-radius: 12px;
-            padding: 20px;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
+            padding: 17px 20px;
           }
           .heat-heading {
             display: flex;
-            align-items: baseline;
+            align-items: center;
             justify-content: space-between;
-            gap: 12px;
+            gap: 10px;
             font-size: 13px;
           }
-          .heat-heading > span {
-            color: #9a9ca3;
-            font-family: "Geist Mono", monospace;
+          .heat-heading span {
+            color: #a6a9b3;
             font-size: 11px;
           }
-          .heat-caption {
-            margin: 0;
-            color: #858892;
-            font-size: 10px;
-            line-height: 1.6;
+          .heat-toggle {
+            display: none;
+          }
+          .heat-body {
+            display: grid;
+            row-gap: 6px;
           }
           .heat-grid {
             display: grid;
-            grid-template-columns: 32px repeat(12, minmax(0, 1fr));
-            gap: 3px;
+            grid-template-columns: 34px repeat(12, minmax(0, 1fr));
+            gap: 4px;
             align-items: center;
-            font-family: "Geist Mono", monospace;
+            font:
+              11px "Geist Mono",
+              monospace;
+            color: #b4b6bf;
           }
           .heat-months {
-            margin-top: 12px;
-            color: #858892;
+            margin-top: 14px;
             text-align: center;
-            font-size: 9px;
+            font-size: 10px;
           }
           .heat-months > span:first-child {
             text-align: left;
-          }
-          .heat-year {
-            font-size: 10px;
-            color: #9a9ca3;
           }
           .heat-cell {
             display: flex;
             align-items: center;
             justify-content: center;
-            aspect-ratio: 1;
-            border-radius: 3px;
-            font-size: 9px;
+            aspect-ratio: 1.12;
+            min-width: 0;
+            font: inherit;
+            font-size: 10px;
+            border: 0;
+            border-radius: 4px;
+            padding: 0;
+            outline-offset: 1px;
+          }
+          button.heat-cell {
+            cursor: pointer;
+          }
+          button.heat-cell:is(:hover, :focus-visible, [aria-pressed="true"]) {
+            outline: 2px solid #ffffff !important;
             outline-offset: 1px;
           }
           .heat-footer {
             display: flex;
-            flex-wrap: wrap;
             align-items: center;
             justify-content: space-between;
-            gap: 8px;
-            margin-top: 12px;
-            padding-top: 12px;
-            border-top: 1px solid #26282d;
-            color: #9a9ca3;
-            font-size: 9px;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin-top: 6px;
+            padding-top: 10px;
+            border-top: 1px solid #2b2d33;
+            color: #acafb8;
+            font-size: 10px;
           }
           .heat-footer > span {
             display: inline-flex;
@@ -596,24 +1042,34 @@
           }
           .heat-scale {
             display: inline-block;
-            width: 50px;
+            width: 42px;
             height: 7px;
             border-radius: 2px;
-            background: linear-gradient(to right, #1c1d21, #d4f53c);
+            background: linear-gradient(to right, #25272c, #d4f53c);
           }
-          @media (max-width: 760px) {
-            .release-heatmap {
-              width: 100%;
-              padding: 16px;
+          @media (max-width: 1230px) {
+            .site-header nav kbd {
+              display: none;
+            }
+            .site-header {
+              gap: 14px !important;
+            }
+            .news-row {
+              gap: 11px;
+            }
+            .hero-title {
+              margin-bottom: 18px;
+            }
+            .hero-actions a {
+              padding: 8px 11px;
             }
           }
-          @media (max-width: 760px) {
+          @media (max-width: 1000px) {
             .site-header {
               height: auto !important;
-              min-height: 56px;
               flex-wrap: wrap;
-              gap: 10px !important;
-              padding: 10px 16px !important;
+              gap: 9px 16px !important;
+              padding-block: 10px !important;
             }
             .site-header nav {
               order: 3;
@@ -621,19 +1077,130 @@
               flex: 1 0 100% !important;
               margin: 0 !important;
             }
-            .site-header > button {
+            .site-header nav a {
+              flex: 1;
+            }
+            .site-header .tool-link {
               margin-left: auto;
             }
             .hero {
-              grid-template-columns: minmax(0, 1fr) !important;
-              gap: 28px !important;
-              padding: 36px 16px 28px !important;
+              gap: 24px;
+              grid-template-columns: minmax(0, 1fr) minmax(316px, 42%);
             }
-            .hero > div {
-              min-width: 0;
+            .news-row {
+              grid-template-columns: 46px 8px minmax(0, 1fr) 54px 12px;
+              gap: 9px;
             }
-            .hero-stats {
-              gap: 24px !important;
+            .news-row .news-vendor {
+              display: none;
+            }
+          }
+          @media (max-width: 760px) {
+            header:has(.site-header) {
+              position: relative !important;
+            }
+            .site-header {
+              padding: 8px 16px !important;
+            }
+            .site-header nav {
+              display: grid !important;
+              grid-template-columns: repeat(4, 1fr);
+            }
+            .site-header nav a {
+              padding: 5px 0;
+              font-size: 12px;
+            }
+            .site-header button {
+              padding: 6px 9px;
+              gap: 7px;
+            }
+            .site-header button kbd {
+              display: none;
+            }
+            .hero {
+              padding: 23px 16px 16px;
+              grid-template-columns: minmax(0, 1fr);
+              gap: 16px;
+            }
+            .hero-title {
+              margin: 12px 0 18px;
+            }
+            .hero-actions a {
+              font-size: 12px;
+              padding: 8px 12px;
+            }
+            .hero-kicker {
+              gap: 6px 10px;
+              font-size: 11px;
+            }
+            .hero h1 {
+              font-size: 34px;
+            }
+            .news-row strong {
+              font-size: 14px;
+            }
+            .news-row {
+              min-height: 43px;
+            }
+            .news-head {
+              padding-bottom: 8px;
+            }
+            .release-heatmap {
+              padding: 12px 14px;
+              border-radius: 8px;
+            }
+            .heat-heading {
+              display: none;
+            }
+            .heat-toggle {
+              display: flex;
+              align-items: center;
+              justify-content: space-between;
+              width: 100%;
+              text-align: left;
+              border: 0;
+              padding: 0;
+              cursor: pointer;
+              background: none;
+              color: #d0d2da;
+              font: inherit;
+              font-size: 13px;
+            }
+            .heat-toggle[aria-expanded="false"] + .heat-body {
+              display: none;
+            }
+            .heat-toggle:after {
+              content: "展开 ▾";
+              color: #a6a9b3;
+              font-size: 12px;
+            }
+            .heat-toggle[aria-expanded="true"]:after {
+              content: "收起 ▴";
+            }
+            .heat-grid {
+              gap: 3px;
+              font-size: 10px;
+              grid-template-columns: 28px repeat(12, minmax(0, 1fr));
+            }
+            .heat-cell {
+              aspect-ratio: 0.88;
+              font-size: 9px;
+            }
+            .view-intro {
+              padding: 22px 16px 16px;
+            }
+            .view-intro h1 {
+              font-size: 27px;
+            }
+            .timeline-window {
+              padding: 0 16px 14px !important;
+              gap: 8px !important;
+            }
+            .timeline-window .window-dates {
+              font-size: 10px;
+            }
+            .timeline-window .window-switch button {
+              padding: 7px;
             }
             .site-main {
               padding: 0 16px 72px !important;
@@ -783,7 +1350,7 @@
           @media (max-width: 760px) {
             .vendor-focus {
               margin-left: 0;
-              flex-basis: 100%;
+              flex: 1 1 180px;
             }
             .vendor-select {
               flex: 1;
@@ -1528,6 +2095,12 @@
             outline: 2px solid #d4f53c !important;
             outline-offset: 3px;
           }
+          .coverage-action:before {
+            content: "展开 ▾";
+          }
+          .coverage details[open] .coverage-action:before {
+            content: "收起 ▴";
+          }
           .coverage details[open] summary {
             border-bottom: 1px solid #26282d;
             margin-bottom: 12px;
@@ -1618,393 +2191,195 @@
               "
               >model-chronicle</span
             >
-            <span
-              style="
-                font-family: &quot;Geist Mono&quot;, monospace;
-                font-size: 12px;
-                color: #858892;
-              "
-              >@main</span
-            >
           </a>
           <nav
+            aria-label="主要视图"
             style="
               margin-left: auto;
               display: flex;
               gap: 2px;
               padding: 3px;
               min-width: 0;
-              flex: 0 1 auto;
-              overflow-x: auto;
-              scrollbar-width: none;
               background: #141518;
               border: 1px solid #26282d;
               border-radius: 9px;
             "
           >
-            <sc-for list="{{ nav }}" as="n" hint-placeholder-count="3">
+            <sc-for list="{{ nav }}" as="n">
               <sc-if value="{{ n.on }}"
-                ><a
-                  href="#"
-                  onClick="{{ n.go }}"
-                  style="
-                    text-decoration: none;
-                    background: #26282d;
-                    color: #ecebe6;
-                    padding: 4px 10px 4px 12px;
-                    border-radius: 6px;
-                    font-size: 13px;
-                    font-weight: 500;
-                    display: flex;
-                    gap: 10px;
-                    align-items: center;
-                    white-space: nowrap;
-                    flex: none;
-                  "
-                  >{{ n.label }}<span
-                    style="
-                      font-family: &quot;Geist Mono&quot;, monospace;
-                      font-size: 10px;
-                      color: #0e0f11;
-                      background: #d4f53c;
-                      border-radius: 3px;
-                      padding: 0 4px;
-                      line-height: 15px;
-                    "
-                    >{{ n.key }}</span
-                  ></a
+                ><a href="{{ n.href }}" onClick="{{ n.go }}" aria-current="page"
+                  >{{ n.label }}<kbd>{{ n.key }}</kbd></a
                 ></sc-if
               >
               <sc-if value="{{ n.off }}"
-                ><a
-                  href="#"
-                  onClick="{{ n.go }}"
-                  style="
-                    text-decoration: none;
-                    color: #9a9ca3;
-                    padding: 4px 10px 4px 12px;
-                    border-radius: 6px;
-                    font-size: 13px;
-                    display: flex;
-                    gap: 10px;
-                    align-items: center;
-                    white-space: nowrap;
-                    flex: none;
-                  "
-                  style-hover="color:#ecebe6;background:#1b1c20"
-                  >{{ n.label }}<span
-                    style="
-                      font-family: &quot;Geist Mono&quot;, monospace;
-                      font-size: 10px;
-                      color: #9a9ca3;
-                      border: 1px solid #33363c;
-                      border-radius: 3px;
-                      padding: 0 4px;
-                      line-height: 13px;
-                    "
-                    >{{ n.key }}</span
-                  ></a
+                ><a href="{{ n.href }}" onClick="{{ n.go }}"
+                  >{{ n.label }}<kbd>{{ n.key }}</kbd></a
                 ></sc-if
               >
             </sc-for>
-            <a href="./model/explore.html" class="tool-link">资料与工具</a>
           </nav>
+          <a href="./model/explore.html" class="tool-link">资料与工具</a>
           <button
             aria-label="搜索模型"
+            title="搜索模型（/ 或 ⌘ K）"
             onClick="{{ pal.openPal }}"
-            style="
-              font: inherit;
-              font-size: 13px;
-              display: flex;
-              align-items: center;
-              gap: 10px;
-              background: #141518;
-              color: #9a9ca3;
-              border: 1px solid #26282d;
-              border-radius: 9px;
-              padding: 6px 8px;
-              cursor: pointer;
-              white-space: nowrap;
-              flex: none;
-            "
-            style-hover="color:#ecebe6;border-color:#33363c"
-            title="搜索模型"
           >
-            <span
-              style="
-                font-family: &quot;Geist Mono&quot;, monospace;
-                font-size: 10px;
-                border: 1px solid #33363c;
-                border-radius: 3px;
-                padding: 0 4px;
-                line-height: 15px;
-              "
-              >⌘K</span
-            >
+            <i class="lens" aria-hidden="true"></i>搜索<kbd>⌘ K</kbd>
           </button>
         </div>
       </header>
 
-      <sc-if value="{{ hero }}" hint-placeholder-val="{{ true }}">
-        <section
-          class="hero"
-          style="
-            max-width: 1440px;
-            margin: 0 auto;
-            padding: 72px 32px 48px;
-            display: grid;
-            grid-template-columns: minmax(0, 1fr) minmax(0, auto);
-            gap: 64px;
-            align-items: end;
-          "
-        >
-          <div
-            style="
-              display: flex;
-              flex-direction: column;
-              gap: 20px;
-              min-width: 0;
-            "
-          >
-            <span
-              style="
-                font-family: &quot;Geist Mono&quot;, monospace;
-                font-size: 12px;
-                color: #858892;
-              "
-              >~/model-chronicle <span style="color: #33363c">·</span> {{ span
-              }}</span
-            >
-            <h1
-              style="
-                margin: 0;
-                font-weight: 700;
-                font-size: clamp(40px, 5vw, 60px);
-                line-height: 1.08;
-                letter-spacing: -0.02em;
-              "
-            >
-              大模型编年史
-            </h1>
-            <sc-if value="{{ isTimeline }}" hint-placeholder-val="{{ true }}"
-              ><p
-                style="
-                  margin: 0;
-                  max-width: 560px;
-                  color: #9a9ca3;
-                  font-size: 15px;
-                  line-height: 1.75;
-                  text-wrap: pretty;
-                "
-              >
-                每个系列占一行，按版本展开型号。已收录的节点优先显示正式可用日，缺失时显示宣布日。淡紫色虚线按历史宣布日推测下一代，非厂商预告。
-              </p></sc-if
-            >
+      <sc-if value="{{ hero }}">
+        <sc-if value="{{ !isTimeline }}">
+          <section class="view-intro">
+            <h1>{{ pageTitle }}</h1>
             <sc-if value="{{ isTrends }}"
-              ><p
-                style="
-                  margin: 0;
-                  max-width: 560px;
-                  color: #9a9ca3;
-                  font-size: 15px;
-                  line-height: 1.75;
-                  text-wrap: pretty;
-                "
-              >
-                各基准的来源分数按发布时间展示；仅核实同条件后计算前沿。
+              ><p class="view-hint">
+                按发布时间查看各项基准的原始分数。只有评测条件一致的型号才用于计算领先成绩。
               </p></sc-if
             >
             <sc-if value="{{ isForecast }}"
-              ><p
-                style="
-                  margin: 0;
-                  max-width: 560px;
-                  color: #9a9ca3;
-                  font-size: 15px;
-                  line-height: 1.75;
-                  text-wrap: pretty;
-                "
-              >
+              ><p class="view-hint">
                 根据同系列、同档位型号的历史宣布间隔，推测下一代可能的宣布时间。推测不代表厂商预告。展开卡片可查看计算依据。
               </p></sc-if
             >
             <sc-if value="{{ isArch }}"
-              ><p
-                style="
-                  margin: 0;
-                  max-width: 560px;
-                  color: #9a9ca3;
-                  font-size: 15px;
-                  line-height: 1.75;
-                  text-wrap: pretty;
-                "
-              >
+              ><p class="view-hint">
                 已公开模型的参数规模、稠密与混合专家结构、注意力机制。
               </p></sc-if
             >
             <sc-if value="{{ isCatchup }}"
-              ><p
-                style="
-                  margin: 0;
-                  max-width: 560px;
-                  color: #9a9ca3;
-                  font-size: 15px;
-                  line-height: 1.75;
-                  text-wrap: pretty;
-                "
-              >
+              ><p class="view-hint">
                 仅在基准版本、工具、推理强度和评测框架一致且已核实的对照组内计算追赶用时。
               </p></sc-if
             >
             <sc-if value="{{ isCost }}"
-              ><p
-                style="
-                  margin: 0;
-                  max-width: 560px;
-                  color: #9a9ca3;
-                  font-size: 15px;
-                  line-height: 1.75;
-                  text-wrap: pretty;
-                "
-              >
+              ><p class="view-hint">
                 达到同一分数线的模型，其发布时 API 定价所形成的历史最低记录。
               </p></sc-if
             >
             <sc-if value="{{ isCompare }}"
-              ><p
-                style="
-                  margin: 0;
-                  max-width: 560px;
-                  color: #9a9ca3;
-                  font-size: 15px;
-                  line-height: 1.75;
-                  text-wrap: pretty;
-                "
-              >
+              ><p class="view-hint">
                 任选最多 4
-                个模型并排查看规格、发布价与基准分数；基准仅在已核实的同条件对照组内高亮。
+                个模型并排查看规格、发布价与基准分数，只高亮同一评测条件下的较优成绩。
               </p></sc-if
             >
             <sc-if value="{{ isLife }}"
-              ><p
-                style="
-                  margin: 0;
-                  max-width: 560px;
-                  color: #9a9ca3;
-                  font-size: 15px;
-                  line-height: 1.75;
-                  text-wrap: pretty;
-                "
-              >
-                展示有依据的正式可用、API
-                弃用和下线日期；缺少状态依据时标为未核实。
+              ><p class="view-hint">
+                查看原厂 API
+                的弃用和下线时间。缺少公告的型号标为未核实，开放权重仍可单独部署。
               </p></sc-if
             >
-            <div
-              class="hero-stats"
-              style="
-                display: flex;
-                gap: 40px;
-                margin-top: 12px;
-                flex-wrap: wrap;
-              "
-            >
-              <div style="display: flex; flex-direction: column; gap: 2px">
-                <span
-                  style="
-                    font-family: &quot;Geist Mono&quot;, monospace;
-                    font-size: 40px;
-                    font-weight: 500;
-                    line-height: 1;
-                    letter-spacing: -0.03em;
-                  "
-                  >{{ heroTotal }}</span
-                ><span style="font-size: 12px; color: #858892"
-                  >{{ statLabel }}</span
+          </section>
+        </sc-if>
+        <sc-if value="{{ isTimeline }}">
+          <section class="hero">
+            <div class="hero-intro">
+              <div class="hero-kicker">
+                <span>全库 <b>{{ catalogTotal }}</b> 个型号</span
+                ><span><b>{{ brandCount }}</b> 家厂商</span
+                ><span>最近复核 {{ lastReview }}</span>
+              </div>
+              <div class="hero-title">
+                <h1>大模型编年史</h1>
+                <div class="hero-actions">
+                  <a href="./model/finder.html">按需求找模型 ↗</a
+                  ><a href="./model/calculator.html">费用试算</a>
+                </div>
+              </div>
+              <div class="news-head">
+                <h2 aria-live="polite">
+                  {{ news.title }} <b>{{ news.count }}</b>
+                </h2>
+                <sc-if value="{{ news.hasToggle }}"
+                  ><button onClick="{{ news.toggle }}">
+                    {{ news.toggleLabel }}
+                  </button></sc-if
+                >
+                <a href="./model/recent.html">发布与订阅 ↗</a>
+              </div>
+              <div class="news-list">
+                <sc-for list="{{ news.rows }}" as="r"
+                  ><a
+                    class="news-row"
+                    href="{{ r.href }}"
+                    onClick="{{ r.open }}"
+                  >
+                    <time datetime="{{ r.fullDate }}">{{ r.date }}</time>
+                    <i style="background:{{ r.color }}"></i>
+                    <strong>{{ r.name }}</strong
+                    ><span class="news-vendor">{{ r.vendor }}</span
+                    ><em>{{ r.kind }}</em>
+                  </a></sc-for
+                >
+                <sc-if value="{{ news.empty }}"
+                  ><p>
+                    所选范围内暂无发布记录。点选热图中的月份，或调整下方筛选。
+                  </p></sc-if
                 >
               </div>
-              <div style="display: flex; flex-direction: column; gap: 2px">
-                <span
-                  style="
-                    font-family: &quot;Geist Mono&quot;, monospace;
-                    font-size: 40px;
-                    font-weight: 500;
-                    line-height: 1;
-                    letter-spacing: -0.03em;
-                  "
-                  >{{ vendorCount }}</span
-                ><span style="font-size: 12px; color: #858892">厂商</span>
-              </div>
-              <div style="display: flex; flex-direction: column; gap: 2px">
-                <span
-                  style="
-                    font-family: &quot;Geist Mono&quot;, monospace;
-                    font-size: 40px;
-                    font-weight: 500;
-                    line-height: 1;
-                    letter-spacing: -0.03em;
-                    color: #d4f53c;
-                  "
-                  >{{ priceCount }}</span
-                ><span style="font-size: 12px; color: #858892">有发布价</span>
-              </div>
-              <div style="display: flex; flex-direction: column; gap: 2px">
-                <span
-                  style="
-                    font-family: &quot;Geist Mono&quot;, monospace;
-                    font-size: 40px;
-                    font-weight: 500;
-                    line-height: 1;
-                    letter-spacing: -0.03em;
-                  "
-                  >{{ benchmarkCount }}</span
-                ><span style="font-size: 12px; color: #858892">有基准分数</span>
-              </div>
             </div>
-          </div>
-          <div class="release-heatmap" aria-label="模型发布频率">
-            <div class="heat-heading">
-              <strong>模型发布频率</strong>
-              <span>{{ heatTotal }} 个型号</span>
-            </div>
-            <p
-              class="heat-caption"
-              title="统计已收录型号；优先使用正式可用日期，缺失时使用宣布日期"
-            >
-              全部已收录年份 · 每格为当月发布型号数
-            </p>
-            <div class="heat-grid heat-months" aria-hidden="true">
-              <span>月</span><span>1</span><span>2</span><span>3</span
-              ><span>4</span><span>5</span><span>6</span><span>7</span
-              ><span>8</span><span>9</span><span>10</span><span>11</span
-              ><span>12</span>
-            </div>
-            <sc-for list="{{ heat }}" as="y">
-              <div class="heat-grid">
-                <span class="heat-year">{{ y.y }}</span>
-                <sc-for list="{{ y.cells }}" as="c">
-                  <span
-                    class="heat-cell"
-                    title="{{ c.label }}"
-                    aria-label="{{ c.label }}"
-                    style="background:{{ c.bg }};color:{{ c.color }};outline:{{ c.ol }}"
-                    >{{ c.count }}</span
-                  >
-                </sc-for>
+            <div class="release-heatmap" aria-label="模型发布频率">
+              <div class="heat-heading">
+                <strong>每月发布</strong
+                ><span>点选月份查看型号 · 共 {{ heatTotal }} 个</span>
               </div>
-            </sc-for>
-            <div class="heat-footer">
-              <span title="颜色按全库月度峰值计算，筛选时保持同一色尺"
-                >0 <span class="heat-scale" aria-hidden="true"></span> {{
-                heatMax }} 个/月</span
+              <button
+                class="heat-toggle"
+                aria-expanded="{{ heatOpen }}"
+                onClick="{{ toggleHeat }}"
+                aria-controls="heat-body"
               >
-              <span>白框为本月 · 虚线为未来</span>
+                <span>每月发布 · {{ heatTotal }} 个型号</span>
+              </button>
+              <div class="heat-body" id="heat-body">
+                <div class="heat-grid heat-months" aria-hidden="true">
+                  <span>月</span><span>1</span><span>2</span><span>3</span
+                  ><span>4</span><span>5</span><span>6</span><span>7</span
+                  ><span>8</span><span>9</span><span>10</span><span>11</span
+                  ><span>12</span>
+                </div>
+                <sc-for list="{{ heat }}" as="y">
+                  <div class="heat-grid">
+                    <span class="heat-year">{{ y.y }}</span>
+                    <sc-for list="{{ y.cells }}" as="c">
+                      <sc-if value="{{ c.canPick }}"
+                        ><button
+                          class="heat-cell"
+                          data-month="{{ c.month }}"
+                          title="{{ c.label }}"
+                          aria-label="{{ c.label }}"
+                          aria-pressed="{{ c.selected }}"
+                          onClick="{{ pickMonth }}"
+                          style="background:{{ c.bg }};color:{{ c.color }};outline:{{ c.ol }}"
+                        >
+                          {{ c.count }}
+                        </button></sc-if
+                      >
+                      <sc-if value="{{ !c.canPick }}"
+                        ><span
+                          class="heat-cell"
+                          title="{{ c.label }}"
+                          aria-label="{{ c.label }}"
+                          style="background:{{ c.bg }};color:{{ c.color }};outline:{{ c.ol }}"
+                          >{{ c.count }}</span
+                        ></sc-if
+                      >
+                    </sc-for>
+                  </div>
+                </sc-for>
+                <div class="heat-footer">
+                  <span title="按全库月度峰值计算，筛选时保持同一色尺"
+                    >0 <span class="heat-scale" aria-hidden="true"></span> {{
+                    heatMax }} 个/月</span
+                  >
+                  <span>截至 {{ heatAsOf }} · 虚线为未来</span>
+                </div>
+              </div>
             </div>
-            <p class="heat-caption">本月截至 {{ heatAsOf }}，尚未结束</p>
-          </div>
-        </section>
+          </section>
+        </sc-if>
       </sc-if>
-
       <sc-if value="{{ isTimeline }}">
         <section class="timeline-window" aria-label="时间窗口">
           <div class="window-switch" role="group" aria-label="时间范围">
@@ -2055,8 +2430,7 @@
             tl.rowCount }} 个系列 · 范围内隐藏 {{ visibility.inScope }} 个</span
           >
           <p>
-            统计按时间轴范围，热图展示全部年份；均跟随筛选与隐藏。全库 {{
-            catalogTotal }} 个模型均可搜索、查看和下载。
+            日期优先取正式可用日，缺失时用宣布日。发布列表和热图覆盖全部年份，跟随筛选与隐藏。淡紫色虚线为历史间隔推测。
           </p>
           <sc-if value="{{ visibility.managerOpen }}"
             ><div
@@ -2159,7 +2533,10 @@
               coverage.pricing }}/{{ coverageTotal }} · 同条件基准 {{
               coverage.comparable }}/{{ coverageTotal }}</span
             >
-            <span style="margin-left: auto; color: #9a9ca3">展开 ▾</span>
+            <span
+              style="margin-left: auto; color: #9a9ca3"
+              class="coverage-action"
+            ></span>
           </summary>
           <div
             style="
@@ -2216,71 +2593,57 @@
         style="max-width: 1440px; margin: 0 auto; padding: 0 32px 120px"
       >
         <sc-if value="{{ showFilters }}" hint-placeholder-val="{{ true }}">
-          <div
-            style="display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;padding:14px 0;border-top:1px solid #26282d;border-bottom:1px solid #26282d;margin-top:{{ filterGap }}px"
-          >
-            <div
-              style="
-                display: flex;
-                flex-wrap: wrap;
-                gap: 6px;
-                align-items: center;
-              "
-            >
-              <sc-for
-                list="{{ vendorChips }}"
-                as="c"
-                hint-placeholder-count="6"
-              >
-                <button
-                  onClick="{{ c.toggle }}"
-                  aria-pressed="{{ c.on }}"
-                  style="font:inherit;font-size:12px;background:{{ c.bg }};color:{{ c.fg }};border:1px solid {{ c.bd }};border-radius:6px;padding:3px 9px;cursor:pointer;display:inline-flex;align-items:center;gap:7px"
-                >
-                  <span
-                    style="width:8px;height:8px;border-radius:2px;background:{{ c.color }};opacity:{{ c.dotOp }}"
-                  ></span
-                  >{{ c.label }}<span
-                    style="
-                      font-family: &quot;Geist Mono&quot;, monospace;
-                      font-size: 10px;
-                      color: #858892;
-                    "
-                    >{{ c.n }}</span
-                  >
+          <div class="filter-bar">
+            <details class="vendor-chooser">
+              <summary>多选厂商 · {{ vendorSummary }}</summary>
+              <div class="vendor-list">
+                <button class="filter-link" onClick="{{ vendorFocus.reset }}">
+                  全选
                 </button>
-              </sc-for>
-            </div>
-            <span style="width: 1px; height: 20px; background: #26282d"></span>
-            <div
-              style="
-                display: flex;
-                flex-wrap: wrap;
-                gap: 6px;
-                align-items: center;
-              "
-            >
+                <button class="filter-link" onClick="{{ clearVendors }}">
+                  清空
+                </button>
+                <sc-for
+                  list="{{ vendorChips }}"
+                  as="c"
+                  hint-placeholder-count="6"
+                >
+                  <button
+                    onClick="{{ c.toggle }}"
+                    aria-pressed="{{ c.on }}"
+                    style="font:inherit;font-size:12px;background:{{ c.bg }};color:{{ c.fg }};border:1px solid {{ c.bd }};border-radius:6px;padding:3px 9px;cursor:pointer;display:inline-flex;align-items:center;gap:7px"
+                  >
+                    <span
+                      style="width:8px;height:8px;border-radius:2px;background:{{ c.color }};opacity:{{ c.dotOp }}"
+                    ></span
+                    >{{ c.label }}<span
+                      style="
+                        font-family: &quot;Geist Mono&quot;, monospace;
+                        font-size: 10px;
+                        color: #858892;
+                      "
+                      >{{ c.n }}</span
+                    >
+                  </button>
+                </sc-for>
+              </div>
+            </details>
+            <div class="quick-filters" aria-label="档位" role="group">
               <sc-for list="{{ tierChips }}" as="c" hint-placeholder-count="3">
                 <button
                   onClick="{{ c.toggle }}"
+                  aria-pressed="{{ c.on }}"
                   style="font:inherit;font-size:12px;background:{{ c.bg }};color:{{ c.fg }};border:1px solid {{ c.bd }};border-radius:6px;padding:3px 10px;cursor:pointer"
                 >
                   {{ c.label }}
                 </button>
               </sc-for>
             </div>
-            <span style="width: 1px; height: 20px; background: #26282d"></span>
-            <div
-              style="
-                display: flex;
-                flex-wrap: wrap;
-                gap: 6px;
-                align-items: center;
-              "
-            >
+            <div class="quick-filters" aria-label="能力" role="group">
               <sc-for list="{{ capChips }}" as="c" hint-placeholder-count="5">
                 <button
                   onClick="{{ c.toggle }}"
+                  aria-pressed="{{ c.on }}"
                   title="{{ c.description }}"
                   style="font:inherit;font-size:12px;background:{{ c.bg }};color:{{ c.fg }};border:1px solid {{ c.bd }};border-radius:6px;padding:3px 10px;cursor:pointer"
                 >
@@ -2288,6 +2651,14 @@
                 </button>
               </sc-for>
             </div>
+            <sc-if value="{{ anyFilters }}"
+              ><button
+                class="filter-link reset-filters"
+                onClick="{{ resetFilters }}"
+              >
+                重置筛选
+              </button></sc-if
+            >
           </div>
         </sc-if>
 
@@ -4863,8 +5234,7 @@
                   gap: 6px;
                 "
               >
-                <span style="font-size: 12px; color: #9a9ca3"
-                  >已弃用，仍可调用</span
+                <span style="font-size: 12px; color: #9a9ca3">已公告弃用</span
                 ><span
                   style="
                     font-family: &quot;Geist Mono&quot;, monospace;
@@ -4912,7 +5282,8 @@
                   gap: 6px;
                 "
               >
-                <span style="font-size: 12px; color: #9a9ca3">中位服役时长</span
+                <span style="font-size: 12px; color: #9a9ca3"
+                  >发布至下线中位时长</span
                 ><span
                   style="
                     font-family: &quot;Geist Mono&quot;, monospace;
@@ -4935,115 +5306,49 @@
                 overflow: hidden;
               "
             >
-              <div
-                style="
-                  font-size: 13px;
-                  font-weight: 600;
-                  padding: 12px 16px;
-                  border-bottom: 1px solid #26282d;
-                  display: flex;
-                  gap: 10px;
-                "
-              >
-                即将下线<span
-                  style="
-                    font-weight: 400;
-                    color: #858892;
-                    font-size: 12px;
-                    margin-left: auto;
-                  "
-                  >建议迁移至同档后继</span
+              <div class="life-heading">
+                <h2>计划下线 <span>{{ li.upcoming.length }}</span></h2>
+                <span
+                  >原厂 API
+                  的停用计划与迁移说明以厂商公告为准。历史后继只表示版本关系。</span
                 >
               </div>
               <sc-if value="{{ li.hasUpcoming }}">
-                <div
-                  style="
-                    display: grid;
-                    grid-template-columns:
-                      minmax(0, 1.4fr)
-                      110px 110px 90px minmax(0, 1.4fr);
-                    gap: 12px;
-                    padding: 9px 16px;
-                    font-size: 11px;
-                    color: #858892;
-                  "
-                >
-                  <span>模型</span><span>弃用</span><span>下线</span
-                  ><span>剩余</span><span>迁移至</span>
+                <div class="life-row life-head">
+                  <span>型号</span><span>弃用公告</span><span>计划下线</span
+                  ><span>剩余时间</span><span>厂商说明与来源</span>
                 </div>
-                <sc-for
-                  list="{{ li.upcoming }}"
-                  as="u"
-                  hint-placeholder-count="4"
-                >
-                  <div
-                    style="
-                      display: grid;
-                      grid-template-columns:
-                        minmax(0, 1.4fr)
-                        110px 110px 90px minmax(0, 1.4fr);
-                      gap: 12px;
-                      align-items: center;
-                      padding: 10px 16px;
-                      border-top: 1px solid #1f2125;
-                      font-size: 12px;
-                    "
-                    style-hover="background:#18191d"
-                  >
+                <sc-for list="{{ li.upcoming }}" as="u">
+                  <div class="life-row">
                     <a
-                      href="#"
+                      class="life-name"
+                      href="{{ u.href }}"
                       onClick="{{ u.go }}"
-                      style="
-                        display: flex;
-                        align-items: center;
-                        gap: 8px;
-                        color: #ecebe6;
-                        text-decoration: none;
-                        font-weight: 600;
-                        font-size: 13px;
-                        min-width: 0;
-                      "
-                      style-hover="color:#d4f53c"
-                      ><span
-                        style="width:8px;height:8px;border-radius:2px;flex:none;background:{{ u.color }}"
-                      ></span
-                      >{{ u.name }}</a
                     >
-                    <span
-                      style="
-                        font-family: &quot;Geist Mono&quot;, monospace;
-                        color: #9a9ca3;
-                      "
-                      >{{ u.dep }}</span
-                    >
-                    <span style="font-family: &quot;Geist Mono&quot;, monospace"
-                      >{{ u.ret }}</span
-                    >
-                    <span
-                      style="
-                        font-family: &quot;Geist Mono&quot;, monospace;
-                        color: #ff6b5b;
-                      "
+                      <i style="background:{{ u.color }}"></i
+                      ><strong>{{ u.name }}</strong>
+                    </a>
+                    <span data-label="弃用公告">{{ u.dep }}</span>
+                    <span data-label="计划下线">{{ u.ret }}</span>
+                    <span data-label="剩余时间" class="life-countdown"
                       >{{ u.left }}</span
                     >
-                    <sc-if value="{{ u.hasNext }}"
-                      ><a
-                        href="#"
-                        onClick="{{ u.goNext }}"
-                        style="
-                          display: flex;
-                          gap: 8px;
-                          color: #ecebe6;
-                          text-decoration: none;
-                        "
-                        style-hover="color:#d4f53c"
-                        ><span style="color: #858892">→</span>{{ u.nextName
-                        }}</a
-                      ></sc-if
-                    >
-                    <sc-if value="{{ u.noNext }}"
-                      ><span style="color: #858892">暂无同档后继</span></sc-if
-                    >
+                    <details>
+                      <summary>说明与来源</summary>
+                      <div class="life-notes">
+                        <sc-for list="{{ u.notes }}" as="note"
+                          ><p>{{ note }}</p></sc-for
+                        >
+                        <sc-for list="{{ u.sources }}" as="source"
+                          ><a
+                            href="{{ source }}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            >{{ source }}</a
+                          ></sc-for
+                        >
+                      </div>
+                    </details>
                   </div>
                 </sc-for>
               </sc-if>
@@ -5128,7 +5433,7 @@
                       background: #5ad1c8;
                     "
                   ></span
-                  >开源 · 可自托管</span
+                  >开放权重</span
                 >
                 <span style="display: flex; align-items: center; gap: 6px"
                   ><span
@@ -5337,7 +5642,7 @@
                   padding: 0 5px;
                 "
                 >note</span
-              >未列出官方弃用或下线日期的模型，其在役状态尚未核实。开源权重模型下线后仍可自托管。
+              >日期指原厂 API，第三方服务与开放权重的可用性需另行核对。
             </div>
           </section>
         </sc-if>

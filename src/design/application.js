@@ -36,6 +36,7 @@ class Component extends DCLogic {
           p.id !== undefined ||
           p.cmp !== undefined ||
           p.window !== undefined ||
+          p.month !== undefined ||
           p.history !== undefined ||
           p.archives !== undefined ||
           p.variants !== undefined ||
@@ -348,6 +349,9 @@ class Component extends DCLogic {
             future = k > nowK,
             intensity = n / max;
           return {
+            month: k,
+            canPick: !future && n > 0,
+            selected: this.state.month === k,
             tip: k + (future ? " · 尚未到来" : " · " + n),
             label: `${k}：${future ? "尚未到来" : `${n} 个型号`}${k === nowK ? `，截至 ${today}` : ""}`,
             count: future ? "—" : n,
@@ -457,6 +461,7 @@ class Component extends DCLogic {
         ["forecast", "发布推测"],
       ].map(([k, label]) => ({
         label,
+        view: k,
         on: this.state.view === k,
         go: (e) => {
           e.preventDefault();
@@ -484,6 +489,34 @@ class Component extends DCLogic {
       }[this.state.view] || "READY";
     v.hero = showHero && !v.isDetail;
     v.filterGap = v.hero ? 0 : 24;
+    v.pageTitle = v.isTimeline
+      ? "大模型编年史"
+      : v.nav.find((n) => n.on)?.label;
+    v.brandCount = MC.VENDORS.length;
+    v.lastReview = MC.models.reduce(
+      (last, m) => (m.verified_at > last ? m.verified_at : last),
+      "",
+    );
+    v.heatOpen = !!this.state.heatOpen;
+    v.toggleHeat = () => set({ heatOpen: !this.state.heatOpen });
+    v.pickMonth = (event) => {
+      const value = event.currentTarget.dataset.month;
+      set({
+        month: this.state.month === value ? null : value,
+        expandNews: false,
+      });
+    };
+    v.vendorSummary =
+      this.state.vendors.length === MC.VENDORS.length
+        ? "全部厂商"
+        : "已选 " + this.state.vendors.length + " 家";
+    v.clearVendors = () => set({ vendors: [] });
+    v.resetFilters = () =>
+      set({ vendors: MC.VENDORS.slice(), tiers: MC.TIERS.slice(), caps: [] });
+    v.anyFilters =
+      focus.canReset ||
+      this.state.tiers.length !== MC.TIERS.length ||
+      this.state.caps.length;
     const stats = v.statsModels;
     v.heroTotal = stats.length;
     v.statLabel = v.isTimeline
@@ -536,6 +569,7 @@ class Component extends DCLogic {
     v.nav.forEach((n, i) => {
       n.off = !n.on;
       n.key = i + 1;
+      n.href = MC.route.serialize({ ...this.state, view: n.view, id: null });
     });
     v.vendorChips.forEach((c) => {
       c.fg = c.on ? TX : FA;
@@ -621,7 +655,8 @@ class Component extends DCLogic {
       window.MCCatalog.download(v.exportModels, "model-selection.csv");
     v.goHome = (e) => {
       e.preventDefault();
-      set({ view: "timeline", id: null });
+      set({ view: "timeline", id: null, month: null, expandNews: false });
+      window.scrollTo(0, 0);
     };
     return v;
   }

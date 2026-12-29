@@ -271,6 +271,22 @@
     }
 
     if (out.isLife) {
+      // Reserve room for scheduled retirements beyond the current calendar year.
+      const lastYear = Math.max(
+        endYear,
+        ...models.map((m) => Number(m.dates.retired?.slice(0, 4) || 0)),
+      );
+      const horizon = Date.UTC(lastYear + 1, 0, 1);
+      const pct = (t) =>
+        Math.max(0, Math.min(100, ((t - T0) / (horizon - T0)) * 100));
+      const todayPct = pct(TODAY);
+      const xTicks = Array.from(
+        { length: lastYear - startYear + 1 },
+        (_, i) => ({
+          y: startYear + i,
+          left: pct(Date.UTC(startYear + i, 0, 1)),
+        }),
+      ).filter((tick) => Math.abs(tick.left - todayPct) > 5);
       const T = (d) => (d ? MC.toTime(d) : null);
       const exact = (d) => d?.length === 10;
       // Month-only source dates confirm the event only once the month ends.
@@ -304,10 +320,11 @@
         )
         .map((m) => days(m.t, T(m.dates.retired)));
       const rows = [];
+      const visible = models.filter((m) => mode === "all" || st(m) === mode);
       let lastV = null;
       MC.VENDORS.forEach((v) =>
-        models
-          .filter((m) => m.vendor === v && (mode === "all" || st(m) === mode))
+        visible
+          .filter((m) => m.vendor === v)
           .sort((a, b) => a.t - b.t)
           .forEach((m) => {
             const k = st(m),
@@ -319,14 +336,19 @@
             rows.push({
               group: v !== lastV,
               vendorLabel: MC.V[v].label,
-              vendorCount: models.filter((x) => x.vendor === v).length,
+              vendorCount: visible.filter((x) => x.vendor === v).length,
               color: m.color,
               name: m.name,
               stLabel: ST[k][0],
               stColor: ST[k][1],
               left: pct(m.t),
               liveW: Math.max(0.3, pct(liveEnd) - pct(m.t)),
-              liveBg: k === "unknown" || k === "retired" ? "#858892" : m.color,
+              liveBg:
+                k === "unknown"
+                  ? "#858892"
+                  : k === "retired"
+                    ? "#44474f"
+                    : m.color,
               hasDep: depStart != null,
               depLeft: pct(depStart || 0),
               depW: pct(end) - pct(depStart || 0),
@@ -352,10 +374,9 @@
           left: exact(m.dates.retired)
             ? days(TODAY, T(m.dates.retired)) + " 天"
             : "仅知月份",
-          hasNext: !!m.next,
-          noNext: !m.next,
-          nextName: m.next ? m.next.name : "",
-          goNext: m.next ? open(m.next.id) : null,
+          href: "#/detail/" + m.id,
+          notes: m.highlights,
+          sources: m.sources,
           go: open(m.id),
         }));
       out.li = {
@@ -375,7 +396,7 @@
         modes: [
           ["all", "全部"],
           ["unknown", "未核实"],
-          ["deprecated", "弃用中"],
+          ["deprecated", "已弃用"],
           ["retired", "已下线"],
         ].map(([k, label]) => ({
           label,

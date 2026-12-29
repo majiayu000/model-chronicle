@@ -664,3 +664,38 @@ describe("history restores omitted route fields", () => {
     expect(mc.route.serialize(instance.state)).not.toMatch(/(?:life|groups)=/);
   });
 });
+
+describe("release list and calendar", () => {
+  const records = [
+    model("old", "2026-08-31"),
+    model("first", "2026-09-01"),
+    model("only-month", "2026-09"),
+    model("preview", "2026-09-23", { dates: { ga: null, announced: "2026-09-23" } }),
+    model("today", "2026-09-30"),
+    model("future", "2026-10-01"),
+  ];
+
+  it("shows a closed 30-day window and never fabricates a day for an imprecise date", () => {
+    const { render } = load(records);
+    const rows = render().news.rows;
+    expect(rows.map(r => r.id)).toEqual(["today", "preview", "first"]);
+    expect(rows[1].kind).toEqual("宣布");
+    expect(render({ hiddenModels: ["preview"] }).news.count).toBe(2);
+    expect(render({ vendors: [] }).news.empty).toBe(true);
+    expect(render({ month: "2026-09" }).news.rows.at(-1)).toMatchObject({ id: "only-month", date: "仅知月份" });
+  });
+
+  it("restores selected months from links without changing the timeline window", () => {
+    const { app, mc } = load(records);
+    const instance = app();
+    const before = instance.renderVals();
+    before.pickMonth({ currentTarget: { dataset: { month: "2026-08" } } });
+    const after = instance.renderVals();
+    expect(after.news.rows.map(r => r.id)).toEqual(["old"]);
+    expect(after.tl.rangeLabel).toEqual(before.tl.rangeLabel);
+    expect(mc.route.parse(after.news.rows[0].href)).toMatchObject({ view: "detail", id: "old", month: "2026-08" });
+    expect(mc.route.parse("#/timeline?month=2026-10").month).toBeUndefined();
+    after.news.toggle();
+    expect(instance.renderVals().news.title).toBe("近 30 天发布");
+  });
+});

@@ -31,6 +31,8 @@
       px: 840,
       autoScale: true,
       window: "recent",
+      month: null,
+      expandNews: false,
       history: [],
       variants: [],
       archives: [],
@@ -56,6 +58,9 @@
     const state = { view: view === "detail" && !id ? "timeline" : view, id };
     const q = url.searchParams;
     state.window = q.get("window") === "all" ? "all" : "recent";
+    const month = q.get("month");
+    if (month && MC.models.some((m) => m.month === month && m.date <= MC.today))
+      state.month = month;
     state.autoScale = true;
     const requestedHistory = (q.get("history") || "").split(",");
     state.variants =
@@ -123,6 +128,7 @@
     const path =
       view === "detail" && MC.byId[s.id] ? `/detail/${s.id}` : `/${view}`;
     const q = new URLSearchParams();
+    if (s.month) q.set("month", s.month);
     if (s.window === "all") q.set("window", "all");
     if (s.variants?.length) q.set("variants", s.variants.join(","));
     if (s.history?.length) q.set("history", s.history.join(","));

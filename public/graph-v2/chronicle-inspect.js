@@ -267,6 +267,12 @@
           delta: "",
           tone: "none",
         },
+        {
+          label: "输出模态",
+          value: m.specs.modalities_out.join(" / "),
+          delta: "",
+          tone: "none",
+        },
       ];
       specRows.forEach((r) => {
         r.color =
