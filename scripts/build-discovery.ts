@@ -63,7 +63,12 @@ export const vendorName = (id: string) => ({
   eurollm: "EuroLLM",
   huggingface: "Hugging Face / SmolLM",
   openeurollm: "OpenEuroLLM / Prelude",
-  swissai: "Swiss AI / Apertus"
+  swissai: "Swiss AI / Apertus",
+  aisingapore: "AI Singapore / SEA-LION",
+  inceptionai: "Inception / G42 JAIS",
+  sarvam: "Sarvam AI",
+  sber: "Sber / GigaChat",
+  yandex: "Yandex / YandexGPT"
 } as Record<string, string>)[id] || id;
 export const modelLink = (m: Model) => `<a href="./${m.id}.html">${e(m.name)}</a>`;
 const source = (m: Model) => `<a href="${e(m.sources[0])}" target="_blank" rel="noopener noreferrer">来源</a>`;

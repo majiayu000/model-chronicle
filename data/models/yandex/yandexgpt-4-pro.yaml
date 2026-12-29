@@ -1,0 +1,36 @@
+id: yandexgpt-4-pro
+name: YandexGPT 4 Pro
+vendor: yandex
+family: yandexgpt
+tier: flagship
+generation: "4"
+predecessor: yandexgpt-3-pro
+open_weights: false
+reasoning: true
+dates:
+  announced: 2024-10-24
+  ga: 2024-12-02
+  deprecated: 2025-04-03
+  retired: 2025-08-28
+specs:
+  context_window: 32000
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+  - 首发测试版扩展长文本处理能力，异步模式支持 32,000 token，同期提供长上下文的同步端点
+  - 2025 年 2 月云端 Pro 模型加入推理模式
+sources:
+  - https://yandex.ru/company/news/01-24-10-2024
+  - https://yandex.cloud/en/docs/ai-studio/release-notes/
+  - https://yandex.cloud/ru/blog/posts/2024/10/yandex-gpt-4-0
+  - https://yandex.cloud/ru/blog/posts/2025/04/digest-march-2025
+verified_at: 2026-12-29

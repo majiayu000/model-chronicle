@@ -164,6 +164,23 @@
       searchLabel: "Swiss AI / Apertus",
       color: "#EB8187",
     },
+    aisingapore: {
+      label: "AI Singapore",
+      searchLabel: "AI Singapore / SEA-LION",
+      color: "#F58982",
+    },
+    inceptionai: {
+      label: "Inception",
+      searchLabel: "Inception / G42 JAIS",
+      color: "#65B6D6",
+    },
+    sarvam: { label: "Sarvam AI", searchLabel: "Sarvam AI", color: "#FF995B" },
+    sber: { label: "Sber", searchLabel: "Sber / GigaChat", color: "#75CF92" },
+    yandex: {
+      label: "Yandex",
+      searchLabel: "Yandex / YandexGPT",
+      color: "#FAB85B",
+    },
   };
   const VENDORS = Object.keys(V),
     TIERS = ["flagship", "mid", "small"];

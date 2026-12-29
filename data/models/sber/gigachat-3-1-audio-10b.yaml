@@ -1,0 +1,61 @@
+id: gigachat-3-1-audio-10b
+name: GigaChat 3.1 Audio 10B
+vendor: sber
+family: gigachat-omni
+tier: small
+generation: "3.1"
+predecessor: null
+open_weights: true
+dates:
+  announced: 2026-07-11
+  ga: 2026-07
+  deprecated: null
+  retired: null
+specs:
+  context_window: 262144
+  max_output: null
+  modalities_in:
+    - text
+    - audio
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 10
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  source: https://huggingface.co/ai-sage/GigaChat3.1-Audio-10B-A1.8B/blob/main/config.json
+  layers: 26
+  d: 1536
+  heads: 32
+  kv: 32
+  vocab: 128256
+  attn: MLA
+  experts: 64
+  topk: 4
+  shared: 1
+  active: 1.8
+benchmarks:
+  - name: MMLU-Pro
+    score: 52.86
+    reported_by: vendor
+    source: https://huggingface.co/ai-sage/GigaChat3.1-Audio-10B-A1.8B
+    evaluation:
+      harness: 纯文本输入
+  - name: GPQA Diamond
+    score: 40.91
+    reported_by: vendor
+    source: https://huggingface.co/ai-sage/GigaChat3.1-Audio-10B-A1.8B
+    evaluation:
+      harness: 纯文本输入
+highlights:
+  - 在 3.1 Lightning 上加入 Conformer 语音编码器，可结合录音和文本提问，支持时间戳和工具调用
+  - 可单独完成文本任务，所列分数来自纯文本评测
+sources:
+  - https://giga.chat/blog/en/posts/gigachat-audio
+  - https://huggingface.co/ai-sage/GigaChat3.1-Audio-10B-A1.8B
+  - https://huggingface.co/ai-sage/GigaChat3.1-Audio-10B-A1.8B/blob/main/config.json
+  - https://huggingface.co/ai-sage/GigaChat3.1-Audio-10B-A1.8B/commits/main
+verified_at: 2026-12-29

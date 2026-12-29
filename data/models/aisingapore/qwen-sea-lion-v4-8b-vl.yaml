@@ -1,0 +1,45 @@
+id: qwen-sea-lion-v4-8b-vl
+name: Qwen-SEA-LION-v4-8B-VL
+vendor: aisingapore
+family: sea-lion-vl
+tier: mid
+generation: "4"
+predecessor: null
+open_weights: true
+dates:
+  announced: 2025-12-04
+  ga: 2025-12-04
+  deprecated: null
+  retired: null
+specs:
+  context_window: 262144
+  max_output: null
+  modalities_in:
+    - text
+    - image
+    - video
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 8
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/aisingapore/Qwen-SEA-LION-v4-8B-VL/blob/main/config.json
+  layers: 36
+  d: 4096
+  heads: 32
+  kv: 8
+  vocab: 151936
+  attn: GQA
+benchmarks: []
+highlights:
+  - 以 Qwen3-VL-8B-Instruct 为基础，使用约 900 万组指令和文本做监督微调
+  - 支持 256K 上下文，面向东南亚多语言图文理解
+sources:
+  - https://sea-lion.ai/blog/announcing-qwen-sea-lion-v4-4b-8b-additional-vision-language-models-for-southeast-asia/
+  - https://huggingface.co/aisingapore/Qwen-SEA-LION-v4-8B-VL
+  - https://huggingface.co/aisingapore/Qwen-SEA-LION-v4-8B-VL/blob/main/config.json
+verified_at: 2026-12-29

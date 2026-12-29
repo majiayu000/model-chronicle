@@ -1,0 +1,43 @@
+id: llama-sea-lion-v3-5-8b-r
+name: Llama-SEA-LION-v3.5-8B-R
+vendor: aisingapore
+family: sea-lion
+tier: small
+generation: "3.5"
+predecessor: llama-sea-lion-v3-8b-it
+open_weights: true
+reasoning: true
+dates:
+  announced: 2025-04-15
+  ga: 2025-04-15
+  deprecated: null
+  retired: null
+specs:
+  context_window: 131072
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 8
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/aisingapore/Llama-SEA-LION-v3.5-8B-R/blob/main/config.json
+  layers: 32
+  d: 4096
+  heads: 32
+  kv: 8
+  vocab: 128256
+  attn: GQA
+benchmarks: []
+highlights:
+  - 基于 v3 的 8B 模型，首次引入混合推理，可在聊天模板中关闭思考模式
+sources:
+  - https://sea-lion.ai/blog/sea-lion-v3-5/
+  - https://huggingface.co/aisingapore/Llama-SEA-LION-v3.5-8B-R
+  - https://huggingface.co/aisingapore/Llama-SEA-LION-v3.5-8B-R/blob/main/config.json
+verified_at: 2026-12-29

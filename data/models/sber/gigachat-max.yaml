@@ -1,0 +1,54 @@
+id: gigachat-max
+name: GigaChat Max
+vendor: sber
+family: gigachat
+tier: flagship
+generation: "1"
+predecessor: gigachat
+open_weights: false
+dates:
+  announced: 2024-10-31
+  ga: 2024-11
+  deprecated: null
+  retired: null
+specs:
+  context_window: 32000
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks:
+  - name: MMLU
+    score: 80.4
+    reported_by: vendor
+    source: https://habr.com/ru/companies/sberdevices/articles/855368/
+    evaluation:
+      benchmark_version: 首发预览版，英语原版
+      harness: 5-shot
+  - name: MMLU-Pro
+    score: 58.9
+    reported_by: vendor
+    source: https://habr.com/ru/companies/sberdevices/articles/855368/
+    evaluation:
+      benchmark_version: 首发预览版，英语原版
+      harness: 5-shot
+  - name: HumanEval
+    score: 64
+    reported_by: vendor
+    source: https://habr.com/ru/companies/sberdevices/articles/855368/
+    evaluation:
+      benchmark_version: 首发预览版，原版
+      harness: 零样本
+highlights:
+  - 首代旗舰升级，改进数学推理和代码生成，支持针对长文档提问
+  - 10 月 31 日开放 API 抢先体验，11 月初已可通过网页版和聊天机器人使用
+sources:
+  - https://developers.sber.ru/docs/ru/gigachat/changelog
+  - https://habr.com/ru/companies/sberdevices/articles/855368/
+verified_at: 2026-12-29

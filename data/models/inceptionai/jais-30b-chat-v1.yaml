@@ -1,0 +1,41 @@
+id: jais-30b-chat-v1
+name: Jais-30B-Chat-v1
+vendor: inceptionai
+family: jais
+tier: flagship
+generation: "1"
+predecessor: jais-13b-chat
+open_weights: true
+dates:
+  announced: 2023-11-09
+  ga: 2023-11-09
+  deprecated: null
+  retired: null
+specs:
+  context_window: null
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 30
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/inception42/jais-30b-chat-v1
+benchmarks:
+  - name: MMLU
+    score: 40.4
+    reported_by: vendor
+    source: https://huggingface.co/inception42/jais-30b-chat-v1
+    evaluation:
+      benchmark_version: 英语原版
+highlights:
+  - 扩大到 30B 参数，扩充阿拉伯语和英语指令数据，覆盖问答、代码生成和文本推理
+sources:
+  - https://www.cerebras.ai/press-release/core42-sets-new-benchmark-for-arabic-large-language-models-with-the-release-of-jais-30b
+  - https://huggingface.co/inception42/jais-30b-chat-v1
+verified_at: 2026-12-29

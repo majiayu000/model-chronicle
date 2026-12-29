@@ -1,0 +1,65 @@
+id: yandexgpt-5-lite-instruct
+name: YandexGPT 5 Lite Instruct
+vendor: yandex
+family: yandexgpt
+tier: small
+generation: "5"
+predecessor: yandexgpt-4-lite
+open_weights: true
+dates:
+  announced: 2025-03-31
+  ga: 2025-03-31
+  deprecated: 2026-10-14
+  retired: null
+specs:
+  context_window: 32768
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 8
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/yandex/YandexGPT-5-Lite-8B-instruct/blob/main/config.json
+  layers: 32
+  d: 4096
+  heads: 32
+  kv: 8
+  vocab: 129024
+  attn: GQA
+benchmarks:
+  - name: MMLU
+    score: 75.8
+    reported_by: vendor
+    source: https://huggingface.co/yandex/YandexGPT-5-Lite-8B-instruct
+    evaluation:
+      benchmark_version: 英语原版
+      harness: 5-shot
+  - name: MMLU-Pro
+    score: 52.2
+    reported_by: vendor
+    source: https://huggingface.co/yandex/YandexGPT-5-Lite-8B-instruct
+    evaluation:
+      benchmark_version: 英语原版
+      harness: 零样本
+  - name: HumanEval
+    score: 71.8
+    reported_by: vendor
+    source: https://huggingface.co/yandex/YandexGPT-5-Lite-8B-instruct
+    evaluation:
+      benchmark_version: 英语原版
+      harness: 零样本
+highlights:
+  - 经过指令对齐的 8B 聊天模型，支持本地运行和按指定格式回答
+  - 云端 Lite 5 于 2026 年 10 月 14 日公告弃用，原定 11 月 15 日停止服务，开放权重另行提供
+sources:
+  - https://yandex.ru/company/news/31-02-03-2025
+  - https://huggingface.co/yandex/YandexGPT-5-Lite-8B-instruct
+  - https://huggingface.co/yandex/YandexGPT-5-Lite-8B-instruct/blob/main/config.json
+  - https://yandex.cloud/en/docs/ai-studio/release-notes/
+verified_at: 2026-12-29

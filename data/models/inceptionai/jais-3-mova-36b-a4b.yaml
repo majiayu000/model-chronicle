@@ -1,0 +1,54 @@
+id: jais-3-mova-36b-a4b
+name: Jais-3-MoVA-36B-A4B
+vendor: inceptionai
+family: jais
+tier: mid
+generation: "3"
+predecessor: null
+open_weights: true
+reasoning: true
+dates:
+  announced: 2026-10-15
+  ga: 2026-10-15
+  deprecated: null
+  retired: null
+specs:
+  context_window: 524288
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 36
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  source: https://huggingface.co/inception42/Jais-3-MoVA-36B-A4B/blob/main/config.json
+  layers: 48
+  d: 2560
+  heads: 32
+  kv: 8
+  vocab: 250624
+  experts: 100
+  topk: 8
+  shared: 1
+  active: 4
+benchmarks:
+  - name: SWE-bench Verified
+    score: 72.8
+    reported_by: vendor
+    source: https://huggingface.co/inception42/Jais-3-MoVA-36B-A4B
+    evaluation:
+      benchmark_version: SWE-bench Verified（离线）
+      harness: Pass@1
+highlights:
+  - 结合混合专家与 MoVA 注意力，约 36B 总参数中每个 token 激活约 4B
+  - 基于 K2 Horizon，支持阿拉伯语与英语的思考模式
+sources:
+  - https://mbzuai.ac.ae/news-events/news/mbzuais-institute-foundation-models-inception42-launch-jais-3-arabic-native-ai/
+  - https://huggingface.co/inception42/Jais-3-MoVA-36B-A4B
+  - https://huggingface.co/inception42/Jais-3-MoVA-36B-A4B/blob/main/config.json
+verified_at: 2026-12-29

@@ -1,0 +1,62 @@
+id: gigachat-3-lightning-preview
+name: GigaChat 3 Lightning Preview
+vendor: sber
+family: gigachat
+tier: small
+generation: "3"
+predecessor: gigachat-2-lite
+open_weights: true
+dates:
+  announced: 2025-11
+  ga: null
+  deprecated: null
+  retired: null
+specs:
+  context_window: 262144
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 10
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  source: https://huggingface.co/ai-sage/GigaChat3-10B-A1.8B/blob/main/config.json
+  layers: 26
+  d: 1536
+  heads: 32
+  kv: 32
+  vocab: 128256
+  attn: MLA
+  experts: 64
+  topk: 4
+  shared: 1
+  active: 1.8
+  mtp: true
+benchmarks:
+  - name: MMLU
+    score: 74.03
+    reported_by: vendor
+    source: https://huggingface.co/ai-sage/GigaChat3-10B-A1.8B
+    evaluation:
+      benchmark_version: 英语原版
+      harness: 5-shot
+  - name: MMLU-Pro
+    score: 60.61
+    reported_by: vendor
+    source: https://huggingface.co/ai-sage/GigaChat3-10B-A1.8B
+    evaluation:
+      benchmark_version: 英语原版
+      harness: 5-shot
+highlights:
+  - 小型混合专家预览版，预训练使用 20 万亿个 token，以多头潜在注意力和多 token 预测加快生成
+sources:
+  - https://habr.com/ru/companies/sberdevices/articles/968904/
+  - https://huggingface.co/ai-sage/GigaChat3-10B-A1.8B
+  - https://huggingface.co/ai-sage/GigaChat3-10B-A1.8B/blob/main/config.json
+  - https://giga.chat/blog/en/posts/gigachat-3-1
+verified_at: 2026-12-29

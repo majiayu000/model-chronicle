@@ -1,0 +1,69 @@
+id: gigachat-4-708b-a41b
+name: GigaChat 4 708B-A41B
+vendor: sber
+family: gigachat
+tier: flagship
+generation: "4"
+predecessor: gigachat-3-5-ultra
+open_weights: true
+reasoning: true
+dates:
+  announced: 2026-11-26
+  ga: 2026-11-26
+  deprecated: null
+  retired: null
+specs:
+  context_window: 1048576
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 708
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  source: https://huggingface.co/ai-sage/GigaChat4-708B-A41B/blob/main/config.json
+  layers: 64
+  d: 7168
+  heads: 64
+  kv: 64
+  vocab: 128256
+  attn: MLA
+  experts: 256
+  topk: 8
+  shared: 1
+  active: 41
+  mtp: true
+benchmarks:
+  - name: GPQA Diamond
+    score: 82.83
+    reported_by: vendor
+    source: https://huggingface.co/ai-sage/GigaChat4-708B-A41B
+    evaluation:
+      reasoning_effort: 推理模式
+  - name: AIME 2025
+    score: 93.33
+    reported_by: vendor
+    source: https://huggingface.co/ai-sage/GigaChat4-708B-A41B
+    evaluation:
+      harness: mean@8
+      reasoning_effort: 推理模式
+  - name: SWE-bench Verified
+    score: 80.89
+    reported_by: vendor
+    source: https://huggingface.co/ai-sage/GigaChat4-708B-A41B
+    evaluation:
+      reasoning_effort: 推理模式
+      harness: 基于 Harbor，7 小时超时
+highlights:
+  - 总参数 708B，每个 token 激活约 41B，结合稀疏注意力与 Gated DeltaNet
+  - 单一权重可按请求切换推理和直接回答，支持 1,048,576 token 上下文
+sources:
+  - https://giga.chat/blog/en/posts/gigachat-4
+  - https://huggingface.co/ai-sage/GigaChat4-708B-A41B
+  - https://huggingface.co/ai-sage/GigaChat4-708B-A41B/blob/main/config.json
+verified_at: 2026-12-29

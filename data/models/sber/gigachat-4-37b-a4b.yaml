@@ -1,0 +1,68 @@
+id: gigachat-4-37b-a4b
+name: GigaChat 4 37B-A4B
+vendor: sber
+family: gigachat
+tier: small
+generation: "4"
+predecessor: gigachat-3-1-lightning
+open_weights: true
+reasoning: true
+dates:
+  announced: 2026-11-26
+  ga: 2026-11-26
+  deprecated: null
+  retired: null
+specs:
+  context_window: 1048576
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 37
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  source: https://huggingface.co/ai-sage/GigaChat4-37B-A4B/blob/main/config.json
+  layers: 32
+  d: 2560
+  heads: 32
+  kv: 32
+  vocab: 128256
+  attn: MLA
+  experts: 192
+  topk: 8
+  shared: 1
+  active: 4
+  mtp: true
+benchmarks:
+  - name: GPQA Diamond
+    score: 70
+    reported_by: vendor
+    source: https://huggingface.co/ai-sage/GigaChat4-37B-A4B
+    evaluation:
+      reasoning_effort: 推理模式
+  - name: AIME 2025
+    score: 88
+    reported_by: vendor
+    source: https://huggingface.co/ai-sage/GigaChat4-37B-A4B
+    evaluation:
+      harness: mean@8
+      reasoning_effort: 推理模式
+  - name: SWE-bench Verified
+    score: 70.8
+    reported_by: vendor
+    source: https://huggingface.co/ai-sage/GigaChat4-37B-A4B
+    evaluation:
+      reasoning_effort: 推理模式
+highlights:
+  - 总参数 37B，每个 token 激活约 4B，结合稀疏注意力与 Gated DeltaNet
+  - 单一权重可按请求切换推理和直接回答，支持 1,048,576 token 上下文
+sources:
+  - https://giga.chat/blog/en/posts/gigachat-4
+  - https://huggingface.co/ai-sage/GigaChat4-37B-A4B
+  - https://huggingface.co/ai-sage/GigaChat4-37B-A4B/blob/main/config.json
+verified_at: 2026-12-29

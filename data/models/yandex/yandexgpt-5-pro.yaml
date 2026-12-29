@@ -1,0 +1,35 @@
+id: yandexgpt-5-pro
+name: YandexGPT 5 Pro
+vendor: yandex
+family: yandexgpt
+tier: flagship
+generation: "5"
+predecessor: yandexgpt-4-pro
+open_weights: false
+dates:
+  announced: 2025-02-25
+  ga: 2025-02-25
+  deprecated: null
+  retired: null
+specs:
+  context_window: 32768
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+  - 首发面向 Alice Pro 用户开放，云端 API 同日进入测试，4 月 3 日切换到正式分支
+  - 改进函数调用，并支持按给定 JSON 结构输出
+sources:
+  - https://yandex.ru/company/news/02-25-02-2025
+  - https://yandex.cloud/en/docs/ai-studio/release-notes/
+  - https://yandex.cloud/en/docs/ai-studio/concepts/generation/models
+  - https://yandex.cloud/ru/blog/posts/2025/04/digest-march-2025
+verified_at: 2026-12-29

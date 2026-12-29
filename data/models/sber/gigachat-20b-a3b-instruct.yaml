@@ -1,0 +1,66 @@
+id: gigachat-20b-a3b-instruct
+name: GigaChat 20B-A3B Instruct
+vendor: sber
+family: gigachat
+tier: small
+generation: "1"
+predecessor: null
+open_weights: true
+dates:
+  announced: 2024-12-13
+  ga: 2024-12-13
+  deprecated: null
+  retired: null
+specs:
+  context_window: 131072
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 20
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  source: https://huggingface.co/ai-sage/GigaChat-20B-A3B-instruct/blob/main/config.json
+  layers: 28
+  d: 2048
+  heads: 16
+  kv: 8
+  vocab: 128256
+  experts: 64
+  topk: 6
+  shared: 2
+  active: 3
+benchmarks:
+  - name: MMLU
+    score: 64.8
+    reported_by: vendor
+    source: https://huggingface.co/ai-sage/GigaChat-20B-A3B-instruct
+    evaluation:
+      benchmark_version: 英语原版
+      harness: 5-shot
+  - name: MMLU-Pro
+    score: 34.8
+    reported_by: vendor
+    source: https://huggingface.co/ai-sage/GigaChat-20B-A3B-instruct
+    evaluation:
+      benchmark_version: 英语原版
+      harness: 5-shot
+  - name: HumanEval
+    score: 32.9
+    reported_by: vendor
+    source: https://huggingface.co/ai-sage/GigaChat-20B-A3B-instruct
+    evaluation:
+      benchmark_version: 原版
+      harness: 零样本
+highlights:
+  - GigaChat Lite 开放权重的指令版，采用 64 个路由专家和 2 个共享专家，每个 token 激活约 3B 参数
+sources:
+  - https://habr.com/ru/companies/sberdevices/articles/865996/
+  - https://huggingface.co/ai-sage/GigaChat-20B-A3B-instruct
+  - https://huggingface.co/ai-sage/GigaChat-20B-A3B-instruct/blob/main/config.json
+verified_at: 2026-12-29

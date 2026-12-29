@@ -1,0 +1,44 @@
+id: llama-sea-lion-v3-5-70b-r
+name: Llama-SEA-LION-v3.5-70B-R
+vendor: aisingapore
+family: sea-lion
+tier: flagship
+generation: "3.5"
+predecessor: llama-sea-lion-v3-70b-it
+open_weights: true
+reasoning: true
+dates:
+  announced: 2025-04-15
+  ga: 2025-04-15
+  deprecated: null
+  retired: null
+specs:
+  context_window: 131072
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 70
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/aisingapore/Llama-SEA-LION-v3.5-70B-R/blob/main/config.json
+  layers: 80
+  d: 8192
+  heads: 64
+  kv: 8
+  vocab: 128256
+  attn: GQA
+benchmarks: []
+highlights:
+  - 在 v3 70B 上加入混合推理，默认开启思考，也可直接回答
+  - 扩充至约 3,000 万条指令，包含针对东南亚文化编写的样本
+sources:
+  - https://sea-lion.ai/blog/sea-lion-v3-5/
+  - https://huggingface.co/aisingapore/Llama-SEA-LION-v3.5-70B-R
+  - https://huggingface.co/aisingapore/Llama-SEA-LION-v3.5-70B-R/blob/main/config.json
+verified_at: 2026-12-29

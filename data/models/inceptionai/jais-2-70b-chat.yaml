@@ -1,0 +1,48 @@
+id: jais-2-70b-chat
+name: Jais-2-70B-Chat
+vendor: inceptionai
+family: jais
+tier: flagship
+generation: "2"
+predecessor: jais-family-30b-16k-chat
+open_weights: true
+dates:
+  announced: 2025-12-09
+  ga: 2025-12-09
+  deprecated: null
+  retired: null
+specs:
+  context_window: 8192
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 70
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://arxiv.org/pdf/2608.13580
+  layers: 68
+  heads: 56
+  d: 7168
+  vocab: 150272
+  attn: MHA
+benchmarks:
+  - name: MMLU
+    score: 75.47
+    reported_by: vendor
+    source: https://arxiv.org/pdf/2608.13580
+    evaluation:
+      benchmark_version: 英语原版
+      harness: 零样本
+highlights:
+  - 从头训练的 70B 旗舰，使用 RoPE 和平方 ReLU，通过多阶段对齐改善双语指令跟随和多轮对话
+sources:
+  - https://www.cerebras.ai/blog/jais2
+  - https://huggingface.co/inception42/Jais-2-70B-Chat
+  - https://arxiv.org/pdf/2608.13580
+verified_at: 2026-12-29

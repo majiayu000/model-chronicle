@@ -219,6 +219,17 @@
     smolvlm: "SmolVLM",
     prelude: "Prelude",
     apertus: "Apertus",
+    "sea-lion": "SEA-LION",
+    "sea-lion-vl": "SEA-LION VL",
+    jais: "JAIS",
+    "jais-adapted": "JAIS Adapted",
+    openhathi: "OpenHathi",
+    sarvam: "Sarvam",
+    gigachat: "GigaChat",
+    "gigachat-omni": "GigaChat Omni",
+    "gigachat-reasoning": "GigaChat Reasoning",
+    "alice-ai": "Alice AI",
+    yandexgpt: "YandexGPT",
   };
   function seriesOf(model) {
     let family = model.family;

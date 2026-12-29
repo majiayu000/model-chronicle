@@ -1,0 +1,73 @@
+id: gigachat-3-5-ultra
+name: GigaChat 3.5 Ultra
+vendor: sber
+family: gigachat
+tier: flagship
+generation: "3.5"
+predecessor: gigachat-3-1-ultra
+open_weights: true
+reasoning: false
+dates:
+  announced: 2026-07-06
+  ga: 2026-07-06
+  deprecated: null
+  retired: null
+specs:
+  context_window: 262144
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 432
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  source: https://huggingface.co/ai-sage/GigaChat3.5-432B-A28B/blob/main/config.json
+  layers: 40
+  d: 7168
+  heads: 64
+  kv: 64
+  vocab: 128256
+  attn: MLA
+  experts: 256
+  topk: 8
+  shared: 1
+  active: 28
+  mtp: true
+benchmarks:
+  - name: MMLU-Pro
+    score: 75.68
+    reported_by: vendor
+    source: https://huggingface.co/ai-sage/GigaChat3.5-432B-A28B
+  - name: SWE-bench Verified
+    score: 42.6
+    reported_by: vendor
+    source: https://huggingface.co/ai-sage/GigaChat3.5-432B-A28B
+    evaluation:
+      harness: mini-swe-agent，250 步
+  - name: GPQA Diamond
+    score: 61.11
+    reported_by: vendor
+    source: https://huggingface.co/ai-sage/GigaChat3.5-432B-A28B-Reasoning
+    evaluation:
+      reasoning_effort: 直接回答
+  - name: AIME 2025
+    score: 68
+    reported_by: vendor
+    source: https://huggingface.co/ai-sage/GigaChat3.5-432B-A28B-Reasoning
+    evaluation:
+      reasoning_effort: 直接回答
+      harness: mean@32
+highlights:
+  - 直接回答版将多头潜在注意力与 Gated DeltaNet 结合，降低长上下文的缓存开销
+  - 采用 40 层混合专家解码器，每个 token 激活约 28B 参数
+sources:
+  - https://giga.chat/blog/en/posts/gigachat-3-5
+  - https://huggingface.co/ai-sage/GigaChat3.5-432B-A28B
+  - https://huggingface.co/ai-sage/GigaChat3.5-432B-A28B/blob/main/config.json
+  - https://huggingface.co/ai-sage/GigaChat3.5-432B-A28B-Reasoning
+verified_at: 2026-12-29

@@ -1,0 +1,44 @@
+id: qwen-sea-lion-v4-5-27b-it
+name: Qwen-SEA-LION-v4.5-27B-IT
+vendor: aisingapore
+family: sea-lion
+tier: mid
+generation: "4.5"
+predecessor: qwen-sea-lion-v4-32b-it
+open_weights: true
+reasoning: true
+dates:
+  announced: 2026-05-20
+  ga: 2026-05-20
+  deprecated: null
+  retired: null
+specs:
+  context_window: 262144
+  max_output: null
+  modalities_in:
+    - text
+    - image
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 27
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/aisingapore/Qwen-SEA-LION-v4.5-27B-IT/blob/main/config.json
+  layers: 64
+  d: 5120
+  heads: 24
+  kv: 4
+  vocab: 248320
+benchmarks: []
+highlights:
+  - 基于 Qwen3.6-27B，结合线性注意力和全注意力，支持图文输入和思考模式
+  - 通过蒸馏和模型合并适配东南亚语言，支持保留多轮对话中的推理内容
+sources:
+  - https://sea-lion.ai/blog/introducing-the-sea-lion-v4-5-suite-agentic-power-and-speed/
+  - https://huggingface.co/aisingapore/Qwen-SEA-LION-v4.5-27B-IT
+  - https://huggingface.co/aisingapore/Qwen-SEA-LION-v4.5-27B-IT/blob/main/config.json
+verified_at: 2026-12-29

@@ -1,0 +1,56 @@
+id: yandexgpt-4-lite
+name: YandexGPT 4 Lite
+vendor: yandex
+family: yandexgpt
+tier: small
+generation: "4"
+predecessor: yandexgpt-3-lite
+open_weights: false
+dates:
+  announced: 2024-10-24
+  ga: 2024-12-02
+  deprecated: null
+  retired: 2025-08-28
+specs:
+  context_window: 32000
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks:
+  - name: MMLU
+    score: 57.6
+    reported_by: vendor
+    source: https://huggingface.co/yandex/YandexGPT-5-Lite-8B-instruct
+    evaluation:
+      benchmark_version: 英语原版
+      harness: 5-shot
+  - name: MMLU-Pro
+    score: 28.8
+    reported_by: vendor
+    source: https://huggingface.co/yandex/YandexGPT-5-Lite-8B-instruct
+    evaluation:
+      benchmark_version: 英语原版
+      harness: 零样本
+  - name: HumanEval
+    score: 25
+    reported_by: vendor
+    source: https://huggingface.co/yandex/YandexGPT-5-Lite-8B-instruct
+    evaluation:
+      benchmark_version: 英语原版
+      harness: 零样本
+highlights:
+  - 第四代轻量版和 Pro 同期上线测试，异步模式支持最多 32,000 token
+  - 评测取自 Yandex 公布的第四代 Lite 指令版对照列
+sources:
+  - https://yandex.ru/company/news/01-24-10-2024
+  - https://yandex.cloud/en/docs/ai-studio/release-notes/
+  - https://yandex.cloud/ru/blog/posts/2024/10/yandex-gpt-4-0
+  - https://huggingface.co/yandex/YandexGPT-5-Lite-8B-instruct
+verified_at: 2026-12-29

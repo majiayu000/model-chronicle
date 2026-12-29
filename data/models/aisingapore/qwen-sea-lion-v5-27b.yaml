@@ -1,0 +1,45 @@
+id: qwen-sea-lion-v5-27b
+name: Qwen-SEA-LION-v5-27B
+vendor: aisingapore
+family: sea-lion
+tier: mid
+generation: "5"
+predecessor: nemotron-sea-lion-v4-8-30b-a3b
+open_weights: true
+reasoning: true
+dates:
+  announced: 2026-11-18
+  ga: 2026-11-18
+  deprecated: null
+  retired: null
+specs:
+  context_window: 262144
+  max_output: null
+  modalities_in:
+    - text
+    - image
+    - video
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 27
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/aisingapore/Qwen-SEA-LION-v5-27B/blob/main/config.json
+  layers: 64
+  d: 5120
+  heads: 24
+  kv: 4
+  vocab: 248320
+benchmarks: []
+highlights:
+  - 基于 Qwen3.8-27B，支持图表分析、长视频理解和按请求调整推理深度
+  - 在东南亚语言指令数据上同时进行强化学习和在线蒸馏
+sources:
+  - https://sea-lion.ai/blog/announcing-sea-lion-v5-our-largest-model-frontier-level-performance-and-open/
+  - https://huggingface.co/aisingapore/Qwen-SEA-LION-v5-27B
+  - https://huggingface.co/aisingapore/Qwen-SEA-LION-v5-27B/blob/main/config.json
+verified_at: 2026-12-29

@@ -1,0 +1,43 @@
+id: gemma-sea-lion-v4-4b-vl
+name: Gemma-SEA-LION-v4-4B-VL
+vendor: aisingapore
+family: sea-lion-vl
+tier: small
+generation: "4"
+predecessor: null
+open_weights: true
+dates:
+  announced: 2026-02-05
+  ga: 2026-02-05
+  deprecated: null
+  retired: null
+specs:
+  context_window: 131072
+  max_output: null
+  modalities_in:
+    - text
+    - image
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 4
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/aisingapore/Gemma-SEA-LION-v4-4B-VL/blob/main/config.json
+  layers: 34
+  d: 2560
+  heads: 8
+  kv: 4
+  vocab: 262208
+  attn: GQA
+benchmarks: []
+highlights:
+  - 基于 Gemma 3 4B，使用约 670 万组指令和文本做区域适配，保留图文输入和 128K 上下文
+sources:
+  - https://sea-lion.ai/blog/two-paths-to-open-small-and-efficient-ai-announcing-apertus-and-gemma-sea-lion-v4-models/
+  - https://huggingface.co/aisingapore/Gemma-SEA-LION-v4-4B-VL
+  - https://huggingface.co/aisingapore/Gemma-SEA-LION-v4-4B-VL/blob/main/config.json
+verified_at: 2026-12-29

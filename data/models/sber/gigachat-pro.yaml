@@ -1,0 +1,55 @@
+id: gigachat-pro
+name: GigaChat Pro
+vendor: sber
+family: gigachat
+tier: mid
+generation: "1"
+predecessor: null
+open_weights: false
+dates:
+  announced: 2023-12-13
+  ga: 2023-12
+  deprecated: null
+  retired: null
+specs:
+  context_window: 32000
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks:
+  - name: MMLU
+    score: 68.7
+    reported_by: vendor
+    source: https://habr.com/ru/companies/sberdevices/articles/855368/
+    evaluation:
+      benchmark_version: Pro 26.20，英语原版
+      harness: 5-shot
+  - name: MMLU-Pro
+    score: 43.1
+    reported_by: vendor
+    source: https://habr.com/ru/companies/sberdevices/articles/855368/
+    evaluation:
+      benchmark_version: Pro 26.20，英语原版
+      harness: 5-shot
+  - name: HumanEval
+    score: 43.9
+    reported_by: vendor
+    source: https://habr.com/ru/companies/sberdevices/articles/855368/
+    evaluation:
+      benchmark_version: Pro 26.20，原版
+      harness: 零样本
+highlights:
+  - 首发参数量超过 290 亿，强化俄语复杂指令、摘要和改写，在俄罗斯社会科学统一考试中获得 67 分
+  - 评测采用首代 Pro 的 26.20 版，32,000 token 上下文为 2024 年 11 月规格
+sources:
+  - https://habr.com/ru/companies/sberdevices/articles/780334/
+  - https://habr.com/ru/articles/780868/
+  - https://habr.com/ru/companies/sberdevices/articles/855368/
+verified_at: 2026-12-29

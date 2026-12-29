@@ -8,7 +8,8 @@ export const VENDORS = [
   "primeintellect", "reflection", "reka", "thinkingmachines", "upstage", "arcee",
   "perplexity", "snowflake", "togetherai", "writer", "elyza", "lgresearch",
   "naver", "preferrednetworks", "sakanaai", "alephalpha", "eurollm", "huggingface",
-  "openeurollm", "swissai",
+  "openeurollm", "swissai", "aisingapore", "inceptionai", "sarvam", "sber",
+  "yandex",
 ] as const;
 export const TIERS = ["flagship", "mid", "small"] as const;
 export const BENCHMARKS = [
@@ -81,4 +82,9 @@ export const FAMILIES: Record<(typeof VENDORS)[number], readonly string[]> = {
   huggingface: ["idefics", "smollm", "smolvlm"],
   openeurollm: ["prelude"],
   swissai: ["apertus"],
+  aisingapore: ["sea-lion", "sea-lion-vl"],
+  inceptionai: ["jais", "jais-adapted"],
+  sarvam: ["openhathi", "sarvam"],
+  sber: ["gigachat", "gigachat-omni", "gigachat-reasoning"],
+  yandex: ["alice-ai", "yandexgpt"],
 };

@@ -1,0 +1,43 @@
+id: jais-adapted-70b-chat
+name: Jais-Adapted-70B-Chat
+vendor: inceptionai
+family: jais-adapted
+tier: flagship
+generation: "1"
+predecessor: null
+open_weights: true
+dates:
+  announced: 2024-08-05
+  ga: 2024-08-05
+  deprecated: null
+  retired: null
+specs:
+  context_window: 4096
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 70
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/inception42/jais-adapted-70b-chat
+  attn: GQA
+benchmarks:
+  - name: MMLU
+    score: 38.7
+    reported_by: vendor
+    source: https://huggingface.co/inception42/jais-adapted-70b-chat
+    evaluation:
+      benchmark_version: 英语原版
+      harness: LM-harness，零样本
+highlights:
+  - 在 Llama 2 上继续预训练，3,710 亿个新增训练 token 中约 3,340 亿个来自阿拉伯语
+sources:
+  - https://inception42.ai/news/Jais-70B-Launch
+  - https://huggingface.co/inception42/jais-adapted-70b-chat
+verified_at: 2026-12-29

@@ -1,0 +1,44 @@
+id: gemma-sea-lion-v3-9b-it
+name: Gemma-SEA-LION-v3-9B-IT
+vendor: aisingapore
+family: sea-lion
+tier: mid
+generation: "3"
+predecessor: llama-sea-lion-v2-8b-it
+open_weights: true
+dates:
+  announced: 2024-11-12
+  ga: 2024-12
+  deprecated: null
+  retired: null
+specs:
+  context_window: 8192
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 9
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/aisingapore/Gemma-SEA-LION-v3-9B-IT/blob/main/config.json
+  layers: 42
+  d: 3584
+  heads: 16
+  kv: 8
+  vocab: 256000
+  attn: GQA
+benchmarks: []
+highlights:
+  - 基于 Gemma 2 9B，使用 2,000 亿个东南亚语言 token 继续预训练，再做指令微调和模型合并
+sources:
+  - https://sea-lion.ai/blog/sea-lion-v3-2/
+  - https://huggingface.co/aisingapore/Gemma-SEA-LION-v3-9B-IT
+  - https://huggingface.co/aisingapore/Gemma-SEA-LION-v3-9B-IT/blob/main/config.json
+  - https://docs.sea-lion.ai/models/sea-lion-v3
+  - https://sea-lion.ai/blog/sea-lion-v3/
+verified_at: 2026-12-29

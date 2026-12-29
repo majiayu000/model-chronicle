@@ -129,6 +129,11 @@ verified_at: 2026-09-24
 | huggingface | `idefics`、`smollm`、`smolvlm` |
 | openeurollm | `prelude` |
 | swissai | `apertus` |
+| aisingapore | `sea-lion`、`sea-lion-vl` |
+| inceptionai | `jais`、`jais-adapted` |
+| sarvam | `openhathi`、`sarvam` |
+| sber | `gigachat`、`gigachat-omni`、`gigachat-reasoning` |
+| yandex | `alice-ai`、`yandexgpt` |
 
 ## tier 判定
 

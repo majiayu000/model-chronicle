@@ -1,0 +1,48 @@
+id: jais-13b-chat
+name: Jais-13B-Chat
+vendor: inceptionai
+family: jais
+tier: flagship
+generation: "1"
+predecessor: null
+open_weights: true
+dates:
+  announced: 2023-08-30
+  ga: 2023-08-30
+  deprecated: null
+  retired: null
+specs:
+  context_window: 2048
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 13
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://arxiv.org/pdf/2308.16149
+  layers: 40
+  heads: 40
+  d: 5120
+  ctxTrain: 2048
+benchmarks:
+  - name: MMLU
+    score: 37.7
+    reported_by: vendor
+    source: https://huggingface.co/inception42/jais-30b-chat-v1
+    evaluation:
+      benchmark_version: 英语原版
+highlights:
+  - Inception、MBZUAI 与 Cerebras 联合发布的阿拉伯语和英语对话模型
+  - 采用 40 层解码器和 ALiBi 位置编码，基于 13B 预训练模型做指令微调
+sources:
+  - https://mbzuai.ac.ae/news-events/news/meet-jais-the-worlds-most-advanced-arabic-large-language-model-open-sourced-g42s
+  - https://huggingface.co/inception42/jais-13b-chat
+  - https://arxiv.org/pdf/2308.16149
+  - https://huggingface.co/inception42/jais-30b-chat-v1
+verified_at: 2026-12-29

@@ -1,0 +1,39 @@
+id: alice-ai-llm
+name: Alice AI LLM
+vendor: yandex
+family: alice-ai
+tier: flagship
+generation: "1"
+predecessor: null
+open_weights: false
+dates:
+  announced: 2025-10-28
+  ga: 2025-10-28
+  deprecated: null
+  retired: null
+specs:
+  context_window: 131072
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 235
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  source: https://yandex.ru/company/news/28-10-2025-01
+benchmarks: []
+highlights:
+  - Alice AI 的文本语言模型，以 Qwen3-235B 权重初始化，在 Yandex 的数据和基础设施上训练
+  - 2025 年 11 月 25 日向全部 AI Studio 用户开放，云端支持 128K 上下文
+sources:
+  - https://yandex.ru/company/news/28-10-2025-01
+  - https://yandex.cloud/en/docs/ai-studio/release-notes/
+  - https://yandex.cloud/en/docs/ai-studio/concepts/generation/models
+  - https://habr.com/ru/companies/yandex/articles/1083300/
+  - https://habr.com/ru/companies/yandex/articles/974594/
+verified_at: 2026-12-29

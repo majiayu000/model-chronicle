@@ -1,0 +1,54 @@
+id: gigachat-3-ultra-preview
+name: GigaChat 3 Ultra Preview
+vendor: sber
+family: gigachat
+tier: flagship
+generation: "3"
+predecessor: gigachat-2-max
+open_weights: true
+dates:
+  announced: 2025-11
+  ga: null
+  deprecated: null
+  retired: null
+specs:
+  context_window: null
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 702
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  source: https://habr.com/ru/companies/sberdevices/articles/968904/
+  active: 36
+  attn: MLA
+  mtp: true
+benchmarks:
+  - name: MMLU
+    score: 84.3
+    reported_by: vendor
+    source: https://huggingface.co/ai-sage/GigaChat3.1-702B-A36B
+    evaluation:
+      benchmark_version: 英语原版
+  - name: MMLU-Pro
+    score: 72.8
+    reported_by: vendor
+    source: https://huggingface.co/ai-sage/GigaChat3.1-702B-A36B
+  - name: HumanEval
+    score: 90.24
+    reported_by: vendor
+    source: https://huggingface.co/ai-sage/GigaChat3.1-702B-A36B
+highlights:
+  - 702B 混合专家预览版，每个 token 激活约 36B 参数
+  - 采用多头潜在注意力和多 token 预测，预训练语料涵盖俄语、代码和数学
+sources:
+  - https://habr.com/ru/companies/sberdevices/articles/968904/
+  - https://giga.chat/blog/en/posts/gigachat-3-1
+  - https://huggingface.co/ai-sage/GigaChat3.1-702B-A36B
+verified_at: 2026-12-29

@@ -1,0 +1,58 @@
+id: gigachat-3-1-lightning
+name: GigaChat 3.1 Lightning
+vendor: sber
+family: gigachat
+tier: small
+generation: "3.1"
+predecessor: gigachat-3-lightning-preview
+open_weights: true
+dates:
+  announced: 2026-03-24
+  ga: 2026-03-24
+  deprecated: null
+  retired: null
+specs:
+  context_window: 262144
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 10
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  source: https://huggingface.co/ai-sage/GigaChat3.1-10B-A1.8B/blob/main/config.json
+  layers: 26
+  d: 1536
+  heads: 32
+  kv: 32
+  vocab: 128256
+  attn: MLA
+  experts: 64
+  topk: 4
+  shared: 1
+  active: 1.8
+  mtp: true
+benchmarks:
+  - name: MMLU
+    score: 72.98
+    reported_by: vendor
+    source: https://huggingface.co/ai-sage/GigaChat3.1-10B-A1.8B
+    evaluation:
+      benchmark_version: 英语原版
+  - name: MMLU-Pro
+    score: 61.76
+    reported_by: vendor
+    source: https://huggingface.co/ai-sage/GigaChat3.1-10B-A1.8B
+highlights:
+  - 面向本地对话的轻量版，10B 总参数中每个 token 激活约 1.8B，沿用 256K 上下文
+  - 改进偏好对齐，按 MIT 许可发布权重
+sources:
+  - https://giga.chat/blog/en/posts/gigachat-3-1
+  - https://huggingface.co/ai-sage/GigaChat3.1-10B-A1.8B
+  - https://huggingface.co/ai-sage/GigaChat3.1-10B-A1.8B/blob/main/config.json
+verified_at: 2026-12-29

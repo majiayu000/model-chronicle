@@ -1,0 +1,43 @@
+id: openhathi-7b-hi-v0-1-base
+name: OpenHathi-7B-Hi-v0.1-Base
+vendor: sarvam
+family: openhathi
+tier: small
+generation: "0.1"
+predecessor: null
+open_weights: true
+dates:
+  announced: 2023-12
+  ga: 2023-12
+  deprecated: null
+  retired: null
+specs:
+  context_window: 4096
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 7
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/sarvamai/OpenHathi-7B-Hi-v0.1-Base/blob/main/config.json
+  layers: 32
+  d: 4096
+  heads: 32
+  kv: 32
+  vocab: 48064
+  attn: MHA
+benchmarks: []
+highlights:
+  - 基于 Llama 2，使用印地语、英语和两者混用的 Hinglish 训练
+  - 用于下游微调的基础模型，未做对话指令微调
+sources:
+  - https://www.moneycontrol.com/news/technology/sarvam-ai-unveils-openhathi-the-first-hindi-large-language-model-11898971.html
+  - https://huggingface.co/sarvamai/OpenHathi-7B-Hi-v0.1-Base
+  - https://huggingface.co/sarvamai/OpenHathi-7B-Hi-v0.1-Base/blob/main/config.json
+verified_at: 2026-12-29

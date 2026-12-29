@@ -1,0 +1,65 @@
+id: gigachat-3-5-reasoning
+name: GigaChat 3.5 Reasoning
+vendor: sber
+family: gigachat-reasoning
+tier: flagship
+generation: "3.5"
+predecessor: null
+open_weights: true
+reasoning: true
+dates:
+  announced: 2026-09-10
+  ga: 2026-09-10
+  deprecated: null
+  retired: null
+specs:
+  context_window: 262144
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 432
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  source: https://huggingface.co/ai-sage/GigaChat3.5-432B-A28B-Reasoning/blob/main/config.json
+  layers: 40
+  d: 7168
+  heads: 64
+  kv: 64
+  vocab: 128256
+  attn: MLA
+  experts: 256
+  topk: 8
+  shared: 1
+  active: 28
+  mtp: true
+benchmarks:
+  - name: AIME 2025
+    score: 89
+    reported_by: vendor
+    source: https://huggingface.co/ai-sage/GigaChat3.5-432B-A28B-Reasoning
+    evaluation:
+      harness: mean@32
+  - name: GPQA Diamond
+    score: 82.32
+    reported_by: vendor
+    source: https://huggingface.co/ai-sage/GigaChat3.5-432B-A28B-Reasoning
+  - name: SWE-bench Verified
+    score: 64.7
+    reported_by: vendor
+    source: https://huggingface.co/ai-sage/GigaChat3.5-432B-A28B-Reasoning
+    evaluation:
+      harness: mini-swe-agent，3 小时超时
+highlights:
+  - 3.5 系列独立发布的推理权重，经过在线强化学习，覆盖数学、科学问答和代码仓库任务
+  - 从多个领域的专家模型蒸馏推理能力，保留约 28B 的单次激活参数量
+sources:
+  - https://giga.chat/blog/en/posts/gigachat-3-5-reasoning
+  - https://huggingface.co/ai-sage/GigaChat3.5-432B-A28B-Reasoning
+  - https://huggingface.co/ai-sage/GigaChat3.5-432B-A28B-Reasoning/blob/main/config.json
+verified_at: 2026-12-29

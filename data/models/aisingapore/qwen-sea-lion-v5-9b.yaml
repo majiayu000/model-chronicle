@@ -1,0 +1,45 @@
+id: qwen-sea-lion-v5-9b
+name: Qwen-SEA-LION-v5-9B
+vendor: aisingapore
+family: sea-lion
+tier: small
+generation: "5"
+predecessor: null
+open_weights: true
+reasoning: true
+dates:
+  announced: 2026-11-18
+  ga: 2026-11-18
+  deprecated: null
+  retired: null
+specs:
+  context_window: 262144
+  max_output: null
+  modalities_in:
+    - text
+    - image
+    - video
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 9
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/aisingapore/Qwen-SEA-LION-v5-9B/blob/main/config.json
+  layers: 32
+  d: 4096
+  heads: 16
+  kv: 4
+  vocab: 248320
+benchmarks: []
+highlights:
+  - 基于 Qwen3.5-9B，采用门控 DeltaNet 和门控注意力，支持图像和视频理解
+  - 使用 Qwen3.8 2.4T 进行在线蒸馏，默认开启思考
+sources:
+  - https://sea-lion.ai/blog/announcing-sea-lion-v5-our-largest-model-frontier-level-performance-and-open/
+  - https://huggingface.co/aisingapore/Qwen-SEA-LION-v5-9B
+  - https://huggingface.co/aisingapore/Qwen-SEA-LION-v5-9B/blob/main/config.json
+verified_at: 2026-12-29
