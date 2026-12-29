@@ -1,0 +1,48 @@
+id: smolvlm-256m-instruct
+name: SmolVLM 256M Instruct
+vendor: huggingface
+family: smolvlm
+tier: small
+generation: '1'
+predecessor: null
+open_weights: true
+dates:
+  announced: 2025-01-23
+  ga: 2025-01-23
+  deprecated: null
+  retired: null
+specs:
+  context_window: 8192
+  max_output: null
+  modalities_in:
+    - text
+    - image
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 0.256
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/HuggingFaceTB/SmolVLM-256M-Instruct/raw/main/config.json
+  layers: 30
+  d: 576
+  heads: 9
+  kv: 3
+  vocab: 49280
+  attn: GQA
+benchmarks:
+  - name: MMMU
+    score: 28.3
+    reported_by: vendor
+    source: https://huggingface.co/HuggingFaceTB/SmolVLM-256M-Instruct
+highlights:
+  - 采用 9300 万参数的 SigLIP 视觉编码器，每个 512 × 512 图块占 64 个视觉词元
+  - 可输入多张图片和文字，生成图片描述、问答或故事
+sources:
+  - https://huggingface.co/blog/smolervlm
+  - https://huggingface.co/HuggingFaceTB/SmolVLM-256M-Instruct
+  - https://huggingface.co/HuggingFaceTB/SmolVLM-256M-Instruct/raw/main/config.json
+verified_at: 2026-12-29

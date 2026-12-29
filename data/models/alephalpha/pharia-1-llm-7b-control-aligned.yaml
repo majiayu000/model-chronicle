@@ -1,0 +1,52 @@
+id: pharia-1-llm-7b-control-aligned
+name: Pharia-1-LLM-7B-control-aligned
+vendor: alephalpha
+family: pharia
+tier: mid
+generation: '1'
+predecessor: null
+open_weights: true
+dates:
+  announced: 2024-08-26
+  ga: 2024-08-26
+  deprecated: null
+  retired: null
+specs:
+  context_window: 8192
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 7
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/Aleph-Alpha/Pharia-1-LLM-7B-control
+  layers: 27
+  d: 4608
+  heads: 36
+  kv: 4
+  attn: GQA
+  vocab: 128000
+  ctxTrain: 8192
+benchmarks:
+  - name: MMLU
+    score: 52.5
+    reported_by: vendor
+    source: https://huggingface.co/Aleph-Alpha/Pharia-1-LLM-7B-control
+    evaluation:
+      benchmark_version: Open LLM Leaderboard v1，英语
+      harness: 5 样本，准确率
+highlights:
+  - 在指令版上用 KTO 学习偏好，加入安全训练以减少有害回复
+  - 面向多语种任务，特别优化德语、法语和西班牙语
+  - 公开权重采用 Open Aleph 许可，仅供非商业研究和教育使用
+sources:
+  - https://aleph-alpha.com/en/blog/introducing-pharia-1-llm-transparent-and-compliant/
+  - https://huggingface.co/Aleph-Alpha/Pharia-1-LLM-7B-control-aligned
+  - https://huggingface.co/Aleph-Alpha/Pharia-1-LLM-7B-control
+verified_at: 2026-12-29

@@ -1,0 +1,46 @@
+id: eurovlm-9b-preview
+name: EuroVLM-9B-Preview
+vendor: eurollm
+family: eurovlm
+tier: flagship
+generation: '1'
+predecessor: null
+open_weights: true
+dates:
+  announced: 2025-06-09
+  ga: null
+  deprecated: null
+  retired: null
+specs:
+  context_window: 32768
+  max_output: null
+  modalities_in:
+    - text
+    - image
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/utter-project/EuroVLM-9B-Preview/raw/main/config.json
+  layers: 42
+  d: 4096
+  heads: 32
+  kv: 8
+  vocab: 128001
+  attn: GQA
+benchmarks: []
+highlights:
+  - 在 EuroLLM 9B 长上下文版本上接入 4 亿参数的 SigLIP 2 视觉编码器
+  - 预览版支持多语种图像问答、图片描述和看图推理
+sources:
+  - https://huggingface.co/utter-project/EuroVLM-9B-Preview
+  - https://huggingface.co/utter-project/EuroVLM-9B-Preview/commits/main
+  - https://huggingface.co/organizations/utter-project/activity/models
+  - https://eurollm.io/
+  - https://huggingface.co/utter-project/EuroVLM-9B-Preview/raw/main/config.json
+verified_at: 2026-12-29

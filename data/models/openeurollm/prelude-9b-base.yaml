@@ -1,0 +1,52 @@
+id: prelude-9b-base
+name: Prelude 9B Base
+vendor: openeurollm
+family: prelude
+tier: flagship
+generation: Base
+predecessor: null
+open_weights: true
+dates:
+  announced: 2026-12-02
+  ga: 2026-12-02
+  deprecated: null
+  retired: null
+specs:
+  context_window: 262144
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: 2025-12
+  params_b: 9
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/openeurollm/prelude-base
+  layers: 36
+  d: 4096
+  heads: 32
+  kv: 8
+  vocab: 262145
+  attn: GQA
+  tokens: 10
+  ctxTrain: 4096
+benchmarks:
+  - name: MMLU-Pro
+    score: 41.6
+    reported_by: vendor
+    source: https://github.com/OpenEuroLLM/post-training-hub/blob/main/results/prelude_9b_v3_scorecard.csv
+    evaluation:
+      benchmark_version: OpenEuroLLM 基座评测，pbase 行
+highlights:
+  - OpenEuroLLM 联盟的首款基座，采用 Qwen3 架构，在 Leonardo 超级计算机上用约 10 万亿个词元训练
+  - 训练序列长 4096，随后将上下文扩至 256K，尚未做对话微调
+sources:
+  - https://www.openeurollm.eu/blog/prelude-announcement
+  - https://www.openeurollm.eu/blog
+  - https://huggingface.co/openeurollm/prelude-base
+  - https://github.com/OpenEuroLLM/post-training-hub/blob/main/results/prelude_9b_v3_scorecard.csv
+verified_at: 2026-12-29

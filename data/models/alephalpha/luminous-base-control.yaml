@@ -1,0 +1,33 @@
+id: luminous-base-control
+name: Luminous-Base-Control
+vendor: alephalpha
+family: luminous
+tier: small
+generation: Control
+predecessor: null
+open_weights: false
+dates:
+  announced: 2023-06-05
+  ga: 2023-06-05
+  deprecated: null
+  retired: null
+specs:
+  context_window: null
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+  - 面向聊天和数字助手，接受单条指令，无需先给出多个示例
+  - 随 Luminous 的 Control 系列在 Aleph Alpha Playground 开放使用
+sources:
+  - https://aleph-alpha.com/en/news/multiple-ai-language-models-launched/
+  - https://github.com/Aleph-Alpha/intelligence-layer-sdk/blob/main/README.md
+verified_at: 2026-12-29

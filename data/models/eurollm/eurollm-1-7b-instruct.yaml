@@ -1,0 +1,41 @@
+id: eurollm-1-7b-instruct
+name: EuroLLM-1.7B-Instruct
+vendor: eurollm
+family: eurollm
+tier: small
+generation: '1'
+predecessor: null
+open_weights: true
+dates:
+  announced: 2024-09-24
+  ga: 2024-09-24
+  deprecated: null
+  retired: null
+specs:
+  context_window: 4096
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 1.657
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/utter-project/EuroLLM-1.7B-Instruct
+  d: 2048
+  heads: 16
+  kv: 8
+  attn: GQA
+  layers: 24
+benchmarks: []
+highlights:
+  - EuroLLM 首批多语种模型，覆盖欧盟全部官方语言
+  - 用 4 万亿个词元预训练，再用 EuroBlocks 训练通用指令遵循和翻译
+sources:
+  - https://arxiv.org/abs/2409.16235
+  - https://huggingface.co/utter-project/EuroLLM-1.7B-Instruct
+verified_at: 2026-12-29

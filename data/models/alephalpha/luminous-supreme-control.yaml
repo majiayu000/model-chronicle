@@ -1,0 +1,34 @@
+id: luminous-supreme-control
+name: Luminous-Supreme-Control
+vendor: alephalpha
+family: luminous
+tier: flagship
+generation: Control
+predecessor: null
+open_weights: false
+dates:
+  announced: 2023-06-05
+  ga: 2023-06-05
+  deprecated: null
+  retired: null
+specs:
+  context_window: null
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+  - 面向复杂问答，支持按指令完成任务，官方还用它判断影评情感
+  - 随 Luminous 的 Control 系列在 Aleph Alpha Playground 开放使用
+sources:
+  - https://aleph-alpha.com/en/news/multiple-ai-language-models-launched/
+  - https://github.com/Aleph-Alpha/intelligence-layer-sdk/blob/main/README.md
+  - https://aleph-alpha.com/en/blog/quality-diversity-through-ai-feedback/
+verified_at: 2026-12-29

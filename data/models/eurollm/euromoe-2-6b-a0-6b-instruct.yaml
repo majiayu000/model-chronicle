@@ -1,0 +1,50 @@
+id: euromoe-2-6b-a0-6b-instruct
+name: EuroMoE-2.6B-A0.6B-Instruct-2512
+vendor: eurollm
+family: euromoe
+tier: small
+generation: '2512'
+predecessor: null
+open_weights: true
+dates:
+  announced: 2025-06-10
+  ga: 2026-02-06
+  deprecated: null
+  retired: null
+specs:
+  context_window: null
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 2.61
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  source: https://huggingface.co/utter-project/EuroMoE-2.6B-A0.6B-Instruct-2512
+  total: 2.61
+  active: 0.6
+  experts: 64
+  topk: 8
+  layers: 24
+  d: 1024
+  heads: 8
+  kv: 2
+  attn: GQA
+benchmarks: []
+highlights:
+  - 每层从 64 个专家中选用 8 个，每个词元激活约 6 亿个参数
+  - 使用 EuroBlocks 进行多语种指令微调，覆盖通用任务和翻译
+  - 正式版模型卡的序列长度为 4096，配置的位置上限为 32,768，未确认可用窗口
+sources:
+  - https://huggingface.co/utter-project/EuroMoE-2.6B-A0.6B-Instruct-2512
+  - https://huggingface.co/utter-project/EuroMoE-2.6B-A0.6B-Instruct-2512/commits/main
+  - https://huggingface.co/utter-project/EuroMoE-2.6B-A0.6B-Instruct-Preview
+  - https://huggingface.co/utter-project/EuroMoE-2.6B-A0.6B-Instruct-Preview/commits/main
+  - https://huggingface.co/utter-project/EuroMoE-2.6B-A0.6B-Instruct-2512/raw/main/config.json
+  - https://huggingface.co/organizations/utter-project/activity/models
+verified_at: 2026-12-29

@@ -1,0 +1,51 @@
+id: smollm-1-7b-instruct
+name: SmolLM-1.7B-Instruct
+vendor: huggingface
+family: smollm
+tier: flagship
+generation: '1'
+predecessor: null
+open_weights: true
+dates:
+  announced: 2024-07-16
+  ga: 2024-07-16
+  deprecated: null
+  retired: null
+specs:
+  context_window: 2048
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 1.7
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/HuggingFaceTB/SmolLM-1.7B-Instruct/raw/main/config.json
+  layers: 24
+  d: 2048
+  heads: 32
+  kv: 32
+  vocab: 49152
+  attn: MHA
+benchmarks:
+  - name: MMLU-Pro
+    score: 11.7
+    reported_by: vendor
+    source: https://huggingface.co/HuggingFaceTB/SmolLM2-1.7B-Instruct
+    evaluation:
+      benchmark_version: 多选式 MCF
+      harness: LightEval，零样本，SmolLM2 指令版对照表
+highlights:
+  - 采用 24 层解码器，用 1 万亿个词元预训练，首版以 HelpSteer 做偏好优化
+  - 指令训练覆盖日常问答和编程，官方同步提供可在本地运行的权重
+sources:
+  - https://huggingface.co/blog/smollm
+  - https://huggingface.co/HuggingFaceTB/SmolLM-1.7B-Instruct
+  - https://huggingface.co/HuggingFaceTB/SmolLM-1.7B-Instruct/raw/main/config.json
+  - https://huggingface.co/HuggingFaceTB/SmolLM2-1.7B-Instruct
+verified_at: 2026-12-29

@@ -208,6 +208,17 @@
     "evollm-jp": "EvoLLM-JP",
     "evovlm-jp": "EvoVLM-JP",
     tinyswallow: "TinySwallow",
+    bienenelfe: "Bienenelfe",
+    luminous: "Luminous",
+    pharia: "Pharia",
+    eurollm: "EuroLLM",
+    euromoe: "EuroMoE",
+    eurovlm: "EuroVLM",
+    idefics: "Idefics",
+    smollm: "SmolLM",
+    smolvlm: "SmolVLM",
+    prelude: "Prelude",
+    apertus: "Apertus",
   };
   function seriesOf(model) {
     let family = model.family;

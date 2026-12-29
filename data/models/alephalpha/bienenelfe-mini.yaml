@@ -1,0 +1,72 @@
+id: bienenelfe-mini
+name: Bienenelfe-Mini
+vendor: alephalpha
+family: bienenelfe
+tier: small
+generation: Mini
+predecessor: null
+open_weights: true
+reasoning: true
+dates:
+  announced: 2026-12-12
+  ga: 2026-12-12
+  deprecated: null
+  retired: null
+specs:
+  context_window: 262144
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: 2026-06
+  params_b: 11.9
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  source: https://huggingface.co/Aleph-Alpha/Bienenelfe-Mini
+  total: 11.9
+  active: 0.65
+  experts: 384
+  topk: 6
+  shared: 1
+  layers: 50
+  d: 1024
+  heads: 20
+  kv: 2
+  vocab: 128000
+  ctxTrain: 262144
+benchmarks:
+  - name: GPQA Diamond
+    score: 73.9
+    reported_by: vendor
+    source: https://huggingface.co/Aleph-Alpha/Bienenelfe-Mini
+    evaluation:
+      benchmark_version: 英语
+      harness: Aleph Alpha eval-framework
+      reasoning_effort: 高
+  - name: AIME 2025
+    score: 82.1
+    reported_by: vendor
+    source: https://huggingface.co/Aleph-Alpha/Bienenelfe-Mini
+    evaluation:
+      benchmark_version: 英语
+      harness: Aleph Alpha eval-framework
+      reasoning_effort: 高
+  - name: SWE-bench Verified
+    score: 57.8
+    reported_by: vendor
+    source: https://huggingface.co/Aleph-Alpha/Bienenelfe-Mini
+    evaluation:
+      benchmark_version: Verified
+      harness: Harbor，使用 OpenCode
+      reasoning_effort: 高
+highlights:
+  - 面向研究实验，支持工具调用和多步推理，官方不建议用于生产部署
+  - 每个词元激活约 0.65B 参数，原生上下文为 256K，可外推至 1,048,576 个词元
+sources:
+  - https://aleph-alpha.com/en/model-documentation/
+  - https://huggingface.co/Aleph-Alpha/Bienenelfe-Mini
+verified_at: 2026-12-29

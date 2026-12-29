@@ -124,6 +124,11 @@ verified_at: 2026-09-24
 | naver | `hyperclova-x`、`hyperclova-x-seed` |
 | preferrednetworks | `plamo`、`plamo-nict`、`plamo-prime` |
 | sakanaai | `evollm-jp`、`evovlm-jp`、`tinyswallow` |
+| alephalpha | `bienenelfe`、`luminous`、`pharia` |
+| eurollm | `eurollm`、`euromoe`、`eurovlm` |
+| huggingface | `idefics`、`smollm`、`smolvlm` |
+| openeurollm | `prelude` |
+| swissai | `apertus` |
 
 ## tier 判定
 

@@ -143,6 +143,27 @@
       searchLabel: "Sakana AI",
       color: "#AEA0F2",
     },
+    alephalpha: {
+      label: "Aleph Alpha",
+      searchLabel: "Aleph Alpha",
+      color: "#A598E4",
+    },
+    eurollm: { label: "EuroLLM", searchLabel: "EuroLLM", color: "#7C9DE4" },
+    huggingface: {
+      label: "Hugging Face",
+      searchLabel: "Hugging Face / SmolLM",
+      color: "#F8D749",
+    },
+    openeurollm: {
+      label: "OpenEuroLLM",
+      searchLabel: "OpenEuroLLM / Prelude",
+      color: "#81BADB",
+    },
+    swissai: {
+      label: "Swiss AI",
+      searchLabel: "Swiss AI / Apertus",
+      color: "#EB8187",
+    },
   };
   const VENDORS = Object.keys(V),
     TIERS = ["flagship", "mid", "small"];

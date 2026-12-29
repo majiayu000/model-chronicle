@@ -1,0 +1,51 @@
+id: smolvlm-2-2b-instruct
+name: SmolVLM 2.2B Instruct
+vendor: huggingface
+family: smolvlm
+tier: flagship
+generation: '1'
+predecessor: null
+open_weights: true
+dates:
+  announced: 2024-11-26
+  ga: 2024-11-26
+  deprecated: null
+  retired: null
+specs:
+  context_window: 16384
+  max_output: null
+  modalities_in:
+    - text
+    - image
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 2.2
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/HuggingFaceTB/SmolVLM-Instruct/raw/main/config.json
+  layers: 24
+  d: 2048
+  heads: 32
+  kv: 32
+  vocab: 49155
+  attn: MHA
+benchmarks:
+  - name: MMMU
+    score: 38.8
+    reported_by: vendor
+    source: https://huggingface.co/HuggingFaceTB/SmolVLM-Instruct
+    evaluation:
+      benchmark_version: 验证集
+highlights:
+  - 基于 SmolLM2 增加视觉理解，每个 384 × 384 图块编码为 81 个视觉词元
+  - 可输入多张图片和文字，生成图片描述、问答或故事
+sources:
+  - https://huggingface.co/blog/smolvlm
+  - https://huggingface.co/HuggingFaceTB/SmolVLM-Instruct
+  - https://huggingface.co/HuggingFaceTB/SmolVLM-256M-Instruct
+  - https://huggingface.co/HuggingFaceTB/SmolVLM-Instruct/raw/main/config.json
+verified_at: 2026-12-29

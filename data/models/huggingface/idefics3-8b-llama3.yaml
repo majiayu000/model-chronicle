@@ -1,0 +1,50 @@
+id: idefics3-8b-llama3
+name: Idefics3-8B-Llama3
+vendor: huggingface
+family: idefics
+tier: flagship
+generation: '3'
+predecessor: idefics2-8b
+open_weights: true
+dates:
+  announced: 2024-08-06
+  ga: 2024-08-06
+  deprecated: null
+  retired: null
+specs:
+  context_window: 131072
+  max_output: null
+  modalities_in:
+    - text
+    - image
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 8
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/HuggingFaceM4/Idefics3-8B-Llama3/raw/main/config.json
+  layers: 32
+  d: 4096
+  heads: 32
+  kv: 8
+  vocab: 128259
+  attn: GQA
+benchmarks:
+  - name: MMMU
+    score: 46.6
+    reported_by: vendor
+    source: https://huggingface.co/HuggingFaceM4/Idefics3-8B-Llama3
+    evaluation:
+      benchmark_version: 验证集
+highlights:
+  - 将 SigLIP 视觉编码器与 Llama 3.1 8B Instruct 连接，用于图文对话和文档问答
+  - 每个 364 × 364 像素的图块编码成 169 个视觉词元
+sources:
+  - https://huggingface.co/posts/merve/564910582286617
+  - https://huggingface.co/HuggingFaceM4/Idefics3-8B-Llama3
+  - https://huggingface.co/HuggingFaceM4/Idefics3-8B-Llama3/raw/main/config.json
+verified_at: 2026-12-29

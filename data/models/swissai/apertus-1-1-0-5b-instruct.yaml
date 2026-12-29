@@ -1,0 +1,44 @@
+id: apertus-1-1-0-5b-instruct
+name: Apertus 1.1 Mini 0.5B Instruct
+vendor: swissai
+family: apertus
+tier: small
+generation: '1.1'
+predecessor: null
+open_weights: true
+dates:
+  announced: 2026-05
+  ga: 2026-05
+  deprecated: null
+  retired: null
+specs:
+  context_window: 4096
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 0.5
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/swiss-ai/Apertus-v1.1-0.5B-Instruct/raw/main/config.json
+  layers: 20
+  d: 1024
+  heads: 16
+  kv: 4
+  vocab: 131072
+  attn: GQA
+benchmarks: []
+highlights:
+  - 从 Apertus 8B 蒸馏，在 1.7 万亿个词元上训练后做指令微调
+  - 20 层解码器共享输入与输出嵌入，面向内存紧张的设备
+sources:
+  - https://arxiv.org/html/2605.29128v1
+  - https://apertus-ai.org/articles/2026-06-apertus-mini/
+  - https://huggingface.co/swiss-ai/Apertus-v1.1-0.5B-Instruct
+  - https://huggingface.co/swiss-ai/Apertus-v1.1-0.5B-Instruct/raw/main/config.json
+verified_at: 2026-12-29

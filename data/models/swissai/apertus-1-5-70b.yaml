@@ -1,0 +1,93 @@
+id: apertus-1-5-70b
+name: Apertus 1.5 70B
+vendor: swissai
+family: apertus
+tier: flagship
+generation: '1.5'
+predecessor: apertus-70b-instruct
+open_weights: true
+reasoning: true
+dates:
+  announced: 2026-07-24
+  ga: 2026-07-24
+  deprecated: null
+  retired: null
+specs:
+  context_window: 262144
+  max_output: null
+  modalities_in:
+    - text
+    - image
+    - audio
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 70
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://arxiv.org/html/2610.15542v1
+  vision: early
+  vocab: 266440
+  tokens: 17
+benchmarks:
+  - name: MMLU
+    score: 76.5
+    reported_by: vendor
+    source: https://arxiv.org/html/2610.15542v1
+    evaluation:
+      benchmark_version: 英语
+      harness: Swiss AI lm-evaluation-harness 4ac31da，vLLM
+      reasoning_effort: 关闭思考
+  - name: MMLU-Pro
+    score: 56.4
+    reported_by: vendor
+    source: https://arxiv.org/html/2610.15542v1
+    evaluation:
+      benchmark_version: 英语
+      harness: Swiss AI lm-evaluation-harness 4ac31da，vLLM
+      reasoning_effort: 关闭思考
+  - name: HumanEval
+    score: 70.3
+    reported_by: vendor
+    source: https://arxiv.org/html/2610.15542v1
+    evaluation:
+      benchmark_version: pass@1
+      harness: Swiss AI lm-evaluation-harness 4ac31da，vLLM
+      reasoning_effort: 关闭思考
+  - name: AIME 2024
+    score: 27.9
+    reported_by: vendor
+    source: https://arxiv.org/html/2610.15542v1
+    evaluation:
+      benchmark_version: mean@8
+      harness: Swiss AI lm-evaluation-harness 4ac31da，vLLM
+      reasoning_effort: 开启思考
+  - name: AIME 2025
+    score: 21.7
+    reported_by: vendor
+    source: https://arxiv.org/html/2610.15542v1
+    evaluation:
+      benchmark_version: mean@8
+      harness: Swiss AI lm-evaluation-harness 4ac31da，vLLM
+      reasoning_effort: 开启思考
+  - name: MMMU
+    score: 44.2
+    reported_by: vendor
+    source: https://arxiv.org/html/2610.15542v1
+    evaluation:
+      benchmark_version: 技术报告表 34
+      harness: 贪心解码，生成预算 16,384 个词元
+      reasoning_effort: 关闭思考
+highlights:
+  - 在同尺寸初代模型上追加 2 万亿个词元的多模态训练，将上下文扩至 256K
+  - 支持文字、图片和音频交错输入，输出文字
+  - 可手动开启思考，官方暂不支持在思考模式下调用工具
+sources:
+  - https://apertus-ai.org/articles/2026-07-apertus-1-5/
+  - https://huggingface.co/swiss-ai/Apertus-v1.5-70B
+  - https://arxiv.org/html/2610.15542v1
+  - https://arxiv.org/html/2509.14233v1
+verified_at: 2026-12-29

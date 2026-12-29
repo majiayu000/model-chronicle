@@ -7,7 +7,8 @@ export const VENDORS = [
   "meituan", "sensetime", "xiaomi", "databricks", "essentialai", "nousresearch",
   "primeintellect", "reflection", "reka", "thinkingmachines", "upstage", "arcee",
   "perplexity", "snowflake", "togetherai", "writer", "elyza", "lgresearch",
-  "naver", "preferrednetworks", "sakanaai",
+  "naver", "preferrednetworks", "sakanaai", "alephalpha", "eurollm", "huggingface",
+  "openeurollm", "swissai",
 ] as const;
 export const TIERS = ["flagship", "mid", "small"] as const;
 export const BENCHMARKS = [
@@ -75,4 +76,9 @@ export const FAMILIES: Record<(typeof VENDORS)[number], readonly string[]> = {
   naver: ["hyperclova-x", "hyperclova-x-seed"],
   preferrednetworks: ["plamo", "plamo-nict", "plamo-prime"],
   sakanaai: ["evollm-jp", "evovlm-jp", "tinyswallow"],
+  alephalpha: ["bienenelfe", "luminous", "pharia"],
+  eurollm: ["eurollm", "euromoe", "eurovlm"],
+  huggingface: ["idefics", "smollm", "smolvlm"],
+  openeurollm: ["prelude"],
+  swissai: ["apertus"],
 };

@@ -1,0 +1,45 @@
+id: eurollm-1-5-9b-base
+name: EuroLLM1.5-9B-Base
+vendor: eurollm
+family: eurollm
+tier: mid
+generation: '1.5'
+predecessor: null
+open_weights: true
+dates:
+  announced: 2026-07-06
+  ga: null
+  deprecated: null
+  retired: null
+specs:
+  context_window: null
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 9
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks:
+  - name: HumanEval
+    score: 41.5
+    reported_by: vendor
+    source: https://huggingface.co/utter-project/EuroLLM1.5-9B-Base
+    evaluation:
+      benchmark_version: 英语，基座初步评测
+  - name: MMLU
+    score: 65.8
+    reported_by: vendor
+    source: https://huggingface.co/utter-project/EuroLLM1.5-9B-Base
+    evaluation:
+      benchmark_version: 英语，基座初步评测
+highlights:
+  - 面向欧洲多语种文本续写，未进行指令微调或人类偏好对齐
+  - 模型卡列出英语及多语种的初步评测，完整评测设置尚未公布
+sources:
+  - https://huggingface.co/utter-project/EuroLLM1.5-9B-Base
+  - https://huggingface.co/organizations/utter-project/activity/models
+verified_at: 2026-12-29
