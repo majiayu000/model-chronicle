@@ -942,6 +942,102 @@
               display: none;
             }
           }
+          .focus-group {
+            border: 1px solid #454750;
+            border-radius: 6px;
+            background: transparent;
+            color: #e9e9e9;
+            padding: 5px 9px;
+            cursor: pointer;
+          }
+          .focus-group[aria-pressed="true"] {
+            border-color: #d4f53c;
+            color: #d4f53c;
+          }
+          .trend-point:is(:focus-visible, :hover) {
+            opacity: 1 !important;
+            z-index: 5 !important;
+            outline: 2px solid #fff;
+            outline-offset: 3px;
+          }
+          .point-info {
+            position: absolute;
+            pointer-events: none;
+            display: none;
+            min-width: 142px;
+            width: max-content;
+            max-width: 202px;
+            padding: 6px 9px;
+            background: #ecebe6;
+            color: #0e0f11;
+            border-radius: 5px;
+            font-size: 12px;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+            box-shadow: 0 3px 12px #0004;
+          }
+          .trend-point:is(:focus-visible, :hover) .point-info {
+            display: block;
+          }
+          .trend-point[data-side="right"] .point-info {
+            left: 16px;
+          }
+          .trend-point[data-side="left"] .point-info {
+            right: 16px;
+          }
+          .trend-point[data-anchor="bottom"] .point-info {
+            top: -6px;
+          }
+          .trend-point[data-anchor="top"] .point-info {
+            bottom: -6px;
+          }
+          .trend-point .plot-tag {
+            display: none;
+            position: absolute;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 11px;
+            color: #eaf7ab;
+            background: #15171be8;
+            border-radius: 4px;
+            padding: 3px 6px;
+            width: max-content;
+            max-width: 175px;
+            overflow: hidden;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+          }
+          .trend-point[data-side="left"] .plot-tag {
+            left: auto;
+            right: -5px;
+            transform: none;
+          }
+          .trend-point[data-anchor="bottom"] .plot-tag {
+            top: 16px;
+            bottom: auto;
+          }
+          @media (min-width: 761px) {
+            .trend-point:not(:hover, :focus-visible) .plot-tag {
+              display: block;
+            }
+          }
+          .run-line small {
+            grid-column: 1/-1;
+            color: #a9abb2;
+            overflow-wrap: anywhere;
+            font-size: 11px;
+            line-height: 1.55;
+          }
+          .benchmark-runs[open] {
+            max-height: 65vh;
+            overflow: auto;
+          }
+          .benchmark-runs summary {
+            position: sticky;
+            top: 0;
+            background: #141518;
+          }
           .benchmark-runs {
             background: #141518;
             border-radius: 10px;
@@ -954,7 +1050,7 @@
             color: #d9dce2;
           }
           .benchmark-runs summary:hover,
-          .benchmark-runs details[open] {
+          .benchmark-runs[open] summary {
             color: #d4f53c;
           }
           .run-line {
@@ -3898,6 +3994,15 @@
                   >观测 n={{ trend.count }} · 可比 n={{ trend.comparableCount }}
                   · {{ trend.comparisonGroup }}</span
                 >
+                <sc-if value="{{ trend.hasGroups }}"
+                  ><button
+                    class="focus-group"
+                    aria-pressed="{{ trend.groupOnly }}"
+                    onClick="{{ trend.toggleGroup }}"
+                  >
+                    只看本组
+                  </button></sc-if
+                >
                 <span
                   style="
                     display: flex;
@@ -4005,27 +4110,23 @@
                   ></sc-for>
                   <sc-for list="{{ trend.points }}" as="p">
                     <a
-                      href="#"
+                      class="trend-point"
+                      data-side="{{ p.side }}"
+                      data-anchor="{{ p.anchor }}"
+                      href="{{ p.href }}"
                       onClick="{{ p.go }}"
-                      title="{{ p.tip }}"
                       aria-label="{{ p.tip }}"
-                      style="opacity:{{ p.emphasis }};position:absolute;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:50%;z-index:2;left:{{ p.left }}%;top:{{ p.top }}%;background:{{ p.fill }};border:2px solid {{ p.color }}"
-                      style-hover="transform:scale(1.5)"
-                    ></a>
-                    <sc-if value="{{ p.label }}"
-                      ><span
-                        class="plot-tag"
-                        style="position:absolute;transform:translate(9px,-19px);font-size:11px;white-space:nowrap;z-index:1;left:{{ p.left }}%;top:{{ p.top }}%"
-                        >{{ p.name }}
-                        <span
-                          style="
-                            font-family: &quot;Geist Mono&quot;, monospace;
-                            color: #9a9ca3;
-                          "
-                          >{{ p.score }}</span
-                        ></span
-                      ></sc-if
+                      style="opacity:{{ p.emphasis }};position:absolute;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:50%;z-index:{{ p.layer }};left:{{ p.left }}%;top:{{ p.top }}%;background:{{ p.fill }};border:2px solid {{ p.color }}"
                     >
+                      <sc-if value="{{ p.label }}"
+                        ><span class="plot-tag"
+                          >{{ p.name }} · {{ p.score }}</span
+                        ></sc-if
+                      >
+                      <span class="point-info" aria-hidden="true"
+                        >{{ p.tip }}</span
+                      >
+                    </a>
                   </sc-for>
                 </div>
               </div>
@@ -4049,12 +4150,12 @@
                   padding: 0 5px;
                 "
                 >note</span
-              >横轴为型号发布日期。每个点代表一条观测，同一型号可有多次评测。淡色点来自其他条件，领先成绩和分差只用所选组计算。
+              >横轴为型号发布日期。每个点代表一条观测，点击可查型号。淡色点来自其他条件，领先成绩和分差只用所选组计算。
             </div>
-            <sc-if value="{{ trend.hasGroups }}">
+            <sc-if value="{{ trend.hasRuns }}">
               <details class="benchmark-runs">
                 <summary>
-                  本组成绩与原始来源 · {{ trend.comparableCount }} 个型号
+                  {{ trend.resultsTitle }} · {{ trend.shown }} 条
                 </summary>
                 <sc-for list="{{ trend.runs }}" as="result">
                   <div class="run-line">
@@ -4070,6 +4171,7 @@
                       rel="noopener noreferrer"
                       >来源 ↗</a
                     >
+                    <small>{{ result.report }}</small>
                   </div>
                 </sc-for>
               </details>

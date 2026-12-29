@@ -46,6 +46,8 @@
       const comparablePts = pts.filter(
         (p) => comparable.name && p.b.comparison_group === comparable.name,
       );
+      const groupOnly = !!(s.groupOnly && comparable.name);
+      const visible = groupOnly ? comparablePts : pts;
       const step = (list) => {
         const f = [];
         let best = -1;
@@ -95,7 +97,17 @@
           n: models.filter((m) => MC.bench(m, b) != null).length,
           pick: () => set({ bench: b }),
         })),
-        points: pts.map((p) => ({
+        groupOnly,
+        toggleGroup: () => set({ groupOnly: !groupOnly }),
+        hasRuns: visible.length > 0,
+        resultsTitle: groupOnly
+          ? "本组成绩与原始来源"
+          : "按发布时间查阅全部观测",
+        shown: visible.length,
+        points: visible.map((p) => ({
+          href: "#/detail/" + p.m.id,
+          side: pct(p.t) > 60 ? "left" : "right",
+          anchor: p.v > 82 ? "bottom" : "top",
           left: pct(p.t),
           top: 100 - p.v,
           bottom: p.v,
@@ -113,7 +125,7 @@
           date: p.m.date,
           frontier: fset.has(p),
           openFrontier: oset.has(p) && !fset.has(p),
-          label: fset.has(p) || oset.has(p),
+          label: p === fAll.at(-1),
           go: open(p.m.id),
         })),
         hAll: segsOf(fAll, endT).filter((x) => !x.v),
@@ -123,11 +135,22 @@
         yTicks: [0, 20, 40, 60, 80, 100].map((v) => ({ v, top: 100 - v })),
         xTicks,
         count: pts.length,
-        runs: comparablePts
+        runs: visible
           .slice()
-          .sort((a, b) => b.v - a.v || b.t - a.t)
+          .sort((a, b) =>
+            groupOnly
+              ? b.v - a.v || b.t - a.t
+              : b.t - a.t || a.m.name.localeCompare(b.m.name),
+          )
           .map(({ m, b }) => ({
             name: m.name,
+            report: [
+              b.reported_by === "vendor" ? "厂商" : "第三方",
+              b.comparison_group || b.evaluation?.harness,
+              b.model_snapshot,
+            ]
+              .filter(Boolean)
+              .join(" · "),
             score: b.score,
             date: m.date,
             source: b.source,

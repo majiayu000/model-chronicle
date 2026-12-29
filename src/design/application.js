@@ -595,6 +595,7 @@ class Component extends DCLogic {
       });
       v.trend.points.forEach((p) => {
         p.fill = p.open ? "#141518" : p.color;
+        p.layer = p.emphasis === 1 ? 3 : 2;
         p.tip = p.name + " · " + p.score + " · " + p.date + " · " + p.protocol;
       });
       v.trend.bestClosedAny = v.trend.bestAll;

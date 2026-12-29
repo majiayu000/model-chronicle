@@ -742,6 +742,14 @@ it("uses the requested run when a vendor and an independent group report the sam
   expect(mc.bench(mc.byId.first,benchmark,"external")).toEqual(40);
   expect(mc.bench(mc.byId.first,benchmark,"unmatched")).toBeNull();
   expect(render({...common,view:"trends"}).trend).toMatchObject({count:4,comparableCount:2,bestAll:80,bestClosed:40,leader:"second"});
+  const isolated = render({ ...common, view:"trends", groupOnly:true }).trend;
+  expect(isolated.points.map(p => p.score)).toEqual([40,80]);
+  expect(isolated.runs.map(p => p.score)).toEqual([80,40]);
+  expect(isolated.points.filter(p => p.label).map(p => p.name)).toEqual(["second"]);
+  expect(render({ ...common, view:"trends" }).trend.runs).toHaveLength(4);
+  const alone = render({ ...common, view:"trends", groupOnly:true, tiers:[], vendors:[] }).trend;
+  expect(alone.groupOnly).toBe(false);
+  expect(mc.route.parse(mc.route.serialize({...common,view:"trends",groupOnly:true})).groupOnly).toBe(true);
   expect(render({...common,view:"catchup"}).cu.rows[0]).toMatchObject({score:40,openScore:80,lag:31});
   const compared = render({...common,view:"compare",cmp:["first","second"]}).cp.bench[0];
   expect(compared.cells.map(c=>[c.v,c.best])).toEqual([[40,false],[80,true]]);

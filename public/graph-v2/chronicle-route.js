@@ -38,6 +38,7 @@
       archMode: "total",
       thr: {},
       diffOnly: false,
+      groupOnly: false,
       cmp: null,
       groups: {},
       lifeMode: "all",
@@ -78,6 +79,7 @@
     if (q.has("bench") && MC.BENCH.includes(q.get("bench")))
       state.bench = q.get("bench");
     state.diffOnly = q.get("diff") === "1";
+    state.groupOnly = q.get("groupOnly") === "1";
     if (q.has("threshold")) {
       const value = Number(q.get("threshold"));
       if (
@@ -138,6 +140,7 @@
     if (s.cmp !== null && s.cmp !== undefined) q.set("cmp", s.cmp.join(","));
     if (s.bench) q.set("bench", s.bench);
     if (s.diffOnly) q.set("diff", "1");
+    if (s.groupOnly) q.set("groupOnly", "1");
     if (s.thr?.[s.bench] !== undefined)
       q.set("threshold", String(s.thr[s.bench]));
     if (s.groups && Object.keys(s.groups).length)
