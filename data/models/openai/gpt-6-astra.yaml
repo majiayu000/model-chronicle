@@ -63,6 +63,14 @@ benchmarks:
       tools: false
       reasoning_effort: none
       harness: ARC Prize · ARC-AGI Benchmarking · 直接预测输出网格，单轮评测，每题两次机会 · 逐型号输出上限未核实
+  - name: Terminal-Bench 4.0
+    score: 58.2
+    reported_by: vendor
+    source: https://openai.com/index/introducing-gpt-6-1-terra/
+    evaluation:
+      benchmark_version: Terminal-Bench 4.0
+      reasoning_effort: max
+      harness: OpenAI 在 GPT-6.1 Terra 发布图中公布，未列评测框架和重复次数
 highlights:
   - GPT-6 系列首个旗舰型号，面向跨工具的复杂专业工作、编程和科学研究
   - 9 月 3 日仅向部分组织开放，9 月 4 日确认 API 以及 ChatGPT Work 和 Codex 的 Pro 等用户已可使用
@@ -80,4 +88,5 @@ sources:
   - https://cognition.com/blog/frontier-code-2.0
   - https://arcprize.org/results/openai-gpt-6-astra
   - https://arcprize.org/policy
+  - https://openai.com/index/introducing-gpt-6-1-terra/
 verified_at: 2026-12-29

@@ -33,11 +33,19 @@ arch:
   heads: 32
   kv: 8
   vocab: 128000
-benchmarks: []
+benchmarks:
+  - name: MMMU
+    score: 47.2
+    reported_by: vendor
+    source: https://huggingface.co/LiquidAI/LFM3-VL-2B
+    evaluation:
+      benchmark_version: MMMU 验证集
+      harness: LFM3-VL-2B 模型卡对照项，vLLM 0.27.1，LFM2.5-VL-3B 无思考模式
 highlights:
   - 沿用 LFM2-VL-3B 的图文处理方式，改进视觉理解和工具调用，直接给出回答
 sources:
   - https://www.liquid.ai/blog/lfm2-5-vl-3b
   - https://huggingface.co/LiquidAI/LFM2.5-VL-3B
   - https://huggingface.co/LiquidAI/LFM2.5-VL-3B/blob/main/config.json
+  - https://huggingface.co/LiquidAI/LFM3-VL-2B
 verified_at: 2026-12-29

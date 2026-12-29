@@ -55,6 +55,14 @@ benchmarks:
       harness: Vals AI · mini-swe-agent · 仅 Bash · Harbor / Daytona · 每题 8 小时，无步数或费用上限，全部测试通过才计分 · 3 轮 pass@1 取平均（avg@3） · temperature、top_p 未列数值
       reasoning_effort: reasoning_effort=max，max_output_tokens=128000
     comparison_group: Vals AI · Terminal-Bench 4.0 · GPT-5.6 至 GPT-6.2 · max
+  - name: Terminal-Bench 4.0
+    score: 21.5
+    reported_by: vendor
+    source: https://openai.com/index/introducing-gpt-6-1-terra/
+    evaluation:
+      benchmark_version: Terminal-Bench 4.0
+      reasoning_effort: max
+      harness: OpenAI 在 GPT-6.1 Terra 发布图中公布，未列评测框架和重复次数
 highlights:
   - 定位在 Sol 与 Luna 之间，兼顾日常任务质量和调用成本
   - 2026 年 12 月 23 日部分 ChatGPT 与 Codex 用户停止使用此型号，该调整不影响 OpenAI API
@@ -68,4 +76,5 @@ sources:
   - https://openai.com/index/advancing-the-price-performance-frontier-with-gpt-5-6/
   - https://help.openai.com/en/articles/9624314-model-release-notes
   - https://www.vals.ai/benchmarks/terminal-bench-4
+  - https://openai.com/index/introducing-gpt-6-1-terra/
 verified_at: 2026-12-29

@@ -1,5 +1,5 @@
 id: internlm-2-1-8b-chat
-name: InternLM2-1.8B-Chat
+name: InternLM2-Chat-1.8B
 vendor: internlm
 family: internlm
 tier: small
@@ -15,9 +15,9 @@ specs:
   context_window: 32768
   max_output: null
   modalities_in:
-  - text
+    - text
   modalities_out:
-  - text
+    - text
   knowledge_cutoff: null
   params_b: 1.8
   pricing:
@@ -25,12 +25,12 @@ specs:
     output_per_mtok: null
 benchmarks: []
 highlights:
-- 在监督微调后继续用人类反馈对齐，支持函数调用
+  - 在监督微调后继续用人类反馈对齐，支持函数调用
 sources:
-- https://github.com/InternLM/InternLM
-- https://arxiv.org/html/2403.17297v1
-- https://huggingface.co/internlm/internlm2-chat-1_8b
-- https://huggingface.co/internlm/internlm2-chat-1_8b/blob/main/config.json
+  - https://github.com/InternLM/InternLM
+  - https://arxiv.org/html/2403.17297v1
+  - https://huggingface.co/internlm/internlm2-chat-1_8b
+  - https://huggingface.co/internlm/internlm2-chat-1_8b/blob/main/config.json
 verified_at: '2026-12-29'
 arch:
   type: dense
