@@ -49,6 +49,14 @@ benchmarks:
     evaluation:
       benchmark_version: Codex HumanEval
       harness: 0-shot，pass@1，Python 函数合成
+  - name: Multilingual MMLU
+    score: 61.2
+    reported_by: vendor
+    source: https://www.anthropic.com/claude-3-model-card
+    evaluation:
+      benchmark_version: Multilingual MMLU（Okapi 译本）
+      reasoning_effort: 5-shot
+      harness: Claude 3 模型卡表 5 的多语言总分，未披露加权方式。未列出 Instant 1.2 的逐语言成绩
 highlights:
   - 增强数学、编程和多语言问答能力
   - 能生成更长、更有条理的回答，更好地遵循格式要求
@@ -59,4 +67,5 @@ sources:
   - https://www.anthropic.com/news/claude-2-1
   - https://assets.claude.com/1b1ea2c43d8dd058f6a331a8097e05ea40d626c6.pdf
   - https://assets.claude.com/bd2a28d2535bfb0494cc8e2a3bf135d2e7523226.pdf
+  - https://www.anthropic.com/claude-3-model-card
 verified_at: 2026-12-29

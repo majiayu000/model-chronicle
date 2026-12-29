@@ -60,4 +60,11 @@ sources:
   - https://platform.kimi.com/docs/pricing/chat
   - https://platform.kimi.com/docs/api/models-overview
   - https://platform.kimi.ai/docs/api/chat
+  - https://platform.kimi.ai/docs/pricing/chat
 verified_at: 2026-11-24
+price_history:
+  - observed_at: 2026-12-29
+    input_per_mtok: 2
+    output_per_mtok: 10
+    source: https://platform.kimi.ai/docs/pricing/chat
+    note: Kimi 国际站常规按量版标准文本价格，未使用缓存、高速版或批处理

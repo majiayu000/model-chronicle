@@ -14,7 +14,7 @@ dates:
   retired: null
 specs:
   context_window: 131072
-  max_output: null
+  max_output: 128000
   modalities_in:
     - text
   modalities_out:
@@ -45,8 +45,19 @@ benchmarks:
 highlights:
   - 在 Phi-4-mini 基础上用经过验证的数学解题过程训练，重点提升多步数学推理
   - 沿用 3.8B 稠密架构和分组查询注意力
+  - 最大输出取自 Azure 托管端点的文本输出上限，自部署时以具体推理配置为准
+  - Foundry 计划于 2027 年 1 月 17 日停用该托管端点，建议转到 Managed Compute 的 microsoft--phi-4，自部署权重不受影响
 sources:
   - https://azure.microsoft.com/en-us/blog/one-year-of-phi-small-language-models-making-big-leaps-in-ai/
   - https://huggingface.co/microsoft/Phi-4-mini-reasoning
   - https://huggingface.co/microsoft/Phi-4-mini-reasoning/blob/main/config.json
+  - https://learn.microsoft.com/en-us/azure/machine-learning/concept-models-featured?view=azureml-api-2
+  - https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+  - https://prices.azure.com/api/retail/prices?%24filter=productName+eq+%27Azure+Phi+Models%27+and+armRegionName+eq+%27eastus%27+and+priceType+eq+%27Consumption%27
 verified_at: 2026-12-29
+price_history:
+  - observed_at: 2026-12-29
+    input_per_mtok: 0.075
+    output_per_mtok: 0.3
+    source: https://prices.azure.com/api/retail/prices?%24filter=productName+eq+%27Azure+Phi+Models%27+and+armRegionName+eq+%27eastus%27+and+priceType+eq+%27Consumption%27
+    note: Azure 美东区按量文本推理，每千 token 的标准零售价换算至每百万 token

@@ -143,9 +143,9 @@ verified_at: 2026-09-24
 
 ## 基准白名单
 
-`SWE-bench Verified`、`GPQA Diamond`、`MMLU`、`MMLU-Pro`、`AIME 2024`、`AIME 2025`、`MMMU`、`HumanEval`、`IFEval`、`FrontierCode 2.0 Main`
+`SWE-bench Verified`、`GPQA Diamond`、`MMLU`、`MMLU-Pro`、`AIME 2024`、`AIME 2025`、`MMMU`、`HumanEval`、`IFEval`、`FrontierCode 2.0 Main`、`Multilingual MMLU`、`MMMLU`
 
-同一型号可以有多个来源的同名成绩。评测条件不同时保留各条观测，计算时只用当前选中组的记录。IFEval 使用整题严格通过率（prompt-level strict），不混入逐指令或宽松口径。HELM 的整题重算值在每条评测说明中注明算式和分母。
+同一型号可以有多个来源的同名成绩。评测条件不同时保留各条观测，计算时只用当前选中组的记录。IFEval 的整题严格通过率（prompt-level strict）不与逐指令、宽松或未注明口径的分数混算。HELM 的整题重算值在每条评测说明中注明算式和分母。Multilingual MMLU 单列多语言翻译题集，保留具体译本和设置，不能与原始英文 MMLU 或 14 种非英语的 MMMLU 混算。
 
 ## 硬规则
 

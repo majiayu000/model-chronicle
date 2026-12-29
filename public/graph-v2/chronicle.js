@@ -196,6 +196,8 @@
     "HumanEval",
     "IFEval",
     "FrontierCode 2.0 Main",
+    "Multilingual MMLU",
+    "MMMLU",
   ];
   // Only schema-validated YAML records are shown and used in analysis.
   const verified = window.__CHRONICLE_MODELS__ || [];

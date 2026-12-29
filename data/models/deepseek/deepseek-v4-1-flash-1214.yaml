@@ -14,7 +14,7 @@ dates:
   retired: null
 specs:
   context_window: 1000000
-  max_output: 384000
+  max_output: 393216
   modalities_in:
     - text
     - image
@@ -45,7 +45,7 @@ arch:
   source: https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/raw/main/config.json
 benchmarks: []
 highlights:
-  - 网页、App 和 API 同步升级，调用名沿用 deepseek-flash
+  - 网页、App 和 API 同步升级，调用名沿用 deepseek-flash。API 最大输出为 384K（393,216）token
   - 并行调用工具，减少多步任务中等待工具返回的时间
   - 支持长程电脑操作，借助外部框架读取屏幕并完成界面操作
   - 文件接口可解析 PDF 并将图文内容拼入对话上下文
@@ -55,4 +55,5 @@ sources:
   - https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214
   - https://api-docs.deepseek.com/quick_start/pricing/
   - https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/raw/main/config.json
+  - https://api-docs.deepseek.com/api/create-chat-completion/
 verified_at: 2026-12-29

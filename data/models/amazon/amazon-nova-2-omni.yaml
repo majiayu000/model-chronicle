@@ -48,4 +48,11 @@ highlights:
 sources:
   - https://aws.amazon.com/about-aws/whats-new/2025/12/amazon-nova-2-omni-preview/
   - https://cdn.amazon.science/c5/3d/84514a224666b5be6de4b43ef4aa/nova-2-0-technical-report2.pdf
+  - https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/20251223190155/us-east-1/index.json
 verified_at: 2026-12-29
+price_history:
+  - observed_at: 2025-12-23
+    input_per_mtok: 0.3
+    output_per_mtok: 2.5
+    source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/20251223190155/us-east-1/index.json
+    note: Bedrock 美东一区全球跨区推理标准档，按量文本价，采用当月价目表归档日。预览不代表已公开商用

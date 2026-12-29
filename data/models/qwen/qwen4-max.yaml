@@ -15,8 +15,8 @@ dates:
 specs:
   context_window: 1000000
   max_output: 131072
-  modalities_in: [text, image, video]
-  modalities_out: [text]
+  modalities_in: [ text, image, video ]
+  modalities_out: [ text ]
   knowledge_cutoff: null
   params_b: 2400
   pricing:
@@ -40,7 +40,7 @@ arch:
   source: https://www.alibabacloud.com/blog/alibaba-unveils-qwen4-max-new-ai-teammate-for-work-creativity-and-discovery_603783
 benchmarks: []
 highlights:
-  - 采用新的 Qwen4 架构，官方公布 2.4T 参数主干和百万 token 上下文
+  - Qwen4 架构包含 2.4T 主干参数，每 token 激活 71B。另有 328B 的 N-gram 嵌入参数，未计入主干
   - 原生支持图像和视频输入。普通输出上限 131,072 token，思考与输出合计预算可达 262,144 token
   - 百炼 Token Plan 于 11 月 11 日预览，16 日正式上架。25 日起预览 ID 自动转到正式版并按正式价计费
 sources:

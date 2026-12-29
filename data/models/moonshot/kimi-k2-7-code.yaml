@@ -52,4 +52,11 @@ sources:
   - https://platform.kimi.com/docs/pricing/chat
   - https://platform.kimi.com/docs/changelog
   - https://huggingface.co/moonshotai/Kimi-K2.7-Code/raw/main/config.json
+  - https://platform.kimi.ai/docs/pricing/chat
 verified_at: 2026-12-29
+price_history:
+  - observed_at: 2026-12-29
+    input_per_mtok: 0.95
+    output_per_mtok: 4
+    source: https://platform.kimi.ai/docs/pricing/chat
+    note: Kimi 国际站常规按量版标准文本价格，未使用缓存、高速版或批处理

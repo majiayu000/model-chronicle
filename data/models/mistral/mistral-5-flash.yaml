@@ -18,7 +18,6 @@ specs:
   modalities_in:
     - text
     - image
-    - pdf
   modalities_out:
     - text
   knowledge_cutoff: null
@@ -62,5 +61,5 @@ sources:
   - https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview
   - https://docs.mistral.ai/models/mistral-5-flash
   - https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview/raw/main/params.json
-  - https://docs.mistral.ai/studio/document-processing/document-qna
+  - https://docs.mistral.ai/inference/model-features
 verified_at: 2026-12-29

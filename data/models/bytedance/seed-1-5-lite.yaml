@@ -23,7 +23,14 @@ specs:
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
+benchmarks:
+  - name: MMLU-Pro
+    score: 71.7
+    reported_by: vendor
+    source: https://developer.volcengine.com/articles/7462939272262189083
+    model_snapshot: Doubao-lite-1.5.32k.250115
+    evaluation:
+      benchmark_version: MMLU-Pro
 highlights:
   - 与 Pro 同期推出，方舟提供 32K 上下文的文本对话版本
   - 方舟于 2026 年 9 月 21 日停用原模型，存量在线接入点转至 Seed 2.0 Mini（260428 LTS）
