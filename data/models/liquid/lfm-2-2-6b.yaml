@@ -41,8 +41,10 @@ benchmarks:
 highlights:
   - 将短卷积与分组查询注意力扩展至 30 层，支持端侧工具调用
   - 官方已标记弃用，未给出具体日期
+  - Liquid 已停止维护，权重仍可下载，官方建议使用 LFM3-1.7B
 sources:
   - https://www.liquid.ai/blog/introducing-lfm2-2-6b-redefining-efficiency-in-language-models
   - https://huggingface.co/LiquidAI/LFM2-2.6B
   - https://huggingface.co/LiquidAI/LFM2-2.6B/blob/main/config.json
+  - https://docs.liquid.ai/lfm/help/deprecations
 verified_at: 2026-12-29

@@ -10,13 +10,13 @@ reasoning: true
 dates:
   announced: 2026-04-14
   ga: null
-  deprecated: null
+  deprecated: 2026-06-08
   retired: 2026-10-10
 specs:
   context_window: null
   max_output: null
-  modalities_in: [text]
-  modalities_out: [text]
+  modalities_in: [ text ]
+  modalities_out: [ text ]
   knowledge_cutoff: null
   params_b: null
   pricing:
@@ -31,4 +31,6 @@ sources:
   - https://help.aliyun.com/zh/model-studio/model-depreciation
   - https://www.alibabacloud.com/help/en/model-studio/model-depreciation
   - https://docs.qwencloud.com/changelog/models
+  - https://www.aliyun.com/notice/118344
+  - https://www.aliyun.com/notice/118420
 verified_at: 2026-12-29

@@ -41,8 +41,10 @@ benchmarks:
     source: https://huggingface.co/LiquidAI/LFM2.5-2.6B
 highlights:
   - 始终开启思考模式，面向多步工具调用和设备端智能体，支持 128K 上下文
+  - Liquid 已停止维护，权重仍可下载，官方建议使用 LFM3-1.7B
 sources:
   - https://www.liquid.ai/blog/lfm2-5-2-6b
   - https://huggingface.co/LiquidAI/LFM2.5-2.6B
   - https://huggingface.co/LiquidAI/LFM2.5-2.6B/blob/main/config.json
+  - https://docs.liquid.ai/lfm/help/deprecations
 verified_at: 2026-12-29

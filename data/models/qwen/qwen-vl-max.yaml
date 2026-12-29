@@ -9,13 +9,13 @@ open_weights: false
 dates:
   announced: 2024-01-18
   ga: 2024-01-18
-  deprecated: null
-  retired: null
+  deprecated: 2026-04-13
+  retired: 2026-10-10
 specs:
   context_window: null
   max_output: null
-  modalities_in: [text, image]
-  modalities_out: [text]
+  modalities_in: [ text, image ]
+  modalities_out: [ text ]
   knowledge_cutoff: null
   params_b: null
   pricing:
@@ -34,4 +34,6 @@ sources:
   - https://qwenlm.github.io/blog/qwen-vl/
   - https://help.aliyun.com/zh/model-studio/model-depreciation
   - https://www.alibabacloud.com/help/en/model-studio/model-depreciation
+  - https://www.aliyun.com/notice/118177
+  - https://www.aliyun.com/notice/118420
 verified_at: 2026-12-29

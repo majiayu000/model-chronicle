@@ -58,6 +58,12 @@ benchmarks:
     source: https://huggingface.co/mistralai/Mistral-Small-3.2-24B-Instruct-2506
     evaluation:
       harness: 指令版
+  - name: GPQA Diamond
+    score: 50
+    reported_by: vendor
+    source: https://mistral.ai/news/mistral-small-4/
+    evaluation:
+      harness: Mistral Small 4 发布文章，内部模型对照图，未列出提示设置
 highlights:
   - 改进指令遵循和函数调用，减少重复生成
   - 6 月 20 日发布 Apache 2.0 权重，6 月 23 日开放 mistral-small-2506 接口
@@ -69,4 +75,5 @@ sources:
   - https://huggingface.co/mistralai/Mistral-Small-3.2-24B-Instruct-2506
   - https://docs.mistral.ai/studio/document-processing/document-qna
   - https://huggingface.co/mistralai/Mistral-Small-3.2-24B-Instruct-2506/raw/main/SYSTEM_PROMPT.txt
+  - https://mistral.ai/news/mistral-small-4/
 verified_at: 2026-12-29

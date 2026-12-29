@@ -36,8 +36,10 @@ arch:
 benchmarks: []
 highlights:
   - 延续端到端语音和文本对话，支持多轮混合输入并改进语音生成质量
+  - Liquid 已停止维护，权重仍可下载，官方建议使用 LFM3-Audio-2B
 sources:
   - https://www.liquid.ai/blog/introducing-lfm2-5-the-next-generation-of-on-device-ai
   - https://huggingface.co/LiquidAI/LFM2.5-Audio-1.5B
   - https://huggingface.co/LiquidAI/LFM2.5-Audio-1.5B/blob/main/config.json
+  - https://docs.liquid.ai/lfm/help/deprecations
 verified_at: 2026-12-29

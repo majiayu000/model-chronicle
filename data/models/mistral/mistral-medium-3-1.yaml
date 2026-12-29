@@ -25,7 +25,19 @@ specs:
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
+benchmarks:
+  - name: GPQA Diamond
+    score: 65.7
+    reported_by: vendor
+    source: https://mistral.ai/news/mistral-small-4/
+    evaluation:
+      harness: Mistral Small 4 发布文章，内部模型对照图，未列出提示设置
+  - name: MMLU-Pro
+    score: 76.8
+    reported_by: vendor
+    source: https://mistral.ai/news/mistral-small-4/
+    evaluation:
+      harness: Mistral Small 4 发布文章，内部模型对照图，未列出提示设置
 highlights:
   - 保留 128K 图文上下文，改进对话语气和对指令的遵循
   - 原厂 2508 接口与 Medium 3 的 2505 接口在同一天退役
@@ -34,4 +46,5 @@ sources:
   - https://docs.mistral.ai/models
   - https://docs.mistral.ai/models/mistral-medium-3-1-25-08
   - https://docs.mistral.ai/studio/document-processing/document-qna
+  - https://mistral.ai/news/mistral-small-4/
 verified_at: 2026-12-29

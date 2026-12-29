@@ -49,8 +49,10 @@ benchmarks:
 highlights:
   - 以早期权重形式开放的 LFM2 首个混合专家模型，8.3B 总参数、1.5B 激活
   - 官方已标记弃用，由 LFM2.5-8B-A1B 接替
+  - Liquid 已停止维护，权重仍可下载，官方建议使用 LFM2.5-8B-A1B
 sources:
   - https://www.liquid.ai/blog/lfm2-8b-a1b-an-efficient-on-device-mixture-of-experts
   - https://huggingface.co/LiquidAI/LFM2-8B-A1B
   - https://huggingface.co/LiquidAI/LFM2-8B-A1B/blob/main/config.json
+  - https://docs.liquid.ai/lfm/help/deprecations
 verified_at: 2026-12-29

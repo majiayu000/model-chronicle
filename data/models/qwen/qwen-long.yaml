@@ -9,7 +9,7 @@ open_weights: false
 dates:
   announced: 2024-05-20
   ga: 2024-05-20
-  deprecated: null
+  deprecated: 2026-11-30
   retired: null
 specs:
   context_window: 10000000
@@ -30,4 +30,5 @@ sources:
   - https://help.aliyun.com/zh/model-studio/newly-released-models
   - https://www.alibabacloud.com/help/en/model-studio/qwen-long
   - https://help.aliyun.com/zh/model-studio/model-depreciation
+  - https://www.aliyun.com/notice/118917
 verified_at: 2026-12-29
