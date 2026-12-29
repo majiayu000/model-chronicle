@@ -45,7 +45,16 @@ arch:
   mtp: true
   total: 309
   source: https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-MOPD
-benchmarks: []
+benchmarks:
+  - name: Terminal-Bench 4.0
+    score: 24.242
+    reported_by: third_party
+    source: https://www.vals.ai/benchmarks/terminal-bench-4
+    model_snapshot: xiaomi/mimo-v2.6-flash
+    evaluation:
+      benchmark_version: Terminal-Bench 4.0 · 全部 66 题 · 4.0 验证器
+      tools: true
+      harness: Vals AI · mini-swe-agent · 仅 Bash · Harbor / Daytona · 每题 8 小时，无步数或费用上限，全部测试通过才计分 · 3 轮 pass@1 取平均（avg@3） · temperature、top_p 未列数值
 highlights:
   - 面向高频办公与工具调用，同时支持图像、视频、音频输入和深度思考。
   - 官方开放强化学习版和多教师蒸馏版，后者针对长任务中的重复工具调用做了训练。
@@ -58,4 +67,5 @@ sources:
   - https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-MOPD/blob/main/config.json
   - https://mimo.mi.com/docs/zh-CN/price/pay-as-you-go
   - https://mimo.mi.com/docs/en-US/news/latest/v2.5-price-update
+  - https://www.vals.ai/benchmarks/terminal-bench-4
 verified_at: 2026-12-29

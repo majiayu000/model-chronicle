@@ -15,8 +15,8 @@ dates:
 specs:
   context_window: 1000000
   max_output: 131072
-  modalities_in: [text, image, video]
-  modalities_out: [text]
+  modalities_in: [ text, image, video ]
+  modalities_out: [ text ]
   knowledge_cutoff: null
   params_b: 2400
   pricing:
@@ -38,6 +38,15 @@ benchmarks:
     score: 92.6
     reported_by: vendor
     source: https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B
+  - name: Terminal-Bench 4.0
+    score: 34.343
+    reported_by: third_party
+    source: https://www.vals.ai/benchmarks/terminal-bench-4
+    model_snapshot: alibaba/qwen3.8-max
+    evaluation:
+      benchmark_version: Terminal-Bench 4.0 · 全部 66 题 · 4.0 验证器
+      tools: true
+      harness: Vals AI · mini-swe-agent · 仅 Bash · Harbor / Daytona · 每题 8 小时，无步数或费用上限，全部测试通过才计分 · 3 轮 pass@1 取平均（avg@3） · temperature、top_p 未列数值
 highlights:
   - 7 月 19 日 Qoder 已提供预览。百炼 8 月 2 日上架正式版，Qwen 官方博客和 Qwen Cloud 于 8 月 3 日公布
   - Max 提供图像、视频输入和非思考模式。8 月公开的 2.4T-A95B 权重只接受文本且必须思考
@@ -51,4 +60,5 @@ sources:
   - https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B
   - https://www.alibabacloud.com/help/en/model-studio/qwen3-8-max
   - https://docs.qwencloud.com/changelog/models
+  - https://www.vals.ai/benchmarks/terminal-bench-4
 verified_at: 2026-12-29

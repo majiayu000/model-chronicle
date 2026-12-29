@@ -28,11 +28,23 @@ specs:
   pricing:
     input_per_mtok: 0.1
     output_per_mtok: 0.5
-benchmarks: []
+benchmarks:
+  - name: Terminal-Bench 4.0
+    score: 39.394
+    reported_by: third_party
+    source: https://www.vals.ai/benchmarks/terminal-bench-4
+    model_snapshot: meta/muse-ember
+    evaluation:
+      benchmark_version: Terminal-Bench 4.0 · 全部 66 题 · 4.0 验证器
+      tools: true
+      harness: Vals AI · mini-swe-agent · 仅 Bash · Harbor / Daytona · 每题 8 小时，无步数或费用上限，全部测试通过才计分 · 3 轮 pass@1 取平均（avg@3） · temperature、top_p 未列数值
+      reasoning_effort: reasoning_effort=max，max_output_tokens=524288
+    comparison_group: Vals AI · Terminal-Bench 4.0 · Muse Ember · max
 highlights:
   - Muse 的轻量版本，面向日常编程与高频代理子任务
   - 所列标准 API 价格适用于输入不超过 200K 的请求
 sources:
   - https://research.meta.ai/blog/muse-ember
   - https://dev.meta.ai/docs/muse-ember
+  - https://www.vals.ai/benchmarks/terminal-bench-4
 verified_at: 2026-11-24

@@ -38,7 +38,17 @@ arch:
   total: 2400
   active: 71
   source: https://www.alibabacloud.com/blog/alibaba-unveils-qwen4-max-new-ai-teammate-for-work-creativity-and-discovery_603783
-benchmarks: []
+benchmarks:
+  - name: Terminal-Bench 4.0
+    score: 48.485
+    reported_by: third_party
+    source: https://www.vals.ai/benchmarks/terminal-bench-4
+    model_snapshot: alibaba/qwen4-max
+    evaluation:
+      benchmark_version: Terminal-Bench 4.0 · 全部 66 题 · 4.0 验证器
+      tools: true
+      harness: Vals AI · mini-swe-agent · 仅 Bash · Harbor / Daytona · 每题 8 小时，无步数或费用上限，全部测试通过才计分 · 3 轮 pass@1 取平均（avg@3）
+      reasoning_effort: reasoning_effort=xhigh，max_output_tokens=262144，temperature=1，top_p=0.95
 highlights:
   - Qwen4 架构包含 2.4T 主干参数，每 token 激活 71B。另有 328B 的 N-gram 嵌入参数，未计入主干
   - 原生支持图像和视频输入。普通输出上限 131,072 token，思考与输出合计预算可达 262,144 token
@@ -53,4 +63,5 @@ sources:
   - https://help.aliyun.com/zh/model-studio/model-depreciation
   - https://github.com/QwenLM/Qwen4
   - https://docs.qwencloud.com/changelog/models
+  - https://www.vals.ai/benchmarks/terminal-bench-4
 verified_at: 2026-11-24

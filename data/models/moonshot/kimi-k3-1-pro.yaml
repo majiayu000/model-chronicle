@@ -46,6 +46,26 @@ benchmarks:
     evaluation:
       reasoning_effort: max
       harness: temperature 1.0，top_p 0.95
+  - name: Terminal-Bench 4.0
+    score: 63.636
+    reported_by: third_party
+    source: https://www.vals.ai/benchmarks/terminal-bench-4
+    model_snapshot: kimi/kimi-k3.1-pro
+    evaluation:
+      benchmark_version: Terminal-Bench 4.0 · 全部 66 题 · 4.0 验证器
+      tools: true
+      harness: Vals AI · mini-swe-agent · 仅 Bash · Harbor / Daytona · 每题 8 小时，无步数或费用上限，全部测试通过才计分 · 3 轮 pass@1 取平均（avg@3）
+      reasoning_effort: reasoning_effort=max，max_output_tokens=262144，temperature=1，top_p=0.95
+    comparison_group: Vals AI · Terminal-Bench 4.0 · Kimi K3 · max
+  - name: FrontierCode 2.0 Main
+    score: 17.51
+    reported_by: third_party
+    source: https://cognition.com/frontiercode
+    evaluation:
+      benchmark_version: FrontierCode 2.0 · Main 132 题 · 2026-11-11 重评后口径
+      tools: true
+      reasoning_effort: high
+      harness: Cognition · Devin CLI · 允许查询文档和报错，违规获取解答记零分 · 采用加权 Score，未核实逐型号重复次数
 highlights:
   - 在 K3 上进行大规模联合强化学习，改进长程编程、3D 创作与金融建模
   - Highspeed 提供相同模型能力，输出速度约为标准版的 2 至 3 倍
@@ -61,6 +81,9 @@ sources:
   - https://platform.kimi.com/docs/api/models-overview
   - https://platform.kimi.ai/docs/api/chat
   - https://platform.kimi.ai/docs/pricing/chat
+  - https://www.vals.ai/benchmarks/terminal-bench-4
+  - https://cognition.com/frontiercode
+  - https://cognition.com/blog/frontier-code-2.0
 verified_at: 2026-11-24
 price_history:
   - observed_at: 2026-12-29

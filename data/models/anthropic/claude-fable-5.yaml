@@ -46,6 +46,26 @@ benchmarks:
       benchmark_version: SWE-bench Verified full 500 problems
       reasoning_effort: 自适应思考，max
       harness: 5 次取均值，启用生产防护及回退至 Opus 4.8 的机制
+  - name: Terminal-Bench 4.0
+    score: 41.414
+    reported_by: third_party
+    source: https://www.vals.ai/benchmarks/terminal-bench-4
+    model_snapshot: anthropic/claude-fable-5
+    evaluation:
+      benchmark_version: Terminal-Bench 4.0 · 全部 66 题 · 4.0 验证器
+      tools: true
+      harness: Vals AI · mini-swe-agent · 仅 Bash · Harbor / Daytona · 每题 8 小时，无步数或费用上限，全部测试通过才计分 · 3 轮 pass@1 取平均（avg@3） · top_p 未列数值
+      reasoning_effort: compute_effort=max，max_output_tokens=128000，temperature=1
+    comparison_group: Vals AI · Terminal-Bench 4.0 · Claude · T=1 · max
+  - name: ARC-AGI-2
+    score: 87.5
+    reported_by: third_party
+    source: https://arcprize.org/results/anthropic-claude-fable-5
+    evaluation:
+      benchmark_version: ARC-AGI-2 · Semi-Private 120 题
+      tools: false
+      reasoning_effort: high
+      harness: ARC Prize · ARC-AGI Benchmarking · 直接预测输出网格，单轮评测，每题两次机会 · 逐型号输出上限未核实
 highlights:
   - 与 Mythos 5 共享基础模型，面向普通用户开放
   - 首发时部分敏感请求由 Opus 4.8 接手
@@ -58,4 +78,7 @@ sources:
   - https://platform.claude.com/docs/en/release-notes/overview
   - https://platform.claude.com/docs/en/about-claude/pricing
   - https://www.anthropic.com/claude-fable-5-mythos-5-system-card
+  - https://www.vals.ai/benchmarks/terminal-bench-4
+  - https://arcprize.org/results/anthropic-claude-fable-5
+  - https://arcprize.org/policy
 verified_at: 2026-11-25

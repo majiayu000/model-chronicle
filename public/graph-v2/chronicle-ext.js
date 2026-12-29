@@ -33,6 +33,10 @@
     HumanEval: 85,
     IFEval: 70,
     "FrontierCode 2.0 Main": 50,
+    "Multilingual MMLU": 70,
+    MMMLU: 80,
+    "Terminal-Bench 4.0": 50,
+    "ARC-AGI-2": 50,
   };
   const blend = (m) => {
     const p = m.specs.pricing;

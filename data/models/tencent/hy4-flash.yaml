@@ -36,7 +36,16 @@ arch:
   shared: 1
   vision: adapter
   source: https://huggingface.co/tencent/Hy4-flash
-benchmarks: []
+benchmarks:
+  - name: Terminal-Bench 4.0
+    score: 15.152
+    reported_by: third_party
+    source: https://www.vals.ai/benchmarks/terminal-bench-4
+    model_snapshot: tencent/hy4-flash
+    evaluation:
+      benchmark_version: Terminal-Bench 4.0 · 全部 66 题 · 4.0 验证器
+      tools: true
+      harness: Vals AI · mini-swe-agent · 仅 Bash · Harbor / Daytona · 每题 8 小时，无步数或费用上限，全部测试通过才计分 · 3 轮 pass@1 取平均（avg@3） · temperature、top_p 未列数值
 highlights:
   - 支持图像理解和百万 token 上下文，每个 token 激活约 12B 参数
   - 腾讯首发稿列总参数 224B，开放权重模型卡列 220B，两者均含约 64B Engram 参数
@@ -47,4 +56,5 @@ sources:
   - https://cloud.tencent.com/document/product/1823/130051
   - https://hy.tencent.com/research/hy4-flash
   - https://cloud.tencent.com/document/product/1823/130675
+  - https://www.vals.ai/benchmarks/terminal-bench-4
 verified_at: 2026-11-24

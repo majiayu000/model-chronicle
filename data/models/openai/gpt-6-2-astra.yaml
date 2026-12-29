@@ -26,7 +26,36 @@ specs:
   pricing:
     input_per_mtok: 8
     output_per_mtok: 40
-benchmarks: []
+benchmarks:
+  - name: Terminal-Bench 4.0
+    score: 63.131
+    reported_by: third_party
+    source: https://www.vals.ai/benchmarks/terminal-bench-4
+    model_snapshot: openai/gpt-6.2-astra
+    evaluation:
+      benchmark_version: Terminal-Bench 4.0 · 全部 66 题 · 4.0 验证器
+      tools: true
+      harness: Vals AI · mini-swe-agent · 仅 Bash · Harbor / Daytona · 每题 8 小时，无步数或费用上限，全部测试通过才计分 · 3 轮 pass@1 取平均（avg@3） · temperature、top_p 未列数值
+      reasoning_effort: reasoning_effort=max，max_output_tokens=128000
+    comparison_group: Vals AI · Terminal-Bench 4.0 · GPT-5.6 至 GPT-6.2 · max
+  - name: FrontierCode 2.0 Main
+    score: 43.56
+    reported_by: third_party
+    source: https://cognition.com/frontiercode
+    evaluation:
+      benchmark_version: FrontierCode 2.0 · Main 132 题 · 2026-11-11 重评后口径
+      tools: true
+      reasoning_effort: high
+      harness: Cognition · Codex · 允许查询文档和报错，违规获取解答记零分 · 采用加权 Score，未核实逐型号重复次数
+  - name: ARC-AGI-2
+    score: 94.58
+    reported_by: third_party
+    source: https://arcprize.org/results/openai-gpt-6-2-astra
+    evaluation:
+      benchmark_version: ARC-AGI-2 · Semi-Private 120 题
+      tools: false
+      reasoning_effort: high
+      harness: ARC Prize · ARC-AGI Benchmarking · 直接预测输出网格，单轮评测，每题两次机会 · 逐型号输出上限未核实
 highlights:
   - 面向复杂专业工作、编程和长程推理，官方标准输入与输出单价较 GPT-6 Astra 下调 20%
   - 支持 105 万 token 上下文与 128K 最大输出，所列标准价格适用于输入不超过 272K 的请求
@@ -35,4 +64,9 @@ sources:
   - https://developers.openai.com/api/docs/models/gpt-6.2-astra
   - https://developers.openai.com/api/docs/changelog
   - https://developers.openai.com/api/docs/guides/file-inputs
+  - https://www.vals.ai/benchmarks/terminal-bench-4
+  - https://cognition.com/frontiercode
+  - https://cognition.com/blog/frontier-code-2.0
+  - https://arcprize.org/results/openai-gpt-6-2-astra
+  - https://arcprize.org/policy
 verified_at: 2026-11-24

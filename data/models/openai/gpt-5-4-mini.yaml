@@ -34,10 +34,21 @@ benchmarks:
     evaluation:
       benchmark_version: GPQA Diamond
       reasoning_effort: xhigh
+  - name: Terminal-Bench 4.0
+    score: 2.525
+    reported_by: third_party
+    source: https://www.vals.ai/benchmarks/terminal-bench-4
+    model_snapshot: openai/gpt-5.4-mini-2026-03-17
+    evaluation:
+      benchmark_version: Terminal-Bench 4.0 · 全部 66 题 · 4.0 验证器
+      tools: true
+      harness: Vals AI · mini-swe-agent · 仅 Bash · Harbor / Daytona · 每题 8 小时，无步数或费用上限，全部测试通过才计分 · 3 轮 pass@1 取平均（avg@3） · temperature、top_p 未列数值
+      reasoning_effort: reasoning_effort=xhigh，max_output_tokens=128000
 highlights:
   - 面向编程助手和子代理任务，相比 GPT-5 mini 加快了多模态推理和工具调用
 sources:
   - https://openai.com/index/introducing-gpt-5-4-mini-and-nano/
   - https://developers.openai.com/api/docs/models/gpt-5.4-mini
   - https://developers.openai.com/api/docs/guides/file-inputs
+  - https://www.vals.ai/benchmarks/terminal-bench-4
 verified_at: 2026-12-29

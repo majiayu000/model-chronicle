@@ -60,6 +60,26 @@ benchmarks:
     evaluation:
       benchmark_version: HumanEval（Base，0-shot，Pass@1）
       harness: 官方基座模型表，DeepSeek-V4.1-Flash-Base 列
+  - name: Terminal-Bench 4.0
+    score: 19.697
+    reported_by: third_party
+    source: https://www.vals.ai/benchmarks/terminal-bench-4
+    model_snapshot: deepseek/deepseek-v4.1-flash
+    evaluation:
+      benchmark_version: Terminal-Bench 4.0 · 全部 66 题 · 4.0 验证器
+      tools: true
+      harness: Vals AI · mini-swe-agent · 仅 Bash · Harbor / Daytona · 每题 8 小时，无步数或费用上限，全部测试通过才计分 · 3 轮 pass@1 取平均（avg@3） · temperature、top_p 未列数值
+      reasoning_effort: reasoning_effort=high，max_output_tokens=384000
+    comparison_group: Vals AI · Terminal-Bench 4.0 · DeepSeek V4 / V4.1 Flash · high
+  - name: ARC-AGI-2
+    score: 1.25
+    reported_by: third_party
+    source: https://arcprize.org/results/deepseek-v4-1-flash
+    evaluation:
+      benchmark_version: ARC-AGI-2 · Semi-Private 120 题
+      tools: false
+      reasoning_effort: none
+      harness: ARC Prize · ARC-AGI Benchmarking · 直接预测输出网格，单轮评测，每题两次机会 · 逐型号输出上限未核实
 highlights:
   - 40 层因果编码器—解码器各占 20 层，使用 45 万亿 token 多模态语料预训练
   - 主干参数 552B，另有 196B 条件记忆。全局 KV 缓存每个 token 占 890 字节
@@ -72,4 +92,7 @@ sources:
   - https://api-docs.deepseek.com/zh-cn/updates/
   - https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/raw/main/config.json
   - https://api-docs.deepseek.com/img/v4.1_260910_price_en.jpeg
+  - https://www.vals.ai/benchmarks/terminal-bench-4
+  - https://arcprize.org/results/deepseek-v4-1-flash
+  - https://arcprize.org/policy
 verified_at: 2026-12-29

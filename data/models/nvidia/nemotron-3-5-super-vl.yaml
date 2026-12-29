@@ -52,10 +52,32 @@ benchmarks:
     source: https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16
     evaluation:
       harness: NeMo Gym，模型卡 SuperGA BF16 列
+  - name: Terminal-Bench 4.0
+    score: 0
+    reported_by: third_party
+    source: https://www.vals.ai/benchmarks/terminal-bench-4
+    model_snapshot: baseten/nemotron-3.5-super-vl-120b-a12b
+    evaluation:
+      benchmark_version: Terminal-Bench 4.0 · 全部 66 题 · 4.0 验证器
+      tools: true
+      harness: Vals AI · mini-swe-agent · 仅 Bash · Harbor / Daytona · 每题 8 小时，无步数或费用上限，全部测试通过才计分 · 3 轮 pass@1 取平均（avg@3）
+      reasoning_effort: reasoning_effort=high，max_output_tokens=262144，temperature=1，top_p=0.95
+  - name: ARC-AGI-2
+    score: 1.53
+    reported_by: third_party
+    source: https://arcprize.org/results/nvidia-nemotron-3-5-super-vl-120b-a12b
+    evaluation:
+      benchmark_version: ARC-AGI-2 · Semi-Private 120 题
+      tools: false
+      reasoning_effort: high
+      harness: ARC Prize · ARC-AGI Benchmarking · 直接预测输出网格，单轮评测，每题两次机会 · 逐型号输出上限未核实
 highlights:
   - Super 档位的多模态型号，支持图像、文档和视频理解，公开 120B-A12B 权重
 sources:
   - https://developer.nvidia.com/blog/nvidia-nemotron-3-5-super-vl-powers-specialized-agents-with-multimodal-reasoning/
   - https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16
   - https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16/blob/main/config.json
+  - https://www.vals.ai/benchmarks/terminal-bench-4
+  - https://arcprize.org/results/nvidia-nemotron-3-5-super-vl-120b-a12b
+  - https://arcprize.org/policy
 verified_at: 2026-11-24

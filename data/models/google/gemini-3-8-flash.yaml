@@ -28,7 +28,18 @@ specs:
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
+benchmarks:
+  - name: Terminal-Bench 4.0
+    score: 19.697
+    reported_by: third_party
+    source: https://www.vals.ai/benchmarks/terminal-bench-4
+    model_snapshot: google/gemini-3.8-flash
+    evaluation:
+      benchmark_version: Terminal-Bench 4.0 · 全部 66 题 · 4.0 验证器
+      tools: true
+      harness: Vals AI · mini-swe-agent · 仅 Bash · Harbor / Daytona · 每题 8 小时，无步数或费用上限，全部测试通过才计分 · 3 轮 pass@1 取平均（avg@3） · top_p 未列数值
+      reasoning_effort: reasoning_effort=high，max_output_tokens=65536，temperature=1
+    comparison_group: Vals AI · Terminal-Bench 4.0 · Gemini 3 · high
 highlights:
   - 基于 3.7 Flash，加强多步推理与软件工程能力，12 月 1 日起承接 2.5 Pro 的 API 请求
   - 首发限时优惠为每百万输入和输出 token 分别 0.75 和 3.75 美元，公告定于 2026 年 12 月 31 日结束
@@ -39,4 +50,5 @@ sources:
   - https://aistudio.google.com/docs/deprecations
   - https://deepmind.google/models/model-cards/gemini-3-8-flash/
   - https://aistudio.google.com/docs/changelog
+  - https://www.vals.ai/benchmarks/terminal-bench-4
 verified_at: 2026-12-29

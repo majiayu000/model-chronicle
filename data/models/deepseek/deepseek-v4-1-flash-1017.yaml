@@ -37,7 +37,35 @@ arch:
   topk: 6
   shared: 1
   source: https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017/raw/main/config.json
-benchmarks: []
+benchmarks:
+  - name: Terminal-Bench 4.0
+    score: 31.818
+    reported_by: third_party
+    source: https://www.vals.ai/benchmarks/terminal-bench-4
+    model_snapshot: deepseek/deepseek-v4.1-flash-1017
+    evaluation:
+      benchmark_version: Terminal-Bench 4.0 · 全部 66 题 · 4.0 验证器
+      tools: true
+      harness: Vals AI · mini-swe-agent · 仅 Bash · Harbor / Daytona · 每题 8 小时，无步数或费用上限，全部测试通过才计分 · 3 轮 pass@1 取平均（avg@3）
+      reasoning_effort: reasoning_effort=max，max_output_tokens=384000，temperature=1，top_p=1
+  - name: FrontierCode 2.0 Main
+    score: 19.78
+    reported_by: third_party
+    source: https://cognition.com/frontiercode
+    evaluation:
+      benchmark_version: FrontierCode 2.0 · Main 132 题 · 2026-11-11 重评后口径
+      tools: true
+      reasoning_effort: high
+      harness: Cognition · Devin CLI · 允许查询文档和报错，违规获取解答记零分 · 采用加权 Score，未核实逐型号重复次数
+  - name: ARC-AGI-2
+    score: 2.08
+    reported_by: third_party
+    source: https://arcprize.org/results/deepseek-v4-1-flash-1017
+    evaluation:
+      benchmark_version: ARC-AGI-2 · Semi-Private 120 题
+      tools: false
+      reasoning_effort: none
+      harness: ARC Prize · ARC-AGI Benchmarking · 直接预测输出网格，单轮评测，每题两次机会 · 逐型号输出上限未核实
 highlights:
   - 加强长程编程和自动化任务能力，并缩短输出与运行时间
   - 11 月 13 日起，deepseek-flash 可接收并解析 PDF 等文件
@@ -49,4 +77,9 @@ sources:
   - https://intl.cloud.baidu.com/en/doc/qianfan/s/7m95lyy43-intl-en
   - https://api-docs.deepseek.com/zh-cn/updates/
   - https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017/raw/main/config.json
+  - https://www.vals.ai/benchmarks/terminal-bench-4
+  - https://cognition.com/frontiercode
+  - https://cognition.com/blog/frontier-code-2.0
+  - https://arcprize.org/results/deepseek-v4-1-flash-1017
+  - https://arcprize.org/policy
 verified_at: 2026-11-24

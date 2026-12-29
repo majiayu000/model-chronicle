@@ -198,6 +198,8 @@
     "FrontierCode 2.0 Main",
     "Multilingual MMLU",
     "MMMLU",
+    "Terminal-Bench 4.0",
+    "ARC-AGI-2",
   ];
   // Only schema-validated YAML records are shown and used in analysis.
   const verified = window.__CHRONICLE_MODELS__ || [];

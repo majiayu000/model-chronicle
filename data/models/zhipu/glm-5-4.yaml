@@ -45,7 +45,18 @@ arch:
   total: 744
   active: 40
   source: https://huggingface.co/zai-org/GLM-5.4/raw/main/config.json
-benchmarks: []
+benchmarks:
+  - name: Terminal-Bench 4.0
+    score: 41.919
+    reported_by: third_party
+    source: https://www.vals.ai/benchmarks/terminal-bench-4
+    model_snapshot: zai/glm-5.4
+    evaluation:
+      benchmark_version: Terminal-Bench 4.0 · 全部 66 题 · 4.0 验证器
+      tools: true
+      harness: Vals AI · mini-swe-agent · 仅 Bash · Harbor / Daytona · 每题 8 小时，无步数或费用上限，全部测试通过才计分 · 3 轮 pass@1 取平均（avg@3）
+      reasoning_effort: reasoning_effort=max，max_output_tokens=128000，temperature=1，top_p=0.95
+    comparison_group: Vals AI · Terminal-Bench 4.0 · GLM-5.3 / 5.4 · max
 highlights:
   - 首个采用 Loop Transformer 的 GLM 旗舰模型，复用 28 层网络进行两轮计算
   - 11 月 23 日面向 Coding Plan、ZCode 和 Z.ai Chat 上线，12 月 2 日国内通用 API 开放
@@ -62,4 +73,5 @@ sources:
   - https://docs.bigmodel.cn/cn/update/new-releases
   - https://docs.bigmodel.cn/cn/guide/models/glm-5.4
   - https://docs.bigmodel.cn/api-reference/模型-api/对话补全
+  - https://www.vals.ai/benchmarks/terminal-bench-4
 verified_at: 2026-11-24

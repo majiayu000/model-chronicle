@@ -47,6 +47,26 @@ benchmarks:
       tools: true
       reasoning_effort: 自适应思考，xhigh
       harness: Cognition 在 Claude Code 中运行，每题 mean@5，2026 年 11 月 9 日公布的原始分数
+  - name: Terminal-Bench 4.0
+    score: 58.081
+    reported_by: third_party
+    source: https://www.vals.ai/benchmarks/terminal-bench-4
+    model_snapshot: anthropic/claude-fable-5-1
+    evaluation:
+      benchmark_version: Terminal-Bench 4.0 · 全部 66 题 · 4.0 验证器
+      tools: true
+      harness: Vals AI · mini-swe-agent · 仅 Bash · Harbor / Daytona · 每题 8 小时，无步数或费用上限，全部测试通过才计分 · 3 轮 pass@1 取平均（avg@3） · top_p 未列数值
+      reasoning_effort: compute_effort=max，max_output_tokens=128000，temperature=1
+    comparison_group: Vals AI · Terminal-Bench 4.0 · Claude · T=1 · max
+  - name: ARC-AGI-2
+    score: 88.75
+    reported_by: third_party
+    source: https://arcprize.org/results/anthropic-claude-fable-5-1
+    evaluation:
+      benchmark_version: ARC-AGI-2 · Semi-Private 120 题
+      tools: false
+      reasoning_effort: high
+      harness: ARC Prize · ARC-AGI Benchmarking · 直接预测输出网格，单轮评测，每题两次机会 · 逐型号输出上限未核实
 highlights:
   - 面向长时间编程和研究任务，始终启用自适应思考
   - 标准单价与 Fable 5 相同，缓存读取降至每百万 token 0.25 美元
@@ -60,4 +80,7 @@ sources:
   - https://platform.claude.com/docs/en/about-claude/pricing
   - https://www.anthropic.com/claude-fable-5-2-mythos-5-2-system-card
   - https://www.anthropic.com/claude-fable-and-mythos-5-2
+  - https://www.vals.ai/benchmarks/terminal-bench-4
+  - https://arcprize.org/results/anthropic-claude-fable-5-1
+  - https://arcprize.org/policy
 verified_at: 2026-11-25

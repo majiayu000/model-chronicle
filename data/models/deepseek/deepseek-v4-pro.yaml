@@ -80,6 +80,25 @@ benchmarks:
       benchmark_version: GPQA Diamond（Instruct，Pass@1）
       reasoning_effort: Max
       harness: V4.1 Flash 模型卡中的 DS-V4-Pro 对照列
+  - name: Terminal-Bench 4.0
+    score: 14.141
+    reported_by: third_party
+    source: https://www.vals.ai/benchmarks/terminal-bench-4
+    model_snapshot: deepseek/deepseek-v4-pro-0813
+    evaluation:
+      benchmark_version: Terminal-Bench 4.0 · 全部 66 题 · 4.0 验证器
+      tools: true
+      harness: Vals AI · mini-swe-agent · 仅 Bash · Harbor / Daytona · 每题 8 小时，无步数或费用上限，全部测试通过才计分 · 3 轮 pass@1 取平均（avg@3） · temperature、top_p 未列数值
+      reasoning_effort: reasoning_effort=max，max_output_tokens=384000
+  - name: ARC-AGI-2
+    score: 0.83
+    reported_by: third_party
+    source: https://arcprize.org/results/deepseek-v4-pro-0813
+    evaluation:
+      benchmark_version: ARC-AGI-2 · Semi-Private 120 题
+      tools: false
+      reasoning_effort: none
+      harness: ARC Prize · ARC-AGI Benchmarking · 直接预测输出网格，单轮评测，每题两次机会 · 逐型号输出上限未核实
 highlights:
   - 4 月 24 日发布预览版，8 月 13 日正式版同步登陆 App、网页与 API
   - 正式版加入 DSpark 推测解码模块，支持 low、high、max 三档推理强度
@@ -99,4 +118,7 @@ sources:
   - https://api-docs.deepseek.com/img/v4_260813_price_en.png
   - https://api-docs.deepseek.com/img/v4-price-en.png
   - https://api-docs.deepseek.com/api/create-chat-completion/
+  - https://www.vals.ai/benchmarks/terminal-bench-4
+  - https://arcprize.org/results/deepseek-v4-pro-0813
+  - https://arcprize.org/policy
 verified_at: 2026-12-29

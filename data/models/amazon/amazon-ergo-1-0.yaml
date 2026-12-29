@@ -48,7 +48,17 @@ arch:
   kv: 8
   vocab: 262144
   source: https://huggingface.co/Amazon-FMR/Ergo
-benchmarks: []
+benchmarks:
+  - name: Terminal-Bench 4.0
+    score: 42.929
+    reported_by: third_party
+    source: https://www.vals.ai/benchmarks/terminal-bench-4
+    model_snapshot: amazon/ergo-1.0
+    evaluation:
+      benchmark_version: Terminal-Bench 4.0 · 全部 66 题 · 4.0 验证器
+      tools: true
+      harness: Vals AI · mini-swe-agent · 仅 Bash · Harbor / Daytona · 每题 8 小时，无步数或费用上限，全部测试通过才计分 · 3 轮 pass@1 取平均（avg@3） · temperature、top_p 未列数值
+      reasoning_effort: reasoning_effort=max，max_output_tokens=131072
 highlights:
   - 面向软件开发和多步专业任务，开放模型权重供自行部署
   - 每个专家层有 256 个路由专家和 1 个共享专家，每个 token 选择 8 个路由专家
@@ -59,4 +69,5 @@ sources:
   - https://www.aboutamazon.com/amazon-ergo
   - https://huggingface.co/Amazon-FMR/Ergo
   - https://huggingface.co/Amazon-FMR/Ergo/blob/main/config.json
+  - https://www.vals.ai/benchmarks/terminal-bench-4
 verified_at: 2026-12-29

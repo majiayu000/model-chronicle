@@ -28,7 +28,16 @@ specs:
   pricing:
     input_per_mtok: 1.5
     output_per_mtok: 7.5
-benchmarks: []
+benchmarks:
+  - name: FrontierCode 2.0 Main
+    score: 32.89
+    reported_by: third_party
+    source: https://cognition.com/frontiercode
+    evaluation:
+      benchmark_version: FrontierCode 2.0 · Main 132 题 · 2026-11-11 重评后口径
+      tools: true
+      reasoning_effort: high
+      harness: Cognition · Antigravity CLI · 允许查询文档和报错，违规获取解答记零分 · 采用加权 Score，未核实逐型号重复次数
 highlights:
   - 接续 Gemini 4 Hydrogen，面向并行子任务、编程和大批量请求，提供五档思考强度
   - 单次默认最多输出 65,536 token，调高上限后，输入和输出共用 1,048,576 token 窗口
@@ -38,4 +47,6 @@ sources:
   - https://aistudio.google.com/docs/changelog
   - https://aistudio.google.com/docs/models/gemini-helium
   - https://deepmind.google/models/model-cards/gemini-helium/
+  - https://cognition.com/frontiercode
+  - https://cognition.com/blog/frontier-code-2.0
 verified_at: 2026-12-29

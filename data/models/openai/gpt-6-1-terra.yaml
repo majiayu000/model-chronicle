@@ -26,7 +26,18 @@ specs:
   pricing:
     input_per_mtok: 1
     output_per_mtok: 5
-benchmarks: []
+benchmarks:
+  - name: Terminal-Bench 4.0
+    score: 49.495
+    reported_by: third_party
+    source: https://www.vals.ai/benchmarks/terminal-bench-4
+    model_snapshot: openai/gpt-6.1-terra
+    evaluation:
+      benchmark_version: Terminal-Bench 4.0 · 全部 66 题 · 4.0 验证器
+      tools: true
+      harness: Vals AI · mini-swe-agent · 仅 Bash · Harbor / Daytona · 每题 8 小时，无步数或费用上限，全部测试通过才计分 · 3 轮 pass@1 取平均（avg@3） · temperature、top_p 未列数值
+      reasoning_effort: reasoning_effort=max，max_output_tokens=128000
+    comparison_group: Vals AI · Terminal-Bench 4.0 · GPT-5.6 至 GPT-6.2 · max
 highlights:
   - 面向视觉推理、界面操作与写作，可按任务调整推理强度
   - 支持 105 万 token 上下文与 128K 最大输出，所列标准价格适用于输入不超过 272K 的请求
@@ -35,4 +46,5 @@ sources:
   - https://developers.openai.com/api/docs/models/gpt-6.1-terra
   - https://developers.openai.com/api/docs/changelog
   - https://developers.openai.com/api/docs/guides/file-inputs
+  - https://www.vals.ai/benchmarks/terminal-bench-4
 verified_at: 2026-11-24

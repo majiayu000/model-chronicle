@@ -28,7 +28,18 @@ specs:
   pricing:
     input_per_mtok: 4
     output_per_mtok: 20
-benchmarks: []
+benchmarks:
+  - name: Terminal-Bench 4.0
+    score: 49.495
+    reported_by: third_party
+    source: https://www.vals.ai/benchmarks/terminal-bench-4
+    model_snapshot: meta/muse-wonder
+    evaluation:
+      benchmark_version: Terminal-Bench 4.0 · 全部 66 题 · 4.0 验证器
+      tools: true
+      harness: Vals AI · mini-swe-agent · 仅 Bash · Harbor / Daytona · 每题 8 小时，无步数或费用上限，全部测试通过才计分 · 3 轮 pass@1 取平均（avg@3） · top_p 未列数值
+      reasoning_effort: reasoning_effort=max，max_output_tokens=131072，temperature=1
+    comparison_group: Vals AI · Terminal-Bench 4.0 · Muse Wonder · max
 highlights:
   - 面向多文件编程、长程任务与电脑操作，首发接入 Muse Code
   - Meta Model API 提供预览版，标准文本输入和输出分别为每百万 token 4 和 20 美元
@@ -37,4 +48,5 @@ sources:
   - https://dev.meta.ai/resources/blog/build-with-muse-wonder
   - https://dev.meta.ai/docs/muse-wonder
   - https://dev.meta.ai/docs/models
+  - https://www.vals.ai/benchmarks/terminal-bench-4
 verified_at: 2026-11-24

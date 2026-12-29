@@ -25,6 +25,8 @@ export const BENCHMARKS = [
   "FrontierCode 2.0 Main",
   "Multilingual MMLU",
   "MMMLU",
+  "Terminal-Bench 4.0",
+  "ARC-AGI-2",
 ] as const;
 
 export const FAMILIES: Record<(typeof VENDORS)[number], readonly string[]> = {

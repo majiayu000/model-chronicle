@@ -143,9 +143,13 @@ verified_at: 2026-09-24
 
 ## 基准白名单
 
-`SWE-bench Verified`、`GPQA Diamond`、`MMLU`、`MMLU-Pro`、`AIME 2024`、`AIME 2025`、`MMMU`、`HumanEval`、`IFEval`、`FrontierCode 2.0 Main`、`Multilingual MMLU`、`MMMLU`
+`SWE-bench Verified`、`GPQA Diamond`、`MMLU`、`MMLU-Pro`、`AIME 2024`、`AIME 2025`、`MMMU`、`HumanEval`、`IFEval`、`FrontierCode 2.0 Main`、`Multilingual MMLU`、`MMMLU`、`Terminal-Bench 4.0`、`ARC-AGI-2`
 
 同一型号可以有多个来源的同名成绩。评测条件不同时保留各条观测，计算时只用当前选中组的记录。IFEval 的整题严格通过率（prompt-level strict）不与逐指令、宽松或未注明口径的分数混算。HELM 的整题重算值在每条评测说明中注明算式和分母。Multilingual MMLU 单列多语言翻译题集，保留具体译本和设置，不能与原始英文 MMLU 或 14 种非英语的 MMMLU 混算。
+
+[Terminal-Bench 4.0](https://www.vals.ai/benchmarks/terminal-bench-4) 采用 66 题、mini-swe-agent、每题 8 小时、三次单轮通过率取均值的原始榜单。只在同供应方、同推理参数与档位、同输出上限及相同公开采样设置内分组。缺少 temperature 或 top_p 的数值时逐条注明，不推断服务端默认值。4.1 的验证器不混入。缺少可核实设置或来源日期有疑问的记录只用于查阅。
+
+[ARC-AGI-2](https://arcprize.org/leaderboard) 只取 120 道半私有题、明确档位且没有部分覆盖提示的成绩。[FrontierCode 2.0 Main](https://cognition.com/frontiercode) 只取主榜加权分，并保留实际工具。不同代理、不同重试次数的分数不做横向推断。
 
 ## 硬规则
 

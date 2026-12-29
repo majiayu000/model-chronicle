@@ -49,6 +49,17 @@ benchmarks:
     score: 86.6
     reported_by: vendor
     source: https://thinkingmachines.ai/model-card/inkling-2-mini/
+  - name: Terminal-Bench 4.0
+    score: 6.566
+    reported_by: third_party
+    source: https://www.vals.ai/benchmarks/terminal-bench-4
+    model_snapshot: thinkingmachines/inkling-2-mini
+    evaluation:
+      benchmark_version: Terminal-Bench 4.0 · 全部 66 题 · 4.0 验证器
+      tools: true
+      harness: Vals AI · mini-swe-agent · 仅 Bash · Harbor / Daytona · 每题 8 小时，无步数或费用上限，全部测试通过才计分 · 3 轮 pass@1 取平均（avg@3）
+      reasoning_effort: reasoning_effort=0.99，max_output_tokens=1024000，temperature=1，top_p=1
+    comparison_group: Vals AI · Terminal-Bench 4.0 · Inkling 2 · 0.99
 highlights:
   - 24 层中有 12 层共享权重并重复运行 3 次，每个 token 实际经过 48 层计算
   - 单次通过激活 3.4B 参数，计入重复计算后相当于 5.4B
@@ -58,4 +69,5 @@ sources:
   - https://thinkingmachines.ai/model-card/inkling-2-mini/
   - https://huggingface.co/thinkingmachines/Inkling-2-Mini/blob/main/config.json
   - https://tinker-docs.thinkingmachines.ai/tinker/models/models_and_pricing/
+  - https://www.vals.ai/benchmarks/terminal-bench-4
 verified_at: 2026-12-29

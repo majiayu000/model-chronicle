@@ -46,6 +46,16 @@ benchmarks:
     evaluation:
       reasoning_effort: "0.99"
       harness: Artificial Analysis
+  - name: Terminal-Bench 4.0
+    score: 0.505
+    reported_by: third_party
+    source: https://www.vals.ai/benchmarks/terminal-bench-4
+    model_snapshot: thinkingmachines/inkling
+    evaluation:
+      benchmark_version: Terminal-Bench 4.0 · 全部 66 题 · 4.0 验证器
+      tools: true
+      harness: Vals AI · mini-swe-agent · 仅 Bash · Harbor / Daytona · 每题 8 小时，无步数或费用上限，全部测试通过才计分 · 3 轮 pass@1 取平均（avg@3）
+      reasoning_effort: reasoning_effort=0.99，max_output_tokens=256000，temperature=1，top_p=1
 highlights:
   - 从头训练的首代多模态模型，可结合文字、图像与音频推理，思考强度可调
   - 预训练使用 45 万亿个 token，每个 token 选取 6 个路由专家并调用 2 个共享专家
@@ -55,4 +65,5 @@ sources:
   - https://thinkingmachines.ai/model-card/inkling/
   - https://huggingface.co/thinkingmachines/Inkling/blob/main/config.json
   - https://tinker-docs.thinkingmachines.ai/tinker/models/models_and_pricing/
+  - https://www.vals.ai/benchmarks/terminal-bench-4
 verified_at: 2026-12-29

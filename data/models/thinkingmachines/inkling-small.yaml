@@ -47,6 +47,34 @@ benchmarks:
     evaluation:
       reasoning_effort: "0.99"
       harness: Artificial Analysis
+  - name: Terminal-Bench 4.0
+    score: 0
+    reported_by: third_party
+    source: https://www.vals.ai/benchmarks/terminal-bench-4
+    model_snapshot: thinkingmachines/inkling-small
+    evaluation:
+      benchmark_version: Terminal-Bench 4.0 · 全部 66 题 · 4.0 验证器
+      tools: true
+      harness: Vals AI · mini-swe-agent · 仅 Bash · Harbor / Daytona · 每题 8 小时，无步数或费用上限，全部测试通过才计分 · 3 轮 pass@1 取平均（avg@3）
+      reasoning_effort: reasoning_effort=0.99，max_output_tokens=262000，temperature=1，top_p=1
+  - name: FrontierCode 2.0 Main
+    score: 1.78
+    reported_by: third_party
+    source: https://cognition.com/frontiercode
+    evaluation:
+      benchmark_version: FrontierCode 2.0 · Main 132 题 · 2026-11-11 重评后口径
+      tools: true
+      reasoning_effort: high
+      harness: Cognition · Devin CLI · 允许查询文档和报错，违规获取解答记零分 · 采用加权 Score，未核实逐型号重复次数
+  - name: ARC-AGI-2
+    score: 0
+    reported_by: third_party
+    source: https://arcprize.org/results/thinky-inkling-small
+    evaluation:
+      benchmark_version: ARC-AGI-2 · Semi-Private 120 题
+      tools: false
+      reasoning_effort: none
+      harness: ARC Prize · ARC-AGI Benchmarking · 直接预测输出网格，单轮评测，每题两次机会 · 逐型号输出上限未核实
 highlights:
   - 7 月 15 日随 Inkling 预告，7 月 30 日开放权重并接入 Tinker
   - 每个 token 激活 12B 参数，保留首代的图像、音频理解和可调思考强度
@@ -55,4 +83,9 @@ sources:
   - https://thinkingmachines.ai/news/inkling-small/
   - https://thinkingmachines.ai/model-card/inkling-small/
   - https://huggingface.co/thinkingmachines/Inkling-Small/blob/main/config.json
+  - https://www.vals.ai/benchmarks/terminal-bench-4
+  - https://cognition.com/frontiercode
+  - https://cognition.com/blog/frontier-code-2.0
+  - https://arcprize.org/results/thinky-inkling-small
+  - https://arcprize.org/policy
 verified_at: 2026-12-29

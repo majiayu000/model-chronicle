@@ -49,6 +49,26 @@ benchmarks:
     score: 93
     reported_by: vendor
     source: https://thinkingmachines.ai/model-card/inkling-2-small/
+  - name: Terminal-Bench 4.0
+    score: 12.626
+    reported_by: third_party
+    source: https://www.vals.ai/benchmarks/terminal-bench-4
+    model_snapshot: thinkingmachines/inkling-2-small
+    evaluation:
+      benchmark_version: Terminal-Bench 4.0 · 全部 66 题 · 4.0 验证器
+      tools: true
+      harness: Vals AI · mini-swe-agent · 仅 Bash · Harbor / Daytona · 每题 8 小时，无步数或费用上限，全部测试通过才计分 · 3 轮 pass@1 取平均（avg@3）
+      reasoning_effort: reasoning_effort=0.99，max_output_tokens=1024000，temperature=1，top_p=1
+    comparison_group: Vals AI · Terminal-Bench 4.0 · Inkling 2 · 0.99
+  - name: FrontierCode 2.0 Main
+    score: 22.27
+    reported_by: third_party
+    source: https://cognition.com/frontiercode
+    evaluation:
+      benchmark_version: FrontierCode 2.0 · Main 132 题 · 2026-11-11 重评后口径
+      tools: true
+      reasoning_effort: high
+      harness: Cognition · Devin CLI · 允许查询文档和报错，违规获取解答记零分 · 采用加权 Score，未核实逐型号重复次数
 highlights:
   - 11 月 5 日先在 Tinker 开放推理和微调，11 月 12 日再开放权重
   - 通过长程编程任务的强化学习训练模型，奖励同时考虑解题过程和测试结果
@@ -58,4 +78,7 @@ sources:
   - https://thinkingmachines.ai/model-card/inkling-2-small/
   - https://huggingface.co/thinkingmachines/Inkling-2-Small/blob/main/config.json
   - https://tinker-docs.thinkingmachines.ai/tinker/models/models_and_pricing/
+  - https://www.vals.ai/benchmarks/terminal-bench-4
+  - https://cognition.com/frontiercode
+  - https://cognition.com/blog/frontier-code-2.0
 verified_at: 2026-12-29

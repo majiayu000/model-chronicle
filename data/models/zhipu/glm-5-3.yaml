@@ -42,7 +42,27 @@ arch:
   total: 744
   active: 40
   source: https://huggingface.co/zai-org/GLM-5.3/raw/main/config.json
-benchmarks: []
+benchmarks:
+  - name: Terminal-Bench 4.0
+    score: 38.889
+    reported_by: third_party
+    source: https://www.vals.ai/benchmarks/terminal-bench-4
+    model_snapshot: zai/glm-5.3
+    evaluation:
+      benchmark_version: Terminal-Bench 4.0 · 全部 66 题 · 4.0 验证器
+      tools: true
+      harness: Vals AI · mini-swe-agent · 仅 Bash · Harbor / Daytona · 每题 8 小时，无步数或费用上限，全部测试通过才计分 · 3 轮 pass@1 取平均（avg@3）
+      reasoning_effort: reasoning_effort=max，max_output_tokens=128000，temperature=1，top_p=0.95
+    comparison_group: Vals AI · Terminal-Bench 4.0 · GLM-5.3 / 5.4 · max
+  - name: FrontierCode 2.0 Main
+    score: 18.02
+    reported_by: third_party
+    source: https://cognition.com/frontiercode
+    evaluation:
+      benchmark_version: FrontierCode 2.0 · Main 132 题 · 2026-11-11 重评后口径
+      tools: true
+      reasoning_effort: high
+      harness: Cognition · Devin CLI · 允许查询文档和报错，违规获取解答记零分 · 采用加权 Score，未核实逐型号重复次数
 highlights:
   - 沿用 GLM-5.2 基座，通过扩展后训练提升代码与长程任务能力
   - 始终启用推理，支持 low、high、max 三档强度
@@ -57,4 +77,7 @@ sources:
   - https://docs.z.ai/guides/overview/pricing
   - https://docs.bigmodel.cn/cn/update/new-releases
   - https://www.zhipuai.cn/zh/research/162
+  - https://www.vals.ai/benchmarks/terminal-bench-4
+  - https://cognition.com/frontiercode
+  - https://cognition.com/blog/frontier-code-2.0
 verified_at: 2026-09-30

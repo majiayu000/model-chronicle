@@ -37,7 +37,26 @@ price_history:
     output_per_mtok: 0.5
     source: https://platform.claude.com/docs/en/about-claude/pricing
     note: Claude API 标准非缓存文本价，限提示词不超过 100K token
-benchmarks: []
+benchmarks:
+  - name: Terminal-Bench 4.0
+    score: 36.364
+    reported_by: third_party
+    source: https://www.vals.ai/benchmarks/terminal-bench-4
+    model_snapshot: anthropic/claude-haiku-5-5
+    evaluation:
+      benchmark_version: Terminal-Bench 4.0 · 全部 66 题 · 4.0 验证器
+      tools: true
+      harness: Vals AI · mini-swe-agent · 仅 Bash · Harbor / Daytona · 每题 8 小时，无步数或费用上限，全部测试通过才计分 · 3 轮 pass@1 取平均（avg@3） · temperature、top_p 未列数值
+      reasoning_effort: compute_effort=max，max_output_tokens=128000
+  - name: FrontierCode 2.0 Main
+    score: 19.27
+    reported_by: third_party
+    source: https://cognition.com/frontiercode
+    evaluation:
+      benchmark_version: FrontierCode 2.0 · Main 132 题 · 2026-11-11 重评后口径
+      tools: true
+      reasoning_effort: high
+      harness: Cognition · Claude Code · 允许查询文档和报错，违规获取解答记零分 · 采用加权 Score，未核实逐型号重复次数
 highlights:
   - 首个支持 effort 调节的 Haiku，提供自适应思考、百万上下文与 128K 输出
   - 面向分类、提取、摘要及低延迟子代理任务
@@ -50,4 +69,7 @@ sources:
   - https://platform.claude.com/docs/en/release-notes/overview
   - https://platform.claude.com/docs/en/about-claude/model-deprecations
   - https://platform.claude.com/docs/en/about-claude/pricing
+  - https://www.vals.ai/benchmarks/terminal-bench-4
+  - https://cognition.com/frontiercode
+  - https://cognition.com/blog/frontier-code-2.0
 verified_at: 2026-10-11

@@ -15,8 +15,8 @@ dates:
 specs:
   context_window: 262144
   max_output: 131072
-  modalities_in: [text, image, video]
-  modalities_out: [text]
+  modalities_in: [ text, image, video ]
+  modalities_out: [ text ]
   knowledge_cutoff: null
   params_b: 27
   pricing:
@@ -54,6 +54,15 @@ benchmarks:
     source: https://github.com/QwenLM/Qwen4/blob/main/tech_report.pdf
     evaluation:
       harness: 基础模型，5-shot，采用思维链提示，技术报告表 11
+  - name: ARC-AGI-2
+    score: 1.53
+    reported_by: third_party
+    source: https://arcprize.org/results/alibaba-qwen3-8-27b
+    evaluation:
+      benchmark_version: ARC-AGI-2 · Semi-Private 120 题
+      tools: false
+      reasoning_effort: none
+      harness: ARC Prize · ARC-AGI Benchmarking · 直接预测输出网格，单轮评测，每题两次机会 · 逐型号输出上限未核实
 highlights:
   - 8 月 14 日开放权重，百炼 8 月 17 日上线 API。原生窗口为 262,144 token，托管窗口为 1,000,000
   - 支持视频理解，可调整思考强度和保留历史推理过程
@@ -66,4 +75,6 @@ sources:
   - https://www.alibabacloud.com/help/en/model-studio/qwen3-8-27b
   - https://github.com/QwenLM/Qwen4/blob/main/tech_report.pdf
   - https://docs.qwencloud.com/changelog/models
+  - https://arcprize.org/results/alibaba-qwen3-8-27b
+  - https://arcprize.org/policy
 verified_at: 2026-12-29

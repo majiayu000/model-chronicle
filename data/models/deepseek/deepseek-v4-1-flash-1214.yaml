@@ -43,7 +43,25 @@ arch:
   topk: 6
   shared: 1
   source: https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/raw/main/config.json
-benchmarks: []
+benchmarks:
+  - name: FrontierCode 2.0 Main
+    score: 26.16
+    reported_by: third_party
+    source: https://cognition.com/frontiercode
+    evaluation:
+      benchmark_version: FrontierCode 2.0 · Main 132 题 · 2026-11-11 重评后口径
+      tools: true
+      reasoning_effort: high
+      harness: Cognition · Devin CLI · 允许查询文档和报错，违规获取解答记零分 · 采用加权 Score，未核实逐型号重复次数
+  - name: ARC-AGI-2
+    score: 1.67
+    reported_by: third_party
+    source: https://arcprize.org/results/deepseek-v4-1-flash-1214
+    evaluation:
+      benchmark_version: ARC-AGI-2 · Semi-Private 120 题
+      tools: false
+      reasoning_effort: none
+      harness: ARC Prize · ARC-AGI Benchmarking · 直接预测输出网格，单轮评测，每题两次机会 · 逐型号输出上限未核实
 highlights:
   - 网页、App 和 API 同步升级，调用名沿用 deepseek-flash。API 最大输出为 384K（393,216）token
   - 并行调用工具，减少多步任务中等待工具返回的时间
@@ -56,4 +74,8 @@ sources:
   - https://api-docs.deepseek.com/quick_start/pricing/
   - https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/raw/main/config.json
   - https://api-docs.deepseek.com/api/create-chat-completion/
+  - https://cognition.com/frontiercode
+  - https://cognition.com/blog/frontier-code-2.0
+  - https://arcprize.org/results/deepseek-v4-1-flash-1214
+  - https://arcprize.org/policy
 verified_at: 2026-12-29

@@ -45,6 +45,33 @@ benchmarks:
     source: https://reflection.ai/beam-model-card
     evaluation:
       harness: 正式发布的 BF16 指令版，temperature 0.7，top_p 0.99
+  - name: Terminal-Bench 4.0
+    score: 4.04
+    reported_by: third_party
+    source: https://www.vals.ai/benchmarks/terminal-bench-4
+    model_snapshot: reflection/Beam-1.0
+    evaluation:
+      benchmark_version: Terminal-Bench 4.0 · 全部 66 题 · 4.0 验证器
+      tools: true
+      harness: Vals AI · mini-swe-agent · 仅 Bash · Harbor / Daytona · 每题 8 小时，无步数或费用上限，全部测试通过才计分 · 3 轮 pass@1 取平均（avg@3） · temperature、top_p 未列数值
+  - name: FrontierCode 2.0 Main
+    score: 1.99
+    reported_by: third_party
+    source: https://cognition.com/frontiercode
+    evaluation:
+      benchmark_version: FrontierCode 2.0 · Main 132 题 · 2026-11-11 重评后口径
+      tools: true
+      reasoning_effort: high
+      harness: Cognition · Devin CLI · 允许查询文档和报错，违规获取解答记零分 · 采用加权 Score，未核实逐型号重复次数
+  - name: ARC-AGI-2
+    score: 20
+    reported_by: third_party
+    source: https://arcprize.org/results/reflection-beam-1-0
+    evaluation:
+      benchmark_version: ARC-AGI-2 · Semi-Private 120 题
+      tools: false
+      reasoning_effort: high
+      harness: ARC Prize · ARC-AGI Benchmarking · 直接预测输出网格，单轮评测，每题两次机会 · 逐型号输出上限未核实
 highlights:
   - 10 月 5 日开放抢先体验申请，10 月 16 日按 Apache 2.0 许可发布权重
   - 前 3 层为稠密层，随后 49 层使用混合专家，结合分组查询和滑动窗口注意力
@@ -55,4 +82,9 @@ sources:
   - https://reflection.ai/beam-model-card
   - https://huggingface.co/reflection/Beam-1.0-501B-A23B/blob/main/config.json
   - https://developers.reflection.ai/api-reference/models/list-models
+  - https://www.vals.ai/benchmarks/terminal-bench-4
+  - https://cognition.com/frontiercode
+  - https://cognition.com/blog/frontier-code-2.0
+  - https://arcprize.org/results/reflection-beam-1-0
+  - https://arcprize.org/policy
 verified_at: 2026-12-29

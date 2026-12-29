@@ -37,7 +37,16 @@ arch:
   total: 600
   active: 27
   source: https://www.stepfun.com/step-5-preview
-benchmarks: []
+benchmarks:
+  - name: Terminal-Bench 4.0
+    score: 31.818
+    reported_by: third_party
+    source: https://www.vals.ai/benchmarks/terminal-bench-4
+    model_snapshot: stepfun/step-5-preview
+    evaluation:
+      benchmark_version: Terminal-Bench 4.0 · 全部 66 题 · 4.0 验证器
+      tools: true
+      harness: Vals AI · mini-swe-agent · 仅 Bash · Harbor / Daytona · 每题 8 小时，无步数或费用上限，全部测试通过才计分 · 3 轮 pass@1 取平均（avg@3） · temperature、top_p 未列数值
 highlights:
   - 9 月 20 日发布 Preview，12 月 1 日正式版以 step-5 开放调用
   - 沿用预览版的稀疏 MoE 架构，正式版提供五档推理强度
@@ -53,4 +62,5 @@ sources:
   - https://platform.stepfun.ai/docs/en/announcements/step-5-preview-retirement
   - https://huggingface.co/stepfun-ai/Step-5-Preview
   - https://platform.stepfun.ai/docs/en/guides/pricing/details
+  - https://www.vals.ai/benchmarks/terminal-bench-4
 verified_at: 2026-09-30

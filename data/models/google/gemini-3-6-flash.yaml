@@ -28,7 +28,16 @@ specs:
   pricing:
     input_per_mtok: 1.5
     output_per_mtok: 7.5
-benchmarks: []
+benchmarks:
+  - name: ARC-AGI-2
+    score: 60.42
+    reported_by: third_party
+    source: https://arcprize.org/results/gemini-3-6-flash
+    evaluation:
+      benchmark_version: ARC-AGI-2 · Semi-Private 120 题
+      tools: false
+      reasoning_effort: high
+      harness: ARC Prize · ARC-AGI Benchmarking · 直接预测输出网格，单轮评测，每题两次机会 · 逐型号输出上限未核实
 highlights:
   - 基于 3.5 Flash，降低了多步智能体任务的单次成本
   - 官网后来列出截至 2026 年 12 月 31 日的优惠价，每百万输入和输出 token 分别为 0.75 和 3.75 美元
@@ -40,4 +49,6 @@ sources:
   - https://deepmind.google/models/model-cards/gemini-3-6-flash/
   - https://aistudio.google.com/docs/changelog
   - https://aistudio.google.com/docs/deprecations
+  - https://arcprize.org/results/gemini-3-6-flash
+  - https://arcprize.org/policy
 verified_at: 2026-12-29

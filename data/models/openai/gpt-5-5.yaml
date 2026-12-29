@@ -34,6 +34,15 @@ benchmarks:
     evaluation:
       benchmark_version: GPQA Diamond
       reasoning_effort: xhigh
+  - name: FrontierCode 2.0 Main
+    score: 19.67
+    reported_by: third_party
+    source: https://cognition.com/frontiercode
+    evaluation:
+      benchmark_version: FrontierCode 2.0 · Main 132 题 · 2026-11-11 重评后口径
+      tools: true
+      reasoning_effort: high
+      harness: Cognition · Codex · 允许查询文档和报错，违规获取解答记零分 · 采用加权 Score，未核实逐型号重复次数
 highlights:
   - 加强跨工具的编程和专业工作能力，支持在执行过程中检查并修正结果
   - 4 月 23 日在 ChatGPT 和 Codex 推出，次日开放 API
@@ -44,4 +53,6 @@ sources:
   - https://developers.openai.com/api/docs/models/gpt-5.5
   - https://developers.openai.com/api/docs/guides/file-inputs
   - https://developers.openai.com/api/docs/changelog
+  - https://cognition.com/frontiercode
+  - https://cognition.com/blog/frontier-code-2.0
 verified_at: 2026-12-29

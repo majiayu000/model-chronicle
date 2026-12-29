@@ -59,6 +59,26 @@ benchmarks:
     evaluation:
       reasoning_effort: max
       harness: temperature 1.0，top_p 0.95
+  - name: Terminal-Bench 4.0
+    score: 17.172
+    reported_by: third_party
+    source: https://www.vals.ai/benchmarks/terminal-bench-4
+    model_snapshot: kimi/kimi-k3
+    evaluation:
+      benchmark_version: Terminal-Bench 4.0 · 全部 66 题 · 4.0 验证器
+      tools: true
+      harness: Vals AI · mini-swe-agent · 仅 Bash · Harbor / Daytona · 每题 8 小时，无步数或费用上限，全部测试通过才计分 · 3 轮 pass@1 取平均（avg@3）
+      reasoning_effort: reasoning_effort=max，max_output_tokens=262144，temperature=1，top_p=0.95
+    comparison_group: Vals AI · Terminal-Bench 4.0 · Kimi K3 · max
+  - name: FrontierCode 2.0 Main
+    score: 18.85
+    reported_by: third_party
+    source: https://cognition.com/frontiercode
+    evaluation:
+      benchmark_version: FrontierCode 2.0 · Main 132 题 · 2026-11-11 重评后口径
+      tools: true
+      reasoning_effort: high
+      harness: Cognition · Devin CLI · 允许查询文档和报错，违规获取解答记零分 · 采用加权 Score，未核实逐型号重复次数
 highlights:
   - 主干包含 69 层 Kimi Delta Attention 和 24 层 MLA，文本、图像及视频共用主干
   - 7 月 16 日开放产品和 API，7 月 27 日公开模型权重及技术报告
@@ -75,4 +95,7 @@ sources:
   - https://platform.kimi.ai/docs/api/chat
   - https://raw.githubusercontent.com/MoonshotAI/Kimi-K3/main/k3_tech_report.pdf
   - https://platform.kimi.ai/docs/pricing/chat
+  - https://www.vals.ai/benchmarks/terminal-bench-4
+  - https://cognition.com/frontiercode
+  - https://cognition.com/blog/frontier-code-2.0
 verified_at: 2026-12-29
