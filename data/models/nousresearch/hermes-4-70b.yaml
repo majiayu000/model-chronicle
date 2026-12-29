@@ -1,0 +1,81 @@
+id: hermes-4-70b
+name: Hermes 4 70B
+vendor: nousresearch
+family: hermes
+tier: mid
+generation: "4"
+predecessor: hermes-3-llama-3-1-70b
+open_weights: true
+reasoning: true
+dates:
+  announced: 2025-08-26
+  ga: 2025-08-26
+  deprecated: null
+  retired: null
+specs:
+  context_window: 131072
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 70
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  total: 70
+  d: 8192
+  layers: 80
+  heads: 64
+  kv: 8
+  attn: GQA
+  vocab: 128256
+  source: https://huggingface.co/NousResearch/Hermes-4-70B/blob/main/config.json
+benchmarks:
+  - name: AIME 2024
+    score: 73.5
+    reported_by: vendor
+    source: https://nousresearch.com/assets/nous-web/releases/Hermes_4_Technical_Report.pdf
+    evaluation:
+      reasoning_effort: 开启推理
+      harness: lighteval，temperature 0.6，top_p 0.95，top_k 20，64 次采样估算 pass@1
+  - name: AIME 2025
+    score: 67.4
+    reported_by: vendor
+    source: https://nousresearch.com/assets/nous-web/releases/Hermes_4_Technical_Report.pdf
+    evaluation:
+      reasoning_effort: 开启推理
+      harness: lighteval，temperature 0.6，top_p 0.95，top_k 20，64 次采样估算 pass@1
+  - name: GPQA Diamond
+    score: 66.1
+    reported_by: vendor
+    source: https://nousresearch.com/assets/nous-web/releases/Hermes_4_Technical_Report.pdf
+    evaluation:
+      reasoning_effort: 开启推理
+      harness: lighteval，temperature 0.6，top_p 0.95，top_k 20，8 次采样估算 pass@1
+  - name: MMLU
+    score: 88.4
+    reported_by: vendor
+    source: https://nousresearch.com/assets/nous-web/releases/Hermes_4_Technical_Report.pdf
+    evaluation:
+      reasoning_effort: 开启推理
+      harness: lighteval，temperature 0.6，top_p 0.95，top_k 20
+  - name: MMLU-Pro
+    score: 80.7
+    reported_by: vendor
+    source: https://nousresearch.com/assets/nous-web/releases/Hermes_4_Technical_Report.pdf
+    evaluation:
+      reasoning_effort: 开启推理
+      harness: lighteval，temperature 0.6，top_p 0.95，top_k 20
+highlights:
+  - 在 Llama 3.1 70B 上加入混合推理，允许通过聊天模板或系统提示开启推理
+  - 结合监督微调和强化学习，覆盖工具使用与结构化内容生成
+sources:
+  - https://huggingface.co/NousResearch/Hermes-4-70B
+  - https://nousresearch.com/releases
+  - https://huggingface.co/NousResearch/Hermes-4-70B/blob/main/config.json
+  - https://nousresearch.com/assets/nous-web/releases/Hermes_4_Technical_Report.pdf
+verified_at: 2026-12-29

@@ -39,7 +39,15 @@ export const vendorName = (id: string) => ({
   inclusionai: "inclusionAI / 蚂蚁集团 Ant Group 百灵",
   meituan: "Meituan / 美团 LongCat",
   sensetime: "SenseTime / 商汤科技 日日新",
-  xiaomi: "Xiaomi / 小米 MiMo"
+  xiaomi: "Xiaomi / 小米 MiMo",
+  databricks: "Databricks / MosaicML",
+  essentialai: "Essential AI / Rnj",
+  nousresearch: "Nous Research / Hermes",
+  primeintellect: "Prime Intellect / INTELLECT",
+  reflection: "Reflection AI / Beam",
+  reka: "Reka AI",
+  thinkingmachines: "Thinking Machines Lab / Inkling",
+  upstage: "Upstage / Solar"
 } as Record<string, string>)[id] || id;
 export const modelLink = (m: Model) => `<a href="./${m.id}.html">${e(m.name)}</a>`;
 const source = (m: Model) => `<a href="${e(m.sources[0])}" target="_blank" rel="noopener noreferrer">来源</a>`;

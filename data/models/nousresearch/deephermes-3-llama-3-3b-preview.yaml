@@ -1,0 +1,47 @@
+id: deephermes-3-llama-3-3b-preview
+name: DeepHermes 3 Llama 3 3B Preview
+vendor: nousresearch
+family: deephermes
+tier: small
+generation: 3 Preview
+predecessor: null
+open_weights: true
+reasoning: true
+dates:
+  announced: 2025-03
+  ga: null
+  deprecated: null
+  retired: null
+specs:
+  context_window: 131072
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 3
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  total: 3
+  d: 3072
+  layers: 28
+  heads: 24
+  kv: 8
+  attn: GQA
+  vocab: 128256
+  source: https://huggingface.co/NousResearch/DeepHermes-3-Llama-3-3B-Preview/blob/main/config.json
+benchmarks: []
+highlights:
+  - 基于 Llama 3.2 3B 的轻量预览版，在单套权重中支持直接回答和长推理
+  - 使用 R1 蒸馏样本训练，可通过系统提示切换工作模式
+sources:
+  - https://huggingface.co/NousResearch/DeepHermes-3-Llama-3-3B-Preview
+  - https://huggingface.co/NousResearch/DeepHermes-3-Llama-3-3B-Preview/commits/main
+  - https://huggingface.co/collections/NousResearch/deephermes
+  - https://www.eightbots.com/AIproviders/nous-research/deephermes-3-llama-3-3b-preview
+  - https://huggingface.co/NousResearch/DeepHermes-3-Llama-3-3B-Preview/blob/main/config.json
+verified_at: 2026-12-29

@@ -88,9 +88,9 @@ verified_at: 2026-09-24
 | mistral | `mistral-large`、`mistral-medium`、`mistral-small`、`mistral-nemo`、`mistral-7b`、`mixtral`、`codestral`、`devstral`、`magistral`、`ministral`、`mistral-5`、`mistral-saba`、`pixtral`、`voxtral` |
 | cohere | `command`、`command-a`、`aya`、`aya-vision`、`north`、`tiny-aya` |
 | amazon | `nova`、`titan-text`、`ergo` |
-| microsoft | `phi` |
+| microsoft | `phi`、`aion`、`mai`、`mai-code` |
 | ibm | `granite` |
-| nvidia | `nemotron` |
+| nvidia | `nemotron`、`nemotron-cascade`、`nemotron-dory` |
 | stepfun | `step`、`step-vl` |
 | iflytek | `spark`、`spark-x` |
 | ai21 | `jurassic`、`jamba` |
@@ -99,12 +99,20 @@ verified_at: 2026-09-24
 | internlm | `internlm`、`internlm-xcomposer` |
 | baichuan | `baichuan`、`baichuan-omni` |
 | tii | `falcon`、`falcon-arabic`、`falcon-h1`、`falcon-mamba`、`falcon-vlm` |
-| liquid | `lfm`、`lfm-vl`、`lfm-thinking`、`lfm-omni` |
+| liquid | `lfm`、`lfm-vl`、`lfm-thinking`、`lfm-omni`、`lfm-audio` |
 | huawei | `openpangu`、`openpangu-embedded`、`openpangu-r`、`openpangu-vl`、`pangu` |
 | inclusionai | `ling`、`ling-coder`、`ling-vl`、`llada`、`ming`、`ring` |
 | meituan | `longcat`、`longcat-omni`、`longcat-thinking` |
 | sensetime | `sensenova`、`sensenova-loop`、`sensenova-u` |
 | xiaomi | `mimo`、`mimo-vl` |
+| databricks | `dbrx`、`dolly`、`mpt` |
+| essentialai | `rnj` |
+| nousresearch | `capybara`、`deephermes`、`hermes`、`obsidian`、`yarn` |
+| primeintellect | `intellect` |
+| reflection | `beam` |
+| reka | `reka`、`rho` |
+| thinkingmachines | `inkling` |
+| upstage | `solar`、`solar-mini`、`solar-open`、`solar-pro`、`syn` |
 
 ## tier 判定
 

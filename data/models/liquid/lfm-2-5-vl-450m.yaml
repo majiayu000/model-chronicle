@@ -1,0 +1,52 @@
+id: lfm-2-5-vl-450m
+name: LFM2.5-VL-450M
+vendor: liquid
+family: lfm-vl
+tier: small
+generation: "2.5"
+predecessor: lfm-2-vl-450m
+open_weights: true
+dates:
+  announced: 2026-04-08
+  ga: 2026-04-08
+  deprecated: null
+  retired: null
+specs:
+  context_window: 32768
+  max_output: null
+  modalities_in:
+    - text
+    - image
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 0.45
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/LiquidAI/LFM2.5-VL-450M/blob/main/config.json
+  layers: 16
+  d: 1024
+  heads: 16
+  kv: 8
+  vocab: 65536
+benchmarks:
+  - name: MMMU
+    score: 32.67
+    reported_by: vendor
+    source: https://huggingface.co/LiquidAI/LFM2.5-VL-450M
+    evaluation:
+      harness: MMMU 验证集
+  - name: MMLU-Pro
+    score: 19.32
+    reported_by: vendor
+    source: https://huggingface.co/LiquidAI/LFM2.5-VL-450M
+highlights:
+  - 新增视觉定位能力，强化图文指令跟随与多语言识别
+sources:
+  - https://www.liquid.ai/blog/lfm2-5-vl-450m
+  - https://huggingface.co/LiquidAI/LFM2.5-VL-450M
+  - https://huggingface.co/LiquidAI/LFM2.5-VL-450M/blob/main/config.json
+verified_at: 2026-12-29

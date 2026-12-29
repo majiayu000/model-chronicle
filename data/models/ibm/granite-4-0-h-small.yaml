@@ -2,33 +2,63 @@ id: granite-4-0-h-small
 name: Granite 4.0-H-Small
 vendor: ibm
 family: granite
-tier: small
-generation: '4.0'
-predecessor: granite-3-0-8b-instruct
+tier: flagship
+generation: "4.0"
+predecessor: null
 open_weights: true
 dates:
-  announced: '2025-10-02'
-  ga: '2025-10-02'
+  announced: 2025-10-02
+  ga: 2025-10-02
   deprecated: null
   retired: null
 specs:
-  context_window: null
+  context_window: 131072
   max_output: null
   modalities_in:
-  - text
+    - text
   modalities_out:
-  - text
+    - text
   knowledge_cutoff: null
-  params_b: null
+  params_b: 32
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
-highlights:
-- 混合 Mamba/Transformer 与细粒度 MoE 架构
-sources:
-- https://www.ibm.com/new/announcements/ibm-granite-4-0-hyper-efficient-high-performance-hybrid-models
-verified_at: '2026-09-26'
 arch:
   type: moe
-  source: https://www.ibm.com/new/announcements/ibm-granite-4-0-hyper-efficient-high-performance-hybrid-models
+  source: https://huggingface.co/ibm-granite/granite-4.0-h-small/blob/main/config.json
+  layers: 40
+  d: 4096
+  heads: 32
+  kv: 8
+  experts: 72
+  topk: 10
+  vocab: 100352
+  total: 32
+  active: 9
+benchmarks:
+  - name: MMLU
+    score: 78.44
+    reported_by: vendor
+    source: https://huggingface.co/ibm-granite/granite-4.0-h-small
+    evaluation:
+      harness: 5-shot
+  - name: MMLU-Pro
+    score: 55.47
+    reported_by: vendor
+    source: https://huggingface.co/ibm-granite/granite-4.0-h-small
+    evaluation:
+      harness: 5-shot，CoT
+  - name: HumanEval
+    score: 88
+    reported_by: vendor
+    source: https://huggingface.co/ibm-granite/granite-4.0-h-small
+    evaluation:
+      harness: pass@1
+highlights:
+  - 混合 Mamba-2 和 Transformer 的稀疏专家模型，总参数 32B，每个 token 激活 9B 参数
+  - 支持 128K 上下文，可用于文本生成与工具调用
+sources:
+  - https://www.ibm.com/new/announcements/ibm-granite-4-0-hyper-efficient-high-performance-hybrid-models
+  - https://huggingface.co/ibm-granite/granite-4.0-h-small
+  - https://huggingface.co/ibm-granite/granite-4.0-h-small/blob/main/config.json
+verified_at: 2026-09-26

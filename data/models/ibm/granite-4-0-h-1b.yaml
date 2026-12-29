@@ -1,0 +1,59 @@
+id: granite-4-0-h-1b
+name: Granite 4.0-H-1B
+vendor: ibm
+family: granite
+tier: small
+generation: "4.0"
+predecessor: null
+open_weights: true
+dates:
+  announced: 2025-10-28
+  ga: 2025-10-28
+  deprecated: null
+  retired: null
+specs:
+  context_window: 131072
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 1.5
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/ibm-granite/granite-4.0-h-1b/blob/main/config.json
+  layers: 40
+  d: 1536
+  heads: 12
+  kv: 4
+  vocab: 100352
+benchmarks:
+  - name: MMLU
+    score: 59.74
+    reported_by: vendor
+    source: https://huggingface.co/ibm-granite/granite-4.0-h-1b
+    evaluation:
+      harness: 5-shot
+  - name: MMLU-Pro
+    score: 32.86
+    reported_by: vendor
+    source: https://huggingface.co/ibm-granite/granite-4.0-h-1b
+    evaluation:
+      harness: 5-shot，CoT
+  - name: HumanEval
+    score: 73
+    reported_by: vendor
+    source: https://huggingface.co/ibm-granite/granite-4.0-h-1b
+    evaluation:
+      harness: pass@1
+highlights:
+  - 混合 Mamba-2 和 Transformer 的稠密指令模型，官方架构表列出 1.5B 参数
+  - 支持 128K 上下文，可用于文本生成与工具调用
+sources:
+  - https://huggingface.co/ibm-granite/granite-4.0-h-1b
+  - https://huggingface.co/ibm-granite/granite-4.0-h-1b/blob/main/config.json
+verified_at: 2026-12-29

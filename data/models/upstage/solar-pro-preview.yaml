@@ -1,0 +1,57 @@
+id: solar-pro-preview
+name: Solar Pro Preview
+vendor: upstage
+family: solar-pro
+tier: flagship
+generation: 1 Preview
+predecessor: null
+open_weights: true
+dates:
+  announced: 2024-09-10
+  ga: null
+  deprecated: null
+  retired: null
+specs:
+  context_window: 4096
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: 2024-05
+  params_b: 22
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  total: 22
+  d: 5120
+  layers: 64
+  heads: 40
+  kv: 10
+  attn: GQA
+  vocab: 32128
+  source: https://huggingface.co/upstage/solar-pro-preview-instruct/blob/main/config.json
+benchmarks:
+  - name: MMLU
+    score: 79.14
+    reported_by: vendor
+    source: https://huggingface.co/upstage/solar-pro-preview-instruct
+    evaluation:
+      harness: Upstage 英文预览版权重测试
+  - name: MMLU-Pro
+    score: 52.11
+    reported_by: vendor
+    source: https://huggingface.co/upstage/solar-pro-preview-instruct
+    evaluation:
+      harness: Upstage 英文预览版权重测试
+highlights:
+  - 用深度扩展把 Phi-3 Medium 从 14B 扩到 22B，公开英文指令权重
+  - 公开权重的上下文为 4K，Upstage 后来的服务版本目录列为 32K
+sources:
+  - https://www.upstage.ai/blog/en/solar-pro-preview-the-most-intelligent-llm-on-a-single-gpu
+  - https://console.upstage.ai/docs/models/history
+  - https://huggingface.co/upstage/solar-pro-preview-instruct
+  - https://huggingface.co/upstage/solar-pro-preview-instruct/blob/main/config.json
+verified_at: 2026-12-29

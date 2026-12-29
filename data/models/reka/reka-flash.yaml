@@ -1,0 +1,62 @@
+id: reka-flash
+name: Reka Flash
+vendor: reka
+family: reka
+tier: mid
+generation: Flash
+predecessor: null
+open_weights: false
+dates:
+  announced: 2024-02-12
+  ga: null
+  deprecated: null
+  retired: null
+specs:
+  context_window: 128000
+  max_output: null
+  modalities_in:
+    - text
+    - image
+    - audio
+    - video
+  modalities_out:
+    - text
+  knowledge_cutoff: 2023-11
+  params_b: 21
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  total: 21
+  attn: GQA
+  tokens: 5
+  source: https://publications.reka.ai/reka-core-tech-report.pdf
+benchmarks:
+  - name: MMLU
+    score: 75.9
+    reported_by: vendor
+    source: https://publications.reka.ai/reka-core-tech-report.pdf
+    evaluation:
+      harness: 表 5，Flash v1.5，5-shot，直接作答
+  - name: HumanEval
+    score: 72
+    reported_by: vendor
+    source: https://publications.reka.ai/reka-core-tech-report.pdf
+    evaluation:
+      harness: 表 5，Flash v1.5，0-shot
+  - name: MMMU
+    score: 53.3
+    reported_by: vendor
+    source: https://publications.reka.ai/reka-core-tech-report.pdf
+    evaluation:
+      harness: 表 5，Flash v1.5，0-shot
+highlights:
+  - 2024 年 2 月与 Edge 一同公测，预训练使用约 5 万亿个语言 token
+  - 长上下文版支持 128K，可在同一段输入中混排文字、图像、视频和音频
+  - 10 月更新增强了图表识别、文字提取和结构化输出能力
+sources:
+  - https://reka.ai/news/reka-flash-efficient-and-capable-multimodal-language-models
+  - https://publications.reka.ai/reka-core-tech-report.pdf
+  - https://reka.ai/news/reka-flash-updates
+verified_at: 2026-12-29

@@ -1,0 +1,83 @@
+id: solar-open-100b
+name: Solar Open 100B
+vendor: upstage
+family: solar-open
+tier: flagship
+generation: "1"
+predecessor: null
+open_weights: true
+reasoning: true
+dates:
+  announced: 2025-12
+  ga: 2025-12
+  deprecated: null
+  retired: null
+specs:
+  context_window: 131072
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 102
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  total: 102
+  active: 12
+  experts: 128
+  topk: 8
+  shared: 1
+  layers: 48
+  d: 4096
+  heads: 64
+  kv: 8
+  attn: GQA
+  vocab: 196608
+  tokens: 19.7
+  source: https://huggingface.co/upstage/Solar-Open-100B
+benchmarks:
+  - name: MMLU
+    score: 88.2
+    reported_by: vendor
+    source: https://arxiv.org/pdf/2601.07022
+    evaluation:
+      harness: Solar Open 初代技术报告，英文评测
+  - name: MMLU-Pro
+    score: 80.4
+    reported_by: vendor
+    source: https://arxiv.org/pdf/2601.07022
+    evaluation:
+      harness: Solar Open 初代技术报告，英文评测
+  - name: GPQA Diamond
+    score: 68.1
+    reported_by: vendor
+    source: https://arxiv.org/pdf/2601.07022
+    evaluation:
+      harness: Solar Open 初代技术报告，英文评测
+  - name: AIME 2024
+    score: 91.7
+    reported_by: vendor
+    source: https://arxiv.org/pdf/2601.07022
+    evaluation:
+      harness: Solar Open 初代技术报告，英文评测
+  - name: AIME 2025
+    score: 84.3
+    reported_by: vendor
+    source: https://arxiv.org/pdf/2601.07022
+    evaluation:
+      harness: Solar Open 初代技术报告，英文评测
+highlights:
+  - 从头预训练 19.7 万亿个 token，面向韩语和英语推理
+  - 总参数为 102B，每个 token 从 128 个路由专家中选出 8 个，另有 1 个共享专家
+sources:
+  - https://huggingface.co/upstage/Solar-Open-100B
+  - https://huggingface.co/upstage/Solar-Open-100B/blob/main/config.json
+  - https://www.upstage.ai/ko/news/upstage-solar-open-launch
+  - https://www.kmjournal.net/news/articleView.html?idxno=7104
+  - https://artificialanalysis.ai/models/solar-open-100b
+  - https://arxiv.org/pdf/2601.07022
+verified_at: 2026-12-29

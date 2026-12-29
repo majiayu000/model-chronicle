@@ -1,0 +1,43 @@
+id: lfm-2-5-audio-1-5b
+name: LFM2.5-Audio-1.5B
+vendor: liquid
+family: lfm-audio
+tier: small
+generation: "2.5"
+predecessor: lfm-2-audio-1-5b
+open_weights: true
+dates:
+  announced: 2026-01-05
+  ga: 2026-01-05
+  deprecated: null
+  retired: null
+specs:
+  context_window: 32768
+  max_output: null
+  modalities_in:
+    - text
+    - audio
+  modalities_out:
+    - text
+    - audio
+  knowledge_cutoff: null
+  params_b: 1.5
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/LiquidAI/LFM2.5-Audio-1.5B/blob/main/config.json
+  layers: 16
+  d: 2048
+  heads: 32
+  kv: 8
+  vocab: 65536
+benchmarks: []
+highlights:
+  - 延续端到端语音和文本对话，支持多轮混合输入并改进语音生成质量
+sources:
+  - https://www.liquid.ai/blog/introducing-lfm2-5-the-next-generation-of-on-device-ai
+  - https://huggingface.co/LiquidAI/LFM2.5-Audio-1.5B
+  - https://huggingface.co/LiquidAI/LFM2.5-Audio-1.5B/blob/main/config.json
+verified_at: 2026-12-29

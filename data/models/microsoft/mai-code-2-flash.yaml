@@ -1,0 +1,48 @@
+id: mai-code-2-flash
+name: MAI Code 2 Flash
+vendor: microsoft
+family: mai-code
+tier: small
+generation: "2"
+predecessor: mai-code-1-1-flash
+open_weights: false
+reasoning: true
+dates:
+  announced: 2026-11-17
+  ga: 2026-11-17
+  deprecated: null
+  retired: null
+specs:
+  context_window: 1050000
+  max_output: 128000
+  modalities_in:
+    - text
+    - image
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 398
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  total: 398
+  active: 12
+  source: https://microsoft.ai/pdf/MAI-Code-2-And-MAI-Code-2-Flash-Model-Card.pdf?v=3
+benchmarks:
+  - name: GPQA Diamond
+    score: 90.34
+    reported_by: vendor
+    source: https://microsoft.ai/pdf/MAI-Code-2-And-MAI-Code-2-Flash-Model-Card.pdf?v=3
+    evaluation:
+      harness: 模型卡第 3.2.3.1 节，GPQA 行对应 Diamond 子集
+highlights:
+  - 面向代码解释、局部修改和日常修复，约 398B 总参数、12B 激活
+  - 支持图文输入与五档推理，输入最多 922,000 个 token，输出最多 128,000 个 token
+  - 正式可用日期对应 GitHub Copilot，Microsoft Foundry 首发时为限量预览
+sources:
+  - https://microsoft.ai/news/introducing-mai-code-2-and-mai-code-2-flash/
+  - https://microsoft.ai/pdf/MAI-Code-2-And-MAI-Code-2-Flash-Model-Card.pdf?v=3
+  - https://docs.github.com/en/copilot/reference/ai-models/supported-models
+verified_at: 2026-12-29

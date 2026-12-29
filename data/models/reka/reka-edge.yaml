@@ -1,0 +1,55 @@
+id: reka-edge
+name: Reka Edge
+vendor: reka
+family: reka
+tier: small
+generation: Edge
+predecessor: null
+open_weights: false
+dates:
+  announced: 2024-02-12
+  ga: null
+  deprecated: null
+  retired: null
+specs:
+  context_window: 64000
+  max_output: null
+  modalities_in:
+    - text
+    - image
+    - audio
+    - video
+  modalities_out:
+    - text
+  knowledge_cutoff: 2023-11
+  params_b: 7
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  total: 7
+  attn: GQA
+  tokens: 4.5
+  source: https://publications.reka.ai/reka-core-tech-report.pdf
+benchmarks:
+  - name: MMLU
+    score: 65.7
+    reported_by: vendor
+    source: https://publications.reka.ai/reka-core-tech-report.pdf
+    evaluation:
+      harness: 表 14，5-shot
+  - name: HumanEval
+    score: 54.3
+    reported_by: vendor
+    source: https://publications.reka.ai/reka-core-tech-report.pdf
+    evaluation:
+      harness: 表 14，0-shot，pass@1
+highlights:
+  - 与 Flash 一同公测的 7B 多模态模型，面向本地和资源受限的设备
+  - 技术报告表 2 列出 8K 标准窗口和 64K 长上下文版，训练使用约 4.5 万亿个语言 token
+sources:
+  - https://reka.ai/news/reka-flash-efficient-and-capable-multimodal-language-models
+  - https://publications.reka.ai/reka-core-tech-report.pdf
+  - https://reka.ai/vision/news/reka-core-our-frontier-class-multimodal-language-model
+verified_at: 2026-12-29

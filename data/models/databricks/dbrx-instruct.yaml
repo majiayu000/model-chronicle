@@ -1,0 +1,57 @@
+id: dbrx-instruct
+name: DBRX Instruct
+vendor: databricks
+family: dbrx
+tier: flagship
+generation: Instruct
+predecessor: null
+open_weights: true
+dates:
+  announced: 2024-03-27
+  ga: 2024-03-27
+  deprecated: null
+  retired: 2025-12-19
+specs:
+  context_window: 32768
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 132
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  total: 132
+  active: 36
+  experts: 16
+  topk: 4
+  attn: GQA
+  tokens: 12
+  ctxTrain: 32768
+  source: https://www.databricks.com/blog/introducing-dbrx-new-state-art-open-llm
+benchmarks:
+  - name: MMLU
+    score: 73.7
+    reported_by: vendor
+    source: https://www.databricks.com/blog/introducing-dbrx-new-state-art-open-llm
+    evaluation:
+      harness: 表 1，5-shot
+  - name: HumanEval
+    score: 70.1
+    reported_by: vendor
+    source: https://www.databricks.com/blog/introducing-dbrx-new-state-art-open-llm
+    evaluation:
+      harness: 表 1，0-shot，pass@1
+highlights:
+  - 与 DBRX Base 同日发布的指令微调版，可用于代码生成、数学问答和检索增强生成
+  - Databricks 的按量服务于 2025 年 4 月 30 日停用，预留吞吐服务于同年 12 月 19 日停用
+sources:
+  - https://www.databricks.com/blog/introducing-dbrx-new-state-art-open-llm
+  - https://github.com/mosaicml/llm-foundry
+  - https://docs.databricks.com/aws/en/machine-learning/retired-models-policy
+  - https://docs.databricks.com/aws/en/release-notes/product/2025/april
+verified_at: 2026-12-29

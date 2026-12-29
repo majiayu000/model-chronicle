@@ -1,0 +1,54 @@
+id: rnj-1-5-instruct
+name: Rnj-1.5 Instruct
+vendor: essentialai
+family: rnj
+tier: flagship
+generation: "1.5"
+predecessor: rnj-1-instruct
+open_weights: true
+dates:
+  announced: null
+  ga: 2026-05
+  deprecated: null
+  retired: null
+specs:
+  context_window: 163840
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 8.3
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  total: 8.3
+  layers: 32
+  d: 4096
+  heads: 32
+  kv: 8
+  vocab: 128256
+  source: https://huggingface.co/EssentialAI/rnj-1.5-instruct/blob/main/config.json
+benchmarks:
+  - name: AIME 2025
+    score: 40
+    reported_by: vendor
+    source: https://huggingface.co/EssentialAI/rnj-1.5-instruct
+  - name: SWE-bench Verified
+    score: 40
+    reported_by: vendor
+    source: https://huggingface.co/EssentialAI/rnj-1.5-instruct
+    evaluation:
+      harness: SWE-Agent，模型卡主表
+highlights:
+  - 把上下文从 32K 扩展到 160K，训练引入跨文件代码和长文档问答任务
+  - SWE-bench Verified 在 SWE-Agent 下解决率为 40%，换用 mini-swe-agent 时为 25%
+sources:
+  - https://huggingface.co/EssentialAI/rnj-1.5-instruct
+  - https://huggingface.co/EssentialAI/rnj-1.5-instruct/blob/main/config.json
+  - https://huggingface.co/EssentialAI/rnj-1.5-instruct/commits/main
+  - https://huggingface.co/api/models/EssentialAI/rnj-1.5-instruct
+verified_at: 2026-12-29

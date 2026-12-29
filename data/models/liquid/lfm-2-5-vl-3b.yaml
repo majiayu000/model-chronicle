@@ -1,0 +1,43 @@
+id: lfm-2-5-vl-3b
+name: LFM2.5-VL-3B
+vendor: liquid
+family: lfm-vl
+tier: small
+generation: "2.5"
+predecessor: lfm-2-vl-3b
+open_weights: true
+reasoning: false
+dates:
+  announced: 2026-08-12
+  ga: 2026-08-12
+  deprecated: null
+  retired: null
+specs:
+  context_window: 32768
+  max_output: null
+  modalities_in:
+    - text
+    - image
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 3.1
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/LiquidAI/LFM2.5-VL-3B/blob/main/config.json
+  layers: 30
+  d: 2048
+  heads: 32
+  kv: 8
+  vocab: 128000
+benchmarks: []
+highlights:
+  - 沿用 LFM2-VL-3B 的图文处理方式，改进视觉理解和工具调用，直接给出回答
+sources:
+  - https://www.liquid.ai/blog/lfm2-5-vl-3b
+  - https://huggingface.co/LiquidAI/LFM2.5-VL-3B
+  - https://huggingface.co/LiquidAI/LFM2.5-VL-3B/blob/main/config.json
+verified_at: 2026-12-29

@@ -1,0 +1,77 @@
+id: hermes-4-3-36b
+name: Hermes 4.3 36B
+vendor: nousresearch
+family: hermes
+tier: mid
+generation: "4.3"
+predecessor: hermes-4-70b
+open_weights: true
+reasoning: true
+dates:
+  announced: 2025-12-03
+  ga: 2025-12-03
+  deprecated: null
+  retired: null
+specs:
+  context_window: 524288
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 36
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  total: 36
+  d: 5120
+  layers: 64
+  heads: 80
+  kv: 8
+  attn: GQA
+  vocab: 155136
+  source: https://huggingface.co/NousResearch/Hermes-4.3-36B/blob/main/config.json
+benchmarks:
+  - name: AIME 2024
+    score: 71.9
+    reported_by: vendor
+    source: https://huggingface.co/NousResearch/Hermes-4.3-36B
+    evaluation:
+      harness: Nous Research 模型卡，Psyche 分布式训练版
+  - name: AIME 2025
+    score: 69.3
+    reported_by: vendor
+    source: https://huggingface.co/NousResearch/Hermes-4.3-36B
+    evaluation:
+      harness: Nous Research 模型卡，Psyche 分布式训练版
+  - name: GPQA Diamond
+    score: 65.5
+    reported_by: vendor
+    source: https://huggingface.co/NousResearch/Hermes-4.3-36B
+    evaluation:
+      harness: Nous Research 模型卡，Psyche 分布式训练版
+  - name: MMLU
+    score: 87.7
+    reported_by: vendor
+    source: https://huggingface.co/NousResearch/Hermes-4.3-36B
+    evaluation:
+      harness: Nous Research 模型卡，Psyche 分布式训练版
+  - name: MMLU-Pro
+    score: 80.7
+    reported_by: vendor
+    source: https://huggingface.co/NousResearch/Hermes-4.3-36B
+    evaluation:
+      harness: Nous Research 模型卡，Psyche 分布式训练版
+highlights:
+  - 改用字节跳动 Seed-OSS 36B 基座，将上下文扩展至 512K
+  - 正式权重在 Psyche 网络上完成分布式后训练，另有集中训练对照版
+  - 可在直接作答和深度推理之间切换，支持函数调用与 JSON 输出
+sources:
+  - https://huggingface.co/NousResearch/Hermes-4.3-36B
+  - https://nousresearch.com/releases
+  - https://nousresearch.com/introducing-hermes-4-3
+  - https://huggingface.co/NousResearch/Hermes-4.3-36B/blob/main/config.json
+verified_at: 2026-12-29

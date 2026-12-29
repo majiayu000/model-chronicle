@@ -6,6 +6,7 @@ tier: small
 generation: "3"
 predecessor: null
 open_weights: true
+reasoning: false
 dates:
   announced: 2026-10-27
   ga: 2026-10-27
@@ -27,10 +28,32 @@ specs:
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
+price_history:
+  - observed_at: 2026-12-29
+    input_per_mtok: 0.1
+    output_per_mtok: 1
+    source: https://www.liquid.ai/pricing
+    note: Liquid API 标准文本输入及输出，未计缓存、图像和音频费用
+arch:
+  type: dense
+  source: https://huggingface.co/LiquidAI/LFM3-Omni-2B/blob/main/config.json
+  layers: 24
+  d: 2048
+  heads: 16
+  kv: 4
+  vocab: 128000
+benchmarks:
+  - name: MMMU
+    score: 42.44
+    reported_by: vendor
+    source: https://huggingface.co/LiquidAI/LFM3-Omni-2B
+    evaluation:
+      harness: MMMU 验证集
 highlights:
   - LFM3 系列首个全模态模型，可理解视频与音轨，并以文字或语音回复
 sources:
   - https://www.liquid.ai/blog/lfm3
   - https://huggingface.co/LiquidAI/LFM3-Omni-2B
+  - https://www.liquid.ai/pricing
+  - https://huggingface.co/LiquidAI/LFM3-Omni-2B/blob/main/config.json
 verified_at: 2026-11-24

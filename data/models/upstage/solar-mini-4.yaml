@@ -1,0 +1,47 @@
+id: solar-mini-4
+name: Solar Mini 4
+vendor: upstage
+family: solar-mini
+tier: small
+generation: "4"
+predecessor: solar-mini
+open_weights: false
+reasoning: true
+dates:
+  announced: 2026-09-22
+  ga: 2026-09-22
+  deprecated: 2026-12-03
+  retired: null
+specs:
+  context_window: 512000
+  max_output: 128000
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: 2026-02
+  params_b: 35
+  pricing:
+    input_per_mtok: 0.1
+    output_per_mtok: 0.4
+price_history:
+  - observed_at: 2026-10-01
+    input_per_mtok: 0.1
+    output_per_mtok: 0.4
+    source: https://www.upstage.ai/blog/en/solar-mini-4
+    note: 发布博文中的非缓存标准价格
+arch:
+  type: moe
+  total: 35
+  active: 3
+  source: https://www.upstage.ai/blog/en/solar-mini-4
+benchmarks: []
+highlights:
+  - 从头预训练，35B 参数中每个 token 激活 3B，支持推理和工具调用
+  - 2026 年 12 月 3 日起，Upstage 将 solar-mini-4 别名转向 4.5
+  - 指定 solar-mini-4-260922 仍可使用旧版，官方计划于 12 月 30 日按韩国时间停止服务
+sources:
+  - https://console.upstage.ai/docs/models/history
+  - https://console.upstage.ai/docs/resources/changelog
+  - https://www.upstage.ai/blog/en/solar-mini-4
+verified_at: 2026-12-29

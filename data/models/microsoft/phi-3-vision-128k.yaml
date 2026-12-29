@@ -1,0 +1,46 @@
+id: phi-3-vision-128k
+name: Phi-3-vision-128K
+vendor: microsoft
+family: phi
+tier: small
+generation: 3 vision
+predecessor: null
+open_weights: true
+dates:
+  announced: 2024-05-21
+  ga: 2024-05-21
+  deprecated: null
+  retired: null
+specs:
+  context_window: 131072
+  max_output: null
+  modalities_in:
+    - text
+    - image
+  modalities_out:
+    - text
+  knowledge_cutoff: 2024-03
+  params_b: 4.2
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/microsoft/Phi-3-vision-128k-instruct/blob/main/config.json
+  layers: 32
+  d: 3072
+  heads: 32
+  kv: 32
+  vocab: 32064
+  tokens: 0.5
+benchmarks:
+  - name: MMMU
+    score: 40.4
+    reported_by: vendor
+    source: https://huggingface.co/microsoft/Phi-3-vision-128k-instruct
+highlights:
+  - 将图像编码器与 Phi-3 Mini 连接，在 128K 上下文中处理图文问答
+sources:
+  - https://huggingface.co/microsoft/Phi-3-vision-128k-instruct
+  - https://huggingface.co/microsoft/Phi-3-vision-128k-instruct/blob/main/config.json
+verified_at: 2026-12-29

@@ -1,0 +1,43 @@
+id: nous-hermes-2-llama-2-70b
+name: Nous Hermes 2 Llama 2 70B
+vendor: nousresearch
+family: hermes
+tier: mid
+generation: "2"
+predecessor: nous-hermes-llama-2-70b
+open_weights: true
+dates:
+  announced: null
+  ga: 2024-02
+  deprecated: null
+  retired: null
+specs:
+  context_window: 4096
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 70
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  total: 70
+  d: 8192
+  layers: 80
+  heads: 64
+  kv: 8
+  attn: GQA
+  vocab: 32002
+  source: https://huggingface.co/NousResearch/Nous-Hermes-2-Llama-2-70B/blob/main/config.json
+benchmarks: []
+highlights:
+  - 在同一 Llama 2 70B 基座上改用超过 100 万条 Hermes 2 样本，提示格式改为 ChatML
+sources:
+  - https://huggingface.co/NousResearch/Nous-Hermes-2-Llama-2-70B
+  - https://huggingface.co/NousResearch/Nous-Hermes-2-Llama-2-70B/commits/main
+  - https://huggingface.co/NousResearch/Nous-Hermes-2-Llama-2-70B/blob/main/config.json
+verified_at: 2026-12-29

@@ -13,7 +13,7 @@ dates:
   deprecated: null
   retired: null
 specs:
-  context_window: 256000
+  context_window: 262144
   max_output: null
   modalities_in:
     - text
@@ -28,13 +28,25 @@ specs:
     output_per_mtok: null
 arch:
   type: moe
+  source: https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-BF16/blob/main/config.json
+  d: 4096
+  heads: 32
+  kv: 2
+  vocab: 131072
   total: 74
   active: 9
-  source: https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-BF16
-benchmarks: []
+benchmarks:
+  - name: GPQA Diamond
+    score: 88.83
+    reported_by: vendor
+    source: https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-BF16
+    evaluation:
+      harness: NVIDIA 模型卡，Bolt 74B-A9B BF16
 highlights:
-  - 带 C-RADIO 视觉编码器的混合架构，支持切换推理模式并提供量化权重
+  - 带 C-RADIO 视觉编码器，支持切换推理模式，图像和视频与生成内容共用 256K 窗口
+  - GPQA Diamond 采用 BF16 结果，24GB 量化版另报 86.43
 sources:
   - https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-BF16
   - https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB-GGUF
+  - https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-BF16/blob/main/config.json
 verified_at: 2026-11-24

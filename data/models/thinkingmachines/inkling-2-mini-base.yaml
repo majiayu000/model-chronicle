@@ -1,0 +1,49 @@
+id: inkling-2-mini-base
+name: Inkling 2 Mini Base
+vendor: thinkingmachines
+family: inkling
+tier: small
+generation: 2 Base
+predecessor: null
+open_weights: true
+dates:
+  announced: 2026-12-11
+  ga: 2026-12-11
+  deprecated: null
+  retired: null
+specs:
+  context_window: 524288
+  max_output: null
+  modalities_in:
+    - text
+    - image
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 26.4
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  total: 26.4
+  active: 3.4
+  layers: 24
+  experts: 128
+  topk: 8
+  shared: 0
+  d: 2304
+  heads: 24
+  kv: 8
+  vocab: 201024
+  source: https://thinkingmachines.ai/model-card/inkling-2-mini-base/
+benchmarks: []
+highlights:
+  - 这是 Inkling 2 Mini 做助手后训练前的基座，接受文字和图片，以续写方式生成文本
+  - 公开的是专家剪枝及蒸馏恢复后的权重，训练窗口为 512K
+  - 中间 12 层运行 3 次，单轮通过全模型激活 3.4B 参数，计入额外两轮后相当于 5.4B
+sources:
+  - https://thinkingmachines.ai/news/inkling-2-mini-base/
+  - https://thinkingmachines.ai/model-card/inkling-2-mini-base/
+  - https://huggingface.co/thinkingmachines/Inkling-2-Mini-Base/blob/main/config.json
+verified_at: 2026-12-29

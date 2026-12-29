@@ -1,0 +1,44 @@
+id: hermes-2-pro-llama-3-8b
+name: Hermes 2 Pro Llama 3 8B
+vendor: nousresearch
+family: hermes
+tier: small
+generation: 2 Pro
+predecessor: hermes-2-pro-mistral-7b
+open_weights: true
+dates:
+  announced: null
+  ga: 2024-05
+  deprecated: null
+  retired: null
+specs:
+  context_window: 8192
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 8
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  total: 8
+  d: 4096
+  layers: 32
+  heads: 32
+  kv: 8
+  attn: GQA
+  vocab: 128288
+  source: https://huggingface.co/NousResearch/Hermes-2-Pro-Llama-3-8B/blob/main/config.json
+benchmarks: []
+highlights:
+  - 将 Pro 系列的函数调用和结构化输出训练迁至 Llama 3 8B，使用 ChatML 对话格式
+sources:
+  - https://huggingface.co/NousResearch/Hermes-2-Pro-Llama-3-8B
+  - https://huggingface.co/NousResearch/Hermes-2-Pro-Llama-3-8B/commits/main
+  - https://huggingface.co/NousResearch/Hermes-2-Pro-Llama-3-8B/discussions/1
+  - https://huggingface.co/NousResearch/Hermes-2-Pro-Llama-3-8B/blob/main/config.json
+verified_at: 2026-12-29

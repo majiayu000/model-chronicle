@@ -1,0 +1,58 @@
+id: beam-1-0
+name: Beam 1.0
+vendor: reflection
+family: beam
+tier: flagship
+generation: "1.0"
+predecessor: null
+open_weights: true
+reasoning: true
+dates:
+  announced: 2026-10-05
+  ga: 2026-10-16
+  deprecated: null
+  retired: null
+specs:
+  context_window: 1048576
+  max_output: 131072
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: 2026-06
+  params_b: 501.3
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  total: 501.3
+  active: 23.4
+  experts: 256
+  topk: 8
+  layers: 52
+  d: 5120
+  heads: 48
+  kv: 8
+  attn: GQA
+  vocab: 151936
+  tokens: 23.8
+  source: https://reflection.ai/beam-model-card
+benchmarks:
+  - name: GPQA Diamond
+    score: 90.6
+    reported_by: vendor
+    source: https://reflection.ai/beam-model-card
+    evaluation:
+      harness: 正式发布的 BF16 指令版，temperature 0.7，top_p 0.99
+highlights:
+  - 10 月 5 日开放抢先体验申请，10 月 16 日按 Apache 2.0 许可发布权重
+  - 前 3 层为稠密层，随后 49 层使用混合专家，结合分组查询和滑动窗口注意力
+  - 支持多档推理强度，可用于编程、数学推理和连续工具调用
+sources:
+  - https://reflection.ai/blog/introducing-beam
+  - https://reflection.ai/blog/beam-is-available
+  - https://reflection.ai/beam-model-card
+  - https://huggingface.co/reflection/Beam-1.0-501B-A23B/blob/main/config.json
+  - https://developers.reflection.ai/api-reference/models/list-models
+verified_at: 2026-12-29

@@ -1,0 +1,54 @@
+id: reka-edge-2603
+name: Reka Edge 2603
+vendor: reka
+family: reka
+tier: small
+generation: "2603"
+predecessor: reka-edge
+open_weights: true
+dates:
+  announced: 2026-03-11
+  ga: 2026-03-11
+  deprecated: null
+  retired: null
+specs:
+  context_window: 16384
+  max_output: 16384
+  modalities_in:
+    - text
+    - image
+    - video
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 7
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+price_history:
+  - observed_at: 2026-12-29
+    input_per_mtok: 0.1
+    output_per_mtok: 0.1
+    source: https://developer.reka.ai/models/reka-edge-2603
+    note: Reka Gateway 标准文本输入和输出费率，未计缓存折扣。
+arch:
+  type: dense
+  total: 7
+  layers: 32
+  d: 4096
+  heads: 32
+  kv: 8
+  vocab: 100352
+  source: https://huggingface.co/RekaAI/reka-edge-2603/blob/main/config.json
+benchmarks: []
+highlights:
+  - 新一代开放权重视觉语言模型，支持图像和视频问答、目标定位及工具调用
+  - 每个图像分块只需 64 个视觉 token，语言主干为 6.4B 参数
+  - 模型卡列有商业使用的营收限制
+sources:
+  - https://reka.ai/news/reka-edge-frontier-level-edge-intelligence-for-physical-ai
+  - https://huggingface.co/RekaAI/reka-edge-2603
+  - https://docs.reka.ai/chat/models
+  - https://developer.reka.ai/models/reka-edge-2603
+  - https://huggingface.co/RekaAI/reka-edge-2603/blob/main/config.json
+verified_at: 2026-12-29

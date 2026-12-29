@@ -1,0 +1,63 @@
+id: phi-3-5-moe-instruct
+name: Phi-3.5-MoE-instruct
+vendor: microsoft
+family: phi
+tier: flagship
+generation: "3.5"
+predecessor: null
+open_weights: true
+dates:
+  announced: 2024-08
+  ga: 2024-08
+  deprecated: null
+  retired: null
+specs:
+  context_window: 131072
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: 2023-10
+  params_b: 42
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  source: https://huggingface.co/microsoft/Phi-3.5-MoE-instruct/blob/main/config.json
+  layers: 32
+  d: 4096
+  heads: 32
+  kv: 8
+  experts: 16
+  topk: 2
+  vocab: 32064
+  total: 42
+  active: 6.6
+  tokens: 4.9
+benchmarks:
+  - name: MMLU
+    score: 78.9
+    reported_by: vendor
+    source: https://huggingface.co/microsoft/Phi-3.5-MoE-instruct
+    evaluation:
+      harness: 5-shot
+  - name: MMLU-Pro
+    score: 54.3
+    reported_by: vendor
+    source: https://huggingface.co/microsoft/Phi-3.5-MoE-instruct
+    evaluation:
+      harness: 0-shot，CoT
+  - name: HumanEval
+    score: 70.7
+    reported_by: vendor
+    source: https://huggingface.co/microsoft/Phi-3.5-MoE-instruct
+    evaluation:
+      harness: 0-shot
+highlights:
+  - 16 个专家中每次选择 2 个，总参数约 42B，激活 6.6B，支持 20 多种语言
+sources:
+  - https://huggingface.co/microsoft/Phi-3.5-MoE-instruct
+  - https://huggingface.co/microsoft/Phi-3.5-MoE-instruct/blob/main/config.json
+verified_at: 2026-12-29

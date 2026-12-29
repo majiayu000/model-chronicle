@@ -1,0 +1,61 @@
+id: inkling-2-small
+name: Inkling 2 Small
+vendor: thinkingmachines
+family: inkling
+tier: mid
+generation: "2"
+predecessor: inkling-small
+open_weights: true
+reasoning: true
+dates:
+  announced: 2026-11-05
+  ga: 2026-11-05
+  deprecated: null
+  retired: null
+specs:
+  context_window: 1048576
+  max_output: null
+  modalities_in:
+    - text
+    - image
+  modalities_out:
+    - text
+  knowledge_cutoff: 2026-09
+  params_b: 594
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+price_history:
+  - observed_at: 2026-12-29
+    input_per_mtok: 0.3
+    output_per_mtok: 1
+    source: https://tinker-docs.thinkingmachines.ai/tinker/models/models_and_pricing/
+    note: Tinker Serving 公测版 256K 实例，标准文本输入与输出，未计缓存折扣。
+arch:
+  type: moe
+  total: 594
+  active: 17
+  layers: 48
+  experts: 384
+  topk: 8
+  shared: 0
+  d: 4608
+  heads: 48
+  kv: 8
+  vocab: 201024
+  source: https://thinkingmachines.ai/model-card/inkling-2-small/
+benchmarks:
+  - name: GPQA Diamond
+    score: 93
+    reported_by: vendor
+    source: https://thinkingmachines.ai/model-card/inkling-2-small/
+highlights:
+  - 11 月 5 日先在 Tinker 开放推理和微调，11 月 12 日再开放权重
+  - 通过长程编程任务的强化学习训练模型，奖励同时考虑解题过程和测试结果
+  - 支持文字和图像输入，可调节思考强度
+sources:
+  - https://thinkingmachines.ai/news/inkling-2-small/
+  - https://thinkingmachines.ai/model-card/inkling-2-small/
+  - https://huggingface.co/thinkingmachines/Inkling-2-Small/blob/main/config.json
+  - https://tinker-docs.thinkingmachines.ai/tinker/models/models_and_pricing/
+verified_at: 2026-12-29

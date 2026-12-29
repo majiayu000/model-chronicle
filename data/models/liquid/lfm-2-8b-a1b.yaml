@@ -1,0 +1,56 @@
+id: lfm-2-8b-a1b
+name: LFM2-8B-A1B
+vendor: liquid
+family: lfm
+tier: mid
+generation: "2"
+predecessor: null
+open_weights: true
+dates:
+  announced: 2025-10-07
+  ga: null
+  deprecated: null
+  retired: null
+specs:
+  context_window: 32768
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 8.3
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  source: https://huggingface.co/LiquidAI/LFM2-8B-A1B/blob/main/config.json
+  layers: 24
+  d: 2048
+  heads: 32
+  kv: 8
+  experts: 32
+  topk: 4
+  vocab: 65536
+  total: 8.3
+  active: 1.5
+  tokens: 12
+  attn: GQA
+benchmarks:
+  - name: MMLU
+    score: 64.84
+    reported_by: vendor
+    source: https://huggingface.co/LiquidAI/LFM2-8B-A1B
+  - name: MMLU-Pro
+    score: 37.42
+    reported_by: vendor
+    source: https://huggingface.co/LiquidAI/LFM2-8B-A1B
+highlights:
+  - 以早期权重形式开放的 LFM2 首个混合专家模型，8.3B 总参数、1.5B 激活
+  - 官方已标记弃用，由 LFM2.5-8B-A1B 接替
+sources:
+  - https://www.liquid.ai/blog/lfm2-8b-a1b-an-efficient-on-device-mixture-of-experts
+  - https://huggingface.co/LiquidAI/LFM2-8B-A1B
+  - https://huggingface.co/LiquidAI/LFM2-8B-A1B/blob/main/config.json
+verified_at: 2026-12-29

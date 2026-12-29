@@ -3,29 +3,53 @@ name: Phi-4-mini-instruct
 vendor: microsoft
 family: phi
 tier: small
-generation: '4'
-predecessor: null
+generation: "4"
+predecessor: phi-3-5-mini-instruct
 open_weights: true
 dates:
-  announced: '2025-02-26'
-  ga: '2025-02-26'
+  announced: 2025-02-26
+  ga: 2025-02-26
   deprecated: null
   retired: null
 specs:
-  context_window: 128000
+  context_window: 131072
   max_output: null
   modalities_in:
-  - text
+    - text
   modalities_out:
-  - text
-  knowledge_cutoff: null
+    - text
+  knowledge_cutoff: 2024-06
   params_b: 3.8
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
+arch:
+  type: dense
+  source: https://huggingface.co/microsoft/Phi-4-mini-instruct/blob/main/config.json
+  layers: 32
+  d: 3072
+  heads: 24
+  kv: 8
+  vocab: 200064
+  attn: GQA
+  tokens: 5
+benchmarks:
+  - name: MMLU
+    score: 67.3
+    reported_by: vendor
+    source: https://huggingface.co/microsoft/Phi-4-mini-instruct
+    evaluation:
+      harness: 5-shot
+  - name: MMLU-Pro
+    score: 52.8
+    reported_by: vendor
+    source: https://huggingface.co/microsoft/Phi-4-mini-instruct
+    evaluation:
+      harness: 0-shot，CoT
 highlights:
-- 3.8B 参数，支持长上下文和函数调用
+  - 3.8B 参数，支持长上下文和函数调用
 sources:
-- https://azure.microsoft.com/en-us/blog/empowering-innovation-the-next-generation-of-the-phi-family/
-verified_at: '2026-09-30'
+  - https://azure.microsoft.com/en-us/blog/empowering-innovation-the-next-generation-of-the-phi-family/
+  - https://huggingface.co/microsoft/Phi-4-mini-instruct
+  - https://huggingface.co/microsoft/Phi-4-mini-instruct/blob/main/config.json
+verified_at: 2026-09-30

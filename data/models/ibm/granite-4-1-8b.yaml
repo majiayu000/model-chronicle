@@ -1,0 +1,62 @@
+id: granite-4-1-8b
+name: Granite 4.1 8B
+vendor: ibm
+family: granite
+tier: mid
+generation: "4.1"
+predecessor: granite-3-3-8b-instruct
+open_weights: true
+dates:
+  announced: 2026-04-29
+  ga: 2026-04-29
+  deprecated: null
+  retired: null
+specs:
+  context_window: 131072
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 8.380551168
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  layers: 40
+  d: 4096
+  heads: 32
+  kv: 8
+  attn: GQA
+  vocab: 100352
+  source: https://huggingface.co/ibm-granite/granite-4.1-8b
+benchmarks:
+  - name: MMLU
+    score: 73.84
+    reported_by: vendor
+    source: https://huggingface.co/ibm-granite/granite-4.1-8b
+    evaluation:
+      harness: 5-shot
+  - name: MMLU-Pro
+    score: 55.99
+    reported_by: vendor
+    source: https://huggingface.co/ibm-granite/granite-4.1-8b
+    evaluation:
+      harness: 5-shot，CoT
+  - name: HumanEval
+    score: 85.37
+    reported_by: vendor
+    source: https://huggingface.co/ibm-granite/granite-4.1-8b
+    evaluation:
+      harness: pass@1
+highlights:
+  - Granite 4.1 的 8B 指令模型，采用 40 层稠密 Transformer 与分组查询注意力
+  - 通过监督微调和强化学习改进工具调用，支持 131,072 个 token 的上下文
+sources:
+  - https://huggingface.co/ibm-granite/granite-4.1-8b/blob/main/config.json
+  - https://research.ibm.com/blog/granite-4-1-ai-foundation-models
+  - https://github.com/ibm-granite/granite-4.1-language-models/blob/main/disclosures/granite_4.1_8b_disclosure.json
+  - https://huggingface.co/ibm-granite/granite-4.1-8b
+verified_at: 2026-12-29

@@ -1,0 +1,49 @@
+id: lfm-40b
+name: LFM-40B
+vendor: liquid
+family: lfm
+tier: flagship
+generation: "1"
+predecessor: null
+open_weights: false
+dates:
+  announced: 2024-09-30
+  ga: null
+  deprecated: null
+  retired: null
+specs:
+  context_window: 32000
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 40.3
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  source: https://www.liquid.ai/blog/liquid-foundation-models-our-first-series-of-generative-ai-models
+  total: 40.3
+  active: 12
+benchmarks:
+  - name: MMLU
+    score: 78.76
+    reported_by: vendor
+    source: https://www.liquid.ai/blog/liquid-foundation-models-our-first-series-of-generative-ai-models
+    evaluation:
+      harness: 5-shot，预览版
+  - name: MMLU-Pro
+    score: 55.63
+    reported_by: vendor
+    source: https://www.liquid.ai/blog/liquid-foundation-models-our-first-series-of-generative-ai-models
+    evaluation:
+      harness: 5-shot，预览版
+highlights:
+  - 首批 Liquid Foundation Models 中的稀疏专家模型，40.3B 总参数、12B 激活
+  - 在 Liquid Playground 开放预览，官方已标记该代弃用，未给出具体日期
+sources:
+  - https://www.liquid.ai/blog/liquid-foundation-models-our-first-series-of-generative-ai-models
+verified_at: 2026-12-29

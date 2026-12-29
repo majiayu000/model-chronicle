@@ -1,0 +1,46 @@
+id: obsidian-3b-v0-5
+name: Obsidian 3B v0.5
+vendor: nousresearch
+family: obsidian
+tier: small
+generation: "0.5"
+predecessor: null
+open_weights: true
+dates:
+  announced: 2023-10-30
+  ga: 2023-10-30
+  deprecated: null
+  retired: null
+specs:
+  context_window: 4096
+  max_output: null
+  modalities_in:
+    - text
+    - image
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 3
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  total: 3
+  d: 2560
+  layers: 32
+  heads: 32
+  kv: 32
+  attn: MHA
+  vision: adapter
+  vocab: 50304
+  source: https://huggingface.co/NousResearch/Obsidian-3B-V0.5/blob/main/config.json
+benchmarks: []
+highlights:
+  - 与 Virtual Interactive 合作，基于 Capybara 3B v1.9 增加图像理解能力
+  - 按 LLaVA 1.5 流程微调，可用 ChatML 格式发起图文问答
+sources:
+  - https://huggingface.co/NousResearch/Obsidian-3B-V0.5
+  - https://nousresearch.com/releases
+  - https://huggingface.co/NousResearch/Obsidian-3B-V0.5/blob/main/config.json
+verified_at: 2026-12-29

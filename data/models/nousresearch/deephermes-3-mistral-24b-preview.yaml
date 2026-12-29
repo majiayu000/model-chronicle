@@ -1,0 +1,47 @@
+id: deephermes-3-mistral-24b-preview
+name: DeepHermes 3 Mistral 24B Preview
+vendor: nousresearch
+family: deephermes
+tier: flagship
+generation: 3 Preview
+predecessor: null
+open_weights: true
+reasoning: true
+dates:
+  announced: 2025-03
+  ga: null
+  deprecated: null
+  retired: null
+specs:
+  context_window: 32768
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 24
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  total: 24
+  d: 5120
+  layers: 40
+  heads: 32
+  kv: 8
+  attn: GQA
+  vocab: 131078
+  source: https://huggingface.co/NousResearch/DeepHermes-3-Mistral-24B-Preview/blob/main/config.json
+benchmarks: []
+highlights:
+  - 将 DeepHermes 的混合推理训练迁至 Mistral Small 24B 基座
+  - 以系统提示控制是否推理，配置上下文为 32,768 个 token
+sources:
+  - https://huggingface.co/NousResearch/DeepHermes-3-Mistral-24B-Preview
+  - https://huggingface.co/NousResearch/DeepHermes-3-Mistral-24B-Preview/commits/main
+  - https://huggingface.co/NousResearch/DeepHermes-3-Mistral-24B-Preview/discussions/1
+  - https://huggingface.co/collections/NousResearch/deephermes
+  - https://huggingface.co/NousResearch/DeepHermes-3-Mistral-24B-Preview/blob/main/config.json
+verified_at: 2026-12-29

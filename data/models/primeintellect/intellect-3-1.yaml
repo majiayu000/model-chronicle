@@ -1,0 +1,48 @@
+id: intellect-3-1
+name: INTELLECT-3.1
+vendor: primeintellect
+family: intellect
+tier: flagship
+generation: "3.1"
+predecessor: intellect-3
+open_weights: true
+reasoning: true
+dates:
+  announced: null
+  ga: 2026-02
+  deprecated: null
+  retired: null
+specs:
+  context_window: 131072
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 106
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  total: 106
+  active: 12
+  layers: 46
+  experts: 128
+  shared: 1
+  topk: 8
+  d: 4096
+  heads: 96
+  kv: 8
+  vocab: 151552
+  source: https://huggingface.co/PrimeIntellect/INTELLECT-3.1
+benchmarks: []
+highlights:
+  - 在 INTELLECT-3 上继续强化学习，扩展到软件工程和多步工具任务
+  - 延续 106B 总参数、每个 token 激活 12B 的混合专家架构
+sources:
+  - https://huggingface.co/PrimeIntellect/INTELLECT-3.1
+  - https://huggingface.co/PrimeIntellect/INTELLECT-3.1/blob/main/config.json
+  - https://huggingface.co/PrimeIntellect/INTELLECT-3.1/commits/main
+verified_at: 2026-12-29

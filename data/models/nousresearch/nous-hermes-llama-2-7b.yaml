@@ -1,0 +1,44 @@
+id: nous-hermes-llama-2-7b
+name: Nous Hermes Llama 2 7B
+vendor: nousresearch
+family: hermes
+tier: small
+generation: 1 Llama 2
+predecessor: null
+open_weights: true
+dates:
+  announced: null
+  ga: 2023-07
+  deprecated: null
+  retired: null
+specs:
+  context_window: 4096
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 7
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  total: 7
+  d: 4096
+  layers: 32
+  heads: 32
+  kv: 32
+  attn: MHA
+  vocab: 32000
+  source: https://huggingface.co/NousResearch/Nous-Hermes-llama-2-7b/blob/main/config.json
+benchmarks: []
+highlights:
+  - 基于 Llama 2 7B 的小型指令版，使用超过 30 万条训练样本并沿用 Alpaca 提示格式
+sources:
+  - https://huggingface.co/NousResearch/Nous-Hermes-llama-2-7b
+  - https://huggingface.co/NousResearch/Nous-Hermes-llama-2-7b/commits/main
+  - https://huggingface.co/NousResearch/Nous-Hermes-llama-2-7b/discussions/1
+  - https://huggingface.co/NousResearch/Nous-Hermes-llama-2-7b/blob/main/config.json
+verified_at: 2026-12-29

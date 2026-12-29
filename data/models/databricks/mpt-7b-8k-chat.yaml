@@ -1,0 +1,38 @@
+id: mpt-7b-8k-chat
+name: MPT-7B-8K-Chat
+vendor: databricks
+family: mpt
+tier: small
+generation: 7B 8K Chat
+predecessor: mpt-7b-chat
+open_weights: true
+dates:
+  announced: 2023-07-18
+  ga: 2023-07-18
+  deprecated: null
+  retired: null
+specs:
+  context_window: 8192
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 7
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  tokens: 1.5
+  source: https://www.databricks.com/blog/long-context-mpt-7b-8k
+benchmarks: []
+highlights:
+  - MosaicML 在 8K 基座上用约 15 亿个对话 token 微调，延长多轮会话可用的上下文
+  - 按 CC BY-NC-SA 4.0 许可开放，供非商业用途
+sources:
+  - https://www.databricks.com/blog/long-context-mpt-7b-8k
+  - https://github.com/mosaicml/llm-foundry
+  - https://www.databricks.com/company/newsroom/press-releases/databricks-completes-acquisition-mosaicml
+verified_at: 2026-12-29

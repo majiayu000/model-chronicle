@@ -3,30 +3,40 @@ name: LFM2-VL-3B
 vendor: liquid
 family: lfm-vl
 tier: small
-generation: '2'
+generation: "2"
 predecessor: null
 open_weights: true
 dates:
-  announced: '2025-10-22'
-  ga: '2025-10-22'
+  announced: 2025-10-22
+  ga: 2025-10-22
   deprecated: null
   retired: null
 specs:
-  context_window: null
+  context_window: 32768
   max_output: null
   modalities_in:
-  - text
-  - image
+    - text
+    - image
   modalities_out:
-  - text
+    - text
   knowledge_cutoff: null
   params_b: 3
   pricing:
     input_per_mtok: null
     output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/LiquidAI/LFM2-VL-3B/blob/main/config.json
+  layers: 30
+  d: 2048
+  heads: 32
+  kv: 8
+  vocab: 65536
 benchmarks: []
 highlights:
-- 基于 LFM2-2.6B 的开放权重视觉语言模型
+  - 基于 LFM2-2.6B 的视觉语言模型，可将高分辨率图片分块处理并保留全图缩略图
 sources:
-- https://www.liquid.ai/blog/lfm2-vl-3b-a-new-efficient-vision-language-for-the-edge
-verified_at: '2026-09-30'
+  - https://www.liquid.ai/blog/lfm2-vl-3b-a-new-efficient-vision-language-for-the-edge
+  - https://huggingface.co/LiquidAI/LFM2-VL-3B
+  - https://huggingface.co/LiquidAI/LFM2-VL-3B/blob/main/config.json
+verified_at: 2026-09-30

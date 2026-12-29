@@ -1,0 +1,49 @@
+id: intellect-1-instruct
+name: INTELLECT-1-Instruct
+vendor: primeintellect
+family: intellect
+tier: flagship
+generation: "1"
+predecessor: null
+open_weights: true
+dates:
+  announced: 2024-11-29
+  ga: 2024-11-29
+  deprecated: null
+  retired: null
+specs:
+  context_window: 8192
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 10
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  total: 10
+  layers: 42
+  d: 4096
+  heads: 32
+  kv: 8
+  vocab: 128256
+  tokens: 1
+  source: https://huggingface.co/PrimeIntellect/INTELLECT-1-Instruct/blob/main/config.json
+benchmarks:
+  - name: MMLU
+    score: 49.89
+    reported_by: vendor
+    source: https://huggingface.co/PrimeIntellect/INTELLECT-1-Instruct
+highlights:
+  - 在 INTELLECT-1 基座上进行监督微调和直接偏好优化，面向指令跟随和多轮对话
+  - 与基座同日公开，模型卡分别列出两种权重的评测结果
+sources:
+  - https://www.primeintellect.ai/blog/intellect-1-release
+  - https://huggingface.co/PrimeIntellect/INTELLECT-1-Instruct
+  - https://huggingface.co/PrimeIntellect/INTELLECT-1
+  - https://huggingface.co/PrimeIntellect/INTELLECT-1-Instruct/blob/main/config.json
+verified_at: 2026-12-29

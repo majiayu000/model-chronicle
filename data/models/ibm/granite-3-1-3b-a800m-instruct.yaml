@@ -1,0 +1,59 @@
+id: granite-3-1-3b-a800m-instruct
+name: Granite 3.1 3B-A800M Instruct
+vendor: ibm
+family: granite
+tier: small
+generation: "3.1"
+predecessor: granite-3-0-3b-a800m-instruct
+open_weights: true
+dates:
+  announced: 2024-12-18
+  ga: 2024-12-18
+  deprecated: null
+  retired: null
+specs:
+  context_window: 131072
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 3.3
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  source: https://huggingface.co/ibm-granite/granite-3.1-3b-a800m-instruct/blob/main/config.json
+  layers: 32
+  d: 1536
+  heads: 24
+  kv: 8
+  experts: 40
+  topk: 8
+  vocab: 49155
+  attn: GQA
+  total: 3.3
+  active: 0.8
+  tokens: 10
+benchmarks:
+  - name: MMLU
+    score: 52.19
+    reported_by: vendor
+    source: https://huggingface.co/ibm-granite/granite-3.1-3b-a800m-instruct
+    evaluation:
+      harness: Hugging Face Open LLM Leaderboard V1
+  - name: MMLU-Pro
+    score: 12.75
+    reported_by: vendor
+    source: https://huggingface.co/ibm-granite/granite-3.1-3b-a800m-instruct
+    evaluation:
+      harness: Hugging Face Open LLM Leaderboard V2，归一化得分
+highlights:
+  - 在 Granite 3.0 的稀疏专家架构上将上下文扩至 128K，每个 token 激活 0.8B 参数
+sources:
+  - https://huggingface.co/docs/leaderboards/en/open_llm_leaderboard/normalization
+  - https://huggingface.co/ibm-granite/granite-3.1-3b-a800m-instruct
+  - https://huggingface.co/ibm-granite/granite-3.1-3b-a800m-instruct/blob/main/config.json
+verified_at: 2026-12-29

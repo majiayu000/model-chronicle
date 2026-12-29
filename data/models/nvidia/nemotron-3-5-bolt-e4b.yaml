@@ -14,7 +14,7 @@ dates:
   retired: null
 specs:
   context_window: 64000
-  max_output: null
+  max_output: 64000
   modalities_in:
     - text
   modalities_out:
@@ -24,10 +24,19 @@ specs:
   pricing:
     input_per_mtok: null
     output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16/blob/main/config.json
+  layers: 42
+  d: 2560
+  heads: 8
+  kv: 2
+  vocab: 262144
 benchmarks: []
 highlights:
   - 基于 Gemma 4 E4B 继续后训练的设备端文本推理模型，官方列出总参数 8B、有效参数 4B
 sources:
   - https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16
   - https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB
+  - https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16/blob/main/config.json
 verified_at: 2026-11-24

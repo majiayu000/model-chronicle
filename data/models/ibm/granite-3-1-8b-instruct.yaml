@@ -1,0 +1,62 @@
+id: granite-3-1-8b-instruct
+name: Granite 3.1 8B Instruct
+vendor: ibm
+family: granite
+tier: mid
+generation: "3.1"
+predecessor: granite-3-0-8b-instruct
+open_weights: true
+dates:
+  announced: 2024-12-18
+  ga: 2024-12-18
+  deprecated: null
+  retired: null
+specs:
+  context_window: 131072
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 8.1
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/ibm-granite/granite-3.1-8b-instruct/blob/main/config.json
+  layers: 40
+  d: 4096
+  heads: 32
+  kv: 8
+  vocab: 49155
+  attn: GQA
+  tokens: 12
+benchmarks:
+  - name: MMLU
+    score: 65.34
+    reported_by: vendor
+    source: https://huggingface.co/ibm-granite/granite-3.1-8b-instruct
+    evaluation:
+      harness: Hugging Face Open LLM Leaderboard V1
+  - name: MMLU-Pro
+    score: 28.19
+    reported_by: vendor
+    source: https://huggingface.co/ibm-granite/granite-3.1-8b-instruct
+    evaluation:
+      harness: Hugging Face Open LLM Leaderboard V2，归一化得分
+  - name: AIME 2024
+    score: 1.97
+    reported_by: vendor
+    source: https://huggingface.co/ibm-granite/granite-3.3-8b-instruct
+    evaluation:
+      harness: IBM Granite 3.3 数学评测表，同尺寸的 3.1 行
+highlights:
+  - 将 8B 稠密模型的上下文从 4K 扩至 128K，支持处理长文档和多语言对话
+sources:
+  - https://huggingface.co/docs/leaderboards/en/open_llm_leaderboard/normalization
+  - https://huggingface.co/ibm-granite/granite-3.1-8b-instruct
+  - https://huggingface.co/ibm-granite/granite-3.1-8b-instruct/blob/main/config.json
+  - https://huggingface.co/ibm-granite/granite-3.3-8b-instruct
+verified_at: 2026-12-29

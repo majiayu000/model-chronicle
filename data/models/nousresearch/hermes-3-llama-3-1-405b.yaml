@@ -1,0 +1,58 @@
+id: hermes-3-llama-3-1-405b
+name: Hermes 3 Llama 3.1 405B
+vendor: nousresearch
+family: hermes
+tier: flagship
+generation: "3"
+predecessor: nous-hermes-2-mixtral-8x7b-dpo
+open_weights: true
+dates:
+  announced: 2024-08
+  ga: 2024-08
+  deprecated: null
+  retired: null
+specs:
+  context_window: 131072
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 405
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  total: 405
+  d: 16384
+  layers: 126
+  heads: 128
+  kv: 8
+  attn: GQA
+  vocab: 128256
+  source: https://huggingface.co/NousResearch/Hermes-3-Llama-3.1-405B/blob/main/config.json
+benchmarks:
+  - name: MMLU
+    score: 85.02
+    reported_by: vendor
+    source: https://nousresearch.com/assets/nous-web/releases/Hermes-3-Technical-Report.pdf
+    evaluation:
+      harness: Hermes 3 技术报告，5-shot
+  - name: MMLU-Pro
+    score: 54.14
+    reported_by: vendor
+    source: https://nousresearch.com/assets/nous-web/releases/Hermes-3-Technical-Report.pdf
+    evaluation:
+      harness: Hermes 3 技术报告，5-shot
+highlights:
+  - Hermes 3 系列规模最大的版本，以 Llama 3.1 405B 为基座，支持 128K 上下文
+  - 训练强调遵循系统提示，适合角色对话、创作和连续调用工具
+sources:
+  - https://huggingface.co/NousResearch/Hermes-3-Llama-3.1-405B
+  - https://nousresearch.com/releases
+  - https://nousresearch.com/freedom-at-the-frontier-hermes-3
+  - https://huggingface.co/NousResearch/Hermes-3-Llama-3.1-405B/blob/main/config.json
+  - https://nousresearch.com/assets/nous-web/releases/Hermes-3-Technical-Report.pdf
+verified_at: 2026-12-29

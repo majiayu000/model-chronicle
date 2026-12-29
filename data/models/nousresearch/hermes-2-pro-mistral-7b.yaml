@@ -1,0 +1,44 @@
+id: hermes-2-pro-mistral-7b
+name: Hermes 2 Pro Mistral 7B
+vendor: nousresearch
+family: hermes
+tier: small
+generation: 2 Pro
+predecessor: nous-hermes-2-mistral-7b-dpo
+open_weights: true
+dates:
+  announced: 2024-03-11
+  ga: 2024-03-11
+  deprecated: null
+  retired: null
+specs:
+  context_window: 32768
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 7
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  total: 7
+  d: 4096
+  layers: 32
+  heads: 32
+  kv: 8
+  attn: GQA
+  vocab: 32032
+  source: https://huggingface.co/NousResearch/Hermes-2-Pro-Mistral-7B/blob/main/config.json
+benchmarks: []
+highlights:
+  - 整理 OpenHermes 2.5 数据后重新训练，增加函数调用和 JSON 模式专用数据
+  - 可根据给定的函数定义生成调用参数，也能按指定结构返回 JSON
+sources:
+  - https://huggingface.co/NousResearch/Hermes-2-Pro-Mistral-7B
+  - https://nousresearch.com/releases
+  - https://huggingface.co/NousResearch/Hermes-2-Pro-Mistral-7B/blob/main/config.json
+verified_at: 2026-12-29

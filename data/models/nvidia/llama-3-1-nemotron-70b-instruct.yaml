@@ -1,0 +1,43 @@
+id: llama-3-1-nemotron-70b-instruct
+name: Llama 3.1 Nemotron 70B Instruct
+vendor: nvidia
+family: nemotron
+tier: flagship
+generation: Llama 3.1
+predecessor: null
+open_weights: true
+dates:
+  announced: 2024-10
+  ga: 2024-10
+  deprecated: null
+  retired: null
+specs:
+  context_window: 131072
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 70
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/nvidia/Llama-3.1-Nemotron-70B-Instruct-HF/blob/main/config.json
+  layers: 80
+  d: 8192
+  heads: 64
+  kv: 8
+  vocab: 128256
+benchmarks: []
+highlights:
+  - 在 Llama 3.1 70B 上用人类偏好反馈训练，着重改进通用问答和指令跟随
+  - NVIDIA 同时提供 NeMo 与 Transformers 两种权重格式
+sources:
+  - https://huggingface.co/nvidia/Llama-3.1-Nemotron-70B-Instruct
+  - https://huggingface.co/nvidia/Llama-3.1-Nemotron-70B-Instruct-HF/commits/main
+  - https://huggingface.co/nvidia/Llama-3.1-Nemotron-70B-Instruct-HF
+  - https://huggingface.co/nvidia/Llama-3.1-Nemotron-70B-Instruct-HF/blob/main/config.json
+verified_at: 2026-12-29

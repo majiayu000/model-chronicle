@@ -1,0 +1,33 @@
+id: dolly-1-0
+name: Dolly 1.0
+vendor: databricks
+family: dolly
+tier: flagship
+generation: "1.0"
+predecessor: null
+open_weights: true
+dates:
+  announced: 2023-03-24
+  ga: 2023-03-24
+  deprecated: null
+  retired: null
+specs:
+  context_window: null
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 6
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+  - 以 EleutherAI 的 6B 模型为起点，使用 Alpaca 数据微调指令跟随能力
+  - 公开单机训练笔记本，演示头脑风暴和文本生成等任务
+sources:
+  - https://www.databricks.com/blog/2023/03/24/hello-dolly-democratizing-magic-chatgpt-open-models.html
+  - https://www.databricks.com/blog/2023/04/12/dolly-first-open-commercially-viable-instruction-tuned-llm
+verified_at: 2026-12-29

@@ -1,0 +1,48 @@
+id: intellect-4
+name: INTELLECT-4
+vendor: primeintellect
+family: intellect
+tier: flagship
+generation: "4"
+predecessor: intellect-3-1
+open_weights: true
+reasoning: true
+dates:
+  announced: 2026-12-18
+  ga: 2026-12-18
+  deprecated: null
+  retired: null
+specs:
+  context_window: 1048576
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 284
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  total: 284
+  active: 13
+  layers: 43
+  d: 4096
+  heads: 64
+  kv: 1
+  experts: 256
+  shared: 1
+  topk: 6
+  vocab: 129280
+  source: https://huggingface.co/PrimeIntellect/INTELLECT-4
+benchmarks: []
+highlights:
+  - 基于 DeepSeek-V4-Flash-Base 独立完成监督微调和异步强化学习，支持三档推理强度
+  - 作为递归语言模型与 Prime Agent 配合，可用 Python 调用工具、分派子任务并主动压缩上下文
+sources:
+  - https://www.primeintellect.ai/blog/intellect-4
+  - https://huggingface.co/PrimeIntellect/INTELLECT-4
+  - https://huggingface.co/PrimeIntellect/INTELLECT-4/blob/main/config.json
+verified_at: 2026-12-29

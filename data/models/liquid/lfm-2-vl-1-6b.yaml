@@ -1,0 +1,52 @@
+id: lfm-2-vl-1-6b
+name: LFM2-VL-1.6B
+vendor: liquid
+family: lfm-vl
+tier: small
+generation: "2"
+predecessor: null
+open_weights: true
+dates:
+  announced: 2025-08-12
+  ga: 2025-08-12
+  deprecated: null
+  retired: null
+specs:
+  context_window: 32768
+  max_output: null
+  modalities_in:
+    - text
+    - image
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 1.6
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/LiquidAI/LFM2-VL-1.6B/blob/main/config.json
+  layers: 16
+  d: 2048
+  heads: 32
+  kv: 8
+  vocab: 65536
+benchmarks:
+  - name: MMMU
+    score: 39.67
+    reported_by: vendor
+    source: https://huggingface.co/LiquidAI/LFM2-VL-1.6B
+    evaluation:
+      harness: MMMU 验证集
+  - name: MMLU
+    score: 50.99
+    reported_by: vendor
+    source: https://huggingface.co/LiquidAI/LFM2-VL-1.6B
+highlights:
+  - 结合 1.2B 文本模型和 400M 视觉编码器，支持图文问答和文档理解
+sources:
+  - https://www.liquid.ai/blog/lfm2-vl-efficient-vision-language-models
+  - https://huggingface.co/LiquidAI/LFM2-VL-1.6B
+  - https://huggingface.co/LiquidAI/LFM2-VL-1.6B/blob/main/config.json
+verified_at: 2026-12-29

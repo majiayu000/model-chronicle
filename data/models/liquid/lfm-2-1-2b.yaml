@@ -3,29 +3,45 @@ name: LFM2-1.2B
 vendor: liquid
 family: lfm
 tier: small
-generation: '2'
-predecessor: null
+generation: "2"
+predecessor: lfm-1b
 open_weights: true
 dates:
-  announced: '2025-07-10'
-  ga: '2025-07-10'
+  announced: 2025-07-10
+  ga: 2025-07-10
   deprecated: null
   retired: null
 specs:
-  context_window: null
+  context_window: 32768
   max_output: null
   modalities_in:
-  - text
+    - text
   modalities_out:
-  - text
+    - text
   knowledge_cutoff: null
   params_b: 1.2
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
+arch:
+  type: dense
+  source: https://huggingface.co/LiquidAI/LFM2-1.2B/blob/main/config.json
+  layers: 16
+  d: 2048
+  heads: 32
+  kv: 8
+  vocab: 65536
+  tokens: 10
+  attn: GQA
+benchmarks:
+  - name: MMLU
+    score: 55.23
+    reported_by: vendor
+    source: https://huggingface.co/LiquidAI/LFM2-1.2B
 highlights:
-- 面向端侧部署，采用短卷积与注意力混合架构
+  - 面向端侧部署，短卷积与分组查询注意力交替使用，支持 32K 上下文
 sources:
-- https://www.liquid.ai/blog/liquid-foundation-models-v2-our-second-series-of-generative-ai-models
-verified_at: '2026-09-30'
+  - https://www.liquid.ai/blog/liquid-foundation-models-v2-our-second-series-of-generative-ai-models
+  - https://huggingface.co/LiquidAI/LFM2-1.2B
+  - https://huggingface.co/LiquidAI/LFM2-1.2B/blob/main/config.json
+verified_at: 2026-09-30

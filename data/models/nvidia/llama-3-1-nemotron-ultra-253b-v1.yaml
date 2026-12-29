@@ -1,0 +1,46 @@
+id: llama-3-1-nemotron-ultra-253b-v1
+name: Llama 3.1 Nemotron Ultra 253B v1
+vendor: nvidia
+family: nemotron
+tier: flagship
+generation: Ultra v1
+predecessor: null
+open_weights: true
+reasoning: true
+dates:
+  announced: 2025-04-07
+  ga: 2025-04-07
+  deprecated: null
+  retired: null
+specs:
+  context_window: 131072
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 253
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/nvidia/Llama-3_1-Nemotron-Ultra-253B-v1/blob/main/config.json
+  layers: 162
+  d: 16384
+  vocab: 128256
+benchmarks:
+  - name: AIME 2025
+    score: 72.5
+    reported_by: vendor
+    source: https://huggingface.co/nvidia/Llama-3_1-Nemotron-Ultra-253B-v1
+    evaluation:
+      harness: pass@1
+      reasoning_effort: 开启推理
+highlights:
+  - 用架构搜索和蒸馏将 Llama 3.1 405B 压缩为 253B，支持切换推理模式
+sources:
+  - https://huggingface.co/nvidia/Llama-3_1-Nemotron-Ultra-253B-v1
+  - https://huggingface.co/nvidia/Llama-3_1-Nemotron-Ultra-253B-v1/blob/main/config.json
+verified_at: 2026-12-29

@@ -1,0 +1,59 @@
+id: nemotron-labs-dory-2-0-4b
+name: Nemotron Labs Dory 2.0 4B
+vendor: nvidia
+family: nemotron-dory
+tier: small
+generation: "2.0"
+predecessor: nemotron-labs-dory-1-0-4b
+open_weights: true
+reasoning: true
+dates:
+  announced: 2026-12-22
+  ga: 2026-12-22
+  deprecated: null
+  retired: null
+specs:
+  context_window: 262144
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 4
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16/blob/main/config.json
+  layers: 52
+  d: 3072
+  heads: 24
+  kv: 8
+  vocab: 131072
+  tokens: 7
+benchmarks:
+  - name: AIME 2025
+    score: 94.6
+    reported_by: vendor
+    source: https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16
+    evaluation:
+      harness: NeMo Gym / NeMo Evaluator SDK，BF16，单次运行
+      reasoning_effort: 共享层循环 4 次
+  - name: SWE-bench Verified
+    score: 65.5
+    reported_by: vendor
+    source: https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16
+    evaluation:
+      harness: NeMo Gym / NeMo Evaluator SDK，BF16，单次运行
+      reasoning_effort: 共享层循环 4 次
+highlights:
+  - 结合门控 DeltaProduct 与注意力，每次请求可让 24 个共享层循环计算 1 至 4 次
+  - 同一份权重也能先以较少的循环次数生成草稿，再用更多轮计算核验
+  - 下列成绩采用 4 次循环，单次循环的 AIME 2025 成绩为 74.8
+sources:
+  - https://research.nvidia.com/labs/nemotron/dory2.0/
+  - https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16
+  - https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16/blob/main/config.json
+verified_at: 2026-12-29

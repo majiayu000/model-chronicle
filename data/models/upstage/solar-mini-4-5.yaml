@@ -1,0 +1,56 @@
+id: solar-mini-4-5
+name: Solar Mini 4.5
+vendor: upstage
+family: solar-mini
+tier: small
+generation: "4.5"
+predecessor: solar-mini-4
+open_weights: false
+reasoning: true
+dates:
+  announced: 2026-11-23
+  ga: 2026-12-03
+  deprecated: null
+  retired: null
+specs:
+  context_window: 512000
+  max_output: 128000
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: 2026-08
+  params_b: 34
+  pricing:
+    input_per_mtok: 0.1
+    output_per_mtok: 0.4
+price_history:
+  - observed_at: 2026-12-03
+    input_per_mtok: 0.1
+    output_per_mtok: 0.4
+    source: https://www.upstage.ai/blog/en/solar-mini-4-5
+    note: 正式版标准价，未扣除限时优惠
+arch:
+  type: moe
+  total: 34
+  active: 3
+  layers: 40
+  source: https://www.upstage.ai/blog/en/solar-mini-4-5-tech-blog
+benchmarks:
+  - name: GPQA Diamond
+    score: 88.1
+    reported_by: vendor
+    source: https://www.upstage.ai/blog/en/solar-mini-4-5-tech-blog
+    evaluation:
+      harness: Upstage 技术报告，34B-A3B 正式版
+highlights:
+  - 正式版总参数为 34B，单个 token 激活 3B，保留 512K 上下文
+  - 40 层分成 10 组，每组由 3 层线性注意力和 1 层稀疏注意力组成
+  - 正式版可用 none 或 minimal 关闭推理，预览版请求也会转入正式版
+sources:
+  - https://www.upstage.ai/blog/en/solar-mini-4-5
+  - https://console.upstage.ai/docs/models/solar-mini-4-5
+  - https://console.upstage.ai/docs/models/history
+  - https://console.upstage.ai/docs/resources/changelog
+  - https://www.upstage.ai/blog/en/solar-mini-4-5-tech-blog
+verified_at: 2026-12-29

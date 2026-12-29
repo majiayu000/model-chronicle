@@ -1,0 +1,35 @@
+id: solar-pro
+name: Solar Pro
+vendor: upstage
+family: solar-pro
+tier: flagship
+generation: "1"
+predecessor: solar-pro-preview
+open_weights: false
+dates:
+  announced: 2024-12-05
+  ga: 2024-12-05
+  deprecated: 2025-08-13
+  retired: null
+specs:
+  context_window: 32768
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: 2024-05
+  params_b: 22
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+  - 正式版支持英语、韩语和日语，可按指定结构生成内容，处理 32K 上下文
+  - 2025 年 8 月 13 日最后一版被标为弃用，8 月 15 日起 solar-pro 别名自动转至 Solar Pro 2
+sources:
+  - https://www.upstage.ai/blog/en/solar-pro
+  - https://www.upstage.ai/news/solar-pro-aws
+  - https://console.upstage.ai/docs/models/history
+  - https://console.upstage.ai/docs/resources/changelog
+verified_at: 2026-12-29

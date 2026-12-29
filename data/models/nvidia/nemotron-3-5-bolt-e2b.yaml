@@ -1,0 +1,43 @@
+id: nemotron-3-5-bolt-e2b
+name: Nemotron 3.5 Bolt E2B
+vendor: nvidia
+family: nemotron
+tier: small
+generation: "3.5"
+predecessor: null
+open_weights: true
+reasoning: true
+dates:
+  announced: 2026-12-04
+  ga: 2026-12-04
+  deprecated: null
+  retired: null
+specs:
+  context_window: 64000
+  max_output: 64000
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 5
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-BF16/blob/main/config.json
+  layers: 35
+  d: 1536
+  heads: 8
+  kv: 1
+  vocab: 262144
+benchmarks: []
+highlights:
+  - 以 Gemma 4 E2B 为基础，用 Bolt E4B 蒸馏训练，强化多轮工具调用
+  - 总参数 5B、有效参数 2B，支持开关思考并单独设置推理预算
+  - 面向端侧助手，模型卡列出的输入和输出均为文本
+sources:
+  - https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-BF16
+  - https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-BF16/blob/main/config.json
+verified_at: 2026-12-29

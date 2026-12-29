@@ -1,0 +1,51 @@
+id: nemotron-4-340b-instruct
+name: Nemotron-4-340B-Instruct
+vendor: nvidia
+family: nemotron
+tier: flagship
+generation: 4 340B
+predecessor: null
+open_weights: true
+dates:
+  announced: 2024-06-14
+  ga: 2024-06-14
+  deprecated: null
+  retired: null
+specs:
+  context_window: null
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: 2023-06
+  params_b: 340
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/nvidia/Nemotron-4-340B-Instruct
+  ctxTrain: 4096
+  attn: GQA
+  tokens: 9
+benchmarks:
+  - name: MMLU
+    score: 78.7
+    reported_by: vendor
+    source: https://huggingface.co/nvidia/Nemotron-4-340B-Instruct
+    evaluation:
+      harness: 0-shot
+  - name: HumanEval
+    score: 73.2
+    reported_by: vendor
+    source: https://huggingface.co/nvidia/Nemotron-4-340B-Instruct
+    evaluation:
+      harness: 0-shot
+highlights:
+  - 2024 年的 Nemotron-4 系列指令模型，支持英语对话、指令跟随和合成训练数据生成
+  - 底座预训练覆盖 50 多种自然语言和 40 多种编程语言，训练序列长 4,096 个 token
+sources:
+  - https://blogs.nvidia.com/blog/nemotron-4-synthetic-data-generation-llm-training/
+  - https://huggingface.co/nvidia/Nemotron-4-340B-Instruct
+verified_at: 2026-12-29

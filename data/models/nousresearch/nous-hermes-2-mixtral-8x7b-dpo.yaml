@@ -1,0 +1,47 @@
+id: nous-hermes-2-mixtral-8x7b-dpo
+name: Nous Hermes 2 Mixtral 8×7B DPO
+vendor: nousresearch
+family: hermes
+tier: flagship
+generation: 2 DPO
+predecessor: nous-hermes-2-yi-34b
+open_weights: true
+dates:
+  announced: 2024-01-15
+  ga: 2024-01-15
+  deprecated: null
+  retired: null
+specs:
+  context_window: 32768
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 46.7
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  total: 46.7
+  d: 4096
+  layers: 32
+  heads: 32
+  kv: 8
+  attn: GQA
+  experts: 8
+  topk: 2
+  vocab: 32002
+  source: https://huggingface.co/NousResearch/Nous-Hermes-2-Mixtral-8x7B-DPO/blob/main/config.json
+benchmarks: []
+highlights:
+  - 在 Mixtral 监督微调基础上继续做直接偏好优化，与只做监督微调的版本同时公开
+  - 采用稀疏混合专家架构，配置上下文为 32,768 个 token
+sources:
+  - https://huggingface.co/NousResearch/Nous-Hermes-2-Mixtral-8x7B-DPO
+  - https://nousresearch.com/releases
+  - https://huggingface.co/api/models/NousResearch/Nous-Hermes-2-Mixtral-8x7B-DPO
+  - https://huggingface.co/NousResearch/Nous-Hermes-2-Mixtral-8x7B-DPO/blob/main/config.json
+verified_at: 2026-12-29

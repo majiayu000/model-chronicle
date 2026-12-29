@@ -1,0 +1,53 @@
+id: solar-10-7b-instruct
+name: SOLAR 10.7B Instruct
+vendor: upstage
+family: solar
+tier: flagship
+generation: 1.0 Instruct
+predecessor: solar-0-70b
+open_weights: true
+dates:
+  announced: 2023-12
+  ga: 2023-12
+  deprecated: null
+  retired: null
+specs:
+  context_window: 4096
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 10.7
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  total: 10.7
+  layers: 48
+  d: 4096
+  heads: 32
+  kv: 8
+  attn: GQA
+  vocab: 32000
+  source: https://huggingface.co/upstage/SOLAR-10.7B-Instruct-v1.0/blob/main/config.json
+benchmarks:
+  - name: MMLU
+    score: 66.21
+    reported_by: third_party
+    source: https://arxiv.org/pdf/2312.15166
+    evaluation:
+      harness: 论文表 2，Open LLM Leaderboard
+highlights:
+  - 在 10.7B 基座上进行指令微调和偏好对齐，面向英文问答和数学任务
+  - Upstage 随后将这一代开放权重归入 Solar Mini 系列
+sources:
+  - https://huggingface.co/upstage/SOLAR-10.7B-Instruct-v1.0
+  - https://www.upstage.ai/news/solar-10-7b-emerges-as-worlds-top-pre-trained-llm
+  - https://www.upstage.ai/blog/en/introducing-solar-mini-compact-yet-powerful
+  - https://console.upstage.ai/docs/models/history
+  - https://huggingface.co/upstage/SOLAR-10.7B-Instruct-v1.0/blob/main/config.json
+  - https://arxiv.org/pdf/2312.15166
+verified_at: 2026-12-29

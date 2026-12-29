@@ -4,7 +4,7 @@ vendor: ibm
 family: granite
 tier: small
 generation: "4.2"
-predecessor: null
+predecessor: granite-4-1-3b
 open_weights: true
 reasoning: true
 dates:
@@ -26,12 +26,33 @@ specs:
     output_per_mtok: null
 arch:
   type: dense
+  layers: 40
+  d: 2560
+  heads: 40
+  kv: 8
+  attn: GQA
+  vocab: 100352
   source: https://huggingface.co/ibm-granite/granite-4.2-3b
-benchmarks: []
+benchmarks:
+  - name: AIME 2025
+    score: 78.33
+    reported_by: vendor
+    source: https://huggingface.co/ibm-granite/granite-4.2-3b
+    evaluation:
+      harness: IBM 基于 NeMo Evaluator SDK 的评测框架
+  - name: MMLU-Pro
+    score: 67.84
+    reported_by: vendor
+    source: https://huggingface.co/ibm-granite/granite-4.2-3b
+    evaluation:
+      harness: IBM 基于 NeMo Evaluator SDK 的评测框架
 highlights:
-  - Granite 4.2 在稠密文本模型中加入原生推理，开放权重，支持企业代理和工具调用
+  - 在 3B 稠密模型中加入原生推理，可切换完整思考、低强度思考与直接作答
+  - 原生上下文为 128K，模型卡另列扩展到 512K 的用法
 sources:
   - https://research.ibm.com/blog/introducing-granite-4-2
   - https://github.com/ibm-granite/granite-4.2-language-models
   - https://huggingface.co/ibm-granite/granite-4.2-3b
+  - https://huggingface.co/ibm-granite/granite-4.2-3b/blob/main/config.json
+  - https://github.com/ibm-granite/granite-4.2-language-models/blob/main/disclosures/granite_4.2_3b_disclosure.json
 verified_at: 2026-11-24

@@ -3,32 +3,45 @@ name: Phi-4-multimodal-instruct
 vendor: microsoft
 family: phi
 tier: small
-generation: '4'
-predecessor: null
+generation: "4"
+predecessor: phi-3-5-vision-instruct
 open_weights: true
 dates:
-  announced: '2025-02-26'
-  ga: '2025-02-26'
+  announced: 2025-02-26
+  ga: 2025-02-26
   deprecated: null
   retired: null
 specs:
-  context_window: 128000
+  context_window: 131072
   max_output: null
   modalities_in:
-  - text
-  - image
-  - audio
+    - text
+    - image
+    - audio
   modalities_out:
-  - text
-  knowledge_cutoff: null
+    - text
+  knowledge_cutoff: 2024-06
   params_b: 5.6
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
+arch:
+  type: dense
+  source: https://huggingface.co/microsoft/Phi-4-multimodal-instruct/blob/main/config.json
+  layers: 32
+  d: 3072
+  heads: 24
+  kv: 8
+  vocab: 200064
+benchmarks:
+  - name: MMMU
+    score: 55.1
+    reported_by: vendor
+    source: https://huggingface.co/microsoft/Phi-4-multimodal-instruct
 highlights:
-- 统一处理文本、图像及音频输入
+  - 统一处理文本、图像及音频输入
 sources:
-- https://azure.microsoft.com/en-us/blog/empowering-innovation-the-next-generation-of-the-phi-family/
-- https://huggingface.co/microsoft/Phi-4-multimodal-instruct
-verified_at: '2026-09-30'
+  - https://azure.microsoft.com/en-us/blog/empowering-innovation-the-next-generation-of-the-phi-family/
+  - https://huggingface.co/microsoft/Phi-4-multimodal-instruct
+  - https://huggingface.co/microsoft/Phi-4-multimodal-instruct/blob/main/config.json
+verified_at: 2026-09-30

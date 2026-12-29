@@ -1,0 +1,51 @@
+id: lfm-2-5-350m
+name: LFM2.5-350M
+vendor: liquid
+family: lfm
+tier: small
+generation: "2.5"
+predecessor: lfm-2-350m
+open_weights: true
+dates:
+  announced: 2026-03-31
+  ga: 2026-03-31
+  deprecated: null
+  retired: null
+specs:
+  context_window: 32768
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 0.35
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/LiquidAI/LFM2.5-350M/blob/main/config.json
+  layers: 16
+  d: 1024
+  heads: 16
+  kv: 8
+  vocab: 65536
+  tokens: 28
+  attn: GQA
+benchmarks:
+  - name: GPQA Diamond
+    score: 30.64
+    reported_by: vendor
+    source: https://huggingface.co/LiquidAI/LFM2.5-350M
+  - name: MMLU-Pro
+    score: 20.01
+    reported_by: vendor
+    source: https://huggingface.co/LiquidAI/LFM2.5-350M
+highlights:
+  - 将 350M 模型预训练量从 10T 扩至 28T，结合多阶段强化学习提高指令跟随能力
+sources:
+  - https://www.liquid.ai/blog/lfm2-5-350m-no-size-left-behind
+  - https://huggingface.co/LiquidAI/LFM2.5-350M
+  - https://huggingface.co/LiquidAI/LFM2.5-350M/blob/main/config.json
+verified_at: 2026-12-29

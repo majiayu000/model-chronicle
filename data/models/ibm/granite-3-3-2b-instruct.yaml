@@ -1,0 +1,56 @@
+id: granite-3-3-2b-instruct
+name: Granite 3.3 2B Instruct
+vendor: ibm
+family: granite
+tier: small
+generation: "3.3"
+predecessor: granite-3-2-2b-instruct
+open_weights: true
+reasoning: true
+dates:
+  announced: 2025-04-16
+  ga: 2025-04-16
+  deprecated: null
+  retired: null
+specs:
+  context_window: 131072
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 2
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/ibm-granite/granite-3.3-2b-instruct/blob/main/config.json
+  layers: 40
+  d: 2048
+  heads: 32
+  kv: 8
+  vocab: 49159
+  attn: GQA
+benchmarks:
+  - name: MMLU
+    score: 55.88
+    reported_by: vendor
+    source: https://huggingface.co/ibm-granite/granite-3.3-2b-instruct
+  - name: HumanEval
+    score: 80.51
+    reported_by: vendor
+    source: https://huggingface.co/ibm-granite/granite-3.3-2b-instruct
+  - name: AIME 2024
+    score: 3.28
+    reported_by: vendor
+    source: https://huggingface.co/ibm-granite/granite-3.3-2b-instruct
+    evaluation:
+      harness: IBM 官方数学评测表
+highlights:
+  - 在 2B 指令模型上强化数学推理与指令遵循，支持通过聊天模板切换思考模式
+sources:
+  - https://huggingface.co/ibm-granite/granite-3.3-2b-instruct
+  - https://huggingface.co/ibm-granite/granite-3.3-2b-instruct/blob/main/config.json
+verified_at: 2026-12-29

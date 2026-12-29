@@ -1,0 +1,52 @@
+id: phi-4-mini-reasoning
+name: Phi-4-mini-reasoning
+vendor: microsoft
+family: phi
+tier: small
+generation: 4 mini reasoning
+predecessor: phi-4-mini-instruct
+open_weights: true
+reasoning: true
+dates:
+  announced: 2025-04-30
+  ga: 2025-04-30
+  deprecated: null
+  retired: null
+specs:
+  context_window: 131072
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: 2025-02
+  params_b: 3.8
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/microsoft/Phi-4-mini-reasoning/blob/main/config.json
+  layers: 32
+  d: 3072
+  heads: 24
+  kv: 8
+  vocab: 200064
+  attn: GQA
+benchmarks:
+  - name: AIME 2024
+    score: 57.5
+    reported_by: vendor
+    source: https://huggingface.co/microsoft/Phi-4-mini-reasoning
+  - name: GPQA Diamond
+    score: 52
+    reported_by: vendor
+    source: https://huggingface.co/microsoft/Phi-4-mini-reasoning
+highlights:
+  - 在 Phi-4-mini 基础上用经过验证的数学解题过程训练，重点提升多步数学推理
+  - 沿用 3.8B 稠密架构和分组查询注意力
+sources:
+  - https://azure.microsoft.com/en-us/blog/one-year-of-phi-small-language-models-making-big-leaps-in-ai/
+  - https://huggingface.co/microsoft/Phi-4-mini-reasoning
+  - https://huggingface.co/microsoft/Phi-4-mini-reasoning/blob/main/config.json
+verified_at: 2026-12-29

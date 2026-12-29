@@ -1,0 +1,70 @@
+id: solar-open-2
+name: Solar Open 2
+vendor: upstage
+family: solar-open
+tier: flagship
+generation: "2"
+predecessor: solar-open-100b
+open_weights: true
+reasoning: true
+dates:
+  announced: 2026-07-08
+  ga: 2026-07-22
+  deprecated: null
+  retired: 2026-08-12
+specs:
+  context_window: 1048576
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: 2026-02
+  params_b: 250
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  total: 250
+  active: 15
+  experts: 320
+  topk: 8
+  shared: 1
+  layers: 48
+  d: 4096
+  heads: 64
+  kv: 8
+  vocab: 196608
+  source: https://huggingface.co/upstage/Solar-Open2-250B
+benchmarks:
+  - name: MMLU-Pro
+    score: 86.2
+    reported_by: vendor
+    source: https://arxiv.org/pdf/2607.20062
+    evaluation:
+      harness: Solar Open 2 技术报告，250B-A15B 版
+  - name: GPQA Diamond
+    score: 86.3
+    reported_by: vendor
+    source: https://arxiv.org/pdf/2607.20062
+    evaluation:
+      harness: Solar Open 2 技术报告，250B-A15B 版
+  - name: SWE-bench Verified
+    score: 70.4
+    reported_by: vendor
+    source: https://arxiv.org/pdf/2607.20062
+    evaluation:
+      harness: Solar Open 2 技术报告，250B-A15B 版
+highlights:
+  - 48 层混合注意力网络中只有 12 层保留键值缓存，上下文扩至 1M
+  - 支持高强度推理和直接回答两种模式，适合文档分析、代码和工具调用
+  - 7 月 8 日开放小范围测试，7 月 22 日发布权重，8 月 12 日停止测试 API，权重仍可获取
+sources:
+  - https://huggingface.co/upstage/Solar-Open2-250B
+  - https://huggingface.co/upstage/Solar-Open2-250B/blob/main/config.json
+  - https://www.upstage.ai/blog/en/solar-open-2
+  - https://console.upstage.ai/docs/models/history
+  - https://console.upstage.ai/docs/resources/changelog
+  - https://arxiv.org/pdf/2607.20062
+verified_at: 2026-12-29

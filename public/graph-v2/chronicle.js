@@ -61,6 +61,42 @@
       searchLabel: "Xiaomi / 小米 MiMo",
       color: "#FF9752",
     },
+    databricks: {
+      label: "Databricks",
+      searchLabel: "Databricks / MosaicML",
+      color: "#F88465",
+    },
+    essentialai: {
+      label: "Essential AI",
+      searchLabel: "Essential AI / Rnj",
+      color: "#DAA998",
+    },
+    nousresearch: {
+      label: "Nous Research",
+      searchLabel: "Nous Research / Hermes",
+      color: "#9A9EFA",
+    },
+    primeintellect: {
+      label: "Prime Intellect",
+      searchLabel: "Prime Intellect / INTELLECT",
+      color: "#95CD84",
+    },
+    reflection: {
+      label: "Reflection",
+      searchLabel: "Reflection AI / Beam",
+      color: "#96BECF",
+    },
+    reka: { label: "Reka", searchLabel: "Reka AI", color: "#B387DF" },
+    thinkingmachines: {
+      label: "Thinking Machines",
+      searchLabel: "Thinking Machines Lab / Inkling",
+      color: "#E4B8E5",
+    },
+    upstage: {
+      label: "Upstage",
+      searchLabel: "Upstage / Solar",
+      color: "#E9A85B",
+    },
   };
   const VENDORS = Object.keys(V),
     TIERS = ["flagship", "mid", "small"];

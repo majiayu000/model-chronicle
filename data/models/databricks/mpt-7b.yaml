@@ -1,0 +1,43 @@
+id: mpt-7b
+name: MPT-7B
+vendor: databricks
+family: mpt
+tier: small
+generation: 7B
+predecessor: null
+open_weights: true
+dates:
+  announced: 2023-05-05
+  ga: 2023-05-05
+  deprecated: null
+  retired: null
+specs:
+  context_window: 2048
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 6.7
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  layers: 32
+  d: 4096
+  heads: 32
+  vocab: 50368
+  tokens: 1
+  source: https://github.com/mosaicml/llm-foundry/blob/main/scripts/train/yamls/pretrain/mpt-7b.yaml
+benchmarks: []
+highlights:
+  - MosaicML 推出的 MPT 系列首个基座，使用 1 万亿个文本和代码 token 从头训练
+  - 采用 FlashAttention 和 ALiBi，支持继续微调以处理更长的上下文
+sources:
+  - https://www.databricks.com/blog/mpt-7b
+  - https://github.com/mosaicml/llm-foundry
+  - https://www.databricks.com/company/newsroom/press-releases/databricks-completes-acquisition-mosaicml
+  - https://github.com/mosaicml/llm-foundry/blob/main/scripts/train/yamls/pretrain/mpt-7b.yaml
+verified_at: 2026-12-29

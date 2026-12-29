@@ -1,0 +1,36 @@
+id: mai-code-1-flash
+name: MAI Code 1 Flash
+vendor: microsoft
+family: mai-code
+tier: small
+generation: "1"
+predecessor: null
+open_weights: false
+reasoning: true
+dates:
+  announced: 2026-06-02
+  ga: 2026-06-02
+  deprecated: null
+  retired: null
+specs:
+  context_window: null
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+  - 在 GitHub Copilot 的开发环境中训练，按任务复杂度调整推理长度，每个 token 激活 5B 参数
+  - 6 月起向 VS Code 中的 Copilot 个人用户开放，Copilot 在 9 月 10 日将其替换为 MAI Code 1.1 Flash
+sources:
+  - https://microsoft.ai/news/introducingmai-code-1-flash/
+  - https://microsoft.ai/news/building-a-hillclimbing-machine-launching-seven-new-mai-models/
+  - https://github.com/microsoft/MAI-Code
+  - https://blog.github.com/changelog/2026-09-10-mai-code-1-flash-deprecated/
+verified_at: 2026-12-29

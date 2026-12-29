@@ -1,0 +1,58 @@
+id: inkling-small
+name: Inkling-Small
+vendor: thinkingmachines
+family: inkling
+tier: mid
+generation: "1"
+predecessor: null
+open_weights: true
+reasoning: true
+dates:
+  announced: 2026-07-15
+  ga: 2026-07-30
+  deprecated: null
+  retired: null
+specs:
+  context_window: 1048576
+  max_output: null
+  modalities_in:
+    - text
+    - image
+    - audio
+  modalities_out:
+    - text
+  knowledge_cutoff: 2026-04
+  params_b: 276
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  total: 276
+  active: 12
+  layers: 42
+  experts: 256
+  topk: 6
+  shared: 2
+  d: 4096
+  heads: 32
+  kv: 8
+  vocab: 201024
+  source: https://thinkingmachines.ai/model-card/inkling-small/
+benchmarks:
+  - name: GPQA Diamond
+    score: 89.5
+    reported_by: third_party
+    source: https://thinkingmachines.ai/model-card/inkling-small/
+    evaluation:
+      reasoning_effort: "0.99"
+      harness: Artificial Analysis
+highlights:
+  - 7 月 15 日随 Inkling 预告，7 月 30 日开放权重并接入 Tinker
+  - 每个 token 激活 12B 参数，保留首代的图像、音频理解和可调思考强度
+sources:
+  - https://thinkingmachines.ai/news/introducing-inkling/
+  - https://thinkingmachines.ai/news/inkling-small/
+  - https://thinkingmachines.ai/model-card/inkling-small/
+  - https://huggingface.co/thinkingmachines/Inkling-Small/blob/main/config.json
+verified_at: 2026-12-29

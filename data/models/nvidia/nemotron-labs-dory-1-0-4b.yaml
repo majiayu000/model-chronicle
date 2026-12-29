@@ -1,0 +1,59 @@
+id: nemotron-labs-dory-1-0-4b
+name: Nemotron Labs Dory 1.0 4B
+vendor: nvidia
+family: nemotron-dory
+tier: small
+generation: "1.0"
+predecessor: null
+open_weights: true
+reasoning: true
+dates:
+  announced: 2026-10-16
+  ga: 2026-10-16
+  deprecated: null
+  retired: null
+specs:
+  context_window: 262144
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: 2025-09
+  params_b: 4
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16/blob/main/config.json
+  layers: 72
+  d: 2560
+  heads: 16
+  kv: 4
+  vocab: 131072
+  tokens: 6
+benchmarks:
+  - name: GPQA Diamond
+    score: 72.41
+    reported_by: vendor
+    source: https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16
+    evaluation:
+      harness: NeMo Gym / NeMo Evaluator SDK，BF16
+      tools: false
+      reasoning_effort: 共享层循环 2 次
+  - name: SWE-bench Verified
+    score: 59.5
+    reported_by: vendor
+    source: https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16
+    evaluation:
+      harness: NeMo Gym / NeMo Evaluator SDK，BF16
+      reasoning_effort: 共享层循环 2 次
+highlights:
+  - 混合滑动窗口与全局注意力，反复使用中间的 40 个共享层处理同一个 token
+  - 官方建议从 2 次循环起步，模型卡分别报告 1、2、4 次循环的成绩
+  - 预训练数据截至 2025 年 9 月，后训练数据截至 2026 年 5 月
+sources:
+  - https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16
+  - https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16/blob/main/config.json
+verified_at: 2026-12-29
