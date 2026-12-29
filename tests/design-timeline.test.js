@@ -699,3 +699,25 @@ describe("release list and calendar", () => {
     expect(instance.renderVals().news.title).toBe("近 30 天发布");
   });
 });
+
+it("uses the requested run when a vendor and an independent group report the same benchmark", () => {
+  const benchmark = "MMLU-Pro";
+  const evaluation = {benchmark_version:"test",tools:false,reasoning_effort:"off",harness:"one"};
+  const runs = (vendor,other) => [
+    {name:benchmark,score:vendor,reported_by:"vendor"},
+    {name:benchmark,score:other,reported_by:"third_party",comparison_group:"external",evaluation},
+  ];
+  const first = model("first", "2025-01-01", { benchmarks:runs(97,40),open_weights:false });
+  const second = model("second", "2025-02-01", { benchmarks:runs(12,80),predecessor:"first",open_weights:true });
+  const { mc, render } = load([first,second]);
+  const common = {bench:benchmark,groups:{[benchmark]:"external"}};
+  expect(mc.bench(mc.byId.first,benchmark,"external")).toEqual(40);
+  expect(mc.bench(mc.byId.first,benchmark,"unmatched")).toBeNull();
+  expect(render({...common,view:"trends"}).trend).toMatchObject({count:4,comparableCount:2,bestAll:80,bestClosed:40,leader:"second"});
+  expect(render({...common,view:"catchup"}).cu.rows[0]).toMatchObject({score:40,openScore:80,lag:31});
+  const compared = render({...common,view:"compare",cmp:["first","second"]}).cp.bench[0];
+  expect(compared.cells.map(c=>[c.v,c.best])).toEqual([[40,false],[80,true]]);
+  const detail = render({...common,view:"detail",id:"second"}).d;
+  expect(detail.benchRows.map(r=>r.prevScore)).toEqual([null,40]);
+  expect(render({...common,view:"cost"}).co.points.map(r=>r.tip)).toEqual([expect.stringContaining(" · 40 · "),expect.stringContaining(" · 80 · ")]);
+});

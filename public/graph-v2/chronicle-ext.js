@@ -31,6 +31,8 @@
     "AIME 2025": 80,
     MMMU: 60,
     HumanEval: 85,
+    IFEval: 70,
+    "FrontierCode 2.0 Main": 50,
   };
   const blend = (m) => {
     const p = m.specs.pricing;
@@ -69,11 +71,11 @@
         n: models.filter((m) => MC.bench(m, b) != null).length,
         pick: () => set({ bench: b }),
       }));
-    const groupTabs = () =>
+    const groupTabs = (selected) =>
       MC.comparisonGroups(models, s.bench).map(([name, members]) => ({
         name,
         count: members.length,
-        on: name === MC.comparable(models, s.bench, s.groups?.[s.bench]).name,
+        on: name === selected,
         pick: () => set({ groups: { ...(s.groups || {}), [s.bench]: name } }),
       }));
     const out = {
@@ -85,7 +87,7 @@
     if (out.isCatchup) {
       const comparable = MC.comparable(models, s.bench, s.groups?.[s.bench]);
       const pts = comparable.models
-        .map((m) => ({ m, t: m.t, v: MC.bench(m, s.bench) }))
+        .map((m) => ({ m, t: m.t, v: MC.bench(m, s.bench, comparable.name) }))
         .sort((a, b) => a.t - b.t || b.v - a.v);
       const openPts = pts.filter((p) => p.m.open_weights),
         fr = [];
@@ -134,7 +136,7 @@
       const bestOpen = Math.max(-1, ...openPts.map((p) => p.v));
       out.cu = {
         tabs: tabs(),
-        groups: groupTabs(),
+        groups: groupTabs(comparable.name),
         bench: s.bench,
         rows,
         xTicks,
@@ -171,7 +173,12 @@
       const scored = comparable.models;
       const pts = scored
         .filter((m) => blend(m) != null)
-        .map((m) => ({ m, t: m.t, v: MC.bench(m, s.bench), p: blend(m) }))
+        .map((m) => ({
+          m,
+          t: m.t,
+          v: MC.bench(m, s.bench, comparable.name),
+          p: blend(m),
+        }))
         .sort((a, b) => a.t - b.t || a.p - b.p);
       const q = pts.filter((x) => x.v >= thr),
         fr = [];
@@ -197,7 +204,7 @@
         drop = first && last ? first.p / last.p : null;
       out.co = {
         tabs: tabs(),
-        groups: groupTabs(),
+        groups: groupTabs(comparable.name),
         bench: s.bench,
         thr,
         min: 20,

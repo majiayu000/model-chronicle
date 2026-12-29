@@ -17,11 +17,14 @@
     const open = (id) => go("detail", id);
     // —— 能力趋势
     if (s.view === "trends") {
-      const pts = models
-        .filter((m) => MC.bench(m, s.bench) != null)
-        .map((m) => ({ m, t: m.t, v: MC.bench(m, s.bench) }))
-        .sort((a, b) => a.t - b.t || b.v - a.v);
       const comparable = MC.comparable(models, s.bench, s.groups?.[s.bench]);
+      const pts = models
+        .flatMap((m) =>
+          m.benchmarks
+            .filter((b) => b.name === s.bench)
+            .map((b) => ({ m, t: m.t, v: b.score, b })),
+        )
+        .sort((a, b) => a.t - b.t || b.v - a.v);
       const groups = MC.comparisonGroups(models, s.bench).map(
         ([name, members]) => ({
           name,
@@ -30,8 +33,9 @@
           pick: () => set({ groups: { ...(s.groups || {}), [s.bench]: name } }),
         }),
       );
-      const comparableIds = new Set(comparable.models.map((m) => m.id));
-      const comparablePts = pts.filter((p) => comparableIds.has(p.m.id));
+      const comparablePts = pts.filter(
+        (p) => comparable.name && p.b.comparison_group === comparable.name,
+      );
       const step = (list) => {
         const f = [];
         let best = -1;
@@ -60,9 +64,9 @@
         });
         return segs;
       };
-      const endT = pts.length ? pts[pts.length - 1].t : T1;
-      const fset = new Set(fAll.map((p) => p.m.id)),
-        oset = new Set(fOpen.map((p) => p.m.id));
+      const endT = comparablePts.at(-1)?.t ?? T1;
+      const fset = new Set(fAll),
+        oset = new Set(fOpen);
       const bestClosed = Math.max(
           -1,
           ...comparablePts.filter((p) => !p.m.open_weights).map((p) => p.v),
@@ -89,10 +93,17 @@
           open: p.m.open_weights,
           name: p.m.name,
           score: p.v,
+          emphasis:
+            !comparable.name || p.b.comparison_group === comparable.name
+              ? 1
+              : 0.33,
+          protocol:
+            p.b.comparison_group ||
+            (p.b.reported_by === "vendor" ? "厂商自报" : "第三方"),
           date: p.m.date,
-          frontier: fset.has(p.m.id),
-          openFrontier: oset.has(p.m.id) && !fset.has(p.m.id),
-          label: fset.has(p.m.id) || oset.has(p.m.id),
+          frontier: fset.has(p),
+          openFrontier: oset.has(p) && !fset.has(p),
+          label: fset.has(p) || oset.has(p),
           go: open(p.m.id),
         })),
         hAll: segsOf(fAll, endT).filter((x) => !x.v),
@@ -102,6 +113,18 @@
         yTicks: [0, 20, 40, 60, 80, 100].map((v) => ({ v, top: 100 - v })),
         xTicks,
         count: pts.length,
+        runs: comparablePts
+          .slice()
+          .sort((a, b) => b.v - a.v || b.t - a.t)
+          .map(({ m, b }) => ({
+            name: m.name,
+            score: b.score,
+            date: m.date,
+            source: b.source,
+            access: m.open_weights ? "开放权重" : "闭源",
+            href: "#/detail/" + m.id,
+            go: open(m.id),
+          })),
         comparisonGroup: comparable.name || "暂无同条件对照组",
         comparableCount: comparablePts.length,
         bestAll: fAll.length ? fAll[fAll.length - 1].v : "—",
@@ -283,7 +306,7 @@
               : opts.muted || "#7a7a74";
       });
       const benchRows = m.benchmarks.map((b) => {
-        const prior = p ? MC.benchRecord(p, b.name) : null;
+        const prior = p ? MC.benchRecord(p, b.name, b.comparison_group) : null;
         const pb =
           prior &&
           b.comparison_group &&
@@ -324,6 +347,8 @@
                 : opts.down || "#c2463d",
           by: b.reported_by === "vendor" ? "厂商自报" : "第三方",
           evaluation: conditions,
+          source: b.source,
+          protocol: b.comparison_group || "",
         };
       });
       const diag = MC.archDiagram(m);

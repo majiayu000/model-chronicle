@@ -2,15 +2,8 @@
 (function init() {
   if (!window.MC || !window.MC.models) return setTimeout(init, 20);
   const MAX = 4;
-  const defaults = () => {
-    const MC = window.MC;
-    const group = MC.BENCH.map((b) => MC.comparable(MC.models, b)).find(
-      (g) => g.models.length >= 2,
-    );
-    return group ? group.models.slice(0, 3).map((m) => m.id) : [];
-  };
   const cmpIds = (s) =>
-    (s.cmp || defaults()).filter((id) => window.MC.byId[id]);
+    (s.cmp || window.MC.exampleIds).filter((id) => window.MC.byId[id]);
 
   function ext2(s, set) {
     const MC = window.MC,
@@ -155,9 +148,11 @@
       const bench = MC.BENCH.filter((b) =>
         ms.some((m) => MC.bench(m, b) != null),
       ).map((b) => {
-        const vals = ms.map((m) => MC.bench(m, b));
         const group = MC.comparable(ms, b, s.groups?.[b]),
           eligible = new Set(group.models.map((m) => m.id));
+        const vals = ms.map((m) =>
+          MC.bench(m, b, eligible.has(m.id) ? group.name : null),
+        );
         const c = cell(vals, null),
           ranked = cell(
             ms.map((m, i) => (eligible.has(m.id) ? vals[i] : null)),

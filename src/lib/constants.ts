@@ -14,6 +14,8 @@ export const BENCHMARKS = [
   "AIME 2025",
   "MMMU",
   "HumanEval",
+  "IFEval",
+  "FrontierCode 2.0 Main",
 ] as const;
 
 export const FAMILIES: Record<(typeof VENDORS)[number], readonly string[]> = {

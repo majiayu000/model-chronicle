@@ -78,6 +78,8 @@
     "AIME 2025",
     "MMMU",
     "HumanEval",
+    "IFEval",
+    "FrontierCode 2.0 Main",
   ];
   // Only schema-validated YAML records are shown and used in analysis.
   const verified = window.__CHRONICLE_MODELS__ || [];
@@ -119,20 +121,22 @@
       [ty, tm] = b.split("-").map(Number);
     return "约 " + ((ty - fy) * 12 + tm - fm) + " 个月";
   };
-  const bench = (m, n) => {
-    const x = m.benchmarks.find((b) => b.name === n);
-    return x ? x.score : null;
-  };
-  const benchRecord = (m, n) => m.benchmarks.find((b) => b.name === n) || null;
+  // A single model can have a vendor score and independent runs of the same benchmark.
+  const benchRecord = (m, n, group) =>
+    m.benchmarks.find(
+      (b) => b.name === n && (!group || b.comparison_group === group),
+    ) || null;
+  const bench = (m, n, group) => benchRecord(m, n, group)?.score ?? null;
   const comparisonGroups = (models, n) => {
     const groups = new Map();
-    models.forEach((m) => {
-      const b = benchRecord(m, n);
-      if (!b?.comparison_group || !b.evaluation) return;
-      const group = groups.get(b.comparison_group) || [];
-      group.push(m);
-      groups.set(b.comparison_group, group);
-    });
+    for (const m of models) {
+      for (const b of m.benchmarks) {
+        if (b.name !== n || !b.comparison_group || !b.evaluation) continue;
+        const group = groups.get(b.comparison_group) || [];
+        if (!group.includes(m)) group.push(m);
+        groups.set(b.comparison_group, group);
+      }
+    }
     return [...groups]
       .filter(([, group]) => group.length >= 2)
       .sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]));
@@ -144,6 +148,19 @@
       ? { name: group[0], models: group[1] }
       : { name: null, models: [] };
   };
+  const groups = BENCH.flatMap((benchmark) =>
+    comparisonGroups(all, benchmark).map(([, models]) => ({
+      benchmark,
+      models,
+    })),
+  );
+  const defaultBenchmark =
+    groups.slice().sort((a, b) => b.models.length - a.models.length)[0]
+      ?.benchmark || "GPQA Diamond";
+  const latestGroup = groups.sort(
+    (a, b) => b.models.at(-1).t - a.models.at(-1).t,
+  )[0];
+  const exampleIds = latestGroup?.models.slice(-3).map((m) => m.id) || [];
   const CAPS = {
     reasoning: "推理",
     code: "代码",
@@ -159,7 +176,8 @@
     if (
       (swe != null && swe >= 50) ||
       (he != null && he >= 85) ||
-      m.family.includes("coder")
+      m.family.includes("code") ||
+      m.family === "devstral"
     )
       c.push("code");
     if (m.specs.modalities_in.some((x) => x !== "text" && x !== "pdf"))
@@ -308,6 +326,8 @@
     bench,
     benchRecord,
     comparisonGroups,
+    defaultBenchmark,
+    exampleIds,
     comparable,
     archDiagram,
     today,

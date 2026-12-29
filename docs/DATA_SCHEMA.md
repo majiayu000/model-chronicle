@@ -30,7 +30,7 @@ specs:
   context_window: 200000       # token 数；未公开 null
   max_output: null
   modalities_in: [text, image] # text | image | audio | video | pdf
-  modalities_out: [text]       # text | image | audio
+  modalities_out: [text]       # text | image | audio | video
   knowledge_cutoff: null       # YYYY-MM 或 null
   params_b: null               # 参数量（十亿），仅官方公开时填写；MoE 填总参数
   pricing:                     # 美元 / 百万 token，发布时官方 API 价格；未知 null
@@ -109,7 +109,9 @@ verified_at: 2026-09-24
 
 ## 基准白名单
 
-`SWE-bench Verified`、`GPQA Diamond`、`MMLU`、`MMLU-Pro`、`AIME 2024`、`AIME 2025`、`MMMU`、`HumanEval`
+`SWE-bench Verified`、`GPQA Diamond`、`MMLU`、`MMLU-Pro`、`AIME 2024`、`AIME 2025`、`MMMU`、`HumanEval`、`IFEval`、`FrontierCode 2.0 Main`
+
+同一型号可以有多个来源的同名成绩。评测条件不同时保留各条观测，计算时只用当前选中组的记录。IFEval 使用整题严格通过率（prompt-level strict），不混入逐指令或宽松口径。HELM 的整题重算值在每条评测说明中注明算式和分母。
 
 ## 硬规则
 

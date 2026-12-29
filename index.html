@@ -822,6 +822,81 @@
           .reset-filters {
             margin-left: auto;
           }
+          .benchmark-runs {
+            background: #141518;
+            border-radius: 10px;
+            border: 1px solid #303239;
+          }
+          .benchmark-runs summary {
+            cursor: pointer;
+            font-size: 13px;
+            padding: 12px 16px;
+            color: #d9dce2;
+          }
+          .benchmark-runs summary:hover,
+          .benchmark-runs details[open] {
+            color: #d4f53c;
+          }
+          .run-line {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 110px 90px 64px 62px;
+            gap: 16px;
+            padding: 11px 16px;
+            align-items: center;
+            font-size: 13px;
+            color: #acafb8;
+            border-top: 1px solid #27292d;
+          }
+          .run-line a:first-child {
+            color: #ecebe6;
+            text-decoration: none;
+            overflow-wrap: anywhere;
+          }
+          .run-line a:first-child:hover {
+            color: #d4f53c;
+          }
+          .run-line strong {
+            font:
+              15px "Geist Mono",
+              monospace;
+            color: #ecebe6;
+          }
+          .bench-record {
+            grid-column: 1/-1;
+            color: #b7bac2;
+            overflow-wrap: anywhere;
+          }
+          .bench-record summary {
+            cursor: pointer;
+            font-size: 11px;
+          }
+          .bench-record p {
+            margin: 6px 0;
+            font-size: 12px;
+            line-height: 1.75;
+          }
+          @media (max-width: 760px) {
+            .run-line {
+              grid-template-columns: minmax(0, 1fr) auto auto;
+              gap: 6px 12px;
+              font-size: 12px;
+            }
+            .run-line time {
+              grid-column: 1;
+              grid-row: 2;
+            }
+            .run-line span {
+              grid-column: 2 / -1;
+              grid-row: 2;
+            }
+            .benchmark-line {
+              grid-template-columns: minmax(0, 1fr) 52px 46px 42px !important;
+              gap: 6px !important;
+            }
+            .benchmark-line > div {
+              display: none;
+            }
+          }
           .life-heading {
             padding: 16px;
             display: flex;
@@ -3739,7 +3814,8 @@
                       href="#"
                       onClick="{{ p.go }}"
                       title="{{ p.tip }}"
-                      style="position:absolute;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:50%;z-index:2;left:{{ p.left }}%;top:{{ p.top }}%;background:{{ p.fill }};border:2px solid {{ p.color }}"
+                      aria-label="{{ p.tip }}"
+                      style="opacity:{{ p.emphasis }};position:absolute;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:50%;z-index:2;left:{{ p.left }}%;top:{{ p.top }}%;background:{{ p.fill }};border:2px solid {{ p.color }}"
                       style-hover="transform:scale(1.5)"
                     ></a>
                     <sc-if value="{{ p.label }}"
@@ -3778,8 +3854,31 @@
                   padding: 0 5px;
                 "
                 >note</span
-              >散点展示原始来源分数；前沿和分差仅使用已核实的同条件对照组。不同评测设置不可直接横比。
+              >横轴为型号发布日期。每个点代表一条观测，同一型号可有多次评测。淡色点来自其他条件，领先成绩和分差只用所选组计算。
             </div>
+            <sc-if value="{{ trend.hasGroups }}">
+              <details class="benchmark-runs">
+                <summary>
+                  本组成绩与原始来源 · {{ trend.comparableCount }} 个型号
+                </summary>
+                <sc-for list="{{ trend.runs }}" as="result">
+                  <div class="run-line">
+                    <a href="{{ result.href }}" onClick="{{ result.go }}"
+                      >{{ result.name }}</a
+                    >
+                    <time>{{ result.date }}</time
+                    ><span>{{ result.access }}</span>
+                    <strong>{{ result.score }}</strong
+                    ><a
+                      href="{{ result.source }}"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >来源 ↗</a
+                    >
+                  </div>
+                </sc-for>
+              </details>
+            </sc-if>
           </section>
         </sc-if>
 
@@ -6830,6 +6929,7 @@
                     >
                       <sc-for list="{{ d.benchRows }}" as="b">
                         <div
+                          class="benchmark-line"
                           style="
                             display: grid;
                             grid-template-columns:
@@ -6876,6 +6976,18 @@
                           <span style="text-align: right; color: #858892"
                             >{{ b.by }}</span
                           >
+                          <details class="bench-record">
+                            <summary>
+                              评测条件与原始来源 <span>{{ b.protocol }}</span>
+                            </summary>
+                            <p>{{ b.evaluation }}</p>
+                            <a
+                              href="{{ b.source }}"
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              >查看原始评测 ↗</a
+                            >
+                          </details>
                         </div>
                       </sc-for>
                       <span
@@ -6890,7 +7002,7 @@
                         ><span
                           style="width: 2px; height: 12px; background: #ecebe6"
                         ></span
-                        >仅同条件对照组显示前代分数；悬停基准名可查看评测条件</span
+                        >仅同条件组显示前代分数。展开各项可查看评测设置和来源。</span
                       >
                     </div>
                   </sc-if>

@@ -19,9 +19,6 @@
 
   // Route restoration starts with fresh defaults for every serialized field.
   function initState() {
-    const bench =
-      MC.BENCH.find((b) => MC.comparable(MC.models, b).models.length >= 2) ||
-      "GPQA Diamond";
     return {
       view: "timeline",
       id: null,
@@ -36,7 +33,7 @@
       history: [],
       variants: [],
       archives: [],
-      bench,
+      bench: MC.defaultBenchmark,
       hover: null,
       archMode: "total",
       thr: {},
