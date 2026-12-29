@@ -46,46 +46,141 @@
     const nodes = new Map(
       [...container.children].map((el) => [el.dataset.modelId, el]),
     );
-    for (const name of [
-      "q",
-      "vendor",
-      "modality",
-      "context",
-      "from",
-      "to",
-      "open",
-    ]) {
-      const field = finder.elements.namedItem(name);
-      if (field.type === "checkbox") field.checked = params.get(name) === "1";
-      else if (params.has(name)) field.value = params.get(name);
-    }
-    const update = () => {
-      const data = new FormData(finder);
-      const options = Object.fromEntries(data);
-      const invalidRange =
-        options.from && options.to && options.from > options.to;
-      selected =
-        finder.checkValidity() && !invalidRange
-          ? T.filter(T.search(models, options.q, labels), options)
-          : [];
-      const visible = new Set(selected.map((m) => m.id));
-      for (const [id, node] of nodes) node.hidden = !visible.has(id);
-      for (const m of selected) container.append(nodes.get(m.id));
-      status.textContent = invalidRange
-        ? "开始日期不能晚于结束日期。"
-        : `${selected.length} / ${models.length} 个型号符合条件。${selected.length ? "月份精度记录按与日期范围重叠处理。" : "可放宽筛选，未知规格不会被当作满足条件。"}`;
-      exportButton.disabled = selected.length === 0;
-      const query = new URLSearchParams(
-        [...data]
-          .filter(([, value]) => value !== "")
-          .map(([key, value]) => [key, key === "open" ? "1" : value]),
+    const more = finder.querySelector("details");
+    const advanced = [...more.querySelectorAll("[name]")];
+    const count = document.getElementById("finder-count");
+    const copyButton = document.getElementById("copy-selection");
+    const link = document.getElementById("finder-link");
+    const shareStatus = document.getElementById("share-status");
+    const compare = document.getElementById("compare-selection");
+    const shortlist = document.getElementById("shortlist");
+    const picked = document.getElementById("picked");
+    const clear = document.getElementById("clear-picks");
+    // Share a shortlist independently of the current filters, including cross-vendor choices.
+    const picks = new Set(
+      (params.get("cmp") || "").split(",").filter((id) => nodes.has(id)),
+    );
+    if (picks.size > 4) picks.clear();
+    const buttons = new Map(
+      [...nodes].map(([id, node]) => [id, node.querySelector(".pick")]),
+    );
+    const names = new Map(models.map((m) => [m.id, m.name]));
+    const displayPicks = () => {
+      const ids = picks.size
+        ? [...picks]
+        : selected.slice(0, 4).map((m) => m.id);
+      shortlist.hidden = !picks.size && !selected.length;
+      clear.hidden = !picks.size;
+      picked.replaceChildren(
+        picks.size
+          ? "已选 " + picks.size + " / 4"
+          : "可跨次搜索选择 2–4 个型号",
       );
+      for (const id of picks) {
+        const remove = document.createElement("button");
+        remove.textContent = names.get(id) + " ×";
+        remove.setAttribute("aria-label", "移除 " + names.get(id));
+        remove.addEventListener("click", () => {
+          togglePick(id);
+          (picked.querySelector("button") || buttons.get(id)).focus({
+            preventScroll: true,
+          });
+        });
+        picked.append(remove);
+      }
+      compare.hidden = ids.length < 2;
+      compare.href = "../#/compare?cmp=" + ids.join(",");
+      compare.textContent = picks.size
+        ? "对比已选型号 →"
+        : selected.length > 4
+          ? "对比前 4 个型号"
+          : "对比这 " + ids.length + " 个型号";
+    };
+    const refreshButtons = () => {
+      for (const [id, button] of buttons) {
+        const active = picks.has(id);
+        button.hidden = false;
+        button.disabled = !active && picks.size === 4;
+        button.setAttribute("aria-pressed", String(active));
+        button.textContent = active ? "✓ 已选" : "＋ 对比";
+      }
+    };
+    const share = (query) => {
+      if (picks.size) query.set("cmp", [...picks].join(","));
+      else query.delete("cmp");
       history.replaceState(
         {},
         "",
-        location.pathname + (query.size ? `?${query}` : "") + location.hash,
+        location.pathname + (query.size ? "?" + query : "") + location.hash,
       );
+      link.hidden = true;
+      shareStatus.textContent = "";
+      displayPicks();
     };
+    const togglePick = (id) => {
+      if (picks.has(id)) picks.delete(id);
+      else if (picks.size < 4) picks.add(id);
+      refreshButtons();
+      share(new URLSearchParams(location.search));
+    };
+    container.addEventListener("click", (event) => {
+      const button = event.target.closest(".pick");
+      if (button) togglePick(button.closest("[data-model-id]").dataset.modelId);
+    });
+    clear.addEventListener("click", () => {
+      picks.clear();
+      refreshButtons();
+      share(new URLSearchParams(location.search));
+    });
+    refreshButtons();
+    for (const field of finder.elements) {
+      if (!field.name) continue;
+      const value = params.get(field.name);
+      if (field.type === "checkbox") field.checked = value === "1";
+      else if (value !== null) field.value = value;
+    }
+    more.open = advanced.some((field) => params.has(field.name));
+    const update = () => {
+      const query = new URLSearchParams(
+        [...new FormData(finder)].filter(([, value]) => value !== ""),
+      );
+      const options = Object.fromEntries(query);
+      const active = advanced.filter((field) => query.has(field.name)).length;
+      count.textContent = active ? `（已选 ${active} 项）` : "";
+      const invalidRange =
+        options.from && options.to && options.from > options.to;
+      const valid = !invalidRange && finder.checkValidity();
+      selected = valid
+        ? T.filter(
+            T.search(models, options.q, labels),
+            options,
+            finder.dataset.asOf,
+          )
+        : [];
+      container.replaceChildren(...selected.map((m) => nodes.get(m.id)));
+      status.textContent = invalidRange
+        ? "开始日期不能晚于结束日期。"
+        : !valid
+          ? "请检查筛选条件，token 应为非负整数，价格应为非负数。"
+          : `${selected.length} / ${models.length} 个型号符合条件。${selected.length ? "按规格或价格排序时，该项未核实的型号排在最后。" : "可放宽筛选，未知规格不会被当作满足条件。"}`;
+      exportButton.disabled = selected.length === 0;
+      copyButton.disabled = !valid;
+      share(query);
+    };
+    copyButton.addEventListener("click", async () => {
+      const url = location.href;
+      try {
+        await navigator.clipboard.writeText(url);
+        if (location.href === url) shareStatus.textContent = "筛选链接已复制。";
+      } catch {
+        if (location.href !== url) return;
+        link.value = url;
+        link.hidden = false;
+        link.focus();
+        link.select();
+        shareStatus.textContent = "请手动复制已选中的链接。";
+      }
+    });
     finder.addEventListener("submit", (e) => e.preventDefault());
     finder.addEventListener("input", update);
     finder.addEventListener("reset", () => setTimeout(update, 0));
