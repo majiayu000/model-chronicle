@@ -193,11 +193,11 @@ class Component extends DCLogic {
         }
       }
     }
-    const key = `${this.state.view}/${this.state.window}`;
+    const key = `${this.state.view}/${this.state.window}/${this.state.lifeMode}/${this.state.vendors}/${this.state.tiers}/${this.state.caps}`;
     if (key !== this._timelineViewportKey) {
       this._timelineViewportKey = key;
-      const scroller = document.querySelector(".timeline-scroll");
-      if (scroller) scroller.scrollLeft = 0;
+      const scroller = document.querySelector(".timeline-scroll, .life-plot");
+      if (scroller) scroller.scrollTo(0, 0);
     }
   }
   componentWillUnmount() {

@@ -328,12 +328,11 @@
         .map((m) => days(m.t, T(m.dates.retired)));
       const rows = [];
       const visible = models.filter((m) => mode === "all" || st(m) === mode);
-      let lastV = null;
-      MC.VENDORS.forEach((v) =>
-        visible
-          .filter((m) => m.vendor === v)
+      MC.VENDORS.forEach((v) => {
+        const vendorModels = visible.filter((m) => m.vendor === v);
+        vendorModels
           .sort((a, b) => a.t - b.t)
-          .forEach((m) => {
+          .forEach((m, index) => {
             const k = st(m),
               r = T(m.dates.retired),
               d = T(m.dates.deprecated),
@@ -341,9 +340,10 @@
             const depStart = reached(m.dates.deprecated) ? d : null,
               liveEnd = depStart ?? end;
             rows.push({
-              group: v !== lastV,
+              group: index === 0,
+              href: "#/detail/" + m.id,
               vendorLabel: MC.V[v].label,
-              vendorCount: visible.filter((x) => x.vendor === v).length,
+              vendorCount: vendorModels.length,
               color: m.color,
               name: m.name,
               stLabel: ST[k][0],
@@ -367,9 +367,8 @@
               schedAt: pct(r || 0),
               go: open(m.id),
             });
-            lastV = v;
-          }),
-      );
+          });
+      });
       const upcoming = models
         .filter((m) => m.dates.retired && !reached(m.dates.retired))
         .sort((a, b) => a.dates.retired.localeCompare(b.dates.retired))

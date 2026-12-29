@@ -1017,6 +1017,66 @@
               display: none;
             }
           }
+          .timeline-scroll,
+          .life-plot {
+            max-height: clamp(360px, 74vh, 900px);
+            overflow: auto;
+            scroll-padding-block-start: 60px;
+          }
+          .timeline-axis,
+          .life-axis {
+            position: sticky;
+            top: 0;
+            z-index: 6;
+            background: #141518;
+            border-bottom: 1px solid #26282d;
+          }
+          .life-plot {
+            --life-label-width: 260px;
+            scroll-padding-block-start: 36px;
+          }
+          .life-track {
+            display: grid;
+            grid-template-columns: var(--life-label-width) minmax(0, 1fr);
+          }
+          .life-track > :first-child {
+            position: sticky;
+            left: 0;
+            z-index: 1;
+            background: #141518;
+          }
+          .life-track:hover > a,
+          .life-track > a:focus-visible {
+            background: #26282d;
+          }
+          .life-modes {
+            flex-wrap: wrap;
+          }
+          @media (max-width: 720px) {
+            .life-summary {
+              grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+              gap: 8px !important;
+            }
+            .life-summary > div {
+              padding: 12px !important;
+            }
+            .life-summary > div > span:nth-child(2) {
+              font-size: 26px !important;
+            }
+            .life-plot {
+              --life-label-width: 156px;
+            }
+            .life-track > a {
+              flex-wrap: wrap;
+              align-content: center;
+              padding-inline: 10px !important;
+              gap: 0 !important;
+            }
+            .life-track > a > span {
+              width: 100%;
+              line-height: 14px;
+            }
+          }
           .life-heading {
             padding: 16px;
             display: flex;
@@ -2976,8 +3036,14 @@
                 >全部推测与计算依据 ↗</a
               >
             </div>
-            <div class="timeline-scroll" style="overflow-x: auto">
+            <div
+              class="timeline-scroll"
+              role="region"
+              aria-label="按厂商查看发布时间轴"
+              tabindex="0"
+            >
               <div
+                class="timeline-axis"
                 style="
                   display: flex;
                   min-width: max-content;
@@ -5444,6 +5510,7 @@
             "
           >
             <div
+              class="life-summary"
               style="
                 display: grid;
                 grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -5469,7 +5536,7 @@
                     font-weight: 500;
                     line-height: 1.05;
                     letter-spacing: -0.03em;
-                    color: #7ee081;
+                    color: #c0c2c9;
                   "
                   >{{ li.unknown }}</span
                 >
@@ -5630,6 +5697,7 @@
                 "
               >
                 <div
+                  class="life-modes"
                   style="
                     display: flex;
                     gap: 2px;
@@ -5644,6 +5712,7 @@
                     as="t"
                     hint-placeholder-count="4"
                     ><button
+                      aria-pressed="{{ t.on }}"
                       onClick="{{ t.pick }}"
                       style="font:inherit;font-size:12px;border:0;border-radius:5px;padding:3px 10px;cursor:pointer;display:flex;gap:6px;align-items:baseline;background:{{ t.bg }};color:{{ t.fg }}"
                     >
@@ -5707,14 +5776,14 @@
                   >已下线</span
                 >
               </div>
-              <div style="overflow-x: auto">
+              <div
+                class="life-plot"
+                role="region"
+                aria-label="各型号的原厂服务周期"
+                tabindex="0"
+              >
                 <div style="min-width: 900px">
-                  <div
-                    style="
-                      display: grid;
-                      grid-template-columns: 240px minmax(0, 1fr);
-                    "
-                  >
+                  <div class="life-track life-axis">
                     <div style="border-right: 1px solid #26282d"></div>
                     <div
                       style="
@@ -5742,11 +5811,8 @@
                   >
                     <sc-if value="{{ r.group }}">
                       <div
-                        style="
-                          display: grid;
-                          grid-template-columns: 240px minmax(0, 1fr);
-                          border-top: 1px solid #26282d;
-                        "
+                        class="life-track"
+                        style="border-top: 1px solid #26282d"
                       >
                         <div
                           style="
@@ -5774,15 +5840,10 @@
                         <div></div>
                       </div>
                     </sc-if>
-                    <div
-                      style="
-                        display: grid;
-                        grid-template-columns: 240px minmax(0, 1fr);
-                      "
-                      style-hover="background:#18191d"
-                    >
+                    <div class="life-track" style-hover="background:#18191d">
                       <a
-                        href="#"
+                        href="{{ r.href }}"
+                        title="{{ r.name }} · {{ r.stLabel }}"
                         onClick="{{ r.go }}"
                         style="
                           padding: 0 16px 0 32px;
