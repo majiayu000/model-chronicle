@@ -18,7 +18,7 @@ specs:
   - text
   modalities_out:
   - text
-  knowledge_cutoff: null
+  knowledge_cutoff: '2024-12'
   params_b: 7
   pricing:
     input_per_mtok: null
@@ -30,11 +30,17 @@ benchmarks:
   source: https://huggingface.co/allenai/Olmo-Hybrid-7B
   evaluation:
     harness: Olmo 3-Eval Code
+- name: MMLU-Pro
+  score: 41.7
+  reported_by: vendor
+  source: https://huggingface.co/allenai/Olmo-Hybrid-7B
+  evaluation:
+    harness: Olmo Hybrid 基座，多项选择准确率
 highlights:
-- 在同一模型中组合线性循环网络与注意力层，支持 64K 上下文
+- 32 层中每 3 层 Gated DeltaNet 后接 1 层全注意力，支持 64K 上下文
 - 公开预训练数据、训练代码和 7B 基座权重
 sources:
 - https://allenai.org/blog/olmohybrid
 - https://huggingface.co/allenai/Olmo-Hybrid-7B
 - https://huggingface.co/allenai/Olmo-Hybrid-7B/blob/main/config.json
-verified_at: '2026-09-30'
+verified_at: '2026-12-29'

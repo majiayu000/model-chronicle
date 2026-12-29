@@ -37,10 +37,20 @@ price_history:
     output_per_mtok: 50
     source: https://platform.claude.com/docs/en/about-claude/pricing
     note: 经验证机构使用 Claude API 的标准非缓存文本价
-benchmarks: []
+benchmarks:
+  - name: Terminal-Bench 4.0
+    score: 60.9
+    reported_by: vendor
+    source: https://www.anthropic.com/claude-fable-5-1-mythos-5-1-system-card
+    evaluation:
+      benchmark_version: Terminal-Bench 4.0，66 题
+      tools: true
+      reasoning_effort: max
+      harness: Claude Code 的 --bare 模式，系统卡 §8.6，每题 10 次，共 660 次试验
 highlights:
   - 与 Fable 5.1 共享基础模型，首发仅向 Project Glasswing 参与者开放
   - 知识截止更新至 2026 年 6 月，缓存读取降至每百万 token 0.25 美元
+  - API 日志与系统卡均记载 9 月 1 日发布，产品公告页标为 9 月 15 日
 sources:
   - https://www.anthropic.com/claude-fable-and-mythos-5-1
   - https://platform.claude.com/docs/en/models/mythos-5-1/overview
@@ -49,4 +59,4 @@ sources:
   - https://platform.claude.com/docs/en/build-with-claude/pdf-support
   - https://www.anthropic.com/claude-fable-5-1-mythos-5-1-system-card
   - https://platform.claude.com/docs/en/about-claude/pricing
-verified_at: 2026-11-25
+verified_at: 2026-12-29

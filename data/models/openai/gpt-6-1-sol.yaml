@@ -26,6 +26,12 @@ specs:
   pricing:
     input_per_mtok: 2
     output_per_mtok: 10
+price_history:
+  - observed_at: 2026-09-29
+    input_per_mtok: 2
+    output_per_mtok: 10
+    source: https://openai.com/index/introducing-gpt-6-1-sol/
+    note: 首发非缓存标准文本价。输入超过 272,000 token 时，整次请求的输入和输出分别按 2 倍和 1.5 倍计价
 benchmarks:
   - name: Terminal-Bench 4.0
     score: 55.051
@@ -56,10 +62,19 @@ benchmarks:
       tools: false
       reasoning_effort: high
       harness: ARC Prize · ARC-AGI Benchmarking · 直接预测输出网格，单轮评测，每题两次机会 · 逐型号输出上限未核实
+  - name: Terminal-Bench 4.0
+    score: 55.9
+    reported_by: vendor
+    source: https://openai.com/index/introducing-gpt-6-1-terra/
+    evaluation:
+      benchmark_version: Terminal-Bench 4.0
+      reasoning_effort: max
+      harness: OpenAI 在 GPT-6.1 Terra 发布图中公布，未列评测框架和重复次数
 highlights:
-  - GPT-6 Sol 的后继版本，面向编程、电脑操作与专业工作
-  - 支持 105 万 token 上下文和最高 128K 输出
-  - 发布时标准文本输入／输出价格为每百万 token 2／10 美元（输入不超过 272K）
+  - 接替 GPT-6 Sol，改进编程、电脑操作和专业工作能力
+  - 9 月 29 日在 API、ChatGPT Work 和 Codex 推出，普通聊天入口当日尚未开放
+  - 支持 low 到 max 五档推理强度，工具调用需使用 Responses API
+  - 上下文为 105 万 token，最多输入 922,000 token、输出 128,000 token
 sources:
   - https://openai.com/index/introducing-gpt-6-1-sol/
   - https://developers.openai.com/api/docs/models/gpt-6.1-sol
@@ -70,4 +85,7 @@ sources:
   - https://cognition.com/blog/frontier-code-2.0
   - https://arcprize.org/results/openai-gpt-6-1-sol
   - https://arcprize.org/policy
-verified_at: 2026-09-30
+  - https://help.openai.com/en/articles/6825453-chatgpt-release-notes
+  - https://openai.com/index/introducing-gpt-6-1-terra/
+  - https://developers.openai.com/api/docs/deprecations
+verified_at: 2026-12-29

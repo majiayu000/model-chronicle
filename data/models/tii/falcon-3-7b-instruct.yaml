@@ -69,7 +69,14 @@ benchmarks:
       reasoning_effort: 0-shot，单次贪心生成，温度 0，最多 1,280 token
       harness: HF Open LLM Leaderboard v2 · lm-eval a791d293 / Transformers 4.47.0 · BF16 · batch 16 · 模板 ac7498a3 · prompt-level strict · b8ce74a0
     comparison_group: HF v2 · IFEval · Falcon3 Instruct
+  - name: IFEval
+    score: 76.5
+    reported_by: vendor
+    source: https://huggingface.co/tiiuae/Falcon3-7B-Instruct
+    evaluation:
+      harness: TII 内部 lm-evaluation-harness，使用对话模板，原始分数，未注明严格或宽松标准及汇总方式
 highlights:
+  - 基础模型在约 14 万亿个 token 上预训练，语料涵盖网页、代码和多语言资料
   - 支持英语、法语、西班牙语和葡萄牙语对话
   - 后训练使用 120 万条样本，涵盖对话、编程和函数调用
 sources:
@@ -78,7 +85,7 @@ sources:
   - https://huggingface.co/tiiuae/Falcon3-7B-Instruct
   - https://huggingface.co/tiiuae/Falcon3-7B-Instruct/blob/main/config.json
   - https://huggingface.co/datasets/open-llm-leaderboard/results/raw/aa81ecc38fdc5708254b833923368970efdf5ef5/tiiuae/Falcon3-7B-Instruct/results_2024-12-16T13-16-31.959114.json
-verified_at: '2026-09-30'
+verified_at: '2026-12-29'
 arch:
   type: dense
   source: https://huggingface.co/tiiuae/Falcon3-7B-Instruct/blob/main/config.json
@@ -86,4 +93,5 @@ arch:
   d: 3072
   heads: 12
   kv: 4
+  attn: GQA
   vocab: 131072

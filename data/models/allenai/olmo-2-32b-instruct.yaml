@@ -52,8 +52,15 @@ benchmarks:
       reasoning_effort: 0-shot，直接作答，温度 0，top_p 1，最多 2048 token
       harness: Stanford HELM Capabilities v1.15.0 · 每题 1 个回答，按逐题明细重算 prompt-level strict（全部指令通过的题数 / 541）
     comparison_group: Stanford HELM · IFEval · 541 题 · 2048 tokens
+  - name: IFEval
+    score: 85.6
+    reported_by: vendor
+    source: https://huggingface.co/allenai/OLMo-2-0325-32B-Instruct
+    evaluation:
+      harness: OLMES，最终指令模型，模型卡未说明严格或宽松口径
 highlights:
   - 从 32B 基座出发，依次进行监督微调、偏好优化和可验证奖励强化学习
+  - 对话模板不再在开头插入序列起始标记
 sources:
   - https://allenai.org/blog/olmo2-32B
   - https://docs.allenai.org/release_notes/olmo-release-notes
@@ -61,7 +68,7 @@ sources:
   - https://huggingface.co/allenai/OLMo-2-0325-32B-Instruct/blob/main/config.json
   - https://storage.googleapis.com/crfm-helm-public/capabilities/benchmark_output/runs/v1.8.0/mmlu_pro:subset=all,use_chain_of_thought=true,use_few_shot=false,num_output_tokens=2048,model=allenai_olmo-2-0325-32b-instruct/stats.json
   - https://storage.googleapis.com/crfm-helm-public/capabilities/benchmark_output/runs/v1.8.0/ifeval:num_output_tokens=2048,model=allenai_olmo-2-0325-32b-instruct/display_predictions.json
-verified_at: '2026-09-30'
+verified_at: '2026-12-29'
 arch:
   type: dense
   source: https://huggingface.co/allenai/OLMo-2-0325-32B-Instruct/blob/main/config.json

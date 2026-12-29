@@ -27,6 +27,7 @@
     MMLU: 80,
     "MMLU-Pro": 70,
     "SWE-bench Verified": 50,
+    "SWE-bench Pro": 50,
     "AIME 2024": 70,
     "AIME 2025": 80,
     MMMU: 60,

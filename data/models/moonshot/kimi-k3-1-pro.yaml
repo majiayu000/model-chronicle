@@ -47,6 +47,15 @@ benchmarks:
       reasoning_effort: max
       harness: temperature 1.0，top_p 0.95
   - name: Terminal-Bench 4.0
+    score: 65.7
+    reported_by: vendor
+    source: https://huggingface.co/moonshotai/Kimi-K3.1-Pro
+    evaluation:
+      benchmark_version: Terminal-Bench 4.0
+      tools: true
+      reasoning_effort: max
+      harness: Claude Code，temperature 1.0，top_p 0.95
+  - name: Terminal-Bench 4.0
     score: 63.636
     reported_by: third_party
     source: https://www.vals.ai/benchmarks/terminal-bench-4
@@ -68,11 +77,13 @@ benchmarks:
       harness: Cognition · Devin CLI · 允许查询文档和报错，违规获取解答记零分 · 采用加权 Score，未核实逐型号重复次数
 highlights:
   - 在 K3 上进行大规模联合强化学习，改进长程编程、3D 创作与金融建模
+  - 主干采用 69 层 Kimi Delta Attention 和 24 层门控稀疏注意力，官方 API 支持文本、图片和视频输入
   - Highspeed 提供相同模型能力，输出速度约为标准版的 2 至 3 倍
-  - API 最大输出可设为 1,048,576 token，实际可用长度需扣除输入
+  - API 默认最多输出 131,072 token，可提高到 1,048,576，实际可用长度需扣除输入
 sources:
   - https://www.kimi.com/en/blog/
   - https://www.kimi.com/en/blog/kimi-k3-1-pro
+  - https://www.kimi.com/news/kimi-k3-1-pro
   - https://platform.kimi.com/docs/models
   - https://www.kimi.com/code/docs/kimi-code/models.html
   - https://huggingface.co/moonshotai/Kimi-K3.1-Pro
@@ -84,7 +95,9 @@ sources:
   - https://www.vals.ai/benchmarks/terminal-bench-4
   - https://cognition.com/frontiercode
   - https://cognition.com/blog/frontier-code-2.0
-verified_at: 2026-11-24
+  - https://platform.kimi.com/docs/guide/use-kimi-vision-model
+  - https://platform.kimi.ai/docs/guide/kimi-k3-1-pro-quickstart
+verified_at: 2026-12-29
 price_history:
   - observed_at: 2026-12-29
     input_per_mtok: 2

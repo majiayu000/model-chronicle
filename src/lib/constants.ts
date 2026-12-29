@@ -14,6 +14,7 @@ export const VENDORS = [
 export const TIERS = ["flagship", "mid", "small"] as const;
 export const BENCHMARKS = [
   "SWE-bench Verified",
+  "SWE-bench Pro",
   "GPQA Diamond",
   "MMLU",
   "MMLU-Pro",

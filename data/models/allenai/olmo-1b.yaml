@@ -26,14 +26,15 @@ specs:
 benchmarks: []
 highlights:
 - 公开模型权重、训练代码和训练数据
-- 预训练使用 3 万亿个 token，序列长度为 2,048
+- 原始论文记录训练了 2 万亿个 token，当前模型卡列为 3 万亿，序列长度为 2,048
+- 模型卡将数据截止时间列为 2023 年 2 月或 3 月，取决于 Dolma 数据版本
 sources:
 - https://allenai.org/blog/hello-olmo-a-truly-open-llm-43f7e7359222
 - https://arxiv.org/html/2402.00838v1
 - https://docs.allenai.org/release_notes/olmo-release-notes
 - https://huggingface.co/allenai/OLMo-1B
 - https://huggingface.co/allenai/OLMo-1B/blob/main/config.json
-verified_at: '2026-09-30'
+verified_at: '2026-12-29'
 arch:
   type: dense
   source: https://huggingface.co/allenai/OLMo-1B/blob/main/config.json

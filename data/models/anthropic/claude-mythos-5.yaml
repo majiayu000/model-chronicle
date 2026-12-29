@@ -54,10 +54,18 @@ benchmarks:
       benchmark_version: GPQA Diamond，198 题
       reasoning_effort: 自适应思考，max
       harness: 默认采样，5 次取均值
+  - name: SWE-bench Pro
+    score: 80.3
+    reported_by: vendor
+    source: https://www.anthropic.com/claude-fable-5-mythos-5-system-card
+    evaluation:
+      benchmark_version: SWE-bench Pro（厂商未披露子集）
+      reasoning_effort: 自适应思考，max
+      harness: 系统卡 §8.2，活跃代码仓库中的跨文件修改任务，默认采样，5 次取均值，计入思考块
 highlights:
   - 与 Fable 5 共享基础模型，首发仅向 Project Glasswing 受邀组织开放
   - 接替 Mythos Preview，支持百万 token 上下文和常开自适应思考
-  - 2026 年 6 月 12 日一度暂停访问，7 月 1 日恢复
+  - 2026 年 6 月 12 日暂停访问，6 月 26 日获批后先向部分美国组织恢复
 sources:
   - https://www.anthropic.com/news/claude-fable-5-mythos-5
   - https://platform.claude.com/docs/en/models/mythos-5/overview
@@ -66,4 +74,5 @@ sources:
   - https://platform.claude.com/docs/en/release-notes/overview
   - https://platform.claude.com/docs/en/about-claude/pricing
   - https://www.anthropic.com/claude-fable-5-mythos-5-system-card
-verified_at: 2026-11-25
+  - https://www.anthropic.com/news/redeploying-fable-5
+verified_at: 2026-12-29

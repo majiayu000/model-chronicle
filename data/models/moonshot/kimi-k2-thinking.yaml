@@ -44,13 +44,14 @@ benchmarks:
     source: https://huggingface.co/moonshotai/Kimi-K2-Thinking/raw/main/README.md
     evaluation:
       tools: false
+      harness: temperature 1.0，256K 上下文
   - name: SWE-bench Verified
     score: 71.3
     reported_by: vendor
     source: https://huggingface.co/moonshotai/Kimi-K2-Thinking/raw/main/README.md
     evaluation:
       tools: true
-      harness: 基于 SWE-agent 改写的内部框架，5 次平均
+      harness: 基于 SWE-agent 改写的内部框架，5 次平均，temperature 1.0
   - name: AIME 2025
     score: 94.5
     reported_by: vendor
@@ -58,9 +59,25 @@ benchmarks:
     evaluation:
       tools: false
       reasoning_effort: 思考预算上限 96K
-      harness: 32 次平均
+      harness: 32 次平均，temperature 1.0
+  - name: AIME 2025
+    score: 99.1
+    reported_by: vendor
+    source: https://www.kimi.com/en/blog/kimi-k2-thinking
+    evaluation:
+      tools: true
+      reasoning_effort: 思考预算上限 96K
+      harness: Python 工具，16 次平均，temperature 1.0
+  - name: GPQA Diamond
+    score: 84.5
+    reported_by: vendor
+    source: https://www.kimi.com/en/blog/kimi-k2-thinking
+    evaluation:
+      tools: false
+      reasoning_effort: 思考预算上限 96K
+      harness: temperature 1.0，256K 上下文
 highlights:
-  - 支持持续思考与长程工具调用
+  - 可在多步推理中穿插工具调用，首发时开放网页聊天和 API
   - 2026 年 5 月，Kimi API 同时下线 Thinking 与 Thinking Turbo 端点
 sources:
   - https://www.kimi.com/en/blog/
@@ -68,4 +85,6 @@ sources:
   - https://platform.kimi.com/docs/changelog
   - https://huggingface.co/moonshotai/Kimi-K2-Thinking/raw/main/README.md
   - https://huggingface.co/moonshotai/Kimi-K2-Thinking/raw/main/config.json
-verified_at: 2026-09-30
+  - https://www.kimi.com/en/blog/kimi-k2-thinking
+  - https://platform.kimi.ai/blog/posts/changelog
+verified_at: 2026-12-29

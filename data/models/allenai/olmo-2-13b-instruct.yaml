@@ -29,7 +29,7 @@ benchmarks:
     reported_by: vendor
     source: https://huggingface.co/allenai/OLMo-2-1124-13B-Instruct
     evaluation:
-      harness: OLMES，2025 年 1 月更新的同名权重
+      harness: OLMES，0-shot，思维链提示和精确匹配，2025 年 1 月更新的同名权重
   - name: MMLU-Pro
     score: 31
     reported_by: third_party
@@ -52,6 +52,12 @@ benchmarks:
       reasoning_effort: 0-shot，直接作答，温度 0，top_p 1，最多 2048 token
       harness: Stanford HELM Capabilities v1.15.0 · 每题 1 个回答，按逐题明细重算 prompt-level strict（全部指令通过的题数 / 541）
     comparison_group: Stanford HELM · IFEval · 541 题 · 2048 tokens
+  - name: IFEval
+    score: 82.6
+    reported_by: vendor
+    source: https://huggingface.co/allenai/OLMo-2-1124-13B-Instruct
+    evaluation:
+      harness: OLMES，0-shot，逐题宽松判定，pass@1，2025 年 1 月更新的同名权重
 highlights:
   - 从 13B 基座出发，依次进行监督微调、偏好优化和可验证奖励强化学习
   - 2025 年 1 月 3 日模型卡说明已统一分词预处理并重新训练，原权重改名为 preview
@@ -62,7 +68,8 @@ sources:
   - https://huggingface.co/allenai/OLMo-2-1124-13B-Instruct/blob/main/config.json
   - https://storage.googleapis.com/crfm-helm-public/capabilities/benchmark_output/runs/v1.8.0/mmlu_pro:subset=all,use_chain_of_thought=true,use_few_shot=false,num_output_tokens=2048,model=allenai_olmo-2-1124-13b-instruct/stats.json
   - https://storage.googleapis.com/crfm-helm-public/capabilities/benchmark_output/runs/v1.8.0/ifeval:num_output_tokens=2048,model=allenai_olmo-2-1124-13b-instruct/display_predictions.json
-verified_at: '2026-09-30'
+  - https://arxiv.org/html/2501.00656v1
+verified_at: '2026-12-29'
 arch:
   type: dense
   source: https://huggingface.co/allenai/OLMo-2-1124-13B-Instruct/blob/main/config.json

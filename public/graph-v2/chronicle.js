@@ -187,6 +187,7 @@
   const TIER_LABEL = { flagship: "旗舰", mid: "中档", small: "小型" };
   const BENCH = [
     "SWE-bench Verified",
+    "SWE-bench Pro",
     "GPQA Diamond",
     "MMLU",
     "MMLU-Pro",
@@ -402,7 +403,7 @@
         a.vision === "early"
           ? "早期融合：图像 token 与文本共用主干"
           : a.vision === "adapter"
-            ? "视觉编码器 + 交叉注意力适配器"
+            ? "视觉编码器 + 适配器"
             : "",
       vocabLabel: a.vocab ? "词表 " + Math.round(a.vocab / 1000) + "K" : "",
       interleave: !!a.interleave,

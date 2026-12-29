@@ -32,6 +32,11 @@ price_history:
     output_per_mtok: 50
     source: https://www.anthropic.com/news/claude-fable-5-mythos-5
     note: Claude API 标准文本发布价
+  - observed_at: 2026-09-15
+    input_per_mtok: 10
+    output_per_mtok: 50
+    source: https://www.anthropic.com/claude-fable-and-mythos-5-1
+    note: Fable 5.1 公告列明两代模型的标准输入和输出同价，缓存读取另计
   - observed_at: 2026-12-29
     input_per_mtok: 10
     output_per_mtok: 50
@@ -66,10 +71,27 @@ benchmarks:
       tools: false
       reasoning_effort: high
       harness: ARC Prize · ARC-AGI Benchmarking · 直接预测输出网格，单轮评测，每题两次机会 · 逐型号输出上限未核实
+  - name: SWE-bench Pro
+    score: 80
+    reported_by: vendor
+    source: https://www.anthropic.com/claude-fable-5-mythos-5-system-card
+    evaluation:
+      benchmark_version: SWE-bench Pro（厂商未披露子集）
+      reasoning_effort: 自适应思考，max
+      harness: 系统卡 §8.2，活跃代码仓库中的跨文件修改任务，默认采样，5 次取均值，启用生产防护及回退至 Opus 4.8 的机制
+  - name: Terminal-Bench 4.0
+    score: 42
+    reported_by: vendor
+    source: https://www.anthropic.com/claude-fable-5-1-mythos-5-1-system-card
+    evaluation:
+      benchmark_version: Terminal-Bench 4.0，66 题
+      tools: true
+      reasoning_effort: max
+      harness: Claude Code 的 --bare 模式，系统卡 §8.6，每题 15 次，共 990 次试验
 highlights:
   - 与 Mythos 5 共享基础模型，面向普通用户开放
   - 首发时部分敏感请求由 Opus 4.8 接手
-  - 2026 年 6 月 12 日一度暂停访问，7 月 1 日恢复
+  - 2026 年 6 月 12 日暂停访问，7 月 1 日在 Claude 平台恢复
 sources:
   - https://www.anthropic.com/news/claude-fable-5-mythos-5
   - https://platform.claude.com/docs/en/models/fable-5/overview
@@ -81,4 +103,7 @@ sources:
   - https://www.vals.ai/benchmarks/terminal-bench-4
   - https://arcprize.org/results/anthropic-claude-fable-5
   - https://arcprize.org/policy
-verified_at: 2026-11-25
+  - https://www.anthropic.com/claude-fable-5-1-mythos-5-1-system-card
+  - https://www.anthropic.com/news/redeploying-fable-5
+  - https://www.anthropic.com/claude-fable-and-mythos-5-1
+verified_at: 2026-12-29
