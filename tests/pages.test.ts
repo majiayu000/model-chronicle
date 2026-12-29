@@ -34,6 +34,8 @@ describe("static model pages", () => {
     expect(page).toContain(`API 下线</dt><dd>${model.dates.retired}`);
     expect(page).toContain("输入模态</dt><dd>text / image");
     expect(page).toContain('property="og:url"');
+    expect(page).toContain('<link rel="icon" type="image/svg+xml" href="../icon.svg">');
+    expect(existsSync(join(root, "public/icon.svg"))).toBe(true);
     expect(page).toContain('name="twitter:card" content="summary_large_image"');
     const architecture = data.find(m => m.arch)!;
     expect(readFileSync(join(modelDir, `${architecture.id}.html`), "utf8")).toContain(architecture.arch!.source);
