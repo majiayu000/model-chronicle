@@ -31,8 +31,9 @@ const sourceLink = (url: string, label = url) => `<a href="${escape(url)}" rel="
 function layout(title: string, description: string, canonical: string, body: string) {
   return `<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="../icon.svg">
 <title>${escape(title)}</title><meta name="description" content="${escape(description)}"><link rel="canonical" href="${escape(canonical)}">${socialMeta(title, description, canonical)}<link rel="stylesheet" href="./site.css?v=${assetVersion}"><link rel="alternate" type="application/rss+xml" title="模型发布" href="../releases.xml"><link rel="alternate" type="application/rss+xml" title="记录复核" href="../updates.xml"><script defer src="../graph-v2/catalog-tools.js?v=${assetVersion}"></script><script defer src="../graph-v2/catalog-page.js?v=${assetVersion}" data-dataset="../${dataset}"></script></head>
-<body><header><a class="brand" href="../">▦ <span>model-chronicle</span></a><nav><a href="./finder.html">找模型</a><a href="./recent.html">近期发布</a><a href="./explore.html">资料与工具</a><a href="./coverage.html">收录与复核</a><a href="./">模型索引</a><a href="../">交互时间轴</a></nav></header><main>${body}</main><footer>模型编年史 · 只展示已有来源的数据；未核实不等于零。 <a href="../dataset/models.csv">下载 CSV</a> · <a href="../dataset/LICENSE.md">数据许可</a></footer></body></html>`;
+<body><header><a class="brand" href="../"><img src="../icon.svg" width="22" height="22" alt=""> <span>model-chronicle</span></a><nav><a href="./finder.html">找模型</a><a href="./recent.html">近期发布</a><a href="./explore.html">资料与工具</a><a href="./coverage.html">收录与复核</a><a href="./">模型索引</a><a href="../">交互时间轴</a></nav></header><main>${body}</main><footer>模型编年史 · 只展示已有来源的数据；未核实不等于零。 <a href="../dataset/models.csv">下载 CSV</a> · <a href="../dataset/LICENSE.md">数据许可</a></footer></body></html>`;
 }
 
 const archLabel: Record<string, string> = {
@@ -139,7 +140,7 @@ details>p{color:#bdc0c7;font-size:14px}
 header nav{row-gap:6px}
 header nav a{color:#bfc2c9}
 header nav a:hover{color:#d4f53c}
-header .brand{color:#eeefe9}
+header .brand{display:inline-flex;align-items:center;gap:7px;color:#eeefe9}
 h1{text-wrap:balance}
 .lead{text-wrap:pretty}
 .action.primary{background:#d4f53c;color:#151610;font-weight:650}
