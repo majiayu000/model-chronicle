@@ -4,29 +4,59 @@ vendor: xai
 family: grok
 tier: flagship
 generation: '4.5'
-predecessor: grok-4-1
+predecessor: grok-4-3
 open_weights: false
 reasoning: true
 dates:
-  announced: '2026-07-16'
-  ga: null
+  announced: '2026-07-08'
+  ga: '2026-07-08'
   deprecated: null
   retired: null
 specs:
-  context_window: null
+  context_window: 500000
   max_output: null
   modalities_in:
-  - text
+    - text
+    - image
+    - pdf
   modalities_out:
-  - text
+    - text
   knowledge_cutoff: null
   params_b: null
   pricing:
-    input_per_mtok: null
-    output_per_mtok: null
-benchmarks: []
+    input_per_mtok: 2
+    output_per_mtok: 6
+price_history:
+  - observed_at: 2026-07-08
+    input_per_mtok: 2
+    output_per_mtok: 6
+    source: https://docs.grok.com/developers/release-notes
+    note: xAI API 发布日志列出的标准文本价。
+  - observed_at: 2026-12-29
+    input_per_mtok: 2
+    output_per_mtok: 6
+    source: https://docs.grok.com/developers/models/grok-4.5
+    note: API 模型卡的实时标准文本价，提示少于 20 万 token，未使用缓存。
+benchmarks:
+  - name: Terminal-Bench 4.0
+    score: 8.586
+    reported_by: third_party
+    source: https://www.vals.ai/benchmarks/terminal-bench-4
+    model_snapshot: grok/grok-4.5
+    evaluation:
+      benchmark_version: Terminal-Bench 4.0 · 全部 66 题 · 4.0 验证器
+      tools: true
+      harness: Vals AI · mini-swe-agent · 仅 Bash · Harbor / Daytona · 每题 8 小时，无步数或费用上限，全部测试通过才计分 · 3 轮 pass@1 取平均（avg@3）
+      reasoning_effort: reasoning_effort=high，temperature=0.7，top_p=0.95
 highlights:
-- 面向代码和长程智能体任务
+  - 7 月 8 日 API 发布日志宣布可用，7 月 16 日发布介绍，7 月 17 日欧盟控制台开放
+  - 支持图文输入和可调推理强度，重点面向编程、工程和多步任务
+  - 标准价格适用于短于 20 万 token 的提示，长上下文另计
+  - PDF 通过 Files API 交给模型调用文档检索工具处理
 sources:
-- https://x.ai/news/grok-4-5
-verified_at: '2026-09-26'
+  - https://x.ai/news/grok-4-5
+  - https://docs.grok.com/developers/release-notes
+  - https://docs.grok.com/developers/models/grok-4.5
+  - https://docs.grok.com/developers/files
+  - https://www.vals.ai/benchmarks/terminal-bench-4
+verified_at: '2026-12-29'

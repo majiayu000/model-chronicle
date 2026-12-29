@@ -1,0 +1,33 @@
+id: aya-expanse-32b
+name: Aya Expanse 32B
+vendor: cohere
+family: aya
+tier: flagship
+generation: Expanse 32B
+predecessor: aya-23-35b
+open_weights: true
+dates:
+  announced: 2024-10-24
+  ga: 2024-10-24
+  deprecated: null
+  retired: null
+specs:
+  context_window: 128000
+  max_output: 4000
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 32
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+  - 结合多语言指令微调、偏好训练和模型合并，支持 23 种语言
+sources:
+  - https://cohere.com/blog/aya-expanse-connecting-our-world
+  - https://huggingface.co/CohereLabs/aya-expanse-32b
+  - https://docs.cohere.com/v2/docs/models
+verified_at: 2026-12-29

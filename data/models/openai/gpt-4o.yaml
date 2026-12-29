@@ -9,8 +9,8 @@ open_weights: false
 dates:
   announced: 2024-05-13
   ga: 2024-05-13
-  deprecated: null
-  retired: null
+  deprecated: 2026-10-14
+  retired: 2027-01-14
 specs:
   context_window: 128000
   max_output: 16384
@@ -18,6 +18,7 @@ specs:
     - text
     - image
     - audio
+    - pdf
   modalities_out:
     - text
   knowledge_cutoff: 2023-10
@@ -35,12 +36,99 @@ price_history:
     input_per_mtok: 2.5
     output_per_mtok: 10
     source: https://openai.com/index/api-prompt-caching/
-    note: 官方表中 GPT-4o 2024-08-06 快照的非缓存文本价格；此日为来源发布日期
-benchmarks: []
-highlights: []
+    note: 提示缓存公告列出的 GPT-4o 2024-08-06 快照非缓存文本价，日期为公告日
+benchmarks:
+  - name: MMLU
+    score: 85.7
+    reported_by: vendor
+    source: https://github.com/openai/simple-evals/blob/245dba1f578c15e7ef1e7a040e99a4068436d3bb/README.md#benchmark-results
+    evaluation:
+      benchmark_version: MMLU
+      harness: OpenAI simple-evals 245dba1f
+    model_snapshot: gpt-4o-2024-11-20
+  - name: GPQA Diamond
+    score: 46
+    reported_by: vendor
+    source: https://github.com/openai/simple-evals/blob/245dba1f578c15e7ef1e7a040e99a4068436d3bb/README.md#benchmark-results
+    evaluation:
+      benchmark_version: GPQA Diamond
+      harness: OpenAI simple-evals 245dba1f
+    model_snapshot: gpt-4o-2024-11-20
+  - name: HumanEval
+    score: 90.2
+    reported_by: vendor
+    source: https://github.com/openai/simple-evals/blob/245dba1f578c15e7ef1e7a040e99a4068436d3bb/README.md#benchmark-results
+    evaluation:
+      benchmark_version: HumanEval
+      harness: OpenAI simple-evals 245dba1f
+    model_snapshot: gpt-4o-2024-11-20
+  - name: AIME 2024
+    score: 13.1
+    reported_by: vendor
+    source: https://openai.com/index/gpt-4-1/
+    evaluation:
+      benchmark_version: AIME 2024
+    model_snapshot: gpt-4o-2024-11-20
+  - name: MMMU
+    score: 68.7
+    reported_by: vendor
+    source: https://openai.com/index/gpt-4-1/
+    evaluation:
+      benchmark_version: MMMU
+    model_snapshot: gpt-4o-2024-11-20
+  - name: SWE-bench Verified
+    score: 33.2
+    reported_by: vendor
+    source: https://openai.com/index/gpt-4-1/
+    evaluation:
+      benchmark_version: SWE-bench Verified（477 题）
+    model_snapshot: gpt-4o-2024-11-20
+  - name: MMLU-Pro
+    score: 71.3
+    reported_by: third_party
+    source: https://storage.googleapis.com/crfm-helm-public/capabilities/benchmark_output/runs/v1.0.0/mmlu_pro:subset=all,use_chain_of_thought=true,use_few_shot=false,model=openai_gpt-4o-2024-11-20/stats.json
+    model_snapshot: openai/gpt-4o-2024-11-20
+    evaluation:
+      benchmark_version: HELM Capabilities · MMLU-Pro test 固定 1,000 题（c29295d7）
+      tools: false
+      reasoning_effort: 0-shot，逐步推理，温度 1，top_p 1，最多 4096 token
+      harness: Stanford HELM Capabilities v1.15.0 · 同一提示，逐题 1 个回答，正则提取选项，按正确率计分
+    comparison_group: Stanford HELM · MMLU-Pro · 1000 题 · 4096 tokens
+  - name: IFEval
+    score: 73.57
+    reported_by: third_party
+    source: https://storage.googleapis.com/crfm-helm-public/capabilities/benchmark_output/runs/v1.0.0/ifeval:model=openai_gpt-4o-2024-11-20/display_predictions.json
+    model_snapshot: openai/gpt-4o-2024-11-20
+    evaluation:
+      benchmark_version: HELM Capabilities · IFEval 541 题（755bd85）
+      tools: false
+      reasoning_effort: 0-shot，直接作答，温度 0，top_p 1，最多 4096 token
+      harness: Stanford HELM Capabilities v1.15.0 · 每题 1 个回答，按逐题明细重算 prompt-level strict（全部指令通过的题数 / 541）
+    comparison_group: Stanford HELM · IFEval · 541 题 · 4096 tokens
+  - name: IFEval
+    score: 81
+    reported_by: vendor
+    source: https://openai.com/index/gpt-4-1/
+    evaluation:
+      benchmark_version: IFEval
+      harness: OpenAI GPT-4.1 发布附表，未标明严格或宽松评分方式
+    model_snapshot: gpt-4o-2024-11-20
+highlights:
+  - 将文本、视觉和音频整合到同一模型，标准 gpt-4o API 接受文本和图像，音频另有专门端点
+  - API 规格取自 2024-08-06 快照，发布价取自 2024-05-13 快照，所列评测使用 2024-11-20 快照
+  - 2026 年 10 月 23 日停用的是 2024-05-13 快照，其他快照和通用型号另有安排
+  - API 计划于 2027 年 1 月 14 日停用，官方建议改用 GPT-6 Luna
 sources:
   - https://community.openai.com/t/announcing-gpt-4o-in-the-api/744700
   - https://openai.com/index/hello-gpt-4o/
   - https://openai.com/index/api-prompt-caching/
   - https://developers.openai.com/api/docs/models/gpt-4o
-verified_at: 2026-09-25
+  - https://developers.openai.com/api/docs/guides/file-inputs
+  - https://developers.openai.com/api/docs/deprecations
+  - https://github.com/openai/simple-evals
+  - https://github.com/openai/simple-evals/blob/main/gpqa_eval.py
+  - https://openai.com/index/gpt-4-1/
+  - https://storage.googleapis.com/crfm-helm-public/capabilities/benchmark_output/runs/v1.0.0/mmlu_pro:subset=all,use_chain_of_thought=true,use_few_shot=false,model=openai_gpt-4o-2024-11-20/stats.json
+  - https://storage.googleapis.com/crfm-helm-public/capabilities/benchmark_output/runs/v1.0.0/ifeval:model=openai_gpt-4o-2024-11-20/display_predictions.json
+  - https://github.com/openai/simple-evals/blob/245dba1f578c15e7ef1e7a040e99a4068436d3bb/README.md#benchmark-results
+verified_at: 2026-12-29

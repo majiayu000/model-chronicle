@@ -12,7 +12,7 @@ dates:
   deprecated: null
   retired: null
 specs:
-  context_window: null
+  context_window: 32768
   max_output: null
   modalities_in:
   - text
@@ -23,9 +23,27 @@ specs:
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
+benchmarks:
+- name: MMLU
+  score: 72.8
+  reported_by: vendor
+  source: https://huggingface.co/internlm/internlm2_5-7b-chat
+  evaluation:
+    harness: OpenCompass，5-shot
 highlights:
-- 书生浦语 2.5 对话版本
+- 标准对话权重采用 32K 配置，另有独立的 1M 版本
 sources:
 - https://github.com/InternLM/InternLM
-verified_at: '2026-09-30'
+- https://huggingface.co/internlm/internlm2_5-7b-chat
+- https://huggingface.co/internlm/internlm2_5-7b-chat/blob/main/config.json
+- https://huggingface.co/internlm/internlm2_5-7b-chat/blob/main/modeling_internlm2.py
+verified_at: '2026-12-29'
+arch:
+  type: dense
+  source: https://huggingface.co/internlm/internlm2_5-7b-chat/blob/main/config.json
+  layers: 32
+  d: 4096
+  heads: 32
+  kv: 8
+  vocab: 92544
+  attn: GQA

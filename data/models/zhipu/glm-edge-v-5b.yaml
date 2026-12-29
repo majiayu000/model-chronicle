@@ -1,0 +1,45 @@
+id: glm-edge-v-5b
+name: GLM-Edge-V-5B
+vendor: zhipu
+family: glm-edge
+tier: small
+generation: Edge
+predecessor: null
+open_weights: true
+dates:
+  announced: 2024-11
+  ga: 2024-11
+  deprecated: null
+  retired: null
+specs:
+  context_window: 4096
+  max_output: null
+  modalities_in:
+    - text
+    - image
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 5
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  layers: 40
+  d: 3072
+  heads: 24
+  kv: 6
+  vocab: 59264
+  source: https://huggingface.co/zai-org/glm-edge-v-5b/raw/main/config.json
+benchmarks: []
+highlights:
+  - 面向个人电脑的端侧图文理解模型，基于 GLM-4 系列调整结构与规模
+  - 采用 SigLIP 视觉编码器，支持 672 × 672 图像输入
+sources:
+  - https://github.com/zai-org/GLM-Edge
+  - https://github.com/zai-org/GLM-Edge/blob/221dc7e22f5e829c1ec726cebc39bacaaff678d3/README.md
+  - https://developer.cloud.tencent.com/article/2472367
+  - https://huggingface.co/zai-org/glm-edge-v-5b
+  - https://huggingface.co/zai-org/glm-edge-v-5b/raw/main/config.json
+verified_at: 2026-12-29

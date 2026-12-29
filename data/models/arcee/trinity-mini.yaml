@@ -1,0 +1,59 @@
+id: trinity-mini
+name: Trinity Mini
+vendor: arcee
+family: trinity
+tier: mid
+generation: Mini
+predecessor: null
+open_weights: true
+reasoning: true
+dates:
+  announced: 2025-12-01
+  ga: 2025-12-01
+  deprecated: null
+  retired: null
+specs:
+  context_window: 131072
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 26
+  pricing:
+    input_per_mtok: 0.045
+    output_per_mtok: 0.15
+arch:
+  type: moe
+  source: https://huggingface.co/arcee-ai/Trinity-Mini/blob/main/config.json
+  layers: 32
+  d: 2048
+  heads: 32
+  kv: 4
+  vocab: 200192
+  experts: 128
+  topk: 8
+  shared: 1
+  total: 26
+  active: 3
+benchmarks:
+  - name: MMLU
+    score: 84.95
+    reported_by: vendor
+    source: https://huggingface.co/arcee-ai/Trinity-Mini
+    evaluation:
+      harness: 0-shot
+  - name: GPQA Diamond
+    score: 58.55
+    reported_by: vendor
+    source: https://huggingface.co/arcee-ai/Trinity-Mini
+highlights:
+  - 用 10 万亿个 token 训练，在 26B 总参数中每个 token 激活约 3B
+  - 经过多步推理与工具调用优化，支持长对话和结构化输出
+sources:
+  - https://www.arcee.ai/blog/the-trinity-manifesto
+  - https://www.arcee.ai/trinity
+  - https://huggingface.co/arcee-ai/Trinity-Mini
+  - https://huggingface.co/arcee-ai/Trinity-Mini/blob/main/config.json
+verified_at: 2026-12-29

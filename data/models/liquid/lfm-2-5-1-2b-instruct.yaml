@@ -3,29 +3,61 @@ name: LFM2.5-1.2B-Instruct
 vendor: liquid
 family: lfm
 tier: small
-generation: '2.5'
+generation: "2.5"
 predecessor: lfm-2-1-2b
 open_weights: true
 dates:
-  announced: '2026-01-05'
-  ga: '2026-01-05'
+  announced: 2026-01-05
+  ga: 2026-01-05
   deprecated: null
   retired: null
 specs:
-  context_window: null
+  context_window: 32768
   max_output: null
   modalities_in:
-  - text
+    - text
   modalities_out:
-  - text
+    - text
   knowledge_cutoff: null
-  params_b: 1.2
+  params_b: 1.17
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
+arch:
+  type: dense
+  source: https://huggingface.co/LiquidAI/LFM2.5-1.2B-Instruct/blob/main/config.json
+  layers: 16
+  d: 2048
+  heads: 32
+  kv: 8
+  vocab: 65536
+  tokens: 28
+  attn: GQA
+benchmarks:
+  - name: MMLU-Pro
+    score: 44.35
+    reported_by: vendor
+    source: https://huggingface.co/LiquidAI/LFM2.5-1.2B-Instruct
+    evaluation:
+      harness: 按 Artificial Analysis 方法，贪心解码
+  - name: AIME 2025
+    score: 14
+    reported_by: vendor
+    source: https://huggingface.co/LiquidAI/LFM2.5-1.2B-Instruct
+    evaluation:
+      harness: 按 Artificial Analysis 方法，贪心解码
+  - name: GPQA Diamond
+    score: 38.89
+    reported_by: vendor
+    source: https://huggingface.co/LiquidAI/LFM2.5-1.2B-Thinking
+    evaluation:
+      harness: 按 Artificial Analysis 方法，贪心解码
 highlights:
-- 增强端侧指令跟随和工具使用
+  - 设备端指令模型，支持调用工具，16 层由 10 个短卷积块和 6 个分组查询注意力块组成
+  - 官方标注的知识截止时间为 2024 年中
 sources:
-- https://www.liquid.ai/blog/introducing-lfm2-5-the-next-generation-of-on-device-ai
-verified_at: '2026-09-30'
+  - https://www.liquid.ai/blog/introducing-lfm2-5-the-next-generation-of-on-device-ai
+  - https://huggingface.co/LiquidAI/LFM2.5-1.2B-Instruct
+  - https://huggingface.co/LiquidAI/LFM2.5-1.2B-Instruct/blob/main/config.json
+  - https://huggingface.co/LiquidAI/LFM2.5-1.2B-Thinking
+verified_at: 2026-12-29

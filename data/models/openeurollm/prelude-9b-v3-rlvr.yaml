@@ -1,0 +1,55 @@
+id: prelude-9b-v3-rlvr
+name: Prelude 9B v3 RLVR
+vendor: openeurollm
+family: prelude
+tier: flagship
+generation: v3 RLVR
+predecessor: prelude-9b-sft-v0-1
+open_weights: true
+reasoning: true
+dates:
+  announced: 2026-12-22
+  ga: null
+  deprecated: null
+  retired: null
+specs:
+  context_window: 262144
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 9
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/openeurollm/prelude-9b-sft-v3-rl/raw/main/config.json
+  layers: 36
+  d: 4096
+  heads: 32
+  kv: 8
+  vocab: 262145
+  attn: GQA
+benchmarks:
+  - name: AIME 2025
+    score: 40.4
+    reported_by: vendor
+    source: https://github.com/OpenEuroLLM/Taskboard/issues/467
+    evaluation:
+      benchmark_version: 每题 8 次，Run 3d 第 450 步
+      harness: OpenEuroLLM Canary
+highlights:
+  - 在多语种监督微调版上继续做可验证奖励强化学习，公开了最终选定的第 450 步权重
+  - 默认先思考再回答，也可通过对话模板关闭思考
+sources:
+  - https://huggingface.co/openeurollm/prelude-9b-sft-v3-rl
+  - https://huggingface.co/openeurollm/prelude-9b-sft-v3-rl/commits/main
+  - https://huggingface.co/organizations/openeurollm/activity/models
+  - https://huggingface.co/openeurollm/prelude-sft-v0.1
+  - https://huggingface.co/openeurollm/prelude-9b-sft-v3
+  - https://huggingface.co/openeurollm/prelude-9b-sft-v3-rl/raw/main/config.json
+  - https://github.com/OpenEuroLLM/Taskboard/issues/467
+verified_at: 2026-12-29

@@ -4,7 +4,7 @@ vendor: zhipu
 family: glm
 tier: small
 generation: "5.3"
-predecessor: null
+predecessor: glm-4-7-flash
 open_weights: true
 reasoning: true
 dates:
@@ -19,6 +19,7 @@ specs:
     - text
     - image
     - video
+    - pdf
   modalities_out:
     - text
   knowledge_cutoff: null
@@ -26,14 +27,73 @@ specs:
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
+price_history:
+  - observed_at: 2026-12-29
+    input_per_mtok: 0.15
+    output_per_mtok: 0.5
+    source: https://docs.z.ai/guides/overview/pricing
+    note: Z.ai 国际站标准文本 API 非缓存价
+arch:
+  type: moe
+  layers: 45
+  d: 4096
+  vocab: 154880
+  experts: 288
+  topk: 8
+  shared: 1
+  total: 320
+  active: 18
+  tokens: 30
+  mtp: true
+  source: https://huggingface.co/zai-org/GLM-5.3-Flash/raw/main/config.json
+benchmarks:
+  - name: Terminal-Bench 4.0
+    score: 37.374
+    reported_by: third_party
+    source: https://www.vals.ai/benchmarks/terminal-bench-4
+    model_snapshot: zai/glm-5.3-flash
+    evaluation:
+      benchmark_version: Terminal-Bench 4.0 · 全部 66 题 · 4.0 验证器
+      tools: true
+      harness: Vals AI · mini-swe-agent · 仅 Bash · Harbor / Daytona · 每题 8 小时，无步数或费用上限，全部测试通过才计分 · 3 轮 pass@1 取平均（avg@3）
+      reasoning_effort: reasoning_effort=max，max_output_tokens=131072，temperature=1，top_p=0.95
+  - name: FrontierCode 2.0 Main
+    score: 12.86
+    reported_by: third_party
+    source: https://cognition.com/frontiercode
+    evaluation:
+      benchmark_version: FrontierCode 2.0 · Main 132 题 · 2026-11-11 重评后口径
+      tools: true
+      reasoning_effort: high
+      harness: Cognition · Devin CLI · 允许查询文档和报错，违规获取解答记零分 · 采用加权 Score，未核实逐型号重复次数
+  - name: ARC-AGI-2
+    score: 50.14
+    reported_by: third_party
+    source: https://arcprize.org/results/zai-glm-5-3-flash
+    evaluation:
+      benchmark_version: ARC-AGI-2 · Semi-Private 120 题
+      tools: false
+      reasoning_effort: high
+      harness: ARC Prize · ARC-AGI Benchmarking · 直接预测输出网格，单轮评测，每题两次机会 · 逐型号输出上限未核实
 highlights:
   - GLM-5 系列首个原生多模态模型，支持图像与视频输入
-  - 官方报告总参数 320B、激活参数 18B
+  - 使用 30 万亿 token 的多模态语料预训练，320B 总参数中每个 token 激活 18B
   - 采用稀疏与线性注意力结合的混合架构
 sources:
   - https://z.ai/blog/glm-5.3-flash
   - https://docs.z.ai/release-notes/new-released
   - https://docs.z.ai/guides/vlm/glm-5.3-flash
   - https://huggingface.co/zai-org/GLM-5.3-Flash
-verified_at: 2026-09-30
+  - https://github.com/zai-org/GLM-5
+  - https://huggingface.co/zai-org/GLM-5.3-Flash/raw/main/config.json
+  - https://docs.z.ai/guides/overview/pricing
+  - https://docs.bigmodel.cn/cn/guide/models/vlm/glm-5.3-flash
+  - https://docs.bigmodel.cn/api-reference/模型-api/对话补全
+  - https://www.zhipuai.cn/zh/research/163
+  - https://www.vals.ai/benchmarks/terminal-bench-4
+  - https://cognition.com/frontiercode
+  - https://cognition.com/blog/frontier-code-2.0
+  - https://arcprize.org/results/zai-glm-5-3-flash
+  - https://arcprize.org/policy
+  - https://docs.bigmodel.cn/cn/update/new-releases
+verified_at: 2026-12-29

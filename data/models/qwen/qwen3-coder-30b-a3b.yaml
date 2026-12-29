@@ -1,0 +1,47 @@
+id: qwen3-coder-30b-a3b
+name: Qwen3-Coder-30B-A3B
+vendor: qwen
+family: qwen-coder
+tier: mid
+generation: "3"
+predecessor: qwen2-5-coder-14b
+open_weights: true
+reasoning: false
+dates:
+  announced: 2025-07-31
+  ga: 2025-07-31
+  deprecated: null
+  retired: 2026-10-10
+specs:
+  context_window: 262144
+  max_output: null
+  modalities_in: [text]
+  modalities_out: [text]
+  knowledge_cutoff: null
+  params_b: 30.5
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  total: 30.5
+  active: 3.3
+  layers: 48
+  heads: 32
+  kv: 4
+  attn: GQA
+  experts: 128
+  topk: 8
+  source: https://huggingface.co/Qwen/Qwen3-Coder-30B-A3B-Instruct
+benchmarks: []
+highlights:
+  - 面向代码库级理解和多轮工具调用的指令权重，仅支持非思考模式
+  - 原生窗口为 262,144 token，借助 YaRN 可扩展到百万级
+  - 百炼已停用 qwen3-coder-30b-a3b-instruct 接口，公开权重仍可下载
+sources:
+  - https://help.aliyun.com/zh/model-studio/newly-released-models
+  - https://github.com/QwenLM/Qwen3-Coder
+  - https://huggingface.co/Qwen/Qwen3-Coder-30B-A3B-Instruct
+  - https://help.aliyun.com/zh/model-studio/model-depreciation
+  - https://www.alibabacloud.com/help/en/model-studio/model-depreciation
+verified_at: 2026-12-29

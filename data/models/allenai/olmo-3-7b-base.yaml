@@ -4,7 +4,7 @@ vendor: allenai
 family: olmo
 tier: small
 generation: 3 Base
-predecessor: null
+predecessor: olmo-2-7b-base
 open_weights: true
 dates:
   announced: '2025-11-20'
@@ -12,20 +12,45 @@ dates:
   deprecated: null
   retired: null
 specs:
-  context_window: null
+  context_window: 65536
   max_output: null
   modalities_in:
   - text
   modalities_out:
   - text
-  knowledge_cutoff: null
+  knowledge_cutoff: '2024-12'
   params_b: 7
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
+benchmarks:
+- name: HumanEval
+  score: 49.1
+  reported_by: vendor
+  source: https://huggingface.co/allenai/Olmo-3-1025-7B
+  evaluation:
+    harness: Olmo 3 基座评测，3-shot，执行代码，每题采样 32 次
+    reasoning_effort: 温度 0.6，top_p 0.6，最多 512 个 token
+- name: MMLU-Pro
+  score: 37.3
+  reported_by: vendor
+  source: https://huggingface.co/allenai/Olmo-3-1025-7B
+  evaluation:
+    harness: Olmo 3 基座留出评测集，5-shot，13 个科目的多项选择准确率
 highlights:
-- 公开完整训练流程的 Olmo 3 基座模型
+- 采用 Dolma 3 数据，公开预训练、训练中期与长文本训练的检查点
+- 以 5.93 万亿个 token 训练，支持 64K 上下文
 sources:
 - https://allenai.org/blog/olmo3
-verified_at: '2026-09-30'
+- https://huggingface.co/allenai/Olmo-3-1025-7B
+- https://huggingface.co/allenai/Olmo-3-1025-7B/blob/main/config.json
+- https://arxiv.org/html/2512.13961v1
+verified_at: '2026-12-29'
+arch:
+  type: dense
+  source: https://huggingface.co/allenai/Olmo-3-1025-7B/blob/main/config.json
+  layers: 32
+  d: 4096
+  heads: 32
+  kv: 32
+  vocab: 100278

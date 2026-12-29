@@ -1,0 +1,34 @@
+id: aion-1-0-plan
+name: Aion 1.0 Plan
+vendor: microsoft
+family: aion
+tier: flagship
+generation: "1.0"
+predecessor: null
+open_weights: false
+reasoning: true
+dates:
+  announced: 2026-06-02
+  ga: null
+  deprecated: null
+  retired: null
+specs:
+  context_window: 32000
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 14
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+  - 微软在 Build 2026 公布的 Windows 本地推理模型，支持调用工具、管理文件和协调子任务
+  - 与 Aion Instruct 分开公布，尚未确认正式可用日期
+sources:
+  - https://blogs.windows.com/windowsdeveloper/2026/06/02/build-2026-furthering-windows-as-the-trusted-platform-for-development/
+  - https://learn.microsoft.com/en-us/windows/iot/iot-enterprise/ai-windows-iot-enterprise/run-ai-edge-windows-iot-enterprise
+verified_at: 2026-12-29

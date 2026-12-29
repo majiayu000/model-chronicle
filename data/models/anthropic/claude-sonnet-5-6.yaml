@@ -1,0 +1,64 @@
+id: claude-sonnet-5-6
+name: Claude Sonnet 5.6
+vendor: anthropic
+family: sonnet
+tier: mid
+generation: "5.6"
+predecessor: claude-sonnet-5-5
+open_weights: false
+reasoning: true
+dates:
+  announced: 2026-12-21
+  ga: 2026-12-21
+  deprecated: null
+  retired: null
+specs:
+  context_window: 1000000
+  max_output: 128000
+  modalities_in:
+    - text
+    - image
+    - pdf
+  modalities_out:
+    - text
+  knowledge_cutoff: 2026-10
+  params_b: null
+  pricing:
+    input_per_mtok: 2
+    output_per_mtok: 10
+price_history:
+  - observed_at: 2026-12-21
+    input_per_mtok: 2
+    output_per_mtok: 10
+    source: https://platform.claude.com/docs/en/release-notes/overview#december-21-2026
+    note: Claude API 标准文本发布价
+  - observed_at: 2026-12-29
+    input_per_mtok: 2
+    output_per_mtok: 10
+    source: https://platform.claude.com/docs/en/about-claude/pricing
+    note: Claude API 标准非缓存文本价
+benchmarks:
+  - name: FrontierCode 2.0 Main
+    score: 52.1
+    reported_by: third_party
+    source: https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card
+    evaluation:
+      benchmark_version: FrontierCode 2.0 Main，132 题
+      tools: true
+      reasoning_effort: 自适应思考，xhigh
+      harness: Cognition 官方评测，Claude Code 联网容器，每题 mean@5，防护开启且未触发回退
+    comparison_group: "Claude 5.6 · FrontierCode 2.0 Main（xhigh）"
+highlights:
+  - 适合目标明确的编程任务、智能体流程和企业批量处理
+  - 自适应思考始终开启，默认强度从 Sonnet 5.5 的 high 改为 medium
+  - 沿用 Sonnet 5.5 的单价，知识截止更新到 2026 年 10 月
+sources:
+  - https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6
+  - https://platform.claude.com/docs/en/release-notes/overview#december-21-2026
+  - https://platform.claude.com/docs/en/models/sonnet-5-6/overview
+  - https://platform.claude.com/docs/en/models/overview
+  - https://platform.claude.com/docs/en/about-claude/model-deprecations
+  - https://platform.claude.com/docs/en/build-with-claude/pdf-support
+  - https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card
+  - https://platform.claude.com/docs/en/about-claude/pricing
+verified_at: 2026-12-29

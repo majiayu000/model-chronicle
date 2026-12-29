@@ -1,0 +1,49 @@
+id: arcee-supernova-medius
+name: SuperNova Medius
+vendor: arcee
+family: supernova
+tier: mid
+generation: Medius
+predecessor: null
+open_weights: true
+dates:
+  announced: 2024-10-11
+  ga: 2024-10-11
+  deprecated: null
+  retired: null
+specs:
+  context_window: 131072
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 14
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/arcee-ai/SuperNova-Medius/blob/main/config.json
+  layers: 48
+  d: 5120
+  heads: 40
+  kv: 8
+  vocab: 152064
+benchmarks:
+  - name: MMLU-Pro
+    score: 48.83
+    reported_by: third_party
+    source: https://huggingface.co/arcee-ai/SuperNova-Medius
+    evaluation:
+      harness: Open LLM Leaderboard，5-shot
+highlights:
+  - 以 Qwen2.5 14B Instruct 为底座，融合 Llama 3.1 405B 与 Qwen 72B 的蒸馏结果
+  - 通过词表对齐实现跨架构训练，再用合成指令提升对话和内容生成能力
+sources:
+  - https://www.arcee.ai/models/supernova-medius
+  - https://huggingface.co/arcee-ai/SuperNova-Medius/commits/main
+  - https://huggingface.co/arcee-ai/SuperNova-Medius
+  - https://huggingface.co/arcee-ai/SuperNova-Medius/blob/main/config.json
+verified_at: 2026-12-29

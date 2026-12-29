@@ -4,35 +4,87 @@ vendor: moonshot
 family: kimi-thinking
 tier: flagship
 generation: K2
-predecessor: kimi-k1-5
+predecessor: kimi-thinking-preview
 open_weights: true
+reasoning: true
 dates:
-  announced: '2025-11-06'
-  ga: '2025-11-06'
+  announced: 2025-11-06
+  ga: 2025-11-06
   deprecated: null
-  retired: null
+  retired: 2026-05
 specs:
   context_window: 262144
   max_output: null
   modalities_in:
-  - text
+    - text
   modalities_out:
-  - text
+    - text
   knowledge_cutoff: null
   params_b: 1000
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
-highlights:
-- 支持持续思考与长程工具调用
-sources:
-- https://www.kimi.com/en/blog/
-- https://huggingface.co/moonshotai/Kimi-K2-Thinking
-verified_at: '2026-09-30'
-reasoning: true
 arch:
   type: moe
   total: 1000
   active: 32
-  source: https://huggingface.co/moonshotai/Kimi-K2-Thinking
+  layers: 61
+  d: 7168
+  heads: 64
+  experts: 384
+  topk: 8
+  shared: 1
+  attn: MLA
+  vocab: 163840
+  source: https://huggingface.co/moonshotai/Kimi-K2-Thinking/raw/main/config.json
+benchmarks:
+  - name: MMLU-Pro
+    score: 84.6
+    reported_by: vendor
+    source: https://huggingface.co/moonshotai/Kimi-K2-Thinking/raw/main/README.md
+    evaluation:
+      tools: false
+      harness: temperature 1.0，256K 上下文
+  - name: SWE-bench Verified
+    score: 71.3
+    reported_by: vendor
+    source: https://huggingface.co/moonshotai/Kimi-K2-Thinking/raw/main/README.md
+    evaluation:
+      tools: true
+      harness: 基于 SWE-agent 改写的内部框架，5 次平均，temperature 1.0
+  - name: AIME 2025
+    score: 94.5
+    reported_by: vendor
+    source: https://huggingface.co/moonshotai/Kimi-K2-Thinking/raw/main/README.md
+    evaluation:
+      tools: false
+      reasoning_effort: 思考预算上限 96K
+      harness: 32 次平均，temperature 1.0
+  - name: AIME 2025
+    score: 99.1
+    reported_by: vendor
+    source: https://www.kimi.com/en/blog/kimi-k2-thinking
+    evaluation:
+      tools: true
+      reasoning_effort: 思考预算上限 96K
+      harness: Python 工具，16 次平均，temperature 1.0
+  - name: GPQA Diamond
+    score: 84.5
+    reported_by: vendor
+    source: https://www.kimi.com/en/blog/kimi-k2-thinking
+    evaluation:
+      tools: false
+      reasoning_effort: 思考预算上限 96K
+      harness: temperature 1.0，256K 上下文
+highlights:
+  - 可在多步推理中穿插工具调用，首发时开放网页聊天和 API
+  - 2026 年 5 月，Kimi API 同时下线 Thinking 与 Thinking Turbo 端点
+sources:
+  - https://www.kimi.com/en/blog/
+  - https://huggingface.co/moonshotai/Kimi-K2-Thinking
+  - https://platform.kimi.com/docs/changelog
+  - https://huggingface.co/moonshotai/Kimi-K2-Thinking/raw/main/README.md
+  - https://huggingface.co/moonshotai/Kimi-K2-Thinking/raw/main/config.json
+  - https://www.kimi.com/en/blog/kimi-k2-thinking
+  - https://platform.kimi.ai/blog/posts/changelog
+verified_at: 2026-12-29

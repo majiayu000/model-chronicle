@@ -1,0 +1,43 @@
+id: step-1v
+name: Step-1V
+vendor: stepfun
+family: step-vl
+tier: flagship
+generation: 1V
+predecessor: null
+open_weights: false
+dates:
+  announced: 2024-03-23
+  ga: null
+  deprecated: null
+  retired: null
+specs:
+  context_window: null
+  max_output: null
+  modalities_in:
+    - text
+    - image
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks:
+  - name: MMMU
+    score: 49.9
+    reported_by: third_party
+    source: https://github.com/zai-org/GLM-4/blob/main/README_20240605.md
+    evaluation:
+      benchmark_version: MMMU
+      harness: 智谱 GLM-4V-9B 对照评测
+highlights:
+  - 首批 Step 系列中的图文理解模型，与 Step-1 语言模型同场发布
+  - 国内平台于 2026 年 7 月 8 日下线 step-1v-8k 和 step-1v-32k 两个 API 型号
+sources:
+  - https://platform.stepfun.com/docs/zh/guides/models/deprecations
+  - https://www.stcn.com/article/detail/1156968.html
+  - https://www.tmtpost.com/7154259.html
+  - https://github.com/zai-org/GLM-4/blob/main/README_20240605.md
+verified_at: 2026-12-29

@@ -27,6 +27,13 @@ const models = [
     dates: { ga: "2025-01-01" },
     specs: { pricing: { input_per_mtok: null, output_per_mtok: null } },
   },
+  {
+    id: "history-only",
+    name: "Recorded later",
+    dates: { ga: "2025-01-01" },
+    specs: { pricing: { input_per_mtok: null, output_per_mtok: null } },
+    price_history: [dated],
+  },
 ];
 
 class Select {
@@ -176,4 +183,13 @@ test("a price-only link does not assume a model", async () => {
   const page = await open("?price=2025-02-01");
   assert.match(page.output.textContent, /选择.*型号/);
   assert.deepEqual(page.updates, []);
+});
+
+test("finder links can name a dated observation when launch prices are unknown", async () => {
+  const page = await open("?model=history-only&price=2025-02-01");
+  assert.equal(page.fields.model.value, "history-only");
+  assert.equal(page.fields.price.value, "2025-02-01");
+  assert.equal(page.output.textContent, "$1.00 USD");
+  assert.match(page.basis.nodes[0].text, /历史观测 · 2025-02-01/);
+  assert.equal(page.basis.nodes.at(-1).href, dated.source);
 });

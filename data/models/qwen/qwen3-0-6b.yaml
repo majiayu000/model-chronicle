@@ -3,34 +3,67 @@ name: Qwen3-0.6B
 vendor: qwen
 family: qwen
 tier: small
-generation: '3'
-predecessor: null
+generation: "3"
+predecessor: qwen2-5-0-5b
 open_weights: true
+reasoning: true
 dates:
-  announced: '2025-04-29'
-  ga: '2025-04-29'
-  deprecated: null
-  retired: null
+  announced: 2025-04-29
+  ga: 2025-04-29
+  deprecated: 2026-04-13
+  retired: 2026-05-13
 specs:
   context_window: 32768
   max_output: null
-  modalities_in:
-  - text
-  modalities_out:
-  - text
+  modalities_in: [text]
+  modalities_out: [text]
   knowledge_cutoff: null
   params_b: 0.6
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
-highlights:
-- 支持思考与非思考模式的稠密模型
-sources:
-- https://qwenlm.github.io/blog/qwen3/
-verified_at: '2026-09-30'
-reasoning: true
 arch:
   type: dense
   total: 0.6
-  source: https://qwenlm.github.io/blog/qwen3/
+  layers: 28
+  heads: 16
+  kv: 8
+  attn: GQA
+  d: 1024
+  vocab: 151669
+  ctxTrain: 32768
+  source: https://huggingface.co/Qwen/Qwen3-0.6B
+benchmarks:
+  - name: GPQA Diamond
+    score: 27.9
+    reported_by: vendor
+    source: https://arxiv.org/pdf/2505.09388
+    evaluation:
+      reasoning_effort: 思考模式
+      harness: 每题采样 10 次取平均准确率，技术报告表 19
+  - name: AIME 2024
+    score: 10.7
+    reported_by: vendor
+    source: https://arxiv.org/pdf/2505.09388
+    evaluation:
+      reasoning_effort: 思考模式
+      harness: 两卷共 30 题，每题采样 64 次取平均准确率，技术报告表 19
+  - name: AIME 2025
+    score: 15.1
+    reported_by: vendor
+    source: https://arxiv.org/pdf/2505.09388
+    evaluation:
+      reasoning_effort: 思考模式
+      harness: 两卷共 30 题，每题采样 64 次取平均准确率，技术报告表 19
+highlights:
+  - 支持思考与非思考模式的稠密模型
+  - 百炼已停用 qwen3-0.6b 接口，公开权重仍可下载
+sources:
+  - https://qwenlm.github.io/blog/qwen3/
+  - https://huggingface.co/Qwen/Qwen3-0.6B
+  - https://help.aliyun.com/zh/model-studio/model-depreciation
+  - https://www.alibabacloud.com/help/en/model-studio/model-depreciation
+  - https://huggingface.co/Qwen/Qwen3-0.6B/blob/main/config.json
+  - https://arxiv.org/pdf/2505.09388
+  - https://www.aliyun.com/notice/118178
+verified_at: 2026-12-29

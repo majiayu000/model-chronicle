@@ -1,0 +1,57 @@
+id: openpangu-2-0-flash
+name: openPangu-2.0-Flash
+vendor: huawei
+family: openpangu
+tier: mid
+generation: 2.0 Flash
+predecessor: pangu-pro-moe-72b
+open_weights: true
+reasoning: true
+dates:
+  announced: 2026-06-30
+  ga: 2026-06-30
+  deprecated: null
+  retired: null
+specs:
+  context_window: 524288
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 92
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  active: 6
+  attn: MLA
+  mtp: true
+  total: 92
+  source: https://gitcode.com/openpangu/openPangu-2.0-Flash
+benchmarks:
+  - name: GPQA Diamond
+    score: 83.7
+    reported_by: vendor
+    source: https://gitcode.com/openpangu/openPangu-2.0-Flash
+    evaluation:
+      reasoning_effort: Thinking
+      harness: Avg@4
+  - name: SWE-bench Verified
+    score: 63.1
+    reported_by: vendor
+    source: https://gitcode.com/openpangu/openPangu-2.0-Flash
+    evaluation:
+      reasoning_effort: Thinking
+      harness: Avg@3
+highlights:
+  - 6 月 30 日开放权重、基础推理代码和算子，每个词元激活约 60 亿参数。
+  - 在多头潜在注意力基础上按 1∶2 混合稀疏与滑动窗口注意力，配有 3 个多词元预测头。
+  - 预训练使用 34 万亿词元，支持快速回答和思考两种模式。
+sources:
+  - https://gitcode.com/openpangu/openPangu-2.0-Flash
+  - https://www.huawei.com/cn/news/2026/6/open-pangu-flash-model
+  - https://huggingface.co/openpangu/openPangu-2.0-Flash/blob/main/config.json
+verified_at: 2026-12-29

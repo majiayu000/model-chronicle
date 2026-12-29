@@ -1,0 +1,68 @@
+id: glm-4-7-flash
+name: GLM-4.7-Flash
+vendor: zhipu
+family: glm
+tier: small
+generation: "4.7"
+predecessor: glm-4-9b-0414
+open_weights: true
+reasoning: true
+dates:
+  announced: 2026-01-19
+  ga: 2026-01-19
+  deprecated: null
+  retired: null
+specs:
+  context_window: 200000
+  max_output: 128000
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 30
+  pricing:
+    input_per_mtok: 0
+    output_per_mtok: 0
+price_history:
+  - observed_at: 2026-12-29
+    input_per_mtok: 0
+    output_per_mtok: 0
+    source: https://docs.z.ai/guides/overview/pricing
+    note: Z.ai 国际站标准文本 API 非缓存价
+arch:
+  type: moe
+  layers: 47
+  d: 2048
+  heads: 20
+  vocab: 154880
+  experts: 64
+  topk: 4
+  shared: 1
+  total: 30
+  active: 3
+  source: https://huggingface.co/zai-org/GLM-4.7-Flash/raw/main/config.json
+benchmarks:
+  - name: AIME 2025
+    score: 91.6
+    reported_by: vendor
+    source: https://huggingface.co/zai-org/GLM-4.7-Flash
+    evaluation:
+      benchmark_version: AIME 2025
+  - name: SWE-bench Verified
+    score: 59.2
+    reported_by: vendor
+    source: https://huggingface.co/zai-org/GLM-4.7-Flash
+    evaluation:
+      benchmark_version: SWE-bench Verified
+      harness: 温度 0.7、top_p 1.0，最多生成 16,384 token
+highlights:
+  - 30B 总参数，每个 token 激活 3B，面向轻量部署和高频调用
+  - 开放权重并提供免费 API，支持思考模式
+sources:
+  - https://docs.bigmodel.cn/cn/update/new-releases
+  - https://huggingface.co/zai-org/GLM-4.7-Flash
+  - https://docs.bigmodel.cn/cn/guide/models/free/glm-4.7-flash
+  - https://huggingface.co/zai-org/GLM-4.7-Flash/raw/main/config.json
+  - https://docs.z.ai/guides/overview/pricing
+verified_at: 2026-12-29

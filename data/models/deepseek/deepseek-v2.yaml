@@ -1,5 +1,5 @@
 id: deepseek-v2
-name: DeepSeek-V2
+name: DeepSeek-V2-Chat
 vendor: deepseek
 family: deepseek-v
 tier: flagship
@@ -13,7 +13,7 @@ dates:
   retired: null
 specs:
   context_window: 128000
-  max_output: null
+  max_output: 8192
   modalities_in:
     - text
   modalities_out:
@@ -23,22 +23,82 @@ specs:
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks:
-  - name: MMLU
-    score: 78.5
-    reported_by: vendor
-    source: https://github.com/deepseek-ai/DeepSeek-V2
-  - name: HumanEval
-    score: 48.8
-    reported_by: vendor
-    source: https://github.com/deepseek-ai/DeepSeek-V2
-highlights: []
-sources:
-  - https://github.com/deepseek-ai/DeepSeek-V2
-verified_at: 2026-09-25
+price_history:
+  - observed_at: 2024-08-02
+    input_per_mtok: 0.14
+    output_per_mtok: 0.28
+    source: https://cdn.deepseek.com/api-docs/kv_cache_price_en.JPEG
+    note: 原厂 8 月 2 日全平台缓存公告，deepseek-chat 当时对应 V2-0628，按缓存未命中计价
 arch:
   type: moe
+  layers: 60
+  d: 5120
+  heads: 128
+  vocab: 102400
+  experts: 160
+  topk: 6
+  shared: 2
   total: 236
   active: 21
   attn: MLA
-  source: https://github.com/deepseek-ai/DeepSeek-V2
+  tokens: 8.1
+  source: https://huggingface.co/deepseek-ai/DeepSeek-V2/raw/main/config.json
+benchmarks:
+  - name: MMLU-Pro
+    score: 58.5
+    reported_by: vendor
+    source: https://github.com/deepseek-ai/DeepSeek-V3
+    evaluation:
+      benchmark_version: MMLU-Pro（EM）
+      harness: DeepSeek-V3 官方对照表，V2-0506 对话版
+  - name: IFEval
+    score: 57.7
+    reported_by: vendor
+    source: https://github.com/deepseek-ai/DeepSeek-V3
+    evaluation:
+      benchmark_version: IFEval（Prompt Strict）
+      harness: DeepSeek-V3 官方对照表，V2-0506 对话版
+  - name: GPQA Diamond
+    score: 35.3
+    reported_by: vendor
+    source: https://github.com/deepseek-ai/DeepSeek-V3
+    evaluation:
+      benchmark_version: GPQA Diamond（Pass@1）
+      harness: DeepSeek-V3 官方对照表，V2-0506 对话版
+  - name: AIME 2024
+    score: 4.6
+    reported_by: vendor
+    source: https://github.com/deepseek-ai/DeepSeek-V3
+    evaluation:
+      benchmark_version: AIME 2024（Pass@1）
+      harness: DeepSeek-V3 官方对照表，V2-0506 对话版
+  - name: MMLU
+    score: 77.8
+    reported_by: vendor
+    source: https://github.com/deepseek-ai/DeepSeek-V2
+    model_snapshot: DeepSeek-V2-Chat (RL)
+    evaluation:
+      benchmark_version: MMLU（官方 Chat 对比表）
+  - name: HumanEval
+    score: 81.1
+    reported_by: vendor
+    source: https://github.com/deepseek-ai/DeepSeek-V2
+    model_snapshot: DeepSeek-V2-Chat (RL)
+    evaluation:
+      benchmark_version: HumanEval（官方 Chat 对比表）
+highlights:
+  - 引入多头潜在注意力和稀疏专家网络，每个 token 激活 21B 参数
+  - 使用 8.1 万亿 token 预训练，并开放基座和对话权重
+  - 2024 年 7 月 25 日，deepseek-chat 的 Beta 接口将最长输出提高至 8,192 token，默认 4,096
+  - 9 月 5 日起，deepseek-chat 和 deepseek-coder 均由 V2.5 响应
+sources:
+  - https://github.com/deepseek-ai/DeepSeek-V2
+  - https://api-docs.deepseek.com/news/news0905/
+  - https://huggingface.co/deepseek-ai/DeepSeek-V2/raw/main/config.json
+  - https://api-docs.deepseek.com/news/news0725/
+  - https://api-docs.deepseek.com/news/news0802/
+  - https://api-docs.deepseek.com/updates/
+  - https://cdn.deepseek.com/api-docs/version_history_en.png
+  - https://cdn.deepseek.com/api-docs/kv_cache_price_en.JPEG
+  - https://github.com/deepseek-ai/DeepSeek-V3
+verified_at: 2026-12-29

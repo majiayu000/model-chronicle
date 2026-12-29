@@ -1,0 +1,35 @@
+id: sensenova-6-9-flash
+name: SenseNova 6.9 Flash
+vendor: sensetime
+family: sensenova
+tier: mid
+generation: "6.9"
+predecessor: sensenova-6-8-flash
+open_weights: false
+dates:
+  announced: 2026-12-14
+  ga: 2026-12-14
+  deprecated: null
+  retired: null
+specs:
+  context_window: null
+  max_output: null
+  modalities_in:
+    - text
+    - image
+  modalities_out:
+    - text
+    - image
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+  - 可分析办公数据，并通过代码驱动三维建模和动态演示。
+  - 发布时 API 每百万词元输入 1 元、缓存命中输入 0.1 元、输出 4 元，均为人民币。
+sources:
+  - https://sensetime.com/cn/news/sensenova-6-9-flash-launch-20261214-1902
+  - https://token.sensetime.com/docs/guides/account/model-list
+verified_at: 2026-12-29

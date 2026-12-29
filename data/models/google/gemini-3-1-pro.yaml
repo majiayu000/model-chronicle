@@ -28,9 +28,53 @@ specs:
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
-highlights: []
+price_history:
+  - observed_at: 2026-07-21
+    input_per_mtok: 2
+    output_per_mtok: 12
+    source: https://deepmind.google/models/model-cards/gemini-3-6-flash/
+    note: Gemini 3.6 Flash 模型卡的 3.1 Pro 对照价，非缓存基础档
+  - observed_at: 2026-12-29
+    input_per_mtok: 2
+    output_per_mtok: 12
+    source: https://aistudio.google.com/docs/models/gemini-3.1-pro-preview
+    note: 标准付费档的文本价，适用于不超过 200K token 的提示，输出包含思考 token
+benchmarks:
+  - name: GPQA Diamond
+    score: 94.3
+    reported_by: vendor
+    source: https://deepmind.google/models/model-cards/gemini-3-1-pro/
+    evaluation:
+      tools: false
+      reasoning_effort: High
+  - name: SWE-bench Verified
+    score: 80.6
+    reported_by: vendor
+    source: https://deepmind.google/models/model-cards/gemini-3-1-pro/
+    evaluation:
+      reasoning_effort: High
+      harness: 单次尝试
+  - name: Terminal-Bench 4.0
+    score: 2.525
+    reported_by: third_party
+    source: https://www.vals.ai/benchmarks/terminal-bench-4
+    model_snapshot: google/gemini-3.1-pro-preview
+    evaluation:
+      benchmark_version: Terminal-Bench 4.0 · 全部 66 题 · 4.0 验证器
+      tools: true
+      harness: Vals AI · mini-swe-agent · 仅 Bash · Harbor / Daytona · 每题 8 小时，无步数或费用上限，全部测试通过才计分 · 3 轮 pass@1 取平均（avg@3） · top_p 未列数值
+      reasoning_effort: reasoning_effort=high，max_output_tokens=65536，temperature=1
+    comparison_group: Vals AI · Terminal-Bench 4.0 · Gemini 3 · high
+highlights:
+  - 基于 3 Pro 改进复杂推理能力，Gemini API 首发为预览版
+  - 在低、高两档之间新增中等思考强度，另有侧重调用自定义工具的预览端点
 sources:
   - https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-1-pro/
   - https://ai.google.dev/gemini-api/docs/models/gemini-3.1-pro-preview
-verified_at: 2026-09-25
+  - https://aistudio.google.com/docs/deprecations
+  - https://deepmind.google/models/model-cards/gemini-3-1-pro/
+  - https://aistudio.google.com/docs/models/gemini-3.1-pro-preview
+  - https://deepmind.google/models/model-cards/gemini-3-6-flash/
+  - https://docs.cloud.google.com/gemini/platform/models/gemini/3-1-pro
+  - https://www.vals.ai/benchmarks/terminal-bench-4
+verified_at: 2026-12-29

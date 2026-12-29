@@ -19,6 +19,7 @@ specs:
     - text
     - image
     - video
+    - audio
   modalities_out:
     - text
   knowledge_cutoff: null
@@ -26,10 +27,27 @@ specs:
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
+benchmarks:
+  - name: Terminal-Bench 4.0
+    score: 58.081
+    reported_by: third_party
+    source: https://www.vals.ai/benchmarks/terminal-bench-4
+    model_snapshot: meta/muse-wonder-full
+    evaluation:
+      benchmark_version: Terminal-Bench 4.0 · 全部 66 题 · 4.0 验证器
+      tools: true
+      harness: Vals AI · mini-swe-agent · 仅 Bash · Harbor / Daytona · 每题 8 小时，无步数或费用上限，全部测试通过才计分 · 3 轮 pass@1 取平均（avg@3） · top_p 未列数值
+      reasoning_effort: reasoning_effort=max，max_output_tokens=131072，temperature=1
+    comparison_group: Vals AI · Terminal-Bench 4.0 · Muse Wonder · max
 highlights:
-  - 与 Muse Wonder 同代的高能力版本，首发通过 Muse Code 订阅提供
+  - 10 月 12 日随 Muse Wonder 发布，仅向 Muse Code 的 Power Usage 和 Maximum Usage 订阅用户开放
+  - Model API 中将 Muse Wonder 推理强度设为 max 仍然调用标准版
+  - 联合模型卡列出音频输入和 1M 上下文。音频接入取决于使用渠道
 sources:
   - https://research.meta.ai/blog/muse-wonder
   - https://dev.meta.ai/resources/blog/build-with-muse-wonder
-verified_at: 2026-11-24
+  - https://dev.meta.ai/docs/muse-wonder
+  - https://www.vals.ai/benchmarks/terminal-bench-4
+  - https://research.meta.ai/static/muse-wonder-model-card
+  - https://dev.meta.ai/models/muse-wonder
+verified_at: 2026-12-29

@@ -4,31 +4,128 @@ vendor: google
 family: gemini
 tier: mid
 generation: "1.5"
-predecessor: null
+predecessor: gemini-1-0-pro
 open_weights: false
 dates:
-  announced: 2024-05-14
+  announced: 2024-05-10
   ga: 2024-05-23
   deprecated: null
   retired: 2025-09-29
 specs:
-  context_window: 1000000
-  max_output: null
+  context_window: 1048576
+  max_output: 8192
   modalities_in:
     - text
     - image
     - audio
     - video
+    - pdf
   modalities_out:
     - text
-  knowledge_cutoff: null
+  knowledge_cutoff: 2023-11
   params_b: null
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
-highlights: []
+price_history:
+  - observed_at: 2024-08-12
+    input_per_mtok: 0.075
+    output_per_mtok: 0.3
+    source: https://developers.googleblog.com/en/gemini-15-flash-updates-google-ai-studio-gemini-api/
+    note: 8 月 8 日公告附图标明，8 月 12 日生效的标准价适用于不超过 128K token 的提示
+  - observed_at: 2025-02-05
+    input_per_mtok: 0.075
+    output_per_mtok: 0.3
+    source: https://developers.googleblog.com/en/gemini-2-family-expands/
+    note: Gemini 2.0 发布价格表中列出的 1.5 Flash 对照价，提示不超过 128K token
+arch:
+  type: dense
+  source: https://arxiv.org/html/2403.05530v5
+benchmarks:
+  - name: MMLU
+    score: 78.9
+    reported_by: vendor
+    source: https://arxiv.org/html/2403.05530v5
+    evaluation:
+      harness: 5-shot
+  - name: HumanEval
+    score: 74.3
+    reported_by: vendor
+    source: https://arxiv.org/html/2403.05530v5
+    evaluation:
+      harness: 0-shot，含对话前缀
+  - name: MMLU-Pro
+    score: 67.3
+    reported_by: vendor
+    source: https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-model-updates-february-2025/
+    evaluation:
+      harness: 2025 年 2 月发布表
+  - name: SWE-bench Verified
+    score: 9.6
+    reported_by: vendor
+    source: https://arxiv.org/html/2507.06261v2
+    evaluation:
+      tools: true
+      harness: gemini-1.5-flash-002，Google 内部智能体，单次尝试，pass@1
+  - name: GPQA Diamond
+    score: 50
+    reported_by: vendor
+    source: https://arxiv.org/html/2507.06261v2
+    evaluation:
+      harness: gemini-1.5-flash-002，AI Studio 默认采样，单次尝试，pass@1
+  - name: AIME 2025
+    score: 14.7
+    reported_by: third_party
+    source: https://arxiv.org/html/2507.06261v2
+    evaluation:
+      harness: gemini-1.5-flash-002，MathArena 结果，由 Gemini 2.5 技术报告转引
+  - name: MMMU
+    score: 58.3
+    reported_by: vendor
+    source: https://arxiv.org/html/2507.06261v2
+    evaluation:
+      harness: gemini-1.5-flash-002，AI Studio 默认采样，单次尝试，pass@1
+  - name: MMLU-Pro
+    score: 67.8
+    reported_by: third_party
+    source: https://storage.googleapis.com/crfm-helm-public/capabilities/benchmark_output/runs/v1.0.0/mmlu_pro:subset=all,use_chain_of_thought=true,use_few_shot=false,model=google_gemini-1.5-flash-002/stats.json
+    model_snapshot: google/gemini-1.5-flash-002
+    evaluation:
+      benchmark_version: HELM Capabilities · MMLU-Pro test 固定 1,000 题（c29295d7）
+      tools: false
+      reasoning_effort: 0-shot，逐步推理，温度 1，top_p 1，最多 4096 token
+      harness: Stanford HELM Capabilities v1.15.0 · 同一提示，逐题 1 个回答，正则提取选项，按正确率计分
+    comparison_group: Stanford HELM · MMLU-Pro · 1000 题 · 4096 tokens
+  - name: IFEval
+    score: 74.68
+    reported_by: third_party
+    source: https://storage.googleapis.com/crfm-helm-public/capabilities/benchmark_output/runs/v1.0.0/ifeval:model=google_gemini-1.5-flash-002/display_predictions.json
+    model_snapshot: google/gemini-1.5-flash-002
+    evaluation:
+      benchmark_version: HELM Capabilities · IFEval 541 题（755bd85）
+      tools: false
+      reasoning_effort: 0-shot，直接作答，温度 0，top_p 1，最多 4096 token
+      harness: Stanford HELM Capabilities v1.15.0 · 每题 1 个回答，按逐题明细重算 prompt-level strict（全部指令通过的题数 / 541）
+    comparison_group: Stanford HELM · IFEval · 541 题 · 4096 tokens
+highlights:
+  - Gemini API 于 5 月 10 日开放预览，5 月 14 日在 Google I/O 公开介绍，5 月 23 日转为正式版
+  - 由 1.5 Pro 在线蒸馏得到的稠密模型，面向低延迟、高频的多模态处理
+  - 2024 年 8 月 12 日降低标准文本输入和输出单价
+  - Gemini API 于 2025 年 9 月 29 日停用此型号，Vertex AI 的 002 版于同年 9 月 24 日下线
 sources:
   - https://blog.google/innovation-and-ai/products/google-gemini-update-flash-ai-assistant-io-2024/
   - https://ai.google.dev/gemini-api/docs/changelog
-verified_at: 2026-09-25
+  - https://arxiv.org/html/2403.05530v5
+  - https://developers.googleblog.com/en/gemini-15-flash-updates-google-ai-studio-gemini-api/
+  - https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-model-updates-february-2025/
+  - https://storage.googleapis.com/gweb-uniblog-publish-prod/original_images/gemini_benchmarks_cropped_light1x.gif
+  - https://arxiv.org/html/2507.06261v2
+  - https://storage.googleapis.com/crfm-helm-public/capabilities/benchmark_output/runs/v1.0.0/mmlu_pro:subset=all,use_chain_of_thought=true,use_few_shot=false,model=google_gemini-1.5-flash-002/stats.json
+  - https://storage.googleapis.com/crfm-helm-public/capabilities/benchmark_output/runs/v1.0.0/ifeval:model=google_gemini-1.5-flash-002/display_predictions.json
+  - https://aistudio.google.com/docs/changelog
+  - https://services.google.com/fh/files/misc/2_vertex_ai_gemini_multimodal_prompting.pdf#page=2
+  - https://docs.cloud.google.com/gemini/platform/models/model-versions
+  - https://storage.googleapis.com/gweb-developer-goog-blog-assets/images/Gemma_BlogGraphs_01_202408808_v3.original.png
+  - https://developers.googleblog.com/en/gemini-2-family-expands/
+  - https://storage.googleapis.com/gweb-developer-goog-blog-assets/images/Gemini-family-pricing-comparison-2.0-flash-lite.original_ndNIfQR.png
+verified_at: 2026-12-29

@@ -3,35 +3,105 @@ name: GLM-4.5-Air
 vendor: zhipu
 family: glm-air
 tier: mid
-generation: '4.5'
-predecessor: null
+generation: "4.5"
+predecessor: glm-4-air
 open_weights: true
 reasoning: true
 dates:
-  announced: '2025-07-28'
-  ga: '2025-07-28'
+  announced: 2025-07-28
+  ga: 2025-07-28
   deprecated: null
   retired: null
 specs:
-  context_window: null
-  max_output: null
+  context_window: 128000
+  max_output: 96000
   modalities_in:
-  - text
+    - text
   modalities_out:
-  - text
+    - text
   knowledge_cutoff: null
   params_b: 106
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
-highlights:
-- GLM-4.5 系列的轻量 MoE 型号
-sources:
-- https://z.ai/blog/glm-4.5
-verified_at: '2026-09-26'
+price_history:
+  - observed_at: 2026-12-29
+    input_per_mtok: 0.2
+    output_per_mtok: 1.1
+    source: https://docs.z.ai/guides/overview/pricing
+    note: Z.ai 国际站标准文本 API 非缓存价
 arch:
   type: moe
+  layers: 46
+  d: 4096
+  heads: 96
+  kv: 8
+  vocab: 151552
+  experts: 128
+  topk: 8
+  shared: 1
   total: 106
   active: 12
-  source: https://z.ai/blog/glm-4.5
+  source: https://huggingface.co/zai-org/GLM-4.5-Air/raw/main/config.json
+  mtp: true
+  attn: GQA
+  tokens: 15
+benchmarks:
+  - name: MMLU-Pro
+    score: 81.4
+    reported_by: vendor
+    source: https://arxiv.org/html/2508.06471v1
+    evaluation:
+      benchmark_version: MMLU-Pro
+  - name: AIME 2024
+    score: 89.4
+    reported_by: vendor
+    source: https://arxiv.org/html/2508.06471v1
+    evaluation:
+      benchmark_version: AIME 2024（Avg@32）
+      harness: 每题采样 32 次，由语言模型判分
+  - name: SWE-bench Verified
+    score: 57.6
+    reported_by: vendor
+    source: https://arxiv.org/html/2508.06471v1
+    evaluation:
+      benchmark_version: SWE-bench Verified（500 题）
+      harness: OpenHands 0.34.0，最多 100 轮，128K 上下文，温度 0.6、top_p 1.0
+  - name: MMLU
+    score: 87.4
+    reported_by: vendor
+    source: https://arxiv.org/html/2508.06471v1
+    evaluation:
+      benchmark_version: MMLU（EM）
+      harness: GLM-4.5 技术报告表 6，对话模型评测
+  - name: IFEval
+    score: 86.3
+    reported_by: vendor
+    source: https://arxiv.org/html/2508.06471v1
+    evaluation:
+      benchmark_version: IFEval（Prompt Strict）
+      harness: GLM-4.5 技术报告表 6，按整条提示严格计分
+  - name: GPQA Diamond
+    score: 75
+    reported_by: vendor
+    source: https://arxiv.org/html/2508.06471v1
+    evaluation:
+      benchmark_version: GPQA Diamond（Avg@8）
+      harness: 论文表 4 的 GPQA 项。同期官方评测入口加载 Diamond 子集，每题采样 8 次，使用语言模型判分
+highlights:
+  - GLM-4.5 系列的轻量 MoE 型号
+  - 通用语料预训练阶段使用 15 万亿 token，随后继续训练代码、推理与智能体任务
+  - 使用分组查询注意力和一层多 token 预测，支持推测解码
+sources:
+  - https://z.ai/blog/glm-4.5
+  - https://huggingface.co/zai-org/GLM-4.5-Air
+  - https://github.com/zai-org/GLM-4.5
+  - https://docs.z.ai/guides/llm/glm-4.5
+  - https://huggingface.co/zai-org/GLM-4.5-Air/raw/main/config.json
+  - https://docs.z.ai/guides/overview/pricing
+  - https://arxiv.org/html/2508.06471v1
+  - https://docs.bigmodel.cn/cn/update/new-releases
+  - https://github.com/zai-org/glm-simple-evals/blob/db7fdc8d52b840ff724cbb9f8dfb8e8592a5f4ea/evaluate.py#L204-L211
+  - https://github.com/zai-org/glm-simple-evals/blob/db7fdc8d52b840ff724cbb9f8dfb8e8592a5f4ea/evals/gpqa_eval.py#L110-L120
+  - https://huggingface.co/datasets/zai-org/glm-simple-evals-dataset/tree/main/gpqa
+verified_at: 2026-12-29

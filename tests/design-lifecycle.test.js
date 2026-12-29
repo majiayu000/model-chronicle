@@ -67,3 +67,22 @@ it("does not infer exact lifecycle days from month-only source dates", () => {
   expect.soft(states("2026-10-01")["Current month"]).toBe("已下线");
   expect.soft(states("2026-10-01")["Deprecated month"]).toBe("弃用中");
 });
+
+it("separates official notes from historical succession and extends the chart into next year", () => {
+  const template = parse(readFileSync(new URL("../data/models/google/gemini-2-0-pro.yaml", import.meta.url), "utf8"));
+  const window = { __CHRONICLE_MODELS__: [
+    { ...template, id:"first", predecessor:null, dates:{announced:"2026-01-01",ga:null,deprecated:"2026-09-01",retired:"2027-04-01"}, highlights:["Please use a different series."] },
+    { ...template, id:"second", predecessor:"first", dates:{announced:"2026-06-01",ga:null,deprecated:null,retired:null} },
+  ] };
+  const context = createContext({window});
+  for (const file of ["chronicle", "chronicle-ext"]) {
+    runInContext(readFileSync(new URL("../public/graph-v2/" + file + ".js", import.meta.url), "utf8"),context);
+    window.MC.today = "2026-12-29";
+  }
+  const { li } = window.MC.ext({view:"life",vendors:["google"],tiers:[template.tier],caps:[],lifeMode:"deprecated"},()=>{});
+  expect(li.upcoming[0]).toMatchObject({notes:["Please use a different series."],sources:template.sources});
+  expect(li.upcoming[0]).not.toHaveProperty("goNext");
+  expect(li.rows[0].vendorCount).toBe(1);
+  expect(li.rows[0].schedAt).toBeGreaterThan(li.todayPct);
+  expect(li.rows[0].schedAt).toBeLessThan(100);
+});

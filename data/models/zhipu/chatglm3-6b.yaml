@@ -1,0 +1,41 @@
+id: chatglm3-6b
+name: ChatGLM3-6B
+vendor: zhipu
+family: glm
+tier: small
+generation: "3"
+predecessor: chatglm2-6b
+open_weights: true
+dates:
+  announced: 2023-10-27
+  ga: 2023-10-27
+  deprecated: null
+  retired: null
+specs:
+  context_window: 8192
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 6
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  layers: 28
+  d: 4096
+  heads: 32
+  kv: 2
+  source: https://huggingface.co/zai-org/chatglm3-6b/raw/main/config.json
+benchmarks: []
+highlights:
+  - 新提示格式支持多轮对话、函数调用、代码解释和智能体任务
+  - 标准对话版配置为 8,192 token，另有独立的 32K 和 128K 长文本版本
+sources:
+  - https://keg.cs.tsinghua.edu.cn/yuxiao/papers/slides-2023-chatglm-agent.pdf#page=10
+  - https://github.com/zai-org/ChatGLM3
+  - https://huggingface.co/zai-org/chatglm3-6b/raw/main/config.json
+verified_at: 2026-12-29

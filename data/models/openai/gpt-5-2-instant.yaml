@@ -1,0 +1,38 @@
+id: gpt-5-2-instant
+name: GPT-5.2 Instant
+vendor: openai
+family: gpt
+tier: mid
+generation: "5.2"
+predecessor: gpt-5-1-instant
+open_weights: false
+dates:
+  announced: 2025-12-11
+  ga: 2025-12-11
+  deprecated: 2026-05-08
+  retired: 2026-08-10
+specs:
+  context_window: 128000
+  max_output: 16384
+  modalities_in:
+    - text
+    - image
+    - pdf
+  modalities_out:
+    - text
+  knowledge_cutoff: 2025-08
+  params_b: null
+  pricing:
+    input_per_mtok: 1.75
+    output_per_mtok: 14
+benchmarks: []
+highlights:
+  - 改善信息查找、操作步骤讲解、技术写作和翻译，对应 API 型号 gpt-5.2-chat-latest
+  - 2026 年 6 月 3 日从 ChatGPT 下架，API 在 8 月 10 日停用，官方建议改用 GPT-5.6 Sol
+sources:
+  - https://openai.com/index/introducing-gpt-5-2/
+  - https://openai.com/index/gpt-5-3-instant/
+  - https://developers.openai.com/api/docs/models/gpt-5.2-chat-latest
+  - https://developers.openai.com/api/docs/guides/file-inputs
+  - https://developers.openai.com/api/docs/deprecations
+verified_at: 2026-12-29

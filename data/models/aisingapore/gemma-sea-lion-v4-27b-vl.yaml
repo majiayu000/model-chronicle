@@ -1,0 +1,43 @@
+id: gemma-sea-lion-v4-27b-vl
+name: Gemma-SEA-LION-v4-27B-VL
+vendor: aisingapore
+family: sea-lion-vl
+tier: flagship
+generation: "4"
+predecessor: null
+open_weights: true
+dates:
+  announced: 2025-10-17
+  ga: 2025-10-17
+  deprecated: null
+  retired: null
+specs:
+  context_window: 131072
+  max_output: null
+  modalities_in:
+    - text
+    - image
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 27
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/aisingapore/Gemma-SEA-LION-v4-27B-VL/blob/main/config.json
+  layers: 62
+  d: 5376
+  heads: 32
+  kv: 16
+  vocab: 262208
+  attn: GQA
+benchmarks: []
+highlights:
+  - 在 v4 27B 指令版上追加视觉训练，第一阶段采用 1,000 万组图文对，优先选择东南亚场景
+sources:
+  - https://sea-lion.ai/blog/sea-lion-vl-vision-text-model/
+  - https://huggingface.co/aisingapore/Gemma-SEA-LION-v4-27B-VL
+  - https://huggingface.co/aisingapore/Gemma-SEA-LION-v4-27B-VL/blob/main/config.json
+verified_at: 2026-12-29

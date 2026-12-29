@@ -1,0 +1,55 @@
+id: llama-3-1-nemotron-nano-8b-v1
+name: Llama 3.1 Nemotron Nano 8B v1
+vendor: nvidia
+family: nemotron
+tier: small
+generation: Nano v1
+predecessor: null
+open_weights: true
+reasoning: true
+dates:
+  announced: 2025-03-18
+  ga: 2025-03-18
+  deprecated: null
+  retired: null
+specs:
+  context_window: 131072
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 8
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/nvidia/Llama-3.1-Nemotron-Nano-8B-v1/blob/main/config.json
+  layers: 32
+  d: 4096
+  heads: 32
+  kv: 8
+  vocab: 128256
+benchmarks:
+  - name: AIME 2025
+    score: 47.1
+    reported_by: vendor
+    source: https://huggingface.co/nvidia/Llama-3.1-Nemotron-Nano-8B-v1
+    evaluation:
+      harness: pass@1
+      reasoning_effort: 开启推理
+  - name: GPQA Diamond
+    score: 54.1
+    reported_by: vendor
+    source: https://huggingface.co/nvidia/Llama-3.1-Nemotron-Nano-8B-v1
+    evaluation:
+      harness: pass@1
+      reasoning_effort: 开启推理
+highlights:
+  - 在 Llama 3.1 8B 基础上训练，支持按任务需要开关推理
+sources:
+  - https://huggingface.co/nvidia/Llama-3.1-Nemotron-Nano-8B-v1
+  - https://huggingface.co/nvidia/Llama-3.1-Nemotron-Nano-8B-v1/blob/main/config.json
+verified_at: 2026-12-29

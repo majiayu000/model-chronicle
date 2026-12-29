@@ -2,20 +2,18 @@
 (function init() {
   if (!window.MC || !window.MC.models) return setTimeout(init, 20);
   const MAX = 4;
-  const defaults = () => {
-    const MC = window.MC;
-    const group = MC.BENCH.map((b) => MC.comparable(MC.models, b)).find(
-      (g) => g.models.length >= 2,
-    );
-    return group ? group.models.slice(0, 3).map((m) => m.id) : [];
-  };
   const cmpIds = (s) =>
-    (s.cmp || defaults()).filter((id) => window.MC.byId[id]);
+    (s.cmp || window.MC.exampleIds).filter((id) => window.MC.byId[id]);
 
   function ext2(s, set) {
     const MC = window.MC,
       ids = cmpIds(s);
     const open = (id) => (e) => {
+      if (
+        e?.currentTarget?.href &&
+        (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey)
+      )
+        return;
       if (e && e.preventDefault) e.preventDefault();
       set({ view: "detail", id, hover: null, pal: false });
       window.scrollTo(0, 0);
@@ -136,6 +134,18 @@
           ms.map((m) => m.specs.modalities_in.join(" / ")),
         ),
         row(
+          "输出模态",
+          ms.map((m) => m.specs.modalities_out.join(" / ")),
+        ),
+        row(
+          "API 弃用公告",
+          ms.map((m) => m.dates.deprecated),
+        ),
+        row(
+          "API 下线日期",
+          ms.map((m) => m.dates.retired),
+        ),
+        row(
           "权重",
           ms.map((m) => (m.open_weights ? "开放权重" : "闭源")),
         ),
@@ -143,9 +153,12 @@
       const bench = MC.BENCH.filter((b) =>
         ms.some((m) => MC.bench(m, b) != null),
       ).map((b) => {
-        const vals = ms.map((m) => MC.bench(m, b));
         const group = MC.comparable(ms, b, s.groups?.[b]),
           eligible = new Set(group.models.map((m) => m.id));
+        const records = ms.map((m) =>
+          MC.benchRecord(m, b, eligible.has(m.id) ? group.name : null),
+        );
+        const vals = records.map((r) => r?.score ?? null);
         const c = cell(vals, null),
           ranked = cell(
             ms.map((m, i) => (eligible.has(m.id) ? vals[i] : null)),
@@ -170,6 +183,10 @@
             ...x,
             w: vals[i] == null ? 0 : vals[i],
             has: vals[i] != null,
+            snapshot: records[i]?.model_snapshot,
+            source: records[i]?.source,
+            ungrouped:
+              vals[i] != null && !!group.name && !eligible.has(ms[i].id),
             bar: x.best ? "#d4f53c" : "#33363c",
           })),
         };
@@ -178,9 +195,14 @@
         (m, i) => bench.filter((r) => r.cells[i].best).length,
       );
       out.cp = {
-        cols: "200px repeat(" + Math.max(1, n) + ", minmax(170px,1fr))",
+        priceHref:
+          n >= 2 ? "./model/calculator.html?cmp=" + ids.join(",") : null,
+        cols: "var(--key-width) repeat(" + Math.max(1, n) + ", minmax(0,1fr))",
+        minWidth: "calc(var(--key-width) + " + n + " * var(--value-width))",
+        scrollHint: n > 2,
         heads: ms.map((m, i) => ({
           name: m.name,
+          href: MC.route.serialize({ ...s, view: "detail", id: m.id }),
           color: m.color,
           sub: MC.V[m.vendor].label + " · " + m.date,
           wins: wins[i],

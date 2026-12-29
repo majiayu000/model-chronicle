@@ -1,0 +1,60 @@
+id: smollm3-3b
+name: SmolLM3-3B
+vendor: huggingface
+family: smollm
+tier: flagship
+generation: '3'
+predecessor: smollm2-1-7b-instruct
+open_weights: true
+reasoning: true
+dates:
+  announced: 2025-07-08
+  ga: 2025-07-08
+  deprecated: null
+  retired: null
+specs:
+  context_window: 65536
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 3
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/HuggingFaceTB/SmolLM3-3B/raw/main/config.json
+  layers: 36
+  d: 2048
+  heads: 16
+  kv: 4
+  vocab: 128256
+  attn: GQA
+benchmarks:
+  - name: AIME 2025
+    score: 36.7
+    reported_by: vendor
+    source: https://huggingface.co/HuggingFaceTB/SmolLM3-3B
+    evaluation:
+      benchmark_version: AIME 2025
+      harness: LightEval，零样本
+      reasoning_effort: 开启延长思考
+  - name: GPQA Diamond
+    score: 41.7
+    reported_by: vendor
+    source: https://huggingface.co/HuggingFaceTB/SmolLM3-3B
+    evaluation:
+      benchmark_version: GPQA Diamond
+      harness: LightEval，零样本
+      reasoning_effort: 开启延长思考
+highlights:
+  - 同一份权重可切换直接回答和延长思考，支持英、法、西、德、意、葡六种语言
+  - 每四层有一层省去旋转位置编码，原生 64K 上下文可用 YaRN 扩展到 128K
+sources:
+  - https://huggingface.co/blog/smollm3
+  - https://huggingface.co/HuggingFaceTB/SmolLM3-3B
+  - https://huggingface.co/HuggingFaceTB/SmolLM3-3B/raw/main/config.json
+verified_at: 2026-12-29

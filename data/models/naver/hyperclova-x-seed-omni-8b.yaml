@@ -1,0 +1,61 @@
+id: hyperclova-x-seed-omni-8b
+name: HyperCLOVA X SEED 8B Omni
+vendor: naver
+family: hyperclova-x-seed
+tier: mid
+generation: SEED Omni
+predecessor: hyperclova-x-seed-text-instruct-1-5b
+open_weights: true
+dates:
+  announced: 2025-12-29
+  ga: 2025-12-29
+  deprecated: null
+  retired: null
+specs:
+  context_window: 32768
+  max_output: null
+  modalities_in:
+    - text
+    - image
+    - audio
+    - video
+  modalities_out:
+    - text
+    - image
+    - audio
+  knowledge_cutoff: 2025-05
+  params_b: 8
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/naver-hyperclovax/HyperCLOVAX-SEED-Omni-8B/blob/main/config.json
+  layers: 36
+  d: 4096
+  heads: 32
+  kv: 8
+  attn: GQA
+  vocab: 200704
+benchmarks:
+  - name: MMLU
+    score: 75.7
+    reported_by: vendor
+    source: https://huggingface.co/naver-hyperclovax/HyperCLOVAX-SEED-Omni-8B/resolve/main/HyperCLOVA_X_8B_Omni.pdf
+    evaluation:
+      harness: 纯文本任务
+  - name: MMLU-Pro
+    score: 54.2
+    reported_by: vendor
+    source: https://huggingface.co/naver-hyperclovax/HyperCLOVAX-SEED-Omni-8B/resolve/main/HyperCLOVA_X_8B_Omni.pdf
+    evaluation:
+      harness: 纯文本任务
+highlights:
+  - 在统一模型中联合学习文字、视觉和语音信息
+  - 支持图像生成与编辑、语音识别和语音合成
+sources:
+  - https://www.navercorp.com/en/media/pressReleasesDetail?seq=34256
+  - https://huggingface.co/naver-hyperclovax/HyperCLOVAX-SEED-Omni-8B
+  - https://huggingface.co/naver-hyperclovax/HyperCLOVAX-SEED-Omni-8B/blob/main/config.json
+  - https://huggingface.co/naver-hyperclovax/HyperCLOVAX-SEED-Omni-8B/resolve/main/HyperCLOVA_X_8B_Omni.pdf
+verified_at: 2026-12-29

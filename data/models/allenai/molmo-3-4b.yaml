@@ -1,0 +1,51 @@
+id: molmo-3-4b
+name: Molmo 3 4B
+vendor: allenai
+family: molmo
+tier: small
+generation: '3'
+predecessor: molmo-2-4b
+open_weights: true
+dates:
+  announced: '2026-12-03'
+  ga: '2026-12-03'
+  deprecated: null
+  retired: null
+specs:
+  context_window: 16384
+  max_output: null
+  modalities_in:
+  - text
+  - image
+  - video
+  modalities_out:
+  - text
+  knowledge_cutoff: null
+  params_b: 4
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks:
+- name: MMMU
+  score: 50.6
+  reported_by: vendor
+  source: https://allenai.org/papers/molmo3
+  evaluation:
+    benchmark_version: MMMU val
+highlights:
+- 保留通用图像、多图和视频问答，新增三维空间推理与定位
+- 能按文本指令估计物体深度，给出分割掩码和三维框
+sources:
+- https://allenai.org/blog/molmo3
+- https://huggingface.co/allenai/Molmo3-4B
+- https://huggingface.co/allenai/Molmo3-4B/blob/main/config.json
+- https://allenai.org/papers/molmo3
+verified_at: '2026-12-29'
+arch:
+  type: dense
+  source: https://huggingface.co/allenai/Molmo3-4B/blob/main/config.json
+  layers: 36
+  d: 2560
+  heads: 32
+  kv: 8
+  vocab: 152064

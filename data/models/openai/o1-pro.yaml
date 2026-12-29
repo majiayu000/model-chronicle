@@ -6,6 +6,7 @@ tier: flagship
 generation: "1"
 predecessor: null
 open_weights: false
+reasoning: true
 dates:
   announced: 2024-12-05
   ga: 2024-12-05
@@ -17,18 +18,45 @@ specs:
   modalities_in:
     - text
     - image
+    - pdf
   modalities_out:
     - text
-  knowledge_cutoff: null
+  knowledge_cutoff: 2023-10
   params_b: null
   pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+price_history:
+  - observed_at: 2026-12-29
     input_per_mtok: 150
     output_per_mtok: 600
-benchmarks: []
-highlights: []
+    source: https://developers.openai.com/api/docs/models/o1-pro
+    note: 原厂归档页在复核时列示的标准文本价，接口此前已下线，首发当天价格未核实
+benchmarks:
+  - name: AIME 2024
+    score: 86
+    reported_by: vendor
+    source: https://openai.com/index/introducing-chatgpt-pro/
+    evaluation:
+      benchmark_version: AIME 2024
+      reasoning_effort: medium
+      harness: ChatGPT 默认思考时间，pass@1
+  - name: GPQA Diamond
+    score: 79
+    reported_by: vendor
+    source: https://openai.com/index/introducing-chatgpt-pro/
+    evaluation:
+      benchmark_version: GPQA Diamond
+      reasoning_effort: medium
+      harness: ChatGPT 默认思考时间，pass@1
+highlights:
+  - 先以 o1 pro 模式在 ChatGPT Pro 推出，2025 年 3 月 19 日上线 Responses API
+  - API 停用时，官方建议使用 GPT-5.6 Sol 的 pro 推理模式
 sources:
   - https://openai.com/index/introducing-chatgpt-pro/
   - https://developers.openai.com/api/docs/models/o1-pro
   - https://developers.openai.com/api/docs/deprecations
+  - https://developers.openai.com/api/docs/guides/file-inputs
+  - https://developers.openai.com/api/docs/changelog
+  - https://help.openai.com/en/articles/9624314-model-release-notes
 verified_at: 2026-09-25
-reasoning: true

@@ -1,0 +1,38 @@
+id: mimo-v2-omni
+name: MiMo-V2-Omni
+vendor: xiaomi
+family: mimo
+tier: mid
+generation: V2 Omni
+predecessor: mimo-v2-flash
+open_weights: false
+dates:
+  announced: 2026-03-18
+  ga: 2026-03-18
+  deprecated: null
+  retired: 2026-06-30
+specs:
+  context_window: 262144
+  max_output: null
+  modalities_in:
+    - text
+    - image
+    - audio
+    - video
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: 0.4
+    output_per_mtok: 2
+benchmarks: []
+highlights:
+  - 原生联合处理视频画面与音轨，支持环境声音识别和多人语音分析。
+  - 小米 API 自 2026 年 6 月 1 日起转发至 MiMo-V2.5，6 月 30 日旧名称失效。
+sources:
+  - https://mimo.xiaomi.com/mimo-v2-omni
+  - https://mimo.mi.com/docs/en-US/news/previous-news/v2-omni-release
+  - https://mimo.mi.com/docs/zh-CN/updates/model
+  - https://mimo.mi.com/docs/zh-CN/updates/deprecate
+verified_at: 2026-12-29

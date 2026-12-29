@@ -8,30 +8,75 @@ predecessor: minimax-m2-1
 open_weights: true
 reasoning: true
 dates:
-  announced: '2026-02-12'
-  ga: '2026-02-12'
+  announced: 2026-02-12
+  ga: 2026-02-12
   deprecated: null
-  retired: null
+  retired: 2026-11-18
 specs:
-  context_window: null
+  context_window: 196608
   max_output: null
   modalities_in:
-  - text
+    - text
   modalities_out:
-  - text
+    - text
   knowledge_cutoff: null
   params_b: null
   pricing:
     input_per_mtok: null
-    output_per_mtok: null
+    output_per_mtok: 1.2
+arch:
+  type: moe
+  layers: 62
+  d: 3072
+  heads: 48
+  kv: 8
+  experts: 256
+  topk: 8
+  vocab: 200064
+  mtp: true
+  source: https://huggingface.co/MiniMaxAI/MiniMax-M2.5/raw/main/config.json
 benchmarks:
-- name: SWE-bench Verified
-  score: 80.2
-  reported_by: vendor
-  source: https://www.minimax.io/blog/minimax-m25
+  - name: SWE-bench Verified
+    score: 80.2
+    reported_by: vendor
+    source: https://huggingface.co/MiniMaxAI/MiniMax-M2.5
+    evaluation:
+      tools: true
+      harness: Claude Code，替换默认系统提示，4 次平均
+  - name: AIME 2025
+    score: 86.3
+    reported_by: vendor
+    source: https://huggingface.co/MiniMaxAI/MiniMax-M2.5
+    evaluation:
+      harness: 官方按 Artificial Analysis Intelligence Index 方法评测
+  - name: GPQA Diamond
+    score: 85.2
+    reported_by: vendor
+    source: https://huggingface.co/MiniMaxAI/MiniMax-M2.5
+    evaluation:
+      harness: 官方按 Artificial Analysis Intelligence Index 方法评测
+  - name: SWE-bench Verified
+    score: 75.8
+    reported_by: third_party
+    source: https://github.com/SWE-bench/experiments/blob/40f164d5b8f1d249bf95a6df8b74b577fd8e519d/evaluation/verified/20260217_mini-v2.0.0_minimax-2-5-high/metadata.yaml
+    model_snapshot: minimax/minimax-m2.5
+    evaluation:
+      benchmark_version: SWE-bench Verified · 完整 500 题（0821947f）
+      tools: true
+      reasoning_effort: high，未指定温度
+      harness: mini-SWE-agent 2.0.0 · OpenRouter · Docker 内仅 Bash，单次尝试，最多 250 步或 3 美元，单次命令限时 60 秒
+    comparison_group: SWE-bench Verified · mini-SWE-agent 2.0.0 · OpenRouter high
 highlights:
-- 提升代码、工具调用与办公任务能力
+  - 提升代码、工具调用与办公任务能力
+  - 中文发布文说明标准版输出价为快速版的一半，按每百万 token 2.40 美元折算为 1.20 美元
+  - 2026 年 10 月 19 日停止向新用户开放，M Plan 与 Token Plan 同日起转发至 M3.1 Flash，按量 API 于 11 月 18 日停用
 sources:
-- https://www.minimax.io/blog/minimax-m25
-- https://huggingface.co/MiniMaxAI/MiniMax-M2.5
-verified_at: '2026-09-26'
+  - https://www.minimax.io/news/minimax-m25
+  - https://huggingface.co/MiniMaxAI/MiniMax-M2.5
+  - https://huggingface.co/MiniMaxAI/MiniMax-M2.5/raw/main/config.json
+  - https://platform.minimax.io/docs/release-notes/models
+  - https://platform.minimax.io/docs/faq/models
+  - https://www.minimax.cn/blog/minimax-m25
+  - https://github.com/SWE-bench/experiments/blob/40f164d5b8f1d249bf95a6df8b74b577fd8e519d/evaluation/verified/20260217_mini-v2.0.0_minimax-2-5-high/metadata.yaml
+  - https://huggingface.co/MiniMaxAI/MiniMax-M2.5/raw/main/chat_template.jinja
+verified_at: 2026-12-29

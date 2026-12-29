@@ -13,23 +13,80 @@ dates:
   deprecated: null
   retired: null
 specs:
-  context_window: null
-  max_output: null
+  context_window: 1000000
+  max_output: 128000
   modalities_in:
     - text
+    - image
     - pdf
   modalities_out:
     - text
-  knowledge_cutoff: null
+  knowledge_cutoff: 2025-05
   params_b: null
   pricing:
     input_per_mtok: 5
     output_per_mtok: 25
-benchmarks: []
-highlights: []
+price_history:
+  - observed_at: 2026-02-05
+    input_per_mtok: 5
+    output_per_mtok: 25
+    source: https://www.anthropic.com/news/claude-opus-4-6
+    note: Claude API 标准文本发布价
+  - observed_at: 2026-05-27
+    input_per_mtok: 5
+    output_per_mtok: 25
+    source: https://www-cdn.anthropic.com/files/4zrzovbb/website/3684c2faafb97418665782cea0001f439f74b1d2.pdf
+    note: Claude API 全球标准价，取非缓存输入和普通输出
+  - observed_at: 2026-12-29
+    input_per_mtok: 5
+    output_per_mtok: 25
+    source: https://platform.claude.com/docs/en/about-claude/pricing
+    note: Claude API 标准非缓存文本价
+benchmarks:
+  - name: SWE-bench Verified
+    score: 80.84
+    reported_by: vendor
+    source: https://www.anthropic.com/claude-opus-4-6-system-card
+    evaluation:
+      benchmark_version: SWE-bench Verified full 500 problems
+      reasoning_effort: 自适应思考，max
+      harness: 默认采样，25 次取均值
+  - name: GPQA Diamond
+    score: 91.31
+    reported_by: vendor
+    source: https://www.anthropic.com/claude-opus-4-6-system-card
+    evaluation:
+      benchmark_version: GPQA Diamond，198 题
+      reasoning_effort: 自适应思考，max
+      harness: 默认采样，5 次取均值
+  - name: AIME 2025
+    score: 99.79
+    reported_by: vendor
+    source: https://www.anthropic.com/claude-opus-4-6-system-card
+    evaluation:
+      benchmark_version: AIME 2025
+      tools: false
+      reasoning_effort: 自适应思考，max
+      harness: 5 次取均值，厂商提示训练数据污染可能抬高分数
+  - name: MMMLU
+    score: 91.05
+    reported_by: vendor
+    source: https://www.anthropic.com/claude-opus-4-6-system-card
+    evaluation:
+      benchmark_version: MMMLU（14 种非英语，与 Okapi 多语言 MMLU 分列）
+      reasoning_effort: 自适应思考，max
+      harness: 默认采样，覆盖 14 种非英语，5 次运行取均值
+highlights:
+  - 首次为 Opus 引入百万上下文，2026 年 3 月 13 日起按标准价格正式开放
+  - 引入自适应思考，可按任务调节推理深度
 sources:
   - https://www.anthropic.com/news/claude-opus-4-6
-  # PDF 输入能力专项核对于 2026-12-24，不代表重新核对整条记录或确认首发即支持。
   - https://platform.claude.com/docs/en/build-with-claude/pdf-support
   - https://platform.claude.com/docs/en/about-claude/model-deprecations
-verified_at: 2026-09-25
+  - https://platform.claude.com/docs/en/models/opus-4-6/overview
+  - https://platform.claude.com/docs/en/models/overview
+  - https://platform.claude.com/docs/en/release-notes/overview
+  - https://platform.claude.com/docs/en/about-claude/pricing
+  - https://www.anthropic.com/claude-opus-4-6-system-card
+  - https://www-cdn.anthropic.com/files/4zrzovbb/website/3684c2faafb97418665782cea0001f439f74b1d2.pdf
+verified_at: 2026-12-29

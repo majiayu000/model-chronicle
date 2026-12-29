@@ -7,25 +7,56 @@ generation: NeMo
 predecessor: null
 open_weights: true
 dates:
-  announced: '2024-07-18'
-  ga: '2024-07-18'
-  deprecated: null
-  retired: null
+  announced: 2024-07-18
+  ga: 2024-07-18
+  deprecated: 2026-05-22
+  retired: 2026-07-31
 specs:
   context_window: 128000
   max_output: null
   modalities_in:
-  - text
+    - text
+    - pdf
   modalities_out:
-  - text
+    - text
   knowledge_cutoff: null
-  params_b: null
+  params_b: 12
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
+price_history:
+  - observed_at: 2024-09-17
+    input_per_mtok: 0.15
+    output_per_mtok: 0.15
+    source: https://mistral.ai/news/september-24-release/
+    note: La Plateforme 在 9 月公告中公布的标准文本价
+arch:
+  type: dense
+  attn: GQA
+  ctxTrain: 128000
+  layers: 40
+  d: 5120
+  heads: 32
+  kv: 8
+  vocab: 131072
+  source: https://huggingface.co/mistralai/Mistral-Nemo-Instruct-2407/raw/main/config.json
+benchmarks:
+  - name: MMLU
+    score: 68
+    reported_by: vendor
+    source: https://mistral.ai/news/mistral-nemo/
+    evaluation:
+      harness: 基础版，首发公告表 1，5-shot
+    model_snapshot: Mistral NeMo（基础版）
 highlights:
-- 开放权重的长上下文小型通用模型
+  - 与 NVIDIA 合作开发，12B 参数，支持 128K 上下文
+  - 采用面向多种语言和代码的 Tekken 分词器，基础版和指令版均按 Apache 2.0 发布
 sources:
-- https://mistral.ai/news/mistral-nemo/
-verified_at: '2026-09-26'
+  - https://mistral.ai/news/mistral-nemo/
+  - https://docs.mistral.ai/resources/release-notes/2024-07-18-mistral-nemo-release
+  - https://docs.mistral.ai/models/mistral-nemo-12b-24-07
+  - https://huggingface.co/mistralai/Mistral-Nemo-Instruct-2407/raw/main/config.json
+  - https://huggingface.co/mistralai/Mistral-Nemo-Instruct-2407
+  - https://mistral.ai/news/september-24-release/
+  - https://docs.mistral.ai/studio/document-processing/document-qna
+verified_at: 2026-12-29

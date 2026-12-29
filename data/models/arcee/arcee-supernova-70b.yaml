@@ -1,0 +1,42 @@
+id: arcee-supernova-70b
+name: Arcee SuperNova 70B
+vendor: arcee
+family: supernova
+tier: flagship
+generation: "1"
+predecessor: null
+open_weights: true
+dates:
+  announced: 2024-09-10
+  ga: 2024-09-10
+  deprecated: null
+  retired: null
+specs:
+  context_window: 131072
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 70
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/arcee-ai/Arcee-SuperNova-v1/blob/main/config.json
+  layers: 80
+  d: 8192
+  heads: 64
+  kv: 8
+  vocab: 128256
+benchmarks: []
+highlights:
+  - 将 Llama 3.1 405B Instruct 的能力蒸馏到 70B 版，再融合合成指令和偏好优化训练的权重
+  - 首发支持通过 AWS Marketplace 在客户自己的私有网络部署
+sources:
+  - https://www.arcee.ai/blog/arcee-supernova-70b
+  - https://huggingface.co/arcee-ai/Arcee-SuperNova-v1
+  - https://huggingface.co/arcee-ai/Arcee-SuperNova-v1/blob/main/config.json
+verified_at: 2026-12-29

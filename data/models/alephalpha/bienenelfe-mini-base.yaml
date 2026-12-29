@@ -1,0 +1,70 @@
+id: bienenelfe-mini-base
+name: Bienenelfe-Mini Base
+vendor: alephalpha
+family: bienenelfe
+tier: small
+generation: Mini
+predecessor: null
+open_weights: true
+dates:
+  announced: 2026-12-08
+  ga: 2026-12-08
+  deprecated: null
+  retired: null
+specs:
+  context_window: 262144
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 11.9
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  source: https://huggingface.co/Aleph-Alpha/Bienenelfe-Mini
+  total: 11.9
+  active: 0.65
+  experts: 384
+  topk: 6
+  shared: 1
+  layers: 50
+  d: 1024
+  heads: 20
+  kv: 2
+  vocab: 128000
+  ctxTrain: 262144
+benchmarks:
+  - name: MMLU
+    score: 70.9
+    reported_by: vendor
+    source: https://huggingface.co/Aleph-Alpha/Bienenelfe-Mini-Base
+    evaluation:
+      benchmark_version: 英语基座评测
+      harness: Aleph Alpha eval-framework，温度和 top-p 均为 0.6
+  - name: MMLU-Pro
+    score: 47.7
+    reported_by: vendor
+    source: https://huggingface.co/Aleph-Alpha/Bienenelfe-Mini-Base
+    evaluation:
+      benchmark_version: 英语基座评测
+      harness: Aleph Alpha eval-framework，温度和 top-p 均为 0.6
+  - name: HumanEval
+    score: 68.6
+    reported_by: vendor
+    source: https://huggingface.co/Aleph-Alpha/Bienenelfe-Mini-Base
+    evaluation:
+      benchmark_version: 英语基座评测
+      harness: Aleph Alpha eval-framework，温度和 top-p 均为 0.6
+highlights:
+  - 完成长上下文训练后的基座，使用纯文本续写，未做对话模板训练
+  - 面向研究实验，可继续监督微调和强化学习，官方不建议用于生产部署
+sources:
+  - https://aleph-alpha.com/en/model-documentation/
+  - https://huggingface.co/Aleph-Alpha/Bienenelfe-Mini-Base
+  - https://huggingface.co/Aleph-Alpha/Bienenelfe-Mini
+  - https://huggingface.co/Aleph-Alpha/Bienenelfe-Mini-Base/raw/main/config.json
+verified_at: 2026-12-29

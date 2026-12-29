@@ -1,0 +1,54 @@
+id: deepseek-vl2-small
+name: DeepSeek-VL2-Small
+vendor: deepseek
+family: deepseek-vl
+tier: mid
+generation: "2"
+predecessor: null
+open_weights: true
+dates:
+  announced: 2024-12-13
+  ga: 2024-12-13
+  deprecated: null
+  retired: null
+specs:
+  context_window: 4096
+  max_output: null
+  modalities_in:
+    - text
+    - image
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  active: 2.8
+  d: 2048
+  heads: 16
+  layers: 27
+  vocab: 102400
+  experts: 64
+  shared: 2
+  topk: 6
+  attn: MLA
+  source: https://arxiv.org/html/2412.10302v1
+benchmarks:
+  - name: MMMU
+    score: 48
+    reported_by: vendor
+    source: https://arxiv.org/html/2412.10302v1
+    evaluation:
+      benchmark_version: MMMU（Val）
+      harness: 技术报告表 4，HAI-LLM 框架
+highlights:
+  - 采用动态分辨率和稀疏专家架构，支持图表、文档问答与目标定位
+  - 计入视觉部分后，每个 token 激活约 2.8B 参数，语言主干采用 MLA 注意力
+sources:
+  - https://github.com/deepseek-ai/DeepSeek-VL2
+  - https://huggingface.co/deepseek-ai/deepseek-vl2-small
+  - https://arxiv.org/html/2412.10302v1
+verified_at: 2026-12-29

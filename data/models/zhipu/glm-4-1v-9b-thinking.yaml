@@ -1,0 +1,53 @@
+id: glm-4-1v-9b-thinking
+name: GLM-4.1V-9B-Thinking
+vendor: zhipu
+family: glm-v
+tier: small
+generation: 4.1V
+predecessor: glm-4v-9b
+open_weights: true
+reasoning: true
+dates:
+  announced: 2025-07-01
+  ga: 2025-07-01
+  deprecated: null
+  retired: null
+specs:
+  context_window: 64000
+  max_output: null
+  modalities_in:
+    - text
+    - image
+    - video
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 9
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  layers: 40
+  d: 4096
+  heads: 32
+  kv: 2
+  vocab: 151552
+  source: https://huggingface.co/zai-org/GLM-4.1V-9B-Thinking/raw/main/config.json
+benchmarks:
+  - name: MMMU
+    score: 68
+    reported_by: vendor
+    source: https://raw.githubusercontent.com/zai-org/GLM-V/refs/heads/main/resources/bench_46v.jpeg
+    evaluation:
+      benchmark_version: MMMU（Val）
+highlights:
+  - 基于 GLM-4-9B-0414 加入视觉推理，支持任意宽高比和最高 4K 图像
+  - GLM-V 仓库记载 7 月 1 日发布，国内开放平台在 7 月 2 日记载上线
+sources:
+  - https://github.com/zai-org/GLM-V
+  - https://huggingface.co/zai-org/GLM-4.1V-9B-Thinking
+  - https://docs.bigmodel.cn/cn/update/new-releases
+  - https://huggingface.co/zai-org/GLM-4.1V-9B-Thinking/raw/main/config.json
+  - https://raw.githubusercontent.com/zai-org/GLM-V/refs/heads/main/resources/bench_46v.jpeg
+verified_at: 2026-12-29

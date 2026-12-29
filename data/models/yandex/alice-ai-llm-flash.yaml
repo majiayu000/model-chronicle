@@ -1,0 +1,32 @@
+id: alice-ai-llm-flash
+name: Alice AI LLM Flash
+vendor: yandex
+family: alice-ai
+tier: small
+generation: "1"
+predecessor: null
+open_weights: false
+dates:
+  announced: 2026-05-19
+  ga: 2026-05-19
+  deprecated: null
+  retired: null
+specs:
+  context_window: 65536
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+  - Alice AI 的轻量文本版，以兼容 OpenAI 的 API 提供，支持 65,536 token 上下文
+sources:
+  - https://yandex.cloud/en/docs/ai-studio/release-notes/
+  - https://yandex.cloud/en/docs/ai-studio/concepts/generation/models
+verified_at: 2026-12-29

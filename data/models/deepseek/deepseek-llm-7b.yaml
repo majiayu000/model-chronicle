@@ -1,0 +1,63 @@
+id: deepseek-llm-7b
+name: DeepSeek LLM 7B
+vendor: deepseek
+family: deepseek-llm
+tier: small
+generation: "1"
+predecessor: null
+open_weights: true
+dates:
+  announced: 2023-11-29
+  ga: 2023-11-29
+  deprecated: null
+  retired: null
+specs:
+  context_window: 4096
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 7
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  layers: 30
+  d: 4096
+  heads: 32
+  kv: 32
+  vocab: 102400
+  total: 7
+  tokens: 2
+  attn: MHA
+  source: https://huggingface.co/deepseek-ai/deepseek-llm-7b-chat/raw/main/config.json
+benchmarks:
+  - name: MMLU
+    score: 48.2
+    reported_by: vendor
+    source: https://github.com/deepseek-ai/DeepSeek-LLM
+    evaluation:
+      benchmark_version: MMLU（Base，5-shot）
+      harness: DeepSeek 内部 hai-llm 框架
+    model_snapshot: DeepSeek LLM 7B（基础版）
+  - name: HumanEval
+    score: 26.2
+    reported_by: vendor
+    source: https://github.com/deepseek-ai/DeepSeek-LLM
+    evaluation:
+      benchmark_version: HumanEval（Base，0-shot）
+      harness: DeepSeek 内部 hai-llm 框架
+    model_snapshot: DeepSeek LLM 7B（基础版）
+highlights:
+  - 使用 2 万亿中英文 token 从头训练，同步开放基座和对话权重
+  - 公开日期按权重发布记录，所列基准采用 Base 版
+sources:
+  - https://github.com/deepseek-ai/DeepSeek-LLM
+  - https://github.com/deepseek-ai/DeepSeek-LLM/blob/f8b3d77beb4449d77932eccc6abe08826ad3c608/README.md
+  - https://finance.sina.com.cn/roll/2023-11-29/doc-imzwhxhq6116965.shtml
+  - https://huggingface.co/deepseek-ai/deepseek-llm-7b-chat
+  - https://huggingface.co/deepseek-ai/deepseek-llm-7b-chat/raw/main/config.json
+verified_at: 2026-12-29

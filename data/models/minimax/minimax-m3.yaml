@@ -8,28 +8,80 @@ predecessor: minimax-m2-7
 open_weights: true
 reasoning: true
 dates:
-  announced: '2026-06-01'
-  ga: '2026-06-01'
+  announced: 2026-06-01
+  ga: 2026-06-01
   deprecated: null
   retired: null
 specs:
   context_window: 1000000
   max_output: null
   modalities_in:
-  - text
-  - image
-  - video
+    - text
+    - image
+    - video
   modalities_out:
-  - text
+    - text
   knowledge_cutoff: null
-  params_b: null
+  params_b: 428
   pricing:
-    input_per_mtok: null
-    output_per_mtok: null
-benchmarks: []
+    input_per_mtok: 0.6
+    output_per_mtok: 2.4
+price_history:
+  - observed_at: 2026-06-01
+    input_per_mtok: 0.6
+    output_per_mtok: 2.4
+    source: https://filecdn.minimax.chat/public/20260601-101138-1780280144441.jpeg
+    note: 发布文标准标价，输入不超过 512K，不含首周限时五折
+  - observed_at: 2026-12-29
+    input_per_mtok: 0.3
+    output_per_mtok: 1.2
+    source: https://platform.minimax.io/docs/pricing/overview
+    note: 标准按量 API，输入不超过 512K，按官网永久五折后的非缓存价记录
+arch:
+  type: moe
+  total: 428
+  active: 23
+  layers: 60
+  d: 6144
+  heads: 64
+  kv: 4
+  experts: 128
+  topk: 4
+  shared: 1
+  vocab: 200064
+  source: https://huggingface.co/MiniMaxAI/MiniMax-M3/raw/main/config.json
+  mtp: true
+  vision: early
+benchmarks:
+  - name: SWE-bench Verified
+    score: 80.5
+    reported_by: vendor
+    source: https://huggingface.co/MiniMaxAI/MiniMax-M3/resolve/main/figures/benchmark.jpeg
+    evaluation:
+      tools: true
+      harness: Claude Code，替换默认系统提示，4 次平均
+  - name: Terminal-Bench 4.0
+    score: 1.01
+    reported_by: third_party
+    source: https://www.vals.ai/benchmarks/terminal-bench-4
+    model_snapshot: minimax/MiniMax-M3
+    evaluation:
+      benchmark_version: Terminal-Bench 4.0 · 全部 66 题 · 4.0 验证器
+      tools: true
+      harness: Vals AI · mini-swe-agent · 仅 Bash · Harbor / Daytona · 每题 8 小时，无步数或费用上限，全部测试通过才计分 · 3 轮 pass@1 取平均（avg@3） · temperature、top_p 未列数值
 highlights:
-- 原生多模态、百万 token 上下文与可切换思考模式
+  - 支持图像与视频输入，用户可按任务切换思考模式
+  - API 上下文为 100 万 token，默认最多输出 64K，可提高至 512K。开放权重配置的最大位置数为 1,048,576
+  - 发布标价对应输入不超过 512K 的标准档，首周该档五折，超出 512K 的长输入另计
 sources:
-- https://www.minimax.io/blog/minimax-m3
-- https://huggingface.co/MiniMaxAI/MiniMax-M3
-verified_at: '2026-09-26'
+  - https://www.minimax.io/blog/minimax-m3
+  - https://huggingface.co/MiniMaxAI/MiniMax-M3
+  - https://huggingface.co/MiniMaxAI/MiniMax-M3/raw/main/config.json
+  - https://platform.minimax.io/docs/guides/text-generation
+  - https://platform.minimax.io/docs/guides/text-models-matrix
+  - https://platform.minimax.io/docs/release-notes/models
+  - https://platform.minimax.io/docs/pricing/overview
+  - https://huggingface.co/MiniMaxAI/MiniMax-M3/resolve/main/figures/benchmark.jpeg
+  - https://filecdn.minimax.chat/public/20260601-101138-1780280144441.jpeg
+  - https://www.vals.ai/benchmarks/terminal-bench-4
+verified_at: 2026-12-29

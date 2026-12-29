@@ -1,0 +1,57 @@
+id: ling-mini-2-0
+name: Ling-mini-2.0
+vendor: inclusionai
+family: ling
+tier: small
+generation: 2.0 Mini
+predecessor: ling-lite-1-5
+open_weights: true
+dates:
+  announced: 2025-09
+  ga: 2025-09
+  deprecated: null
+  retired: null
+specs:
+  context_window: 131072
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 16
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  active: 1.4
+  mtp: true
+  total: 16
+  source: https://huggingface.co/inclusionAI/Ling-mini-2.0
+benchmarks:
+  - name: MMLU
+    score: 82.15
+    reported_by: vendor
+    source: https://huggingface.co/inclusionAI/LLaDA2.0-mini
+  - name: MMLU-Pro
+    score: 63.72
+    reported_by: vendor
+    source: https://huggingface.co/inclusionAI/LLaDA2.0-mini
+  - name: HumanEval
+    score: 85.98
+    reported_by: vendor
+    source: https://huggingface.co/inclusionAI/LLaDA2.0-mini
+  - name: AIME 2025
+    score: 47.66
+    reported_by: vendor
+    source: https://huggingface.co/inclusionAI/LLaDA2.0-mini
+highlights:
+  - 采用高稀疏度混合专家和多词元预测，激活约 14 亿参数。
+  - 原生 32K 窗口可借助 YaRN 扩展至 128K。
+sources:
+  - https://huggingface.co/inclusionAI/Ling-mini-2.0
+  - https://huggingface.co/inclusionAI/Ling-mini-2.0/commits/main
+  - https://github.com/inclusionAI/Ling-V2
+  - https://huggingface.co/inclusionAI/LLaDA2.0-mini
+verified_at: 2026-12-29

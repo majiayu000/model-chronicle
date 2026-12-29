@@ -1,0 +1,33 @@
+id: sensechat-v4
+name: SenseChat V4
+vendor: sensetime
+family: sensenova
+tier: flagship
+generation: "4.0"
+predecessor: sensechat-2-0
+open_weights: false
+dates:
+  announced: 2024-02-03
+  ga: null
+  deprecated: null
+  retired: null
+specs:
+  context_window: 128000
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+  - 日日新 4.0 的通用语言模型，提供 4K、32K 和 128K 三档上下文窗口。
+  - 重点改进长文阅读、数值推理与代码生成。
+sources:
+  - https://www.sensetime.com/cn/news/51167488
+  - https://www.sensetime.com/en/news/51167493
+verified_at: 2026-12-29

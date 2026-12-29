@@ -8,30 +8,24 @@ predecessor: kimi-k2
 open_weights: true
 reasoning: true
 dates:
-  announced: '2026-01-27'
-  ga: '2026-01-27'
+  announced: 2026-01-27
+  ga: 2026-01-27
   deprecated: null
-  retired: null
+  retired: 2026-08
 specs:
   context_window: 262144
   max_output: null
   modalities_in:
-  - text
-  - image
+    - text
+    - image
+    - video
   modalities_out:
-  - text
+    - text
   knowledge_cutoff: null
   params_b: 1000
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
-highlights:
-- 在 K2 基础上加入原生视觉理解与思考模式
-sources:
-- https://github.com/MoonshotAI/kimi-help-center/blob/master/en-US/agent/overview.md
-- https://github.com/MoonshotAI/Kimi-K2.5/blob/master/README.md
-verified_at: '2026-09-26'
 arch:
   type: moe
   total: 1000
@@ -43,5 +37,61 @@ arch:
   topk: 8
   shared: 1
   attn: MLA
-  vocab: 160000
-  source: https://github.com/MoonshotAI/Kimi-K2.5/blob/master/README.md
+  vocab: 163840
+  source: https://huggingface.co/moonshotai/Kimi-K2.5/raw/main/config.json
+  vision: early
+  ctxTrain: 262144
+benchmarks:
+  - name: AIME 2025
+    score: 96.1
+    reported_by: vendor
+    source: https://huggingface.co/moonshotai/Kimi-K2.5
+    evaluation:
+      reasoning_effort: 开启思考，最多生成 96K token
+      harness: 32 次平均，temperature 1.0，top_p 0.95
+  - name: GPQA Diamond
+    score: 87.6
+    reported_by: vendor
+    source: https://huggingface.co/moonshotai/Kimi-K2.5
+    evaluation:
+      reasoning_effort: 开启思考，最多生成 96K token
+      harness: 8 次平均，temperature 1.0，top_p 0.95
+  - name: MMLU-Pro
+    score: 87.1
+    reported_by: vendor
+    source: https://huggingface.co/moonshotai/Kimi-K2.5
+    evaluation:
+      reasoning_effort: 开启思考
+  - name: SWE-bench Verified
+    score: 76.8
+    reported_by: vendor
+    source: https://huggingface.co/moonshotai/Kimi-K2.5
+    evaluation:
+      tools: true
+      reasoning_effort: 关闭思考，按 SWE-bench 专项说明记录
+      harness: 内部框架，使用 Bash 与文件操作工具，5 次平均
+  - name: SWE-bench Verified
+    score: 70.8
+    reported_by: third_party
+    source: https://github.com/SWE-bench/experiments/blob/40f164d5b8f1d249bf95a6df8b74b577fd8e519d/evaluation/verified/20260217_mini-v2.0.0_kimi-k2-5-high/metadata.yaml
+    model_snapshot: moonshotai/kimi-k2.5
+    evaluation:
+      benchmark_version: SWE-bench Verified · 完整 500 题（0821947f）
+      tools: true
+      reasoning_effort: high，未指定温度
+      harness: mini-SWE-agent 2.0.0 · OpenRouter · Docker 内仅 Bash，单次尝试，最多 250 步或 3 美元，单次命令限时 60 秒
+    comparison_group: SWE-bench Verified · mini-SWE-agent 2.0.0 · OpenRouter high
+highlights:
+  - 在 K2 基础上追加约 15 万亿图文 token 联合训练，支持即时回答和思考模式
+  - 官方 API 可接收图像及实验性视频输入
+  - 7 月停止向新用户开放，2026 年 8 月国内外 API 均已下线，调用返回 404
+sources:
+  - https://www.kimi.com/en/blog/
+  - https://github.com/MoonshotAI/Kimi-K2.5/blob/master/README.md
+  - https://huggingface.co/moonshotai/Kimi-K2.5
+  - https://platform.kimi.com/docs/changelog
+  - https://huggingface.co/moonshotai/Kimi-K2.5/raw/main/config.json
+  - https://github.com/SWE-bench/experiments/blob/40f164d5b8f1d249bf95a6df8b74b577fd8e519d/evaluation/verified/20260217_mini-v2.0.0_kimi-k2-5-high/metadata.yaml
+  - https://www.kimi.com/en/blog/kimi-k2-5
+  - https://arxiv.org/html/2602.02276v1
+verified_at: 2026-12-29

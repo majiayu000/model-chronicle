@@ -1,0 +1,63 @@
+id: gpt-5-pro
+name: GPT-5 pro
+vendor: openai
+family: gpt-pro
+tier: flagship
+generation: "5"
+predecessor: null
+open_weights: false
+reasoning: true
+dates:
+  announced: 2025-08-07
+  ga: 2025-08-07
+  deprecated: 2026-06-11
+  retired: 2026-12-11
+specs:
+  context_window: 400000
+  max_output: 272000
+  modalities_in:
+    - text
+    - image
+    - pdf
+  modalities_out:
+    - text
+  knowledge_cutoff: 2024-09
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+price_history:
+  - observed_at: 2025-12-11
+    input_per_mtok: 15
+    output_per_mtok: 120
+    source: https://openai.com/index/introducing-gpt-5-2/
+    note: GPT-5.2 发布页列出的 GPT-5 pro 标准文本价
+benchmarks:
+  - name: GPQA Diamond
+    score: 88.4
+    reported_by: vendor
+    source: https://openai.com/index/introducing-gpt-5/
+    evaluation:
+      benchmark_version: GPQA Diamond
+      tools: false
+      reasoning_effort: high
+  - name: AIME 2025
+    score: 96.7
+    reported_by: vendor
+    source: https://openai.com/index/introducing-gpt-5/
+    evaluation:
+      benchmark_version: AIME 2025
+      tools: false
+      reasoning_effort: high
+highlights:
+  - 2025 年 8 月 7 日在 ChatGPT Pro 推出，10 月 6 日上线 Responses API
+  - 仅支持 high 推理强度，最大输出为 272,000 token
+  - API 停用后，官方建议在 Responses API 使用 GPT-6.2 Sol 的 pro 推理模式
+sources:
+  - https://openai.com/index/introducing-gpt-5/
+  - https://developers.openai.com/api/docs/models/gpt-5-pro
+  - https://developers.openai.com/api/docs/changelog
+  - https://developers.openai.com/api/docs/guides/file-inputs
+  - https://developers.openai.com/api/docs/deprecations
+  - https://openai.com/index/introducing-gpt-5-2/
+verified_at: 2026-12-29

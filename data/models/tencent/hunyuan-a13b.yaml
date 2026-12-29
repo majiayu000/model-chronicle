@@ -1,5 +1,5 @@
 id: hunyuan-a13b
-name: Hunyuan-A13B
+name: Hunyuan-A13B Instruct
 vendor: tencent
 family: hunyuan-a
 tier: mid
@@ -8,12 +8,12 @@ predecessor: null
 open_weights: true
 reasoning: true
 dates:
-  announced: '2025-06-27'
-  ga: '2025-06-27'
+  announced: 2025-06-27
+  ga: 2025-06-27
   deprecated: null
   retired: null
 specs:
-  context_window: 256000
+  context_window: 262144
   max_output: 32000
   modalities_in:
   - text
@@ -24,15 +24,41 @@ specs:
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
-highlights:
-- 开放权重的混合推理 MoE，13B 激活参数
-sources:
-- https://developer.cloud.tencent.com/article/2536652?policyId=1003
-- https://cloud.tencent.com/document/product/1729/104753
-verified_at: '2026-09-26'
 arch:
   type: moe
   total: 80
   active: 13
-  source: https://developer.cloud.tencent.com/article/2536652?policyId=1003
+  experts: 64
+  topk: 8
+  attn: GQA
+  layers: 32
+  d: 4096
+  heads: 32
+  kv: 8
+  vocab: 128167
+  source: https://huggingface.co/tencent/Hunyuan-A13B-Instruct/blob/main/config.json
+  shared: 1
+benchmarks:
+- name: AIME 2024
+  score: 87.3
+  reported_by: vendor
+  source: https://huggingface.co/tencent/Hunyuan-A13B-Instruct
+- name: AIME 2025
+  score: 76.8
+  reported_by: vendor
+  source: https://huggingface.co/tencent/Hunyuan-A13B-Instruct
+- name: GPQA Diamond
+  score: 71.2
+  reported_by: vendor
+  source: https://huggingface.co/tencent/Hunyuan-A13B-Instruct
+highlights:
+- 80B 混合专家模型，每个 token 激活 13B 参数，可切换快慢思考
+- 官方权重默认配置为 32,768 token，上调配置后支持 262,144 token 上下文
+- 腾讯云迁移指南注明 TokenHub 不再支持 hunyuan-a13b，公开权重仍可下载
+sources:
+- https://developer.cloud.tencent.com/article/2536652?policyId=1003
+- https://huggingface.co/tencent/Hunyuan-A13B-Instruct
+- https://huggingface.co/tencent/Hunyuan-A13B-Instruct/blob/main/config.json
+- https://cloud.tencent.com/document/product/1729/131925
+- https://cloud.tencent.com/document/product/1729/105701
+verified_at: 2026-09-26

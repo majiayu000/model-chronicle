@@ -1,0 +1,32 @@
+id: qwen2-5-turbo
+name: Qwen2.5-Turbo
+vendor: qwen
+family: qwen
+tier: small
+generation: "2.5"
+predecessor: null
+open_weights: false
+dates:
+  announced: 2024-11-15
+  ga: 2024-11-15
+  deprecated: null
+  retired: null
+specs:
+  context_window: 1000000
+  max_output: null
+  modalities_in: [text]
+  modalities_out: [text]
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+  - 百万上下文版本通过稀疏注意力加快长文本处理，可用于代码库分析和多篇文档问答
+  - 首发示例使用的 qwen-turbo-latest 已于 2026 年 5 月 13 日停用，百炼北京和新加坡的 qwen-turbo 于 10 月 10 日停用
+sources:
+  - https://qwenlm.github.io/blog/qwen2.5-turbo/
+  - https://help.aliyun.com/zh/model-studio/model-depreciation
+  - https://www.alibabacloud.com/help/en/model-studio/model-depreciation
+verified_at: 2026-12-29

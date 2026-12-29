@@ -1,0 +1,44 @@
+id: glm-z1-rumination-32b-0414
+name: GLM-Z1-Rumination-32B-0414
+vendor: zhipu
+family: glm-z1
+tier: flagship
+generation: Z1
+predecessor: null
+open_weights: true
+reasoning: true
+dates:
+  announced: 2025-04-14
+  ga: 2025-04-14
+  deprecated: null
+  retired: null
+specs:
+  context_window: 128000
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 32
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  layers: 61
+  d: 6144
+  heads: 48
+  kv: 8
+  vocab: 151552
+  total: 32
+  source: https://huggingface.co/zai-org/GLM-Z1-Rumination-32B-0414/raw/main/config.json
+benchmarks: []
+highlights:
+  - 在长程推理中调用搜索和网页阅读工具，综合检索结果作答
+  - 原生上下文达 128K
+sources:
+  - https://github.com/zai-org/GLM-4
+  - https://huggingface.co/zai-org/GLM-Z1-Rumination-32B-0414
+  - https://huggingface.co/zai-org/GLM-Z1-Rumination-32B-0414/raw/main/config.json
+verified_at: 2026-12-29

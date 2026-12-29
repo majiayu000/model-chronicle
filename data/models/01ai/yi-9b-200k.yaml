@@ -1,0 +1,41 @@
+id: yi-9b-200k
+name: Yi-9B-200K
+vendor: 01ai
+family: yi
+tier: small
+generation: 1 200K
+predecessor: null
+open_weights: true
+dates:
+  announced: '2024-03-16'
+  ga: '2024-03-16'
+  deprecated: null
+  retired: null
+specs:
+  context_window: 200000
+  max_output: null
+  modalities_in:
+  - text
+  modalities_out:
+  - text
+  knowledge_cutoff: null
+  params_b: 9
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+- 单独发布的 200K 长文本基座，权重配置的位置上限为 262,144
+sources:
+- https://github.com/01-ai/Yi
+- https://huggingface.co/01-ai/Yi-9B-200K
+- https://huggingface.co/01-ai/Yi-9B-200K/blob/main/config.json
+verified_at: '2026-12-29'
+arch:
+  type: dense
+  source: https://huggingface.co/01-ai/Yi-9B-200K/blob/main/config.json
+  layers: 48
+  d: 4096
+  heads: 32
+  kv: 4
+  vocab: 64000

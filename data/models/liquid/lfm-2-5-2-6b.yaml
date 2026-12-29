@@ -1,0 +1,50 @@
+id: lfm-2-5-2-6b
+name: LFM2.5-2.6B
+vendor: liquid
+family: lfm-thinking
+tier: small
+generation: "2.5"
+predecessor: null
+open_weights: true
+reasoning: true
+dates:
+  announced: 2026-08-04
+  ga: 2026-08-04
+  deprecated: null
+  retired: null
+specs:
+  context_window: 131072
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 2.69
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/LiquidAI/LFM2.5-2.6B/blob/main/config.json
+  layers: 30
+  d: 2048
+  heads: 32
+  kv: 8
+  vocab: 128000
+  tokens: 34
+  attn: GQA
+benchmarks:
+  - name: AIME 2025
+    score: 51.87
+    reported_by: vendor
+    source: https://huggingface.co/LiquidAI/LFM2.5-2.6B
+highlights:
+  - 始终开启思考模式，面向多步工具调用和设备端智能体，支持 128K 上下文
+  - Liquid 已停止维护，权重仍可下载，官方建议使用 LFM3-1.7B
+sources:
+  - https://www.liquid.ai/blog/lfm2-5-2-6b
+  - https://huggingface.co/LiquidAI/LFM2.5-2.6B
+  - https://huggingface.co/LiquidAI/LFM2.5-2.6B/blob/main/config.json
+  - https://docs.liquid.ai/lfm/help/deprecations
+verified_at: 2026-12-29

@@ -1,0 +1,45 @@
+id: falcon-3-mamba-7b-base
+name: Falcon3-Mamba-7B-Base
+vendor: tii
+family: falcon-mamba
+tier: small
+generation: 3 Base
+predecessor: falcon-mamba-7b
+open_weights: true
+dates:
+  announced: '2024-12-17'
+  ga: '2024-12-17'
+  deprecated: null
+  retired: null
+specs:
+  context_window: 32768
+  max_output: null
+  modalities_in:
+  - text
+  modalities_out:
+  - text
+  knowledge_cutoff: null
+  params_b: 7
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks:
+- name: MMLU
+  score: 64.9
+  reported_by: vendor
+  source: https://huggingface.co/tiiuae/Falcon3-Mamba-7B-Base
+  evaluation:
+    harness: TII 内部评测，5-shot
+- name: MMLU-Pro
+  score: 22.6
+  reported_by: vendor
+  source: https://huggingface.co/tiiuae/Falcon3-Mamba-7B-Base
+  evaluation:
+    harness: TII 内部评测，5-shot，按 Hugging Face 口径归一化
+highlights:
+- 在 Falcon Mamba 7B 上继续训练 1.5 万亿个 token，扩展至 32K 上下文
+sources:
+- https://huggingface.co/blog/falcon3
+- https://huggingface.co/tiiuae/Falcon3-Mamba-7B-Base
+- https://huggingface.co/tiiuae/Falcon3-Mamba-7B-Base/blob/main/config.json
+verified_at: '2026-12-29'

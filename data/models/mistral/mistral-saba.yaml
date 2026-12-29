@@ -1,0 +1,34 @@
+id: mistral-saba
+name: Mistral Saba
+vendor: mistral
+family: mistral-saba
+tier: small
+generation: Saba
+predecessor: null
+open_weights: false
+dates:
+  announced: 2025-02-17
+  ga: 2025-02-17
+  deprecated: 2025-06-10
+  retired: 2025-09-30
+specs:
+  context_window: 32000
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 24
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+  - 面向中东和南亚语言的 24B 模型，擅长阿拉伯语和泰米尔语对话及写作
+  - 支持云端 API 和企业本地部署
+sources:
+  - https://mistral.ai/news/mistral-saba/
+  - https://docs.mistral.ai/resources/release-notes/2025-02-17-mistral-saba-release
+  - https://docs.mistral.ai/models/mistral-saba-25-02
+verified_at: 2026-12-29

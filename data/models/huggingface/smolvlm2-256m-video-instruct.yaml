@@ -1,0 +1,45 @@
+id: smolvlm2-256m-video-instruct
+name: SmolVLM2-256M-Video-Instruct
+vendor: huggingface
+family: smolvlm
+tier: small
+generation: '2'
+predecessor: smolvlm-256m-instruct
+open_weights: true
+dates:
+  announced: 2025-02-20
+  ga: 2025-02-20
+  deprecated: null
+  retired: null
+specs:
+  context_window: 8192
+  max_output: null
+  modalities_in:
+    - text
+    - image
+    - video
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 0.256
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/HuggingFaceTB/SmolVLM2-256M-Video-Instruct/raw/main/config.json
+  layers: 30
+  d: 576
+  heads: 9
+  kv: 3
+  vocab: 49280
+  attn: GQA
+benchmarks: []
+highlights:
+  - 增加视频理解，可将视频、图片和文字交错输入，用文字回答问题
+  - 官方模型卡报告的视频推理显存占用为 1.38 GB
+sources:
+  - https://huggingface.co/blog/smolvlm2
+  - https://huggingface.co/HuggingFaceTB/SmolVLM2-256M-Video-Instruct
+  - https://huggingface.co/HuggingFaceTB/SmolVLM2-256M-Video-Instruct/raw/main/config.json
+verified_at: 2026-12-29

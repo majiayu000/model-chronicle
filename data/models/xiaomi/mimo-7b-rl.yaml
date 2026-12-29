@@ -1,0 +1,64 @@
+id: mimo-7b-rl
+name: MiMo-7B-RL
+vendor: xiaomi
+family: mimo
+tier: small
+generation: 7B
+predecessor: null
+open_weights: true
+reasoning: true
+dates:
+  announced: 2025-04-30
+  ga: 2025-04-30
+  deprecated: null
+  retired: null
+specs:
+  context_window: 32768
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 7
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  mtp: true
+  total: 7
+  source: https://huggingface.co/XiaomiMiMo/MiMo-7B-RL
+benchmarks:
+  - name: MMLU-Pro
+    score: 58.6
+    reported_by: vendor
+    source: https://huggingface.co/XiaomiMiMo/MiMo-7B-RL
+    evaluation:
+      harness: EM
+  - name: GPQA Diamond
+    score: 54.4
+    reported_by: vendor
+    source: https://huggingface.co/XiaomiMiMo/MiMo-7B-RL
+    evaluation:
+      harness: Pass@1，8 次平均
+  - name: AIME 2024
+    score: 68.2
+    reported_by: vendor
+    source: https://huggingface.co/XiaomiMiMo/MiMo-7B-RL
+    evaluation:
+      harness: Pass@1，32 次平均
+  - name: AIME 2025
+    score: 55.4
+    reported_by: vendor
+    source: https://huggingface.co/XiaomiMiMo/MiMo-7B-RL
+    evaluation:
+      harness: Pass@1，32 次平均
+highlights:
+  - 小米首批 MiMo 语言模型中的强化学习版，训练重点为数学和代码推理。
+  - 在预训练和监督微调阶段训练额外的多词元预测层，强化学习阶段冻结该层。
+sources:
+  - https://huggingface.co/XiaomiMiMo/MiMo-7B-RL
+  - https://github.com/XiaomiMiMo/MiMo/commit/13f6091d654e35e86c306d95a543751a1dce6218
+  - https://huggingface.co/XiaomiMiMo/MiMo-7B-RL/blob/main/config.json
+verified_at: 2026-12-29

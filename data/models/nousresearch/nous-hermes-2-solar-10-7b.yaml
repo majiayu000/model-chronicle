@@ -1,0 +1,44 @@
+id: nous-hermes-2-solar-10-7b
+name: Nous Hermes 2 SOLAR 10.7B
+vendor: nousresearch
+family: hermes
+tier: mid
+generation: "2"
+predecessor: nous-hermes-llama-2-13b
+open_weights: true
+dates:
+  announced: null
+  ga: 2024-01
+  deprecated: null
+  retired: null
+specs:
+  context_window: 4096
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 10.7
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  total: 10.7
+  d: 4096
+  layers: 48
+  heads: 32
+  kv: 8
+  attn: GQA
+  vocab: 32002
+  source: https://huggingface.co/NousResearch/Nous-Hermes-2-SOLAR-10.7B/blob/main/config.json
+benchmarks: []
+highlights:
+  - 将 Hermes 2 的百万条训练样本用于 Upstage 的 SOLAR 10.7B 基座，支持 ChatML 多轮对话
+sources:
+  - https://huggingface.co/NousResearch/Nous-Hermes-2-SOLAR-10.7B
+  - https://huggingface.co/NousResearch/Nous-Hermes-2-SOLAR-10.7B/commits/main
+  - https://huggingface.co/NousResearch/Nous-Hermes-2-SOLAR-10.7B/discussions/1
+  - https://huggingface.co/NousResearch/Nous-Hermes-2-SOLAR-10.7B/blob/main/config.json
+verified_at: 2026-12-29

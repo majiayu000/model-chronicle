@@ -1,0 +1,55 @@
+id: granite-3-0-2b-instruct
+name: Granite 3.0 2B Instruct
+vendor: ibm
+family: granite
+tier: small
+generation: "3.0"
+predecessor: null
+open_weights: true
+dates:
+  announced: 2024-10-21
+  ga: 2024-10-21
+  deprecated: null
+  retired: null
+specs:
+  context_window: 4096
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 2.5
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/ibm-granite/granite-3.0-2b-instruct/blob/main/config.json
+  layers: 40
+  d: 2048
+  heads: 32
+  kv: 8
+  vocab: 49155
+  attn: GQA
+  tokens: 12
+benchmarks:
+  - name: MMLU
+    score: 56.03
+    reported_by: vendor
+    source: https://github.com/ibm-granite/granite-3.0-language-models/blob/main/paper.pdf
+    evaluation:
+      harness: IBM 技术报告表 10，5-shot
+  - name: MMLU-Pro
+    score: 27.92
+    reported_by: vendor
+    source: https://github.com/ibm-granite/granite-3.0-language-models/blob/main/paper.pdf
+    evaluation:
+      harness: IBM 技术报告表 10，5-shot
+highlights:
+  - Granite 3.0 的 2B 稠密指令模型，采用分组查询注意力，支持检索问答和工具调用
+sources:
+  - https://huggingface.co/ibm-granite/granite-3.0-2b-instruct
+  - https://huggingface.co/ibm-granite/granite-3.0-2b-instruct/blob/main/config.json
+  - https://github.com/ibm-granite/granite-3.0-language-models/blob/main/paper.pdf
+verified_at: 2026-12-29

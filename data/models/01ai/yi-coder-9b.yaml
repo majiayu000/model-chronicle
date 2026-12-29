@@ -1,0 +1,48 @@
+id: yi-coder-9b
+name: Yi-Coder-9B
+vendor: 01ai
+family: yi-coder
+tier: small
+generation: 1 Base
+predecessor: null
+open_weights: true
+dates:
+  announced: '2024-09-05'
+  ga: '2024-09-05'
+  deprecated: null
+  retired: null
+specs:
+  context_window: 131072
+  max_output: null
+  modalities_in:
+  - text
+  modalities_out:
+  - text
+  knowledge_cutoff: null
+  params_b: 9
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks:
+- name: HumanEval
+  score: 53.7
+  reported_by: vendor
+  source: https://github.com/01-ai/Yi-Coder
+  evaluation:
+    harness: DeepSeek-Coder Evaluation，0-shot
+    benchmark_version: 多语言 HumanEval 的 Python 子集
+highlights:
+- 覆盖 52 种编程语言的代码基座，可处理 128K 上下文
+sources:
+- https://github.com/01-ai/Yi-Coder
+- https://huggingface.co/01-ai/Yi-Coder-9B
+- https://huggingface.co/01-ai/Yi-Coder-9B/blob/main/config.json
+verified_at: '2026-12-29'
+arch:
+  type: dense
+  source: https://huggingface.co/01-ai/Yi-Coder-9B/blob/main/config.json
+  layers: 48
+  d: 4096
+  heads: 32
+  kv: 4
+  vocab: 64000

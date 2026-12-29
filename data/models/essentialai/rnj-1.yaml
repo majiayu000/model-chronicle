@@ -1,0 +1,51 @@
+id: rnj-1
+name: Rnj-1 Base
+vendor: essentialai
+family: rnj
+tier: flagship
+generation: 1 Base
+predecessor: null
+open_weights: true
+dates:
+  announced: 2025-12-05
+  ga: 2025-12
+  deprecated: null
+  retired: null
+specs:
+  context_window: 32768
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 8.3
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  total: 8.3
+  layers: 32
+  d: 4096
+  heads: 32
+  kv: 8
+  vocab: 128256
+  tokens: 8.4
+  source: https://huggingface.co/EssentialAI/rnj-1
+benchmarks:
+  - name: GPQA Diamond
+    score: 34.3
+    reported_by: vendor
+    source: https://huggingface.co/EssentialAI/rnj-1
+    evaluation:
+      harness: Rnj-1 基座版，模型卡 Base 表
+highlights:
+  - 从头训练的 8.3B 稠密模型，采用全局自注意力，侧重编程和科学问题
+  - 预训练使用 8.4 万亿个 token，随后继续训练将上下文由 8K 扩展到 32K
+sources:
+  - https://www.essential.ai/research/rnj-1
+  - https://huggingface.co/EssentialAI/rnj-1
+  - https://huggingface.co/EssentialAI/rnj-1/blob/main/config.json
+  - https://huggingface.co/EssentialAI/rnj-1/commits/main
+verified_at: 2026-12-29

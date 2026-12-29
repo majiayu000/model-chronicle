@@ -22,10 +22,64 @@ specs:
   knowledge_cutoff: null
   params_b: null
   pricing:
-    input_per_mtok: null
-    output_per_mtok: null
-benchmarks: []
-highlights: []
+    input_per_mtok: 0.28
+    output_per_mtok: 0.42
+arch:
+  type: moe
+  layers: 61
+  d: 7168
+  heads: 128
+  vocab: 129280
+  experts: 256
+  topk: 8
+  shared: 1
+  source: https://huggingface.co/deepseek-ai/DeepSeek-V3.2-Exp/raw/main/config.json
+  mtp: true
+benchmarks:
+  - name: GPQA Diamond
+    score: 79.9
+    reported_by: vendor
+    source: https://huggingface.co/deepseek-ai/DeepSeek-V3.2-Exp
+    evaluation:
+      benchmark_version: GPQA Diamond
+      tools: false
+      reasoning_effort: 思考模式
+      harness: DeepSeek-V3.2-Exp 技术报告表 1，V3.2-Exp 列
+  - name: MMLU-Pro
+    score: 85
+    reported_by: vendor
+    source: https://huggingface.co/deepseek-ai/DeepSeek-V3.2-Exp
+    evaluation:
+      benchmark_version: MMLU-Pro
+      tools: false
+      reasoning_effort: 思考模式
+      harness: DeepSeek-V3.2-Exp 技术报告表 1，V3.2-Exp 列
+  - name: AIME 2025
+    score: 89.3
+    reported_by: vendor
+    source: https://huggingface.co/deepseek-ai/DeepSeek-V3.2-Exp
+    evaluation:
+      benchmark_version: AIME 2025
+      tools: false
+      reasoning_effort: 思考模式
+      harness: DeepSeek-V3.2-Exp 技术报告表 1，V3.2-Exp 列
+  - name: SWE-bench Verified
+    score: 67.8
+    reported_by: vendor
+    source: https://huggingface.co/deepseek-ai/DeepSeek-V3.2-Exp
+    evaluation:
+      benchmark_version: SWE Verified（Agentic Tool Use）
+      tools: true
+      harness: DeepSeek-V3.2-Exp 技术报告表 1，V3.2-Exp 列
+highlights:
+  - 引入 DeepSeek 稀疏注意力，减少长上下文训练和推理开销
+  - 9 月 29 日作为实验型号同步开放 App、网页及两种标准 API 模式，模型卡明确标注正式发布该实验版本
+  - 12 月 1 日，deepseek-chat 和 deepseek-reasoner 均升级至 V3.2 正式版
 sources:
   - https://api-docs.deepseek.com/news/news250929/
-verified_at: 2026-09-25
+  - https://huggingface.co/deepseek-ai/DeepSeek-V3.2-Exp
+  - https://huggingface.co/deepseek-ai/DeepSeek-V3.2-Exp/raw/main/config.json
+  - https://github.com/deepseek-ai/DeepSeek-V3.2-Exp/blob/main/DeepSeek_V3_2.pdf
+  - https://api-docs.deepseek.com/updates/
+  - https://api-docs.deepseek.com/img/v3_2_price_en.jpeg
+verified_at: 2026-12-29

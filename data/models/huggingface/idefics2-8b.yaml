@@ -1,0 +1,46 @@
+id: idefics2-8b
+name: Idefics2-8B
+vendor: huggingface
+family: idefics
+tier: flagship
+generation: '2'
+predecessor: idefics-80b-instruct
+open_weights: true
+dates:
+  announced: 2024-04-15
+  ga: 2024-04-15
+  deprecated: null
+  retired: null
+specs:
+  context_window: 32768
+  max_output: null
+  modalities_in:
+    - text
+    - image
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 8
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/HuggingFaceM4/idefics2-8b/raw/main/config.json
+  vocab: 32003
+benchmarks:
+  - name: MMMU
+    score: 43.5
+    reported_by: vendor
+    source: https://huggingface.co/HuggingFaceM4/idefics2-8b
+    evaluation:
+      benchmark_version: 验证集
+      harness: 不切图，每图 64 个视觉词元
+highlights:
+  - 保留图像原始比例和分辨率，增强文档识别与文字提取能力
+  - 不切图时每张图片占 64 个视觉词元，切图后占 320 个
+sources:
+  - https://huggingface.co/blog/idefics2
+  - https://huggingface.co/HuggingFaceM4/idefics2-8b
+  - https://huggingface.co/HuggingFaceM4/idefics2-8b/raw/main/config.json
+verified_at: 2026-12-29

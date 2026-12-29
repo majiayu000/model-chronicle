@@ -6,6 +6,7 @@ tier: small
 generation: "4.1"
 predecessor: null
 open_weights: false
+reasoning: false
 dates:
   announced: 2025-04-14
   ga: 2025-04-14
@@ -17,6 +18,7 @@ specs:
   modalities_in:
     - text
     - image
+    - pdf
   modalities_out:
     - text
   knowledge_cutoff: 2024-06
@@ -24,10 +26,92 @@ specs:
   pricing:
     input_per_mtok: 0.1
     output_per_mtok: 0.4
-benchmarks: []
-highlights: []
+benchmarks:
+  - name: GPQA Diamond
+    score: 50.3
+    reported_by: vendor
+    source: https://github.com/openai/simple-evals/blob/245dba1f578c15e7ef1e7a040e99a4068436d3bb/README.md#benchmark-results
+    model_snapshot: gpt-4.1-nano-2025-04-14
+    evaluation:
+      benchmark_version: OpenAI simple-evals · gpqa_diamond.csv 全量
+      tools: false
+      reasoning_effort: 0-shot，提示逐步推理，温度 0.5，最多 2,048 token
+      harness: OpenAI simple-evals 245dba1f · Chat Completions，assistant 系统提示 · 随机种子 0，每题 10 次打乱选项，正则提取答案后取准确率
+    comparison_group: OpenAI simple-evals · GPQA Diamond · GPT-4 系列 assistant
+  - name: MMLU
+    score: 80.1
+    reported_by: vendor
+    source: https://github.com/openai/simple-evals/blob/245dba1f578c15e7ef1e7a040e99a4068436d3bb/README.md#benchmark-results
+    model_snapshot: gpt-4.1-nano-2025-04-14
+    evaluation:
+      benchmark_version: OpenAI simple-evals · mmlu.csv 英文全量（EN-US）
+      tools: false
+      reasoning_effort: 0-shot，提示逐步推理，温度 0.5，最多 2,048 token
+      harness: OpenAI simple-evals 245dba1f · Chat Completions，assistant 系统提示 · 每题 1 次，正则提取选项后取准确率
+    comparison_group: OpenAI simple-evals · MMLU · GPT-4 系列 assistant
+  - name: AIME 2024
+    score: 29.4
+    reported_by: vendor
+    source: https://openai.com/index/gpt-4-1/
+    evaluation:
+      benchmark_version: AIME 2024
+  - name: MMMU
+    score: 55.4
+    reported_by: vendor
+    source: https://openai.com/index/gpt-4-1/
+    evaluation:
+      benchmark_version: MMMU
+  - name: HumanEval
+    score: 87
+    reported_by: vendor
+    source: https://github.com/openai/simple-evals/blob/245dba1f578c15e7ef1e7a040e99a4068436d3bb/README.md#benchmark-results
+    model_snapshot: gpt-4.1-nano-2025-04-14
+    evaluation:
+      benchmark_version: OpenAI HumanEval · human_eval.data.read_problems() 全量
+      tools: false
+      reasoning_effort: 0-shot，仅输出函数代码，温度 0.5，最多 2,048 token
+      harness: OpenAI simple-evals 245dba1f · Chat Completions，assistant 系统提示 · 每题 5 次独立补全，以执行测试的平均通过率计分
+    comparison_group: OpenAI simple-evals · HumanEval · GPT-4 系列 assistant
+  - name: MMLU-Pro
+    score: 55
+    reported_by: third_party
+    source: https://storage.googleapis.com/crfm-helm-public/capabilities/benchmark_output/runs/v1.3.0/mmlu_pro:subset=all,use_chain_of_thought=true,use_few_shot=false,model=openai_gpt-4.1-nano-2025-04-14/stats.json
+    model_snapshot: openai/gpt-4.1-nano-2025-04-14
+    evaluation:
+      benchmark_version: HELM Capabilities · MMLU-Pro test 固定 1,000 题（c29295d7）
+      tools: false
+      reasoning_effort: 0-shot，逐步推理，温度 1，top_p 1，最多 4096 token
+      harness: Stanford HELM Capabilities v1.15.0 · 同一提示，逐题 1 个回答，正则提取选项，按正确率计分
+    comparison_group: Stanford HELM · MMLU-Pro · 1000 题 · 4096 tokens
+  - name: IFEval
+    score: 76.52
+    reported_by: third_party
+    source: https://storage.googleapis.com/crfm-helm-public/capabilities/benchmark_output/runs/v1.3.0/ifeval:model=openai_gpt-4.1-nano-2025-04-14/display_predictions.json
+    model_snapshot: openai/gpt-4.1-nano-2025-04-14
+    evaluation:
+      benchmark_version: HELM Capabilities · IFEval 541 题（755bd85）
+      tools: false
+      reasoning_effort: 0-shot，直接作答，温度 0，top_p 1，最多 4096 token
+      harness: Stanford HELM Capabilities v1.15.0 · 每题 1 个回答，按逐题明细重算 prompt-level strict（全部指令通过的题数 / 541）
+    comparison_group: Stanford HELM · IFEval · 541 题 · 4096 tokens
+  - name: IFEval
+    score: 74.5
+    reported_by: vendor
+    source: https://openai.com/index/gpt-4-1/
+    evaluation:
+      benchmark_version: IFEval
+      harness: OpenAI GPT-4.1 发布附表，未标明严格或宽松评分方式
+highlights:
+  - 首发 GPT-4.1 系列中速度最快、单价最低，面向分类和自动补全
+  - API 停用时，官方建议改用 GPT-5.6 Luna
 sources:
   - https://openai.com/index/gpt-4-1/
   - https://developers.openai.com/api/docs/models/gpt-4.1-nano
   - https://developers.openai.com/api/docs/deprecations
-verified_at: 2026-09-25
+  - https://developers.openai.com/api/docs/guides/file-inputs
+  - https://openai.com/index/introducing-gpt-5-for-developers/
+  - https://github.com/openai/simple-evals
+  - https://github.com/openai/simple-evals/blob/245dba1f578c15e7ef1e7a040e99a4068436d3bb/README.md#benchmark-results
+  - https://storage.googleapis.com/crfm-helm-public/capabilities/benchmark_output/runs/v1.3.0/mmlu_pro:subset=all,use_chain_of_thought=true,use_few_shot=false,model=openai_gpt-4.1-nano-2025-04-14/stats.json
+  - https://storage.googleapis.com/crfm-helm-public/capabilities/benchmark_output/runs/v1.3.0/ifeval:model=openai_gpt-4.1-nano-2025-04-14/display_predictions.json
+verified_at: 2026-12-29

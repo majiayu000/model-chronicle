@@ -1,0 +1,48 @@
+id: ling-3-2-air
+name: Ling-3.2-air
+vendor: inclusionai
+family: ling-vl
+tier: mid
+generation: 3.2 Air
+predecessor: ling-3-0-flash-vl
+open_weights: true
+reasoning: true
+dates:
+  announced: 2026-11
+  ga: 2026-11
+  deprecated: null
+  retired: null
+specs:
+  context_window: 262144
+  max_output: null
+  modalities_in:
+    - text
+    - image
+    - video
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 124
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  active: 5.5
+  layers: 42
+  d: 2560
+  heads: 32
+  experts: 512
+  topk: 8
+  shared: 1
+  vocab: 157184
+  total: 124
+  source: https://huggingface.co/inclusionAI/Ling-3.2-air
+benchmarks: []
+highlights:
+  - 延续 Ling-3.0-flash-VL 的原生多模态架构，面向工作流自动化和专业文档推理。
+  - 支持图片、视频和文本联合输入，可开启思考模式。
+sources:
+  - https://huggingface.co/inclusionAI/Ling-3.2-air
+  - https://huggingface.co/inclusionAI/Ling-3.2-air/commits/main
+verified_at: 2026-12-29

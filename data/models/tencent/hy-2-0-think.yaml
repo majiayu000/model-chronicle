@@ -1,0 +1,39 @@
+id: hy-2-0-think
+name: Tencent HY 2.0 Think
+vendor: tencent
+family: hy
+tier: flagship
+generation: "2.0"
+predecessor: null
+open_weights: false
+reasoning: true
+dates:
+  announced: 2025-12-05
+  ga: 2025-12-05
+  deprecated: 2026-05-22
+  retired: 2026-06-22
+specs:
+  context_window: 256000
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 406
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  total: 406
+  active: 32
+  source: https://developer.cloud.tencent.com/article/2598835?policyId=1004
+benchmarks: []
+highlights:
+  - 在 T1 基础上改进强化学习策略，通过长度惩罚控制思维链开销
+  - 腾讯云于 2026 年 6 月 22 日停止原型号服务，建议迁移至 Hy3 preview
+sources:
+  - https://developer.cloud.tencent.com/article/2598835?policyId=1004
+  - https://cloud.tencent.com/announce/detail/2301
+verified_at: 2026-12-29

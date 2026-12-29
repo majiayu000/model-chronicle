@@ -1,0 +1,43 @@
+id: nemotron-sea-lion-v5-e4b
+name: Nemotron-SEA-LION-v5-E4B
+vendor: aisingapore
+family: sea-lion
+tier: small
+generation: "5"
+predecessor: null
+open_weights: true
+reasoning: true
+dates:
+  announced: 2026-11-18
+  ga: 2026-11-18
+  deprecated: null
+  retired: null
+specs:
+  context_window: 65536
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 8
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/aisingapore/Nemotron-SEA-LION-v5-E4B/blob/main/config.json
+  layers: 42
+  d: 2560
+  heads: 8
+  kv: 2
+  vocab: 262144
+benchmarks: []
+highlights:
+  - 基于 Nemotron 3.5 Bolt E4B，采用文本输入输出，支持设定思考预算
+  - 总参数约 8B，有效参数约 4B，面向设备端助手
+sources:
+  - https://sea-lion.ai/blog/announcing-sea-lion-v5-our-largest-model-frontier-level-performance-and-open/
+  - https://huggingface.co/aisingapore/Nemotron-SEA-LION-v5-E4B
+  - https://huggingface.co/aisingapore/Nemotron-SEA-LION-v5-E4B/blob/main/config.json
+verified_at: 2026-12-29

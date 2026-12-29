@@ -1,0 +1,50 @@
+id: qwen1-5-moe-a2-7b
+name: Qwen1.5-MoE-A2.7B
+vendor: qwen
+family: qwen
+tier: small
+generation: "1.5"
+predecessor: null
+open_weights: true
+dates:
+  announced: 2024-03-28
+  ga: 2024-03-28
+  deprecated: null
+  retired: null
+specs:
+  context_window: 8192
+  max_output: null
+  modalities_in: [text]
+  modalities_out: [text]
+  knowledge_cutoff: null
+  params_b: 14.3
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  total: 14.3
+  active: 2.7
+  source: https://huggingface.co/Qwen/Qwen1.5-MoE-A2.7B
+benchmarks:
+  - name: MMLU
+    score: 62.5
+    reported_by: vendor
+    source: https://qwenlm.github.io/blog/qwen1.5/
+    evaluation:
+      harness: 基础模型，5-shot
+  - name: HumanEval
+    score: 34.2
+    reported_by: vendor
+    source: https://qwenlm.github.io/blog/qwen1.5/
+    evaluation:
+      harness: 基础模型
+highlights:
+  - 从 Qwen-1.8B 继续训练，改用混合专家架构，每个 token 激活约 2.7B 参数
+  - 官方配置的最大位置数为 8,192
+sources:
+  - https://qwenlm.github.io/blog/qwen-moe/
+  - https://huggingface.co/Qwen/Qwen1.5-MoE-A2.7B/blob/main/config.json
+  - https://huggingface.co/Qwen/Qwen1.5-MoE-A2.7B
+  - https://qwenlm.github.io/blog/qwen1.5/
+verified_at: 2026-12-29

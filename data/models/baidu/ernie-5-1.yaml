@@ -1,0 +1,44 @@
+id: ernie-5-1
+name: ERNIE 5.1
+vendor: baidu
+family: ernie
+tier: flagship
+generation: "5.1"
+predecessor: ernie-5-0
+open_weights: false
+reasoning: true
+dates:
+  announced: 2026-04-30
+  ga: 2026-05-09
+  deprecated: null
+  retired: null
+specs:
+  context_window: 128000
+  max_output: 65536
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+price_history:
+  - observed_at: 2026-12-29
+    input_per_mtok: 0.56
+    output_per_mtok: 2.53
+    source: https://intl.cloud.baidu.com/en/doc/qianfan/s/Jm8r1826a-intl-en
+    note: 百度千帆国际推理服务，输入不超过 32K。超过 32K 至 128K 时输入 0.84、输出 3.10 美元 / 百万 token
+benchmarks: []
+highlights:
+  - 4 月 30 日披露预览版成绩，5 月 9 日在文心一言和星河社区开放正式版
+  - 继承文心 5.0 的知识，将总参数压缩到约三分之一，激活参数压缩到约一半
+  - 使用异步强化学习改进创作与智能体任务，可选择是否开启深度思考
+sources:
+  - https://ernie.baidu.com/zh/research/posts/ernie-5.1-preview-0430-release-on-lmarena/
+  - https://ernie.baidu.com/zh/research/posts/ernie-5.1-0508-release/
+  - https://ai.baidu.com/ai-doc/AISTUDIO/rm344erns
+  - https://cloud.baidu.com/doc/qianfan-api/s/5mwsodmx3?tab=guide
+  - https://intl.cloud.baidu.com/en/doc/qianfan/s/Jm8r1826a-intl-en
+verified_at: 2026-12-29

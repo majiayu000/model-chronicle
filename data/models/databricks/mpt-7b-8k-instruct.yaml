@@ -1,0 +1,38 @@
+id: mpt-7b-8k-instruct
+name: MPT-7B-8K-Instruct
+vendor: databricks
+family: mpt
+tier: small
+generation: 7B 8K Instruct
+predecessor: mpt-7b-instruct
+open_weights: true
+dates:
+  announced: 2023-07-18
+  ga: 2023-07-18
+  deprecated: null
+  retired: null
+specs:
+  context_window: 8192
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 7
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  tokens: 1.5
+  source: https://www.databricks.com/blog/long-context-mpt-7b-8k
+benchmarks: []
+highlights:
+  - MosaicML 在 8K 基座上微调长指令跟随能力，重点覆盖摘要和问答
+  - 适用于原版 2K 窗口容纳不下的文档
+sources:
+  - https://www.databricks.com/blog/long-context-mpt-7b-8k
+  - https://github.com/mosaicml/llm-foundry
+  - https://www.databricks.com/company/newsroom/press-releases/databricks-completes-acquisition-mosaicml
+verified_at: 2026-12-29

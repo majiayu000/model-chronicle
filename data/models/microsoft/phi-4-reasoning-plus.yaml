@@ -1,0 +1,66 @@
+id: phi-4-reasoning-plus
+name: Phi-4-reasoning-plus
+vendor: microsoft
+family: phi
+tier: flagship
+generation: 4 reasoning plus
+predecessor: null
+open_weights: true
+reasoning: true
+dates:
+  announced: 2025-04-30
+  ga: 2025-04-30
+  deprecated: null
+  retired: null
+specs:
+  context_window: 32768
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: 2025-03
+  params_b: 14
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/microsoft/Phi-4-reasoning-plus/blob/main/config.json
+  layers: 40
+  d: 5120
+  heads: 40
+  kv: 10
+  vocab: 100352
+benchmarks:
+  - name: AIME 2024
+    score: 81.3
+    reported_by: vendor
+    source: https://huggingface.co/microsoft/Phi-4-reasoning-plus
+  - name: AIME 2025
+    score: 78
+    reported_by: vendor
+    source: https://huggingface.co/microsoft/Phi-4-reasoning-plus
+  - name: GPQA Diamond
+    score: 68.9
+    reported_by: vendor
+    source: https://huggingface.co/microsoft/Phi-4-reasoning-plus
+  - name: MMLU-Pro
+    score: 76
+    reported_by: vendor
+    source: https://huggingface.co/microsoft/Phi-4-reasoning-plus
+highlights:
+  - 在 Phi-4-reasoning 的监督微调基础上继续强化学习，生成更长的推理过程
+  - 与原版同日发布，沿用 14B 稠密架构和 32K 上下文
+sources:
+  - https://azure.microsoft.com/en-us/blog/one-year-of-phi-small-language-models-making-big-leaps-in-ai/
+  - https://huggingface.co/microsoft/Phi-4-reasoning-plus
+  - https://huggingface.co/microsoft/Phi-4-reasoning-plus/blob/main/config.json
+  - https://prices.azure.com/api/retail/prices?%24filter=productName+eq+%27Azure+Phi+Models%27+and+armRegionName+eq+%27eastus%27+and+priceType+eq+%27Consumption%27
+verified_at: 2026-12-29
+price_history:
+  - observed_at: 2026-12-29
+    input_per_mtok: 0.125
+    output_per_mtok: 0.5
+    source: https://prices.azure.com/api/retail/prices?%24filter=productName+eq+%27Azure+Phi+Models%27+and+armRegionName+eq+%27eastus%27+and+priceType+eq+%27Consumption%27
+    note: Azure 美东区按量文本推理，每千 token 的标准零售价换算至每百万 token

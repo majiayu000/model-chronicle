@@ -12,7 +12,7 @@ dates:
   deprecated: null
   retired: null
 specs:
-  context_window: null
+  context_window: 32768
   max_output: null
   modalities_in:
   - text
@@ -23,10 +23,54 @@ specs:
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
+benchmarks:
+- name: MMLU
+  score: 76.6
+  reported_by: vendor
+  source: https://huggingface.co/internlm/internlm3-8b-instruct
+  evaluation:
+    harness: OpenCompass，0-shot
+- name: MMLU-Pro
+  score: 57.6
+  reported_by: vendor
+  source: https://huggingface.co/internlm/internlm3-8b-instruct
+  evaluation:
+    harness: OpenCompass，0-shot
+- name: GPQA Diamond
+  score: 37.4
+  reported_by: vendor
+  source: https://huggingface.co/internlm/internlm3-8b-instruct
+  evaluation:
+    harness: OpenCompass，0-shot
+- name: AIME 2024
+  score: 20
+  reported_by: vendor
+  source: https://huggingface.co/internlm/internlm3-8b-instruct
+  evaluation:
+    harness: OpenCompass，0-shot
+    reasoning_effort: Thinking Mode
+- name: HumanEval
+  score: 82.3
+  reported_by: vendor
+  source: https://huggingface.co/internlm/internlm3-8b-instruct
+  evaluation:
+    harness: OpenCompass，pass@1
 highlights:
-- 支持普通回答和深度思考模式
+- 可在普通对话和长思维链推理之间切换。
+- 训练使用 4 万亿个词元。标准配置为 32K，模型卡另外报告了 4K 至 128K 下的 RULER 测试结果。
 sources:
 - https://github.com/InternLM/InternLM
-verified_at: '2026-09-30'
+- https://huggingface.co/internlm/internlm3-8b-instruct
+- https://huggingface.co/internlm/internlm3-8b-instruct/blob/main/config.json
+- https://huggingface.co/internlm/internlm3-8b-instruct/blob/main/modeling_internlm3.py
+verified_at: '2026-12-29'
 reasoning: true
+arch:
+  type: dense
+  source: https://huggingface.co/internlm/internlm3-8b-instruct/blob/main/config.json
+  layers: 48
+  d: 4096
+  heads: 32
+  kv: 2
+  vocab: 128512
+  attn: GQA

@@ -1,0 +1,42 @@
+id: ring-2-6-1t
+name: Ring-2.6-1T
+vendor: inclusionai
+family: ring
+tier: flagship
+generation: 2.6 1T
+predecessor: ring-2-5-1t
+open_weights: true
+reasoning: true
+dates:
+  announced: 2026-05
+  ga: 2026-05
+  deprecated: null
+  retired: null
+specs:
+  context_window: 262144
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 1000
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  layers: 80
+  experts: 256
+  topk: 8
+  total: 1000
+  source: https://huggingface.co/inclusionAI/Ring-2.6-1T/blob/main/config.json
+benchmarks: []
+highlights:
+  - 推理强度可选 high 或 xhigh，支持在工具协作和高难任务之间切换。
+  - 使用异步强化学习训练，上下文可从 128K 扩至 256K。
+sources:
+  - https://huggingface.co/inclusionAI/Ring-2.6-1T
+  - https://huggingface.co/inclusionAI/Ring-2.6-1T/commits/main
+  - https://huggingface.co/inclusionAI/Ring-2.6-1T/blob/main/config.json
+verified_at: 2026-12-29

@@ -1,0 +1,35 @@
+id: sensenova-v6
+name: SenseNova V6
+vendor: sensetime
+family: sensenova
+tier: flagship
+generation: "6.0"
+predecessor: sensenova-5-5
+open_weights: false
+reasoning: true
+dates:
+  announced: 2025-04-10
+  ga: null
+  deprecated: null
+  retired: null
+specs:
+  context_window: null
+  max_output: null
+  modalities_in:
+    - text
+    - image
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+  - 通过多模态长思维链和强化学习训练，让模型结合图像与文字逐步推理。
+  - 引入全局记忆，支持连续多轮任务。
+sources:
+  - https://www.sensetime.com/cn/news/51169469
+  - https://www.sensetime.com/cn/research/51169893/
+verified_at: 2026-12-29

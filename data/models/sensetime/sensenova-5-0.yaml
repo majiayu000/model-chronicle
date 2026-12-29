@@ -1,0 +1,37 @@
+id: sensenova-5-0
+name: SenseNova 5.0
+vendor: sensetime
+family: sensenova
+tier: flagship
+generation: "5.0"
+predecessor: sensechat-v4
+open_weights: false
+dates:
+  announced: 2024-04-23
+  ga: null
+  deprecated: null
+  retired: null
+specs:
+  context_window: null
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 600
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  total: 600
+  source: https://www.sensetime.com/cn/news/51168386
+benchmarks: []
+highlights:
+  - 采用混合专家架构，官方称推理上下文约为 200K。
+  - 在知识问答、数学推理和代码生成上升级。
+sources:
+  - https://www.sensetime.com/cn/news/51168386
+  - https://www.sensetime.com/en/news/51167731
+verified_at: 2026-12-29

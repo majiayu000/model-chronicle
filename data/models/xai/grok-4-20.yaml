@@ -1,0 +1,47 @@
+id: grok-4-20
+name: Grok 4.20
+vendor: xai
+family: grok
+tier: flagship
+generation: "4.20"
+predecessor: grok-4-1
+open_weights: false
+reasoning: true
+dates:
+  announced: 2026-02-17
+  ga: 2026-03-10
+  deprecated: null
+  retired: null
+specs:
+  context_window: 1000000
+  max_output: null
+  modalities_in:
+    - text
+    - image
+    - pdf
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+price_history:
+  - observed_at: 2026-12-29
+    input_per_mtok: 1.25
+    output_per_mtok: 2.5
+    source: https://docs.grok.com/developers/models/grok-4.20
+    note: Grok API 实时标准文本价，提示少于 20 万 token，不含缓存。
+benchmarks: []
+highlights:
+  - 2 月以 Grok 4.2 名称开启产品公测，3 月 10 日以 Grok 4.20 上线 API
+  - 支持图文输入和工具调用，另有多智能体研究端点
+  - 百万 token 窗口取自原厂推理版 API 模型卡
+sources:
+  - https://docs.grok.com/developers/release-notes
+  - https://docs.grok.com/developers/models/grok-4.20
+  - https://docs.grok.com/developers/model-capabilities/text/multi-agent
+  - https://docs.grok.com/developers/files
+  - https://x.com/elonmusk/status/2023829664318583105
+  - https://www.kazuha.ai/sources/elon-musk/posts/2023829664318583105
+verified_at: 2026-12-29

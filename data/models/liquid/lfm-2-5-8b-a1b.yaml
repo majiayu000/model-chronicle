@@ -1,0 +1,53 @@
+id: lfm-2-5-8b-a1b
+name: LFM2.5-8B-A1B
+vendor: liquid
+family: lfm-thinking
+tier: mid
+generation: "2.5"
+predecessor: null
+open_weights: true
+reasoning: true
+dates:
+  announced: 2026-05-28
+  ga: 2026-05-28
+  deprecated: null
+  retired: null
+specs:
+  context_window: 128000
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 8.3
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  source: https://huggingface.co/LiquidAI/LFM2.5-8B-A1B/blob/main/config.json
+  layers: 24
+  d: 2048
+  heads: 32
+  kv: 8
+  experts: 32
+  topk: 4
+  vocab: 128000
+  total: 8.3
+  active: 1.5
+  tokens: 38
+  attn: GQA
+benchmarks:
+  - name: AIME 2025
+    score: 42.53
+    reported_by: vendor
+    source: https://huggingface.co/LiquidAI/LFM2.5-8B-A1B
+highlights:
+  - 通用文本推理模型，每个 token 激活 1.5B 参数，支持连续调用工具
+  - 在 LFM2-8B-A1B 基础上将预训练量从 12T 提高至 38T，窗口扩至 128,000 个 token
+sources:
+  - https://www.liquid.ai/blog/lfm2-5-8b-a1b
+  - https://huggingface.co/LiquidAI/LFM2.5-8B-A1B
+  - https://huggingface.co/LiquidAI/LFM2.5-8B-A1B/blob/main/config.json
+verified_at: 2026-12-29

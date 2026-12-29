@@ -1,0 +1,34 @@
+id: skylark-2-lite
+name: Skylark2 Lite
+vendor: bytedance
+family: skylark
+tier: small
+generation: "2"
+predecessor: skylark-lite
+open_weights: false
+dates:
+  announced: null
+  ga: 2024-01-12
+  deprecated: 2024-07-11
+  retired: 2025-04-15
+specs:
+  context_window: 8192
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+  - 方舟以 Skylark2-lite-8k 型号提供短上下文对话服务
+  - 方舟原公告列 2024 年 8 月 20 日下线，后续公告列存量接入点于 2025 年 4 月 15 日迁移
+  - 8K 端点转至 Doubao Lite 4K Browsing Intent，4K 端点转至 Doubao 1.5 Lite
+sources:
+  - https://docs.volcengine.com/docs/ark/model-release-announcement-2024?lang=zh
+  - https://docs.volcengine.com/docs/ark/model-deprecation-announcement-2024?lang=zh
+verified_at: 2026-12-29

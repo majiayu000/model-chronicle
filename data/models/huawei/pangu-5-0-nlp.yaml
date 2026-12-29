@@ -1,0 +1,32 @@
+id: pangu-5-0-nlp
+name: 盘古 5.0 NLP
+vendor: huawei
+family: pangu
+tier: flagship
+generation: "5.0"
+predecessor: pangu-3-0-nlp
+open_weights: false
+dates:
+  announced: 2024-06-21
+  ga: null
+  deprecated: null
+  retired: null
+specs:
+  context_window: null
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+  - 盘古 5.0 按端侧、低延迟推理、复杂任务及跨领域任务分为 E、P、U、S 四个系列。
+  - 将思维链与策略搜索结合，改进数学推理、任务规划和工具调用。
+sources:
+  - https://www.huaweicloud.com/intl/zh-cn/news/20240621000945888.html
+verified_at: 2026-12-29

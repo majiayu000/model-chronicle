@@ -1,0 +1,43 @@
+id: codegemma-1-1-7b-it
+name: CodeGemma 1.1 7B IT
+vendor: google
+family: codegemma
+tier: flagship
+generation: "1.1"
+predecessor: codegemma-7b
+open_weights: true
+dates:
+  announced: 2024-05-03
+  ga: 2024-05-03
+  deprecated: null
+  retired: null
+specs:
+  context_window: 8192
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 7
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://arxiv.org/html/2406.11409v1
+benchmarks:
+  - name: HumanEval
+    score: 60.4
+    reported_by: vendor
+    source: https://arxiv.org/html/2406.11409v1
+    evaluation:
+      harness: 指令微调版，Python
+highlights:
+  - 更新 7B 指令微调版，面向自然语言编程指令和对话
+sources:
+  - https://gemma.ai/models/releases/
+  - https://developers.googleblog.com/gemma-family-expands-with-models-tailored-for-developers-and-researchers/
+  - https://arxiv.org/html/2406.11409v1
+  - https://arxiv.org/html/2403.08295v1
+verified_at: 2026-12-29

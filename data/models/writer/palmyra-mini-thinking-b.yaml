@@ -1,0 +1,74 @@
+id: palmyra-mini-thinking-b
+name: Palmyra-mini-thinking-b
+vendor: writer
+family: palmyra-mini
+tier: small
+generation: thinking-b
+predecessor: null
+open_weights: true
+reasoning: true
+dates:
+  announced: 2025-09
+  ga: 2025-09
+  deprecated: null
+  retired: null
+specs:
+  context_window: 131072
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 1.7
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/Writer/palmyra-mini-thinking-b/blob/main/config.json
+  layers: 28
+  d: 1536
+  heads: 12
+  kv: 2
+  vocab: 151936
+benchmarks:
+  - name: MMLU-Pro
+    score: 55.49
+    reported_by: vendor
+    source: https://huggingface.co/Writer/palmyra-mini-thinking-b
+    evaluation:
+      harness: pass@1，64 次采样均值，temperature 0.6，top_p 0.95
+  - name: HumanEval
+    score: 7.32
+    reported_by: vendor
+    source: https://huggingface.co/Writer/palmyra-mini-thinking-b
+    evaluation:
+      harness: pass@1
+  - name: GPQA Diamond
+    score: 39.58
+    reported_by: vendor
+    source: https://huggingface.co/Writer/palmyra-mini-thinking-b
+    evaluation:
+      harness: pass@1，8 次采样
+  - name: AIME 2024
+    score: 59.43
+    reported_by: vendor
+    source: https://huggingface.co/Writer/palmyra-mini-thinking-b
+    evaluation:
+      harness: pass@1，64 次采样均值，temperature 0.6，top_p 0.95
+  - name: AIME 2025
+    score: 49.69
+    reported_by: vendor
+    source: https://huggingface.co/Writer/palmyra-mini-thinking-b
+    evaluation:
+      harness: pass@1，64 次采样均值，temperature 0.6，top_p 0.95
+highlights:
+  - 模型卡标明由 OpenReasoning-Nemotron-1.5B 微调，面向多步骤推理与代码生成
+  - 分别公布了单次采样、64 次采样均值和多数投票结果
+sources:
+  - https://writer.com/engineering/palmyra-mini-open-source-models/
+  - https://research.writer.com/catalog/palmyra-mini/
+  - https://huggingface.co/Writer/palmyra-mini-thinking-b
+  - https://huggingface.co/Writer/palmyra-mini-thinking-b/blob/main/config.json
+verified_at: 2026-12-29

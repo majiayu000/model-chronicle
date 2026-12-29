@@ -1,0 +1,53 @@
+id: magistral-medium-1-1
+name: Magistral Medium 1.1
+vendor: mistral
+family: magistral
+tier: mid
+generation: "1.1"
+predecessor: magistral-medium-1
+open_weights: false
+reasoning: true
+dates:
+  announced: 2025-07-24
+  ga: 2025-07-24
+  deprecated: 2025-10-31
+  retired: 2025-11-30
+specs:
+  context_window: 40000
+  max_output: null
+  modalities_in:
+    - text
+    - pdf
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks:
+  - name: AIME 2024
+    score: 72.03
+    reported_by: vendor
+    source: https://huggingface.co/mistralai/Magistral-Small-2507
+    evaluation:
+      harness: pass@1
+  - name: AIME 2025
+    score: 60.99
+    reported_by: vendor
+    source: https://huggingface.co/mistralai/Magistral-Small-2507
+    evaluation:
+      harness: pass@1
+  - name: GPQA Diamond
+    score: 71.46
+    reported_by: vendor
+    source: https://huggingface.co/mistralai/Magistral-Small-2507
+highlights:
+  - 保留 40K 上下文，改进多步推理的可靠性
+  - 通过 magistral-medium-2507 接口支持函数调用和文档问答
+sources:
+  - https://docs.mistral.ai/resources/release-notes/2025-07-24-magistral-1-1-release
+  - https://docs.mistral.ai/models/magistral-medium-1-1-25-07
+  - https://huggingface.co/mistralai/Magistral-Small-2507
+  - https://docs.mistral.ai/studio/document-processing/document-qna
+verified_at: 2026-12-29

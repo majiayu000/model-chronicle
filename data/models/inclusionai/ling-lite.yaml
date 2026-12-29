@@ -1,0 +1,58 @@
+id: ling-lite
+name: Ling-lite
+vendor: inclusionai
+family: ling
+tier: small
+generation: Lite
+predecessor: null
+open_weights: true
+dates:
+  announced: 2025-03
+  ga: 2025-03
+  deprecated: null
+  retired: null
+specs:
+  context_window: 131072
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 16.8
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  active: 2.75
+  total: 16.8
+  source: https://huggingface.co/inclusionAI/Ling-lite
+benchmarks:
+  - name: MMLU
+    score: 71.27
+    reported_by: vendor
+    source: https://huggingface.co/inclusionAI/Ling-lite
+    evaluation:
+      harness: Ling-lite-0220，5-shot EM
+  - name: HumanEval
+    score: 83.54
+    reported_by: vendor
+    source: https://huggingface.co/inclusionAI/Ling-lite
+    evaluation:
+      harness: Ling-lite-0220，0-shot Pass@1
+  - name: AIME 2024
+    score: 6.67
+    reported_by: vendor
+    source: https://huggingface.co/inclusionAI/Ling-lite
+    evaluation:
+      harness: Ling-lite-0220，0-shot Pass@1
+highlights:
+  - 首批百灵开源语言模型之一，激活约 27.5 亿参数。
+  - 4 月 15 日发布同名更新，基准列出官方对首版 Ling-lite-0220 的测量。
+sources:
+  - https://huggingface.co/inclusionAI/Ling-lite
+  - https://huggingface.co/inclusionAI/Ling-lite/commits/main
+  - https://github.com/inclusionAI/Ling
+  - https://arxiv.org/abs/2503.05139
+verified_at: 2026-12-29

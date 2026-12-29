@@ -1,0 +1,76 @@
+id: trinity-large-thinking
+name: Trinity Large Thinking
+vendor: arcee
+family: trinity
+tier: flagship
+generation: Large Thinking
+predecessor: trinity-large-preview
+open_weights: true
+reasoning: true
+dates:
+  announced: 2026-04-01
+  ga: 2026-04-01
+  deprecated: null
+  retired: null
+specs:
+  context_window: 512000
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 398
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: 0.9
+price_history:
+  - observed_at: 2026-08-13
+    input_per_mtok: 0.25
+    output_per_mtok: 0.8
+    source: https://www.arcee.ai/blog/open-models-api-beta
+    note: Arcee Open Models API 公测公告中的标准文本价。
+arch:
+  type: moe
+  source: https://huggingface.co/arcee-ai/Trinity-Large-Thinking/blob/main/config.json
+  layers: 60
+  d: 3072
+  heads: 48
+  kv: 8
+  vocab: 200192
+  experts: 256
+  topk: 4
+  shared: 1
+  total: 398
+  active: 13
+  ctxTrain: 8192
+benchmarks:
+  - name: MMLU-Pro
+    score: 83.4
+    reported_by: vendor
+    source: https://huggingface.co/arcee-ai/Trinity-Large-Thinking
+  - name: GPQA Diamond
+    score: 76.3
+    reported_by: vendor
+    source: https://huggingface.co/arcee-ai/Trinity-Large-Thinking
+  - name: AIME 2025
+    score: 96.3
+    reported_by: vendor
+    source: https://huggingface.co/arcee-ai/Trinity-Large-Thinking
+  - name: SWE-bench Verified
+    score: 63.2
+    reported_by: vendor
+    source: https://huggingface.co/arcee-ai/Trinity-Large-Thinking
+    evaluation:
+      harness: mini-swe-agent-v2
+highlights:
+  - 沿用 Large 的稀疏专家架构，加入长思维链训练和面向工具调用的强化学习
+  - 多轮工作流需保留先前的思考内容，以便延续规划和调用工具
+  - 模型卡标注扩展窗口为 512K，原厂 API 提供 256K
+sources:
+  - https://www.arcee.ai/blog/trinity-large-thinking
+  - https://www.arcee.ai/trinity
+  - https://huggingface.co/arcee-ai/Trinity-Large-Thinking
+  - https://huggingface.co/arcee-ai/Trinity-Large-Thinking/blob/main/config.json
+  - https://www.arcee.ai/blog/open-models-api-beta
+verified_at: 2026-12-29

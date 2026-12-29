@@ -1,0 +1,48 @@
+id: mai-code-2
+name: MAI Code 2
+vendor: microsoft
+family: mai-code
+tier: flagship
+generation: "2"
+predecessor: null
+open_weights: false
+reasoning: true
+dates:
+  announced: 2026-11-17
+  ga: 2026-11-17
+  deprecated: null
+  retired: null
+specs:
+  context_window: 1050000
+  max_output: 128000
+  modalities_in:
+    - text
+    - image
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 2800
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  total: 2800
+  active: 77
+  source: https://microsoft.ai/pdf/MAI-Code-2-And-MAI-Code-2-Flash-Model-Card.pdf?v=3
+benchmarks:
+  - name: GPQA Diamond
+    score: 93.43
+    reported_by: vendor
+    source: https://microsoft.ai/pdf/MAI-Code-2-And-MAI-Code-2-Flash-Model-Card.pdf?v=3
+    evaluation:
+      harness: 模型卡第 3.2.3.1 节，GPQA 行对应 Diamond 子集
+highlights:
+  - 面向跨文件实现、调试和界面开发，模型卡正文列 77B 激活参数，另计 3B 嵌入参数
+  - 支持图文输入与五档推理，输入最多 922,000 个 token，输出最多 128,000 个 token
+  - 在 GitHub Copilot 正式提供，可根据截图和界面草图生成代码
+sources:
+  - https://microsoft.ai/news/introducing-mai-code-2-and-mai-code-2-flash/
+  - https://microsoft.ai/pdf/MAI-Code-2-And-MAI-Code-2-Flash-Model-Card.pdf?v=3
+  - https://docs.github.com/en/copilot/reference/ai-models/supported-models
+verified_at: 2026-12-29

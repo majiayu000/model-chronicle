@@ -6,6 +6,7 @@ tier: small
 generation: "5.4"
 predecessor: gpt-5-nano
 open_weights: false
+reasoning: true
 dates:
   announced: 2026-03-17
   ga: 2026-03-17
@@ -17,18 +18,28 @@ specs:
   modalities_in:
     - text
     - image
+    - pdf
   modalities_out:
     - text
-  knowledge_cutoff: null
+  knowledge_cutoff: 2025-08
   params_b: null
   pricing:
     input_per_mtok: 0.2
     output_per_mtok: 1.25
-benchmarks: []
-highlights: []
+benchmarks:
+  - name: GPQA Diamond
+    score: 82.8
+    reported_by: vendor
+    source: https://openai.com/index/introducing-gpt-5-4-mini-and-nano/
+    evaluation:
+      benchmark_version: GPQA Diamond
+      reasoning_effort: xhigh
+highlights:
+  - 面向分类、抽取、排序和简单编程子任务
+  - API 计划于 2027 年 4 月 1 日停用，官方建议改用 GPT-6 Luna
 sources:
   - https://openai.com/index/introducing-gpt-5-4-mini-and-nano/
   - https://developers.openai.com/api/docs/models/gpt-5.4-nano
   - https://developers.openai.com/api/docs/deprecations
-verified_at: 2026-09-25
-reasoning: true
+  - https://developers.openai.com/api/docs/guides/file-inputs
+verified_at: 2026-12-29

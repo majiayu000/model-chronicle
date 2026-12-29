@@ -1,0 +1,83 @@
+id: ministral-3-3b
+name: Ministral 3 3B
+vendor: mistral
+family: ministral
+tier: small
+generation: "3"
+predecessor: ministral-3b
+open_weights: true
+reasoning: true
+dates:
+  announced: 2025-12-02
+  ga: 2025-12-02
+  deprecated: null
+  retired: null
+specs:
+  context_window: 256000
+  max_output: null
+  modalities_in:
+    - text
+    - image
+    - pdf
+  modalities_out:
+    - text
+  knowledge_cutoff: 2023-10
+  params_b: 3
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+price_history:
+  - observed_at: 2026-12-29
+    input_per_mtok: 0.1
+    output_per_mtok: 0.1
+    source: https://docs.mistral.ai/models/ministral-3-3b-25-12
+    note: 原厂托管 API 的标准文本价，推理版权重另行提供
+arch:
+  type: dense
+  layers: 26
+  d: 3072
+  heads: 32
+  kv: 8
+  vocab: 131072
+  source: https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512/raw/main/config.json
+benchmarks:
+  - name: AIME 2025
+    score: 72.1
+    reported_by: vendor
+    source: https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512
+    model_snapshot: Ministral 3 3B（推理版）
+    evaluation:
+      harness: 推理版
+  - name: AIME 2024
+    score: 77.5
+    reported_by: vendor
+    source: https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512
+    model_snapshot: Ministral 3 3B（推理版）
+    evaluation:
+      harness: 推理版
+  - name: GPQA Diamond
+    score: 53.4
+    reported_by: vendor
+    source: https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512
+    model_snapshot: Ministral 3 3B（推理版）
+    evaluation:
+      harness: 推理版
+  - name: MMLU
+    score: 70.7
+    reported_by: vendor
+    source: https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512
+    evaluation:
+      harness: 基础版，5-shot
+    model_snapshot: Ministral 3 3B（基础版）
+highlights:
+  - 面向设备端的最小版本，采用稠密架构，支持 256K 图文上下文
+  - 基础版、指令版和推理版分别提供权重，均支持图像输入
+sources:
+  - https://mistral.ai/news/mistral-3/
+  - https://docs.mistral.ai/resources/release-notes/2025-12-02-mistral-large-3-and-ministral-3-release
+  - https://docs.mistral.ai/models/ministral-3-3b-25-12
+  - https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512/raw/main/config.json
+  - https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512
+  - https://docs.mistral.ai/studio/document-processing/document-qna
+  - https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512/raw/main/SYSTEM_PROMPT.txt
+verified_at: 2026-12-29

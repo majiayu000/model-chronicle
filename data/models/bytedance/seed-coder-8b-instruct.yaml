@@ -1,0 +1,48 @@
+id: seed-coder-8b-instruct
+name: Seed-Coder-8B-Instruct
+vendor: bytedance
+family: seed-code
+tier: small
+generation: 8B
+predecessor: null
+open_weights: true
+reasoning: false
+dates:
+  announced: 2025-05-08
+  ga: 2025-05-08
+  deprecated: null
+  retired: null
+specs:
+  context_window: 32768
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 8
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  total: 8
+  attn: GQA
+  layers: 32
+  d: 4096
+  heads: 32
+  kv: 8
+  vocab: 155136
+  source: https://huggingface.co/ByteDance-Seed/Seed-Coder-8B-Instruct/blob/main/config.json
+benchmarks:
+  - name: HumanEval
+    score: 84.8
+    reported_by: vendor
+    source: https://huggingface.co/ByteDance-Seed/Seed-Coder-8B-Instruct
+highlights:
+  - 指令版支持代码生成、补全及修复，配置文件给出 32K 上下文
+sources:
+  - https://github.com/ByteDance-Seed/Seed-Coder
+  - https://huggingface.co/ByteDance-Seed/Seed-Coder-8B-Instruct
+  - https://huggingface.co/ByteDance-Seed/Seed-Coder-8B-Instruct/blob/main/config.json
+verified_at: 2026-12-29

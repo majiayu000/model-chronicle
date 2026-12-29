@@ -1,0 +1,48 @@
+id: gpt-5-codex
+name: GPT-5-Codex
+vendor: openai
+family: codex
+tier: flagship
+generation: "5"
+predecessor: codex-1
+open_weights: false
+reasoning: true
+dates:
+  announced: 2025-09-15
+  ga: 2025-09-15
+  deprecated: 2026-04-22
+  retired: 2026-07-23
+specs:
+  context_window: 400000
+  max_output: 128000
+  modalities_in:
+    - text
+    - image
+    - pdf
+  modalities_out:
+    - text
+  knowledge_cutoff: 2024-09
+  params_b: null
+  pricing:
+    input_per_mtok: 1.25
+    output_per_mtok: 10
+benchmarks:
+  - name: SWE-bench Verified
+    score: 74.5
+    reported_by: vendor
+    source: https://openai.com/index/introducing-upgrades-to-codex/
+    evaluation:
+      benchmark_version: SWE-bench Verified（500 题）
+      reasoning_effort: high
+highlights:
+  - 针对长期编程与代码评审训练，可根据任务难度调整思考时间
+  - 9 月 15 日在 Codex 推出，9 月 23 日开放 Responses API，定价与 GPT-5 相同
+  - API 停用时，官方建议改用 GPT-5.6 Sol
+sources:
+  - https://openai.com/index/introducing-upgrades-to-codex/
+  - https://developers.openai.com/api/docs/changelog
+  - https://openai.com/index/introducing-gpt-5-for-developers/
+  - https://developers.openai.com/api/docs/models/gpt-5-codex
+  - https://developers.openai.com/api/docs/guides/file-inputs
+  - https://developers.openai.com/api/docs/deprecations
+verified_at: 2026-12-29

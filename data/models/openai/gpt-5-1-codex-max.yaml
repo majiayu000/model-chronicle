@@ -1,0 +1,47 @@
+id: gpt-5-1-codex-max
+name: GPT-5.1-Codex-Max
+vendor: openai
+family: codex
+tier: flagship
+generation: 5.1 Max
+predecessor: gpt-5-1-codex
+open_weights: false
+reasoning: true
+dates:
+  announced: 2025-11-19
+  ga: 2025-11-19
+  deprecated: 2026-04-22
+  retired: 2026-07-23
+specs:
+  context_window: 400000
+  max_output: 128000
+  modalities_in:
+    - text
+    - image
+    - pdf
+  modalities_out:
+    - text
+  knowledge_cutoff: 2024-09
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks:
+  - name: SWE-bench Verified
+    score: 77.9
+    reported_by: vendor
+    source: https://openai.com/index/gpt-5-1-codex-max/
+    evaluation:
+      benchmark_version: SWE-bench Verified（500 题）
+      reasoning_effort: xhigh
+highlights:
+  - 在训练中学习压缩历史上下文，支持跨多个窗口持续重构和调试
+  - 11 月 19 日在 Codex 产品中推出，12 月 4 日上线 Responses API
+  - API 停用时，官方建议改用 GPT-5.6 Sol
+sources:
+  - https://openai.com/index/gpt-5-1-codex-max/
+  - https://developers.openai.com/api/docs/changelog
+  - https://developers.openai.com/api/docs/models/gpt-5.1-codex-max
+  - https://developers.openai.com/api/docs/guides/file-inputs
+  - https://developers.openai.com/api/docs/deprecations
+verified_at: 2026-12-29

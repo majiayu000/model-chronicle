@@ -1,0 +1,33 @@
+id: hcx-dash-001
+name: HyperCLOVA X DASH (HCX-DASH-001)
+vendor: naver
+family: hyperclova-x
+tier: small
+generation: DASH-001
+predecessor: null
+open_weights: false
+dates:
+  announced: 2024-04-25
+  ga: 2024-04-25
+  deprecated: null
+  retired: null
+specs:
+  context_window: 4096
+  max_output: 4096
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+  - DASH 系列首款轻量模型，面向简单任务
+  - 在 CLOVA Studio 上线时用量费用为 HCX-003 的五分之一
+sources:
+  - https://www.navercorp.com/en/media/pressReleasesDetail?seq=31747
+  - https://guide.ncloud-docs.com/docs/en/clovastudio-model
+verified_at: 2026-12-29

@@ -1,0 +1,36 @@
+id: gigachat
+name: GigaChat
+vendor: sber
+family: gigachat
+tier: flagship
+generation: "1"
+predecessor: null
+open_weights: false
+dates:
+  announced: 2023-04-24
+  ga: 2023-09-05
+  deprecated: null
+  retired: null
+specs:
+  context_window: null
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+    - image
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+  - 俄语对话助手，支持写作、编程和问答，图像由配套的 Kandinsky 模型生成
+  - 首发采用邀请测试，9 月 5 日向所有用户开放
+sources:
+  - https://www.sberbank.ru/ru/sberpress/all/article?blockID=1303&lang=ru&newsID=8d5ab003-3d9d-4342-abdb-693a6d99a47d&regionID=77&type=NEWS
+  - https://www.sberbank.com/ru/news-and-media/press-releases/article?blockID=7&lang=ru&newsID=51d951d9-3961-489a-9edb-c7d7b284a659&regionID=77&type=NEWS
+  - https://habr.com/ru/articles/810959/
+  - https://habr.com/ru/news/758984/
+verified_at: 2026-12-29

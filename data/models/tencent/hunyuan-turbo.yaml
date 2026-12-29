@@ -1,0 +1,35 @@
+id: hunyuan-turbo
+name: Hunyuan-Turbo
+vendor: tencent
+family: hunyuan
+tier: flagship
+generation: Turbo
+predecessor: hunyuan
+open_weights: false
+dates:
+  announced: 2024-09-05
+  ga: 2024-09-05
+  deprecated: null
+  retired: null
+specs:
+  context_window: null
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  source: https://cloud.tencent.com/product/events/detail/5934
+benchmarks: []
+highlights:
+  - 采用新的混合专家结构，提升多轮对话、数学计算和中文写作能力
+sources:
+  - https://cloud.tencent.com/product/events/detail/5934
+  - https://developer.cloud.tencent.com/article/2449690
+verified_at: 2026-12-29

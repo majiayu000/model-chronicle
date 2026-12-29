@@ -1,0 +1,40 @@
+id: codex-mini
+name: Codex mini
+vendor: openai
+family: codex
+tier: small
+generation: mini
+predecessor: null
+open_weights: false
+reasoning: true
+dates:
+  announced: 2025-05-15
+  ga: 2025-05-15
+  deprecated: 2025-11-17
+  retired: 2026-02-12
+specs:
+  context_window: 200000
+  max_output: 100000
+  modalities_in:
+    - text
+    - image
+    - pdf
+  modalities_out:
+    - text
+  knowledge_cutoff: 2024-06
+  params_b: null
+  pricing:
+    input_per_mtok: 1.5
+    output_per_mtok: 6
+benchmarks: []
+highlights:
+  - 基于 o4-mini 优化代码问答和编辑，以 codex-mini-latest 提供 API 服务
+  - API 日志记载 5 月 15 日上线，次日的 Codex 发布文章介绍了 CLI 默认模型
+  - API 停用时，官方建议改用 GPT-5-Codex-Mini
+sources:
+  - https://developers.openai.com/api/docs/changelog
+  - https://openai.com/index/introducing-codex/
+  - https://developers.openai.com/api/docs/models/codex-mini-latest
+  - https://developers.openai.com/api/docs/guides/file-inputs
+  - https://developers.openai.com/api/docs/deprecations
+verified_at: 2026-12-29

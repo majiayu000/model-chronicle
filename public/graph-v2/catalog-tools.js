@@ -36,23 +36,86 @@
       )
       .map((x) => x.m);
   }
-  function filter(models, options) {
-    return models.filter((m) => {
-      const date = m.dates.ga || m.dates.announced;
+  function filter(
+    models,
+    options,
+    asOf = new Date().toISOString().slice(0, 10),
+  ) {
+    const atLeast = (value, min) =>
+      min == null || min === "" || (value != null && value >= min);
+    const atMost = (value, max) =>
+      max == null || max === "" || (value != null && value <= max);
+    const reached = (date) =>
+      date && (date.length === 7 ? date < asOf.slice(0, 7) : date <= asOf);
+    const release = (m) => m.dates.ga || m.dates.announced;
+    const matches = models.filter((m) => {
+      const date = release(m);
       const start = date.length === 7 ? date + "-01" : date;
       const end = date.length === 7 ? date + "-31" : date;
       return (
         (!options.vendor || m.vendor === options.vendor) &&
         (!options.modality ||
           m.specs.modalities_in.includes(options.modality)) &&
+        (!options.produces ||
+          m.specs.modalities_out.includes(options.produces)) &&
         (!options.open || m.open_weights) &&
-        (!options.context ||
-          (m.specs.context_window != null &&
-            m.specs.context_window >= options.context)) &&
+        (!options.reasoning || m.reasoning === true) &&
+        (!options.exclude ||
+          !(reached(m.dates.deprecated) || reached(m.dates.retired))) &&
+        atLeast(m.specs.context_window, options.context) &&
+        atLeast(m.specs.max_output, options.output) &&
+        atMost(m.specs.pricing.input_per_mtok, options.inputPrice) &&
+        atMost(m.specs.pricing.output_per_mtok, options.outputPrice) &&
         (!options.from || end >= options.from) &&
         (!options.to || start <= options.to)
       );
     });
+    // Keep search relevance for ties, with unverified specifications last.
+    const numeric = (get, order) =>
+      matches.sort((a, b) => {
+        const x = get(a),
+          y = get(b);
+        if (x == null || y == null)
+          return Number(x == null) - Number(y == null);
+        return order * (x - y);
+      });
+    switch (options.sort) {
+      case "newest":
+        return matches.sort((a, b) => release(b).localeCompare(release(a)));
+      case "oldest":
+        return matches.sort((a, b) => release(a).localeCompare(release(b)));
+      case "context":
+        return numeric((m) => m.specs.context_window, -1);
+      case "output":
+        return numeric((m) => m.specs.max_output, -1);
+      case "inputPrice":
+        return numeric((m) => m.specs.pricing.input_per_mtok, 1);
+      case "outputPrice":
+        return numeric((m) => m.specs.pricing.output_per_mtok, 1);
+      default:
+        return matches;
+    }
+  }
+  function priceOptions(m) {
+    const choices = [];
+    if (
+      m.specs.pricing.input_per_mtok != null &&
+      m.specs.pricing.output_per_mtok != null
+    )
+      choices.push({
+        ...m.specs.pricing,
+        key: "launch",
+        label: `发布价 · ${m.dates.ga || m.dates.announced}（型号发布日期）`,
+        sources: m.sources,
+      });
+    for (const p of m.price_history || [])
+      choices.push({
+        ...p,
+        key: p.observed_at,
+        label: `历史观测 · ${p.observed_at}`,
+        sources: [p.source],
+      });
+    return choices;
   }
   function estimate(price, input, output, requests) {
     if (price.input_per_mtok == null || price.output_per_mtok == null)
@@ -77,6 +140,11 @@
       "output_launch_price",
       "verified_at",
       "sources",
+      "modalities_in",
+      "open_weights",
+      "reasoning",
+      "deprecated",
+      "retired",
     ];
     const quote = (v) => {
       const text = String(v ?? "");
@@ -102,6 +170,11 @@
           m.specs.pricing.output_per_mtok,
           m.verified_at,
           m.sources.join(" | "),
+          m.specs.modalities_in.join(" | "),
+          m.open_weights,
+          m.reasoning,
+          m.dates.deprecated,
+          m.dates.retired,
         ]),
       ]
         .map((r) => r.map(quote).join(","))
@@ -118,5 +191,13 @@
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
-  window.MCCatalog = { normalize, search, filter, estimate, csv, download };
+  window.MCCatalog = {
+    normalize,
+    search,
+    filter,
+    priceOptions,
+    estimate,
+    csv,
+    download,
+  };
 })();

@@ -3,29 +3,61 @@ name: QwQ-32B
 vendor: qwen
 family: qwq
 tier: mid
-generation: 32B
+generation: "32B"
 predecessor: qwq-32b-preview
 open_weights: true
 reasoning: true
 dates:
   announced: 2025-03-06
   ga: 2025-03-06
-  deprecated: null
-  retired: null
+  deprecated: 2026-04-13
+  retired: 2026-05-13
 specs:
-  context_window: null
+  context_window: 131072
   max_output: null
-  modalities_in:
-    - text
-  modalities_out:
-    - text
+  modalities_in: [text]
+  modalities_out: [text]
   knowledge_cutoff: null
-  params_b: null
+  params_b: 32.5
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
-highlights: []
+arch:
+  type: dense
+  total: 32.5
+  layers: 64
+  heads: 40
+  kv: 8
+  attn: GQA
+  d: 5120
+  source: https://huggingface.co/Qwen/QwQ-32B
+benchmarks:
+  - name: GPQA Diamond
+    score: 65.6
+    reported_by: vendor
+    source: https://arxiv.org/pdf/2505.09388
+    evaluation:
+      harness: QwQ-32B，Qwen3 技术报告表 13 对照列
+  - name: AIME 2024
+    score: 79.5
+    reported_by: vendor
+    source: https://arxiv.org/pdf/2505.09388
+    evaluation:
+      harness: QwQ-32B，Qwen3 技术报告表 13 对照列
+  - name: AIME 2025
+    score: 69.5
+    reported_by: vendor
+    source: https://arxiv.org/pdf/2505.09388
+    evaluation:
+      harness: QwQ-32B，Qwen3 技术报告表 13 对照列
+highlights:
+  - 使用强化学习提升推理能力，支持 131,072 token 上下文。官方建议输入超过 8,192 token 时启用 YaRN
+  - 百炼已停用 qwq-32b 接口，公开权重仍可下载
 sources:
   - https://qwenlm.github.io/blog/qwq-32b/
-verified_at: 2026-09-25
+  - https://huggingface.co/Qwen/QwQ-32B
+  - https://help.aliyun.com/zh/model-studio/model-depreciation
+  - https://www.aliyun.com/notice/118178
+  - https://huggingface.co/Qwen/QwQ-32B/blob/main/config.json
+  - https://arxiv.org/pdf/2505.09388
+verified_at: 2026-12-29

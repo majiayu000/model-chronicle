@@ -1,0 +1,43 @@
+id: apertus-sea-lion-v4-8b-it
+name: Apertus-SEA-LION-v4-8B-IT
+vendor: aisingapore
+family: sea-lion
+tier: small
+generation: "4"
+predecessor: llama-sea-lion-v3-5-8b-r
+open_weights: true
+dates:
+  announced: 2026-02-05
+  ga: 2026-02-05
+  deprecated: null
+  retired: null
+specs:
+  context_window: 65536
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 8
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/aisingapore/Apertus-SEA-LION-v4-8B-IT/blob/main/config.json
+  layers: 32
+  d: 4096
+  heads: 32
+  kv: 8
+  vocab: 131072
+  attn: GQA
+benchmarks: []
+highlights:
+  - 基于瑞士的 Apertus-8B-Instruct，面向东南亚 7 种语言做后训练
+  - 同步公开后训练数据及 SEA-HELM 评测代码与数据
+sources:
+  - https://sea-lion.ai/blog/two-paths-to-open-small-and-efficient-ai-announcing-apertus-and-gemma-sea-lion-v4-models/
+  - https://huggingface.co/aisingapore/Apertus-SEA-LION-v4-8B-IT
+  - https://huggingface.co/aisingapore/Apertus-SEA-LION-v4-8B-IT/blob/main/config.json
+verified_at: 2026-12-29

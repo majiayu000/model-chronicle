@@ -1,0 +1,70 @@
+id: openpangu-ultra-moe-718b
+name: openPangu-Ultra-MoE-718B
+vendor: huawei
+family: openpangu
+tier: flagship
+generation: Ultra MoE 718B
+predecessor: null
+open_weights: true
+reasoning: true
+dates:
+  announced: 2025-08
+  ga: 2025-08
+  deprecated: null
+  retired: null
+specs:
+  context_window: 131072
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 718
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  active: 39
+  attn: MLA
+  mtp: true
+  total: 718
+  source: https://gitcode.com/openpangu/openpangu-ultra-moe-718b-model
+benchmarks:
+  - name: MMLU-Pro
+    score: 82.4
+    reported_by: vendor
+    source: https://gitcode.com/openpangu/openpangu-ultra-moe-718b-model
+    evaluation:
+      reasoning_effort: 慢思考
+      harness: Exact Match
+  - name: GPQA Diamond
+    score: 76.77
+    reported_by: vendor
+    source: https://gitcode.com/openpangu/openpangu-ultra-moe-718b-model
+    evaluation:
+      reasoning_effort: 慢思考
+      harness: Avg@4
+  - name: AIME 2025
+    score: 75.21
+    reported_by: vendor
+    source: https://gitcode.com/openpangu/openpangu-ultra-moe-718b-model
+    evaluation:
+      reasoning_effort: 慢思考
+      harness: Avg@16
+  - name: AIME 2024
+    score: 80.21
+    reported_by: vendor
+    source: https://gitcode.com/openpangu/openpangu-ultra-moe-718b-model
+    evaluation:
+      reasoning_effort: 慢思考
+      harness: Avg@16
+highlights:
+  - 在昇腾平台上以约 19 万亿词元从头训练，支持快慢思考切换。
+  - 每个词元激活约 390 亿参数，采用多头潜在注意力和多词元预测。
+sources:
+  - https://gitcode.com/openpangu/openpangu-ultra-moe-718b-model
+  - https://gitcode.com/openpangu/openpangu-ultra-moe-718b-model/commits/main
+  - https://huggingface.co/openpangu/openPangu-Ultra-MoE-718B-model/blob/main/config.json
+verified_at: 2026-12-29

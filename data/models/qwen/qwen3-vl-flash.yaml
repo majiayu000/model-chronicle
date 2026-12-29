@@ -1,0 +1,33 @@
+id: qwen3-vl-flash
+name: Qwen3-VL-Flash
+vendor: qwen
+family: qwen-vl
+tier: small
+generation: "3"
+predecessor: null
+open_weights: false
+reasoning: true
+dates:
+  announced: 2025-10-14
+  ga: 2025-10-14
+  deprecated: null
+  retired: 2026-10-10
+specs:
+  context_window: null
+  max_output: null
+  modalities_in: [text, image, video]
+  modalities_out: [text]
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+  - 百炼北京推出的小型视觉语言模型，支持思考模式切换、长视频分析与二维和三维定位
+  - 百炼已停用 qwen3-vl-flash 接口
+sources:
+  - https://help.aliyun.com/zh/model-studio/newly-released-models
+  - https://help.aliyun.com/zh/model-studio/model-depreciation
+  - https://www.alibabacloud.com/help/en/model-studio/model-depreciation
+verified_at: 2026-12-29

@@ -11,9 +11,9 @@ dates:
   announced: 2026-11-16
   ga: 2026-11-16
   deprecated: null
-  retired: null
+  retired: 2026-12-24
 specs:
-  context_window: 1000000
+  context_window: 1048576
   max_output: 64000
   modalities_in:
     - text
@@ -27,14 +27,46 @@ specs:
     output_per_mtok: 0.281
 arch:
   type: moe
-  total: 224
   active: 12
+  layers: 42
+  d: 3072
+  vocab: 120832
+  experts: 512
+  topk: 16
+  shared: 1
+  vision: adapter
   source: https://huggingface.co/tencent/Hy4-flash
-benchmarks: []
+  attn: MLA
+benchmarks:
+  - name: Terminal-Bench 4.0
+    score: 15.152
+    reported_by: third_party
+    source: https://www.vals.ai/benchmarks/terminal-bench-4
+    model_snapshot: tencent/hy4-flash
+    evaluation:
+      benchmark_version: Terminal-Bench 4.0 · 全部 66 题 · 4.0 验证器
+      tools: true
+      harness: Vals AI · mini-swe-agent · 仅 Bash · Harbor / Daytona · 每题 8 小时，无步数或费用上限，全部测试通过才计分 · 3 轮 pass@1 取平均（avg@3） · temperature、top_p 未列数值
+  - name: Terminal-Bench 4.0
+    score: 19.2
+    reported_by: vendor
+    source: https://huggingface.co/tencent/Hy4-flash
+    evaluation:
+      benchmark_version: Terminal-Bench 4.0
+      reasoning_effort: high
+      tools: true
+      harness: 腾讯自测，Claude Code，每次最多 500 轮、13 小时，使用 16 个 CPU 和 32 GB 内存，3 道依赖 GPU 的任务各配一张 H100
 highlights:
-  - Hy4 系列低成本型号，支持图像输入与百万 token 上下文，已公开权重
+  - 支持图像理解和百万 token 上下文，每个 token 激活约 12B 参数
+  - 腾讯首发稿列总参数 224B，开放权重模型卡列 220B，两者均含约 64B Engram 参数
+  - 12 月 24 日起，TokenHub 原 hy4-flash 接口改为调用 Hy4.1 flash，原版权重仍可下载
 sources:
   - https://www.tencent.com/tencent-launches-hy4-flash-to-power-high-speed-cost-efficient-ai-deployment-for-everyday-workflows/
   - https://huggingface.co/tencent/Hy4-flash
   - https://cloud.tencent.com/document/product/1823/130051
-verified_at: 2026-11-24
+  - https://hy.tencent.com/research/hy4-flash
+  - https://cloud.tencent.com/document/product/1823/130675
+  - https://www.vals.ai/benchmarks/terminal-bench-4
+  - https://www.prnewswire.com/news-releases/tencent-launches-hy4-flash-to-power-high-speed-cost-efficient-ai-deployment-for-everyday-workflows-302941875.html
+  - https://developer.cloud.tencent.com/techpedia/2602
+verified_at: 2026-12-29

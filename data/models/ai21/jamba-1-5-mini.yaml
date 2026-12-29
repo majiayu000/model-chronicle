@@ -13,19 +13,52 @@ dates:
   retired: null
 specs:
   context_window: 256000
-  max_output: null
+  max_output: 4096
   modalities_in:
   - text
   modalities_out:
   - text
-  knowledge_cutoff: null
-  params_b: null
+  knowledge_cutoff: 2024-03
+  params_b: 52
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
+arch:
+  type: moe
+  total: 52
+  active: 12
+  source: https://arxiv.org/html/2408.12570v1
+benchmarks:
+- name: MMLU
+  score: 69.7
+  reported_by: vendor
+  source: https://arxiv.org/html/2408.12570v1
+  evaluation:
+    harness: 技术报告表 2，5-shot
+- name: MMLU-Pro
+  score: 39.8
+  reported_by: vendor
+  source: https://arxiv.org/html/2408.12570v1
+  evaluation:
+    harness: 技术报告表 2，5-shot
+- name: HumanEval
+  score: 62.8
+  reported_by: vendor
+  source: https://arxiv.org/html/2408.12570v1
+  evaluation:
+    harness: 技术报告表 2，pass@1
 highlights:
-- 256K 长上下文，支持私有部署
+- 在初代 Jamba 基础上更新并进行指令微调，每次激活 120 亿参数
+- 支持函数调用、JSON 输出和基于所给资料作答
+- AI21 将 jamba-mini-1.5-2024-08 的弃用日期列为 2025 年 5 月 6 日，下载权重需登录并接受条款
+- Azure 和 Bedrock 最多输出 4,096 个 token，AWS 列出的 us-east-1 端点终止日为 2026 年 11 月 26 日
 sources:
 - https://www.ai21.com/blog/announcing-jamba-model-family/
-verified_at: '2026-09-30'
+- https://huggingface.co/ai21labs/AI21-Jamba-Mini-1.5
+- https://arxiv.org/html/2408.12570v1
+- https://docs.ai21.com/docs/jamba-foundation-models
+- https://learn.microsoft.com/en-us/azure/machine-learning/how-to-deploy-models-mistral
+- https://docs.aws.amazon.com/bedrock/latest/userguide/model-parameters-jamba.html
+- https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-ai21-labs-jamba-1-5-mini.html
+- https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle-legacy.html
+verified_at: '2026-12-29'

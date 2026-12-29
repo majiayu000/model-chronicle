@@ -4,7 +4,7 @@ vendor: ai21
 family: jamba
 tier: mid
 generation: 1 Instruct
-predecessor: null
+predecessor: jamba
 open_weights: false
 dates:
   announced: '2024-05-02'
@@ -13,7 +13,7 @@ dates:
   retired: null
 specs:
   context_window: 256000
-  max_output: null
+  max_output: 4096
   modalities_in:
   - text
   modalities_out:
@@ -23,9 +23,19 @@ specs:
   pricing:
     input_per_mtok: null
     output_per_mtok: null
+arch:
+  type: moe
+  source: https://www.ai21.com/research/jamba-a-hybrid-transformer-mamba-language-model/
 benchmarks: []
 highlights:
-- 指令跟随版本，以公开预览形式提供
+- 在 Jamba 基础上增加指令微调、多轮聊天和安全约束，5 月 2 日在 AI21 平台开启公开预览
+- 6 月 20 日 Azure AI 上线时列出 70K 窗口，6 月 26 日 Bedrock 版列出 256K，后者单次最多输出 4,096 个 token
+- 7 月 24 日 Snowflake Cortex 正式开放，AI21 自有平台结束预览的日期未确认
 sources:
 - https://www.ai21.com/blog/announcing-jamba-instruct/
-verified_at: '2026-09-30'
+- https://www.ai21.com/blog/jamba-instruct-microsoft-azure-ai/
+- https://www.ai21.com/blog/jamba-instruct-amazon-bedrock/
+- https://www.ai21.com/blog/jamba-instruct-on-snowflake-cortex-ai/
+- https://www.ai21.com/research/jamba-a-hybrid-transformer-mamba-language-model/
+- https://docs.aws.amazon.com/bedrock/latest/userguide/model-parameters-jamba.html
+verified_at: '2026-12-29'

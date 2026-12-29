@@ -18,16 +18,27 @@ specs:
   modalities_in:
     - text
     - image
+    - pdf
   modalities_out:
     - text
-  knowledge_cutoff: null
+  knowledge_cutoff: 2025-08
   params_b: null
   pricing:
     input_per_mtok: 2.5
     output_per_mtok: 15
-benchmarks: []
-highlights: []
+benchmarks:
+  - name: GPQA Diamond
+    score: 92.8
+    reported_by: vendor
+    source: https://openai.com/index/introducing-gpt-5-4/
+    evaluation:
+      benchmark_version: GPQA Diamond
+      reasoning_effort: xhigh
+highlights:
+  - 融合 GPT-5.3-Codex 的编程能力，支持原生计算机操作和工具搜索
+  - 输入超过 272,000 token 时，整次请求的输入和输出分别按标准单价的 2 倍和 1.5 倍计费
 sources:
   - https://openai.com/index/introducing-gpt-5-4/
   - https://developers.openai.com/api/docs/models/gpt-5.4
-verified_at: 2026-09-25
+  - https://developers.openai.com/api/docs/guides/file-inputs
+verified_at: 2026-12-29

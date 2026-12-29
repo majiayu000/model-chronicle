@@ -1,0 +1,55 @@
+id: qwen3-omni-30b-a3b-instruct
+name: Qwen3-Omni-30B-A3B-Instruct
+vendor: qwen
+family: qwen-omni
+tier: mid
+generation: "3"
+predecessor: qwen2-5-omni-7b
+open_weights: true
+reasoning: false
+dates:
+  announced: 2025-09-22
+  ga: 2025-09-22
+  deprecated: null
+  retired: null
+specs:
+  context_window: 65536
+  max_output: null
+  modalities_in: [text, image, audio, video]
+  modalities_out: [text, audio]
+  knowledge_cutoff: null
+  params_b: 30
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  layers: 48
+  d: 2048
+  heads: 32
+  kv: 4
+  experts: 128
+  topk: 8
+  source: https://huggingface.co/Qwen/Qwen3-Omni-30B-A3B-Instruct/blob/main/config.json
+benchmarks:
+  - name: MMMU
+    score: 69.1
+    reported_by: vendor
+    source: https://huggingface.co/Qwen/Qwen3-Omni-30B-A3B-Instruct
+    evaluation:
+      reasoning_effort: Instruct
+      benchmark_version: MMMU 验证集
+  - name: AIME 2025
+    score: 65
+    reported_by: vendor
+    source: https://huggingface.co/Qwen/Qwen3-Omni-30B-A3B-Instruct
+    evaluation:
+      reasoning_effort: Instruct
+highlights:
+  - 指令版同时包含 Thinker 与 Talker，可生成文本和语音
+  - 支持 119 种文本语言及 19 种输入语音语言，Thinker 的配置窗口为 65,536 token
+sources:
+  - https://github.com/QwenLM/Qwen3-Omni
+  - https://huggingface.co/Qwen/Qwen3-Omni-30B-A3B-Instruct
+  - https://huggingface.co/Qwen/Qwen3-Omni-30B-A3B-Instruct/blob/main/config.json
+verified_at: 2026-12-29

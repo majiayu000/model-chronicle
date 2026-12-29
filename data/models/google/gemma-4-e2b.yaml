@@ -4,27 +4,55 @@ vendor: google
 family: gemma
 tier: small
 generation: "4"
-predecessor: null
+predecessor: gemma-3n-e2b
 open_weights: true
+reasoning: true
 dates:
   announced: 2026-04-02
   ga: 2026-04-02
   deprecated: null
   retired: null
 specs:
-  context_window: 128000
+  context_window: 131072
   max_output: null
   modalities_in:
     - text
+    - image
+    - video
+    - audio
   modalities_out:
     - text
-  knowledge_cutoff: null
-  params_b: null
+  knowledge_cutoff: 2025-01
+  params_b: 5.1
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
-highlights: []
+arch:
+  type: dense
+  layers: 35
+  d: 1536
+  heads: 8
+  vocab: 262144
+  kv: 1
+  source: https://gemma.ai/models/gemma-4/model-card/
+benchmarks:
+  - name: MMLU-Pro
+    score: 60
+    reported_by: vendor
+    source: https://gemma.ai/models/gemma-4/model-card/
+    evaluation:
+      harness: 指令微调版，Gemma 4 模型卡
+  - name: GPQA Diamond
+    score: 43.4
+    reported_by: vendor
+    source: https://gemma.ai/models/gemma-4/model-card/
+    evaluation:
+      harness: 指令微调版，Gemma 4 模型卡
+highlights:
+  - 采用分层嵌入，有效参数约 2.3B，含嵌入总计约 5.1B
+  - 支持切换思考模式，可按帧理解视频，也可直接转写或翻译音频
 sources:
   - https://blog.google/innovation-and-ai/technology/developers-tools/gemma-4/
-verified_at: 2026-09-25
+  - https://gemma.ai/models/gemma-4/model-card/
+  - https://huggingface.co/google/gemma-4-E2B-it/raw/main/config.json
+verified_at: 2026-12-29

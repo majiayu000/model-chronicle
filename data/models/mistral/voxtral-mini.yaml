@@ -1,0 +1,48 @@
+id: voxtral-mini
+name: Voxtral Mini
+vendor: mistral
+family: voxtral
+tier: small
+generation: "1.0"
+predecessor: null
+open_weights: true
+dates:
+  announced: 2025-07-15
+  ga: 2025-07-15
+  deprecated: 2026-02-27
+  retired: 2026-05-31
+specs:
+  context_window: 32000
+  max_output: null
+  modalities_in:
+    - text
+    - audio
+    - pdf
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 4.7
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  layers: 30
+  d: 3072
+  heads: 32
+  kv: 8
+  vocab: 131072
+  source: https://huggingface.co/mistralai/Voxtral-Mini-3B-2507/raw/main/config.json
+benchmarks: []
+highlights:
+  - 以 Ministral 3B 为语言骨干，加入音频编码器等模块后总计 4.7B 参数
+  - 可结合音频与文本直接回答问题、翻译和生成摘要，也支持纯文本对话
+sources:
+  - https://mistral.ai/news/voxtral/
+  - https://docs.mistral.ai/resources/release-notes/2025-07-15-voxtral-audio-models-and-transcription-api
+  - https://arxiv.org/pdf/2507.13264
+  - https://huggingface.co/mistralai/Voxtral-Mini-3B-2507
+  - https://docs.mistral.ai/models/voxtral-mini-25-07
+  - https://huggingface.co/mistralai/Voxtral-Mini-3B-2507/raw/main/config.json
+  - https://docs.mistral.ai/studio/document-processing/document-qna
+verified_at: 2026-12-29

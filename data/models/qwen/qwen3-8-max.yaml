@@ -5,33 +5,60 @@ family: qwen
 tier: flagship
 generation: "3.8"
 predecessor: qwen3-7-max
-open_weights: true
+open_weights: false
 reasoning: true
 dates:
-  announced: 2026-08-02
+  announced: 2026-07-19
   ga: 2026-08-02
   deprecated: null
   retired: null
 specs:
   context_window: 1000000
-  max_output: null
-  modalities_in:
-    - text
-  modalities_out:
-    - text
+  max_output: 131072
+  modalities_in: [ text, image, video ]
+  modalities_out: [ text ]
   knowledge_cutoff: null
   params_b: 2400
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
-highlights: []
-sources:
-  - https://www.alibabacloud.com/blog/alibaba-unveils-qwen3-8-27b_603463
-  - https://qwen.ai/blog?id=qwen3.8
-verified_at: 2026-09-25
+price_history:
+  - observed_at: 2026-12-29
+    input_per_mtok: 2
+    output_per_mtok: 6
+    source: https://www.alibabacloud.com/help/en/model-studio/qwen3-8-max
+    note: 百炼新加坡国际部署，qwen3.8-max 标准非缓存文本价
 arch:
   type: moe
   total: 2400
   active: 95
   source: https://qwen.ai/blog?id=qwen3.8
+benchmarks:
+  - name: GPQA Diamond
+    score: 92.6
+    reported_by: vendor
+    source: https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B
+  - name: Terminal-Bench 4.0
+    score: 34.343
+    reported_by: third_party
+    source: https://www.vals.ai/benchmarks/terminal-bench-4
+    model_snapshot: alibaba/qwen3.8-max
+    evaluation:
+      benchmark_version: Terminal-Bench 4.0 · 全部 66 题 · 4.0 验证器
+      tools: true
+      harness: Vals AI · mini-swe-agent · 仅 Bash · Harbor / Daytona · 每题 8 小时，无步数或费用上限，全部测试通过才计分 · 3 轮 pass@1 取平均（avg@3） · temperature、top_p 未列数值
+highlights:
+  - 7 月 19 日 Qoder 已提供预览。百炼 8 月 2 日上架正式版，Qwen 官方博客和 Qwen Cloud 于 8 月 3 日公布
+  - Max 提供图像、视频输入和非思考模式。8 月公开的 2.4T-A95B 权重只接受文本且必须思考
+  - 8 月 5 日起，百炼将原预览 ID 的请求自动转至正式版
+sources:
+  - https://www.alibabacloud.com/blog/alibaba-unveils-qwen3-8-27b_603463
+  - https://qwen.ai/blog?id=qwen3.8
+  - https://help.aliyun.com/en/lingma/qwen3-8-max-preview-limited-time-offer
+  - https://help.aliyun.com/zh/model-studio/newly-released-models
+  - https://help.aliyun.com/zh/model-studio/model-depreciation
+  - https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B
+  - https://www.alibabacloud.com/help/en/model-studio/qwen3-8-max
+  - https://docs.qwencloud.com/changelog/models
+  - https://www.vals.ai/benchmarks/terminal-bench-4
+verified_at: 2026-12-29

@@ -1,0 +1,34 @@
+id: seed-1-5-vision-lite
+name: Doubao 1.5 Vision Lite
+vendor: bytedance
+family: seed-vl
+tier: small
+generation: "1.5"
+predecessor: doubao-vision-lite
+open_weights: false
+dates:
+  announced: null
+  ga: 2025-04
+  deprecated: 2025-12-19
+  retired: 2026-03-31
+specs:
+  context_window: null
+  max_output: null
+  modalities_in:
+    - text
+    - image
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+  - 轻量视觉理解模型，改进文字识别、目标定位和图像描述
+  - 方舟于 2026 年 3 月 31 日停用原模型，存量在线接入点转至 Seed 2.0 Lite（260215）
+sources:
+  - https://docs.volcengine.com/docs/ark/model-release-announcement-2025?lang=zh
+  - https://docs.volcengine.com/docs/ark/model-deprecation-notice?lang=zh
+verified_at: 2026-12-29

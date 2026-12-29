@@ -1,0 +1,49 @@
+id: chatglm2-6b
+name: ChatGLM2-6B
+vendor: zhipu
+family: glm
+tier: small
+generation: "2"
+predecessor: chatglm-6b
+open_weights: true
+dates:
+  announced: 2023-06-25
+  ga: 2023-06-25
+  deprecated: null
+  retired: null
+specs:
+  context_window: 32768
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 6
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  layers: 28
+  d: 4096
+  heads: 32
+  kv: 2
+  tokens: 1.4
+  source: https://huggingface.co/zai-org/chatglm2-6b/raw/main/config.json
+benchmarks:
+  - name: MMLU
+    score: 45.46
+    reported_by: vendor
+    source: https://github.com/zai-org/ChatGLM2-6B
+    evaluation:
+      benchmark_version: MMLU（Chat，zero-shot CoT 平均分）
+highlights:
+  - 中英双语预训练使用 1.4 万亿 token，采用多查询注意力降低推理显存占用
+  - 基座支持 32K 上下文，对话阶段按 8K 训练，另于 7 月 31 日发布 32K 对话版
+sources:
+  - https://github.com/zai-org/ChatGLM-6B
+  - https://keg.cs.tsinghua.edu.cn/yuxiao/papers/slides-2023-chatglm-agent.pdf#page=10
+  - https://github.com/zai-org/ChatGLM2-6B
+  - https://huggingface.co/zai-org/chatglm2-6b/raw/main/config.json
+verified_at: 2026-12-29

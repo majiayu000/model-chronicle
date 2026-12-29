@@ -1,0 +1,32 @@
+id: yandexgpt
+name: YandexGPT
+vendor: yandex
+family: yandexgpt
+tier: flagship
+generation: "1"
+predecessor: null
+open_weights: false
+dates:
+  announced: 2023-05-17
+  ga: 2023-05-17
+  deprecated: null
+  retired: null
+specs:
+  context_window: null
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+  - 首发集成到俄语助手 Alice，用于起草信件、编写脚本和构思出行计划
+  - 首发版本按单轮问题作答，尚不结合前文
+sources:
+  - https://yandex.ru/company/news/17-05-2
+verified_at: 2026-12-29

@@ -1,0 +1,62 @@
+id: solar-pro-4
+name: Solar Pro 4
+vendor: upstage
+family: solar-pro
+tier: flagship
+generation: "4"
+predecessor: solar-pro-3
+open_weights: false
+reasoning: true
+dates:
+  announced: 2026-08-06
+  ga: 2026-08-06
+  deprecated: null
+  retired: null
+specs:
+  context_window: 512000
+  max_output: 128000
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: 2026-02
+  params_b: null
+  pricing:
+    input_per_mtok: 0.3
+    output_per_mtok: 1.2
+price_history:
+  - observed_at: 2026-08-11
+    input_per_mtok: 0.3
+    output_per_mtok: 1.2
+    source: https://www.upstage.ai/blog/en/solar-pro-4
+    note: 免费体验结束后的标准价，未扣除限时折扣
+benchmarks:
+  - name: SWE-bench Verified
+    score: 70.6
+    reported_by: vendor
+    source: https://www.upstage.ai/blog/en/solar-pro-4
+    evaluation:
+      harness: OpenHands，Upstage 内部评测
+      tools: true
+  - name: MMLU-Pro
+    score: 86.3
+    reported_by: vendor
+    source: https://www.upstage.ai/blog/en/solar-pro-4
+    evaluation:
+      harness: Upstage 内部评测
+  - name: GPQA Diamond
+    score: 89.1
+    reported_by: third_party
+    source: https://artificialanalysis.ai/models/solar-pro-4
+    evaluation:
+      harness: Artificial Analysis，2026 年 12 月模型页
+highlights:
+  - 上下文扩大至 512K，单次最多输出 128K，针对跨文档分析、编程和连续工具调用优化
+  - 8 月 6 日开放 API，8 月 11 日开始计费，官方未披露参数规模
+sources:
+  - https://console.upstage.ai/docs/models/history
+  - https://console.upstage.ai/docs/resources/changelog
+  - https://www.upstage.ai/blog/en/solar-pro-4
+  - https://console.upstage.ai/docs/models/solar-pro-4
+  - https://artificialanalysis.ai/models/solar-pro-4
+verified_at: 2026-12-29

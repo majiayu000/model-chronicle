@@ -1,0 +1,58 @@
+id: hermes-3-llama-3-1-8b
+name: Hermes 3 Llama 3.1 8B
+vendor: nousresearch
+family: hermes
+tier: small
+generation: "3"
+predecessor: hermes-2-pro-llama-3-8b
+open_weights: true
+dates:
+  announced: 2024-08
+  ga: 2024-08
+  deprecated: null
+  retired: null
+specs:
+  context_window: 131072
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 8
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  total: 8
+  d: 4096
+  layers: 32
+  heads: 32
+  kv: 8
+  attn: GQA
+  vocab: 128256
+  source: https://huggingface.co/NousResearch/Hermes-3-Llama-3.1-8B/blob/main/config.json
+benchmarks:
+  - name: MMLU
+    score: 64.79
+    reported_by: vendor
+    source: https://nousresearch.com/assets/nous-web/releases/Hermes-3-Technical-Report.pdf
+    evaluation:
+      harness: Hermes 3 技术报告，5-shot
+  - name: MMLU-Pro
+    score: 32.08
+    reported_by: vendor
+    source: https://nousresearch.com/assets/nous-web/releases/Hermes-3-Technical-Report.pdf
+    evaluation:
+      harness: Hermes 3 技术报告，5-shot
+highlights:
+  - 基于 Llama 3.1 8B，上下文从 8K 扩至 128K，强化多轮对话的一致性
+  - 可按系统提示切换角色，支持函数调用和 JSON 输出
+sources:
+  - https://huggingface.co/NousResearch/Hermes-3-Llama-3.1-8B
+  - https://nousresearch.com/releases
+  - https://nousresearch.com/freedom-at-the-frontier-hermes-3
+  - https://huggingface.co/NousResearch/Hermes-3-Llama-3.1-8B/blob/main/config.json
+  - https://nousresearch.com/assets/nous-web/releases/Hermes-3-Technical-Report.pdf
+verified_at: 2026-12-29

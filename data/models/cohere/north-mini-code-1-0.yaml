@@ -1,0 +1,50 @@
+id: north-mini-code-1-0
+name: North Mini Code 1.0
+vendor: cohere
+family: north
+tier: small
+generation: Mini Code 1.0
+predecessor: null
+open_weights: true
+reasoning: true
+dates:
+  announced: 2026-06-09
+  ga: 2026-06-09
+  deprecated: null
+  retired: null
+specs:
+  context_window: 256000
+  max_output: 64000
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 30
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  total: 30
+  active: 3
+  experts: 128
+  topk: 8
+  source: https://huggingface.co/blog/CohereLabs/introducing-north-mini-code
+benchmarks:
+  - name: SWE-bench Verified
+    score: 67.6
+    reported_by: vendor
+    source: https://huggingface.co/CohereLabs/North-Mini-Code-1.0
+    evaluation:
+      benchmark_version: Verified
+      tools: true
+      harness: SWE-agent 1.1.0，三个随机种子取均值，temperature 1.0、top_p 0.95
+highlights:
+  - 面向代码生成、终端操作与软件工程，支持在工具调用之间继续推理
+  - 使用 Apache 2.0 许可，稀疏专家层每次选择 8 个专家
+sources:
+  - https://huggingface.co/blog/CohereLabs/introducing-north-mini-code
+  - https://huggingface.co/CohereLabs/North-Mini-Code-1.0
+  - https://docs.cohere.com/docs/north-mini-code-1.0
+verified_at: 2026-12-29

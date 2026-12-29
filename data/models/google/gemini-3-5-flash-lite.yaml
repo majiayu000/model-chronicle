@@ -23,14 +23,31 @@ specs:
     - pdf
   modalities_out:
     - text
-  knowledge_cutoff: null
+  knowledge_cutoff: 2026-03
   params_b: null
   pricing:
-    input_per_mtok: null
-    output_per_mtok: null
-benchmarks: []
-highlights: []
+    input_per_mtok: 0.3
+    output_per_mtok: 2.5
+benchmarks:
+  - name: ARC-AGI-2
+    score: 10.28
+    reported_by: third_party
+    source: https://arcprize.org/results/gemini-3-5-flash-lite
+    evaluation:
+      benchmark_version: ARC-AGI-2 · Semi-Private 120 题
+      tools: false
+      reasoning_effort: high
+      harness: ARC Prize · ARC-AGI Benchmarking · 直接预测输出网格，单轮评测，每题两次机会 · 逐型号输出上限未核实
+highlights:
+  - 基于 3.1 Flash-Lite，侧重低延迟与高吞吐量
+  - 自 2026 年 12 月 1 日起承接 Gemini API 的 2.5 Flash 请求
+  - 模型卡将知识截止日标为 2026 年 3 月，部分领域的知识仍只到 2025 年 1 月
 sources:
   - https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-6-flash-3-5-flash-lite-3-5-flash-cyber/
   - https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash-lite
-verified_at: 2026-09-25
+  - https://aistudio.google.com/docs/deprecations
+  - https://deepmind.google/models/model-cards/gemini-3-5-flash-lite/
+  - https://aistudio.google.com/docs/changelog
+  - https://arcprize.org/results/gemini-3-5-flash-lite
+  - https://arcprize.org/policy
+verified_at: 2026-12-29

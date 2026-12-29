@@ -1,0 +1,43 @@
+id: command-r-plus-08-2024
+name: Command R+ (08-2024)
+vendor: cohere
+family: command
+tier: flagship
+generation: R+ 08-2024
+predecessor: command-r-plus
+open_weights: true
+dates:
+  announced: 2024-08-30
+  ga: 2024-08-30
+  deprecated: null
+  retired: null
+specs:
+  context_window: 128000
+  max_output: 4000
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: 2024-06
+  params_b: 104
+  pricing:
+    input_per_mtok: 2.5
+    output_per_mtok: 10
+price_history:
+  - observed_at: 2026-12-29
+    input_per_mtok: 2.5
+    output_per_mtok: 10
+    source: https://docs.cohere.com/v2/docs/command-r-plus
+    note: Cohere 模型文档列出的标准文本价。
+benchmarks: []
+highlights:
+  - 保留 1,040 亿参数，Cohere 报告吞吐量提高约 50%，延迟降低约 25%
+  - 新增可选安全模式，独立发布模型权重和 API 价格
+  - Cohere 将此版列为原始版弃用后的迁移选项
+sources:
+  - https://docs.cohere.com/changelog/command-gets-refreshed
+  - https://huggingface.co/CohereLabs/c4ai-command-r-plus-08-2024
+  - https://docs.cohere.com/v2/docs/models
+  - https://docs.cohere.com/v2/docs/deprecations
+  - https://docs.cohere.com/v2/docs/command-r-plus
+verified_at: 2026-12-29

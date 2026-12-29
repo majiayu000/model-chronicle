@@ -1,0 +1,41 @@
+id: falcon-mamba-7b
+name: Falcon Mamba 7B
+vendor: tii
+family: falcon-mamba
+tier: small
+generation: '1'
+predecessor: null
+open_weights: true
+dates:
+  announced: '2024-08-12'
+  ga: '2024-08-12'
+  deprecated: null
+  retired: null
+specs:
+  context_window: null
+  max_output: null
+  modalities_in:
+  - text
+  modalities_out:
+  - text
+  knowledge_cutoff: null
+  params_b: 7
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks:
+- name: MMLU
+  score: 62.11
+  reported_by: vendor
+  source: https://huggingface.co/tiiuae/falcon-mamba-7b
+  evaluation:
+    harness: TII 内部复测，原版 Open LLM Leaderboard 任务集
+highlights:
+- 以纯状态空间模型处理文本，无需注意力层
+- 最后阶段的训练序列为 8,192 个 token
+sources:
+- https://www.tii.ae/ar/node/3168
+- https://huggingface.co/blog/falconmamba
+- https://huggingface.co/tiiuae/falcon-mamba-7b
+- https://huggingface.co/tiiuae/falcon-mamba-7b/blob/main/config.json
+verified_at: '2026-12-29'

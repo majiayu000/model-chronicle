@@ -1,0 +1,62 @@
+id: kimi-k2-7-code
+name: Kimi K2.7 Code
+vendor: moonshot
+family: kimi-code
+tier: flagship
+generation: K2.7
+predecessor: null
+open_weights: true
+reasoning: true
+dates:
+  announced: 2026-06-12
+  ga: 2026-06-12
+  deprecated: null
+  retired: null
+specs:
+  context_window: 262144
+  max_output: null
+  modalities_in:
+    - text
+    - image
+    - video
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 1000
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  total: 1000
+  active: 32
+  layers: 61
+  d: 7168
+  heads: 64
+  experts: 384
+  topk: 8
+  shared: 1
+  attn: MLA
+  vocab: 163840
+  source: https://huggingface.co/moonshotai/Kimi-K2.7-Code/raw/main/config.json
+benchmarks: []
+highlights:
+  - 面向多文件代码修改与长程工具调用，思考与多轮思考保留始终开启
+  - 官方 API 支持图像和实验性视频输入，权重另行提供下载
+  - API 已停止向新用户开放，官方预计 2026 年 12 月底下线，老用户仍可使用
+sources:
+  - https://www.kimi.com/code/docs/kimi-code/whats-new.html
+  - https://www.kimi.com/resources/kimi-k2-7-code
+  - https://huggingface.co/moonshotai/Kimi-K2.7-Code
+  - https://platform.kimi.com/docs/models
+  - https://platform.kimi.com/docs/pricing/chat
+  - https://platform.kimi.com/docs/changelog
+  - https://huggingface.co/moonshotai/Kimi-K2.7-Code/raw/main/config.json
+  - https://platform.kimi.ai/docs/pricing/chat
+verified_at: 2026-12-29
+price_history:
+  - observed_at: 2026-12-29
+    input_per_mtok: 0.95
+    output_per_mtok: 4
+    source: https://platform.kimi.ai/docs/pricing/chat
+    note: Kimi 国际站常规按量版标准文本价格，未使用缓存、高速版或批处理

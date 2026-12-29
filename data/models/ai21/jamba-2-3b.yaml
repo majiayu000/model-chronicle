@@ -12,7 +12,7 @@ dates:
   deprecated: null
   retired: null
 specs:
-  context_window: 256000
+  context_window: 262144
   max_output: null
   modalities_in:
   - text
@@ -23,9 +23,30 @@ specs:
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
+arch:
+  type: dense
+  total: 3
+  layers: 28
+  d: 2560
+  heads: 20
+  kv: 1
+  vocab: 65536
+  source: https://huggingface.co/ai21labs/AI21-Jamba2-3B/blob/main/config.json
+benchmarks:
+- name: IFEval
+  score: 93
+  reported_by: vendor
+  source: https://www.ai21.com/wp-content/uploads/2026/01/enterprise_reliability_benchmarks_for_tiny_models_3x-1024x484.webp
+  evaluation:
+    harness: AI21 发布稿中的企业可靠性图，标值 0.93 换算为百分制，未说明严格或宽松计分
 highlights:
-- Apache 2.0 开放权重，面向企业指令跟随与有据回答
+- 稠密混合架构，侧重端侧部署、指令跟随和基于资料作答
+- 以 Apache 2.0 许可开放权重，AI21 文档未列单独的 Studio API 端点
+- 开放权重的配置上限为 262,144 个位置，发布稿简写为 256K
 sources:
 - https://www.ai21.com/blog/introducing-jamba2/
-verified_at: '2026-09-30'
+- https://huggingface.co/ai21labs/AI21-Jamba2-3B
+- https://docs.ai21.com/docs/jamba-foundation-models
+- https://huggingface.co/ai21labs/AI21-Jamba2-3B/blob/main/config.json
+- https://www.ai21.com/wp-content/uploads/2026/01/enterprise_reliability_benchmarks_for_tiny_models_3x-1024x484.webp
+verified_at: '2026-12-29'

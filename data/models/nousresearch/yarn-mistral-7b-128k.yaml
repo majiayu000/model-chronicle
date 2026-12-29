@@ -1,0 +1,50 @@
+id: yarn-mistral-7b-128k
+name: YaRN Mistral 7B 128K
+vendor: nousresearch
+family: yarn
+tier: small
+generation: 128K
+predecessor: null
+open_weights: true
+dates:
+  announced: 2023-11-02
+  ga: 2023-11-02
+  deprecated: null
+  retired: null
+specs:
+  context_window: 131072
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 7
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  total: 7
+  d: 4096
+  layers: 32
+  heads: 32
+  kv: 8
+  attn: GQA
+  vocab: 32000
+  source: https://huggingface.co/NousResearch/Yarn-Mistral-7b-128k/blob/main/config.json
+benchmarks:
+  - name: MMLU
+    score: 60.64
+    reported_by: vendor
+    source: https://huggingface.co/NousResearch/Yarn-Mistral-7b-128k
+    evaluation:
+      harness: 128K 权重，短上下文评测
+highlights:
+  - 在 Mistral 7B v0.1 上用长文本继续预训练 1,500 步
+  - 通过 YaRN 将原始 8K 窗口扩展至 128K，模型卡同时报告长文本困惑度与短文本测试成绩
+sources:
+  - https://huggingface.co/NousResearch/Yarn-Mistral-7b-128k
+  - https://nousresearch.com/releases
+  - https://huggingface.co/NousResearch/Yarn-Mistral-7b-128k/blob/main/config.json
+verified_at: 2026-12-29

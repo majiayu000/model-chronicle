@@ -1,0 +1,36 @@
+id: gemini-1-0-pro-vision
+name: Gemini 1.0 Pro Vision
+vendor: google
+family: gemini
+tier: mid
+generation: "1.0"
+predecessor: null
+open_weights: false
+dates:
+  announced: 2023-12-13
+  ga: 2024-02-15
+  deprecated: 2024-06-12
+  retired: 2024-07-12
+specs:
+  context_window: null
+  max_output: null
+  modalities_in:
+    - text
+    - image
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+  - 与文本版独立的图文输入端点，输出文本，2024 年 2 月 15 日在 Vertex AI 正式可用
+  - 弃用和下线日期指 Google AI 的 API 与工具，Vertex AI 的 001 版另于 2025 年 4 月 21 日下线
+sources:
+  - https://developers.googleblog.com/en/its-time-for-developers-and-enterprises-to-build-with-gemini-pro/
+  - https://aistudio.google.com/docs/changelog
+  - https://docs.cloud.google.com/vertex-ai/docs/release-notes
+  - https://docs.cloud.google.com/gemini/platform/models/model-versions
+verified_at: 2026-12-29

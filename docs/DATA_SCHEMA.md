@@ -5,9 +5,11 @@
 
 ## 收录范围
 
-- 时间：2022-11 起发布的通用 LLM（含推理模型、开源权重模型）。
-- 只收“有独立名字的主力模型”，不收日期快照（如 `gpt-4-0613`），除非该快照被官方当作新模型宣传（如 Claude 3.5 Sonnet 2024-10 版）。
-- 不收纯图像/视频/语音/嵌入模型。
+- 收录 2022-11 起独立命名的通用语言、推理和代码模型，含开放权重、基础版与指令版，以及具备通用语言能力的多模态型号。
+- 以官方发布、文档或模型卡为依据。独立发布的参数规模、基础版和指令版可分别记录。各自核实日期、规格和分数，不能把基础版评测移给指令版。独立权重和对应的托管别名不重复计数。
+- 若同一条目涵盖同一规模的多个训练阶段，基础版观测用 `model_snapshot` 指出实测权重或阶段。其他评测在来源明确给出阶段或快照时同样标注，不从名称猜测。已有独立条目的成绩归入对应版本，无法确认归属的预训练分数不填到成品上。
+- 常规日期快照（如 `gpt-4-0613`）、加速通道、相同权重的量化重包均不单列。厂商明确作为独立版本发布的更新可收录，如 Claude 3.5 Sonnet 2024-10 版。
+- 排除纯图像、视频、语音、嵌入和其他单一任务模型。未确认公众可用的预览版保留宣布日期，正式可用日期留空。
 
 ## 字段
 
@@ -30,7 +32,7 @@ specs:
   context_window: 200000       # token 数；未公开 null
   max_output: null
   modalities_in: [text, image] # text | image | audio | video | pdf
-  modalities_out: [text]       # text | image | audio
+  modalities_out: [text]       # text | image | audio | video
   knowledge_cutoff: null       # YYYY-MM 或 null
   params_b: null               # 参数量（十亿），仅官方公开时填写；MoE 填总参数
   pricing:                     # 美元 / 百万 token，发布时官方 API 价格；未知 null
@@ -51,6 +53,7 @@ benchmarks:                    # 只允许下方“基准白名单”里的 name
     score: 62.3                # 百分比数值
     reported_by: vendor        # vendor | third_party
     source: https://...
+    # model_snapshot: "..."      # 实测的 API 快照或权重名，可与型号首发版不同，不属于运行条件
     # evaluation:                # 可选；只填来源明确说明的项目，允许部分已知
     #   benchmark_version: "..." # 试题集/版本
     #   tools: false             # 是否允许外部工具
@@ -72,34 +75,67 @@ verified_at: 2026-09-24
 
 | vendor | family |
 |---|---|
-| anthropic | `opus`、`sonnet`、`haiku`、`fable`、`mythos`、`claude`（Claude 1 / 2 / 2.1） |
-| openai | `gpt`（GPT-3.5/4/4o/4.1/4.5/5…）、`gpt-pro`、`o-series`（o1/o3/o4…）、`o-series-pro`、`gpt-oss` |
-| google | `gemini`、`gemma`、`palm` |
-| meta | `llama`、`muse-spark`、`muse-wonder`、`muse-ember` |
-| deepseek | `deepseek-v`（V2/V3…）、`deepseek-r`（R1…）、`deepseek-coder` |
-| qwen | `qwen`、`qwq`、`qwen-coder` |
-| moonshot | `kimi`、`kimi-thinking` |
-| zhipu | `glm`、`glm-air` |
-| minimax | `minimax-m` |
-| bytedance | `seed`、`seed-vl` |
-| baidu | `ernie`、`ernie-x`、`ernie-open` |
-| tencent | `hunyuan-t`、`hunyuan-a`、`hy` |
-| xai | `grok`、`grok-fast` |
-| mistral | `mistral-large`、`mistral-medium`、`mistral-small`、`mistral-nemo`、`mistral-7b`、`mixtral` |
-| cohere | `command`、`command-a` |
-| amazon | `nova`、`titan-text` |
-| microsoft | `phi` |
+| anthropic | `opus`、`sonnet`、`haiku`、`fable`、`mythos`、`claude`（Claude 1 / 2 / 2.1）、`instant` |
+| openai | `gpt`（GPT-3.5/4/4o/4.1/4.5/5…）、`gpt-pro`、`o-series`（o1/o3/o4…）、`o-series-pro`、`gpt-oss`、`codex`、`gpt-instruct` |
+| google | `gemini`、`gemma`、`palm`、`codegemma`、`diffusiongemma`、`recurrentgemma` |
+| meta | `llama`、`muse-spark`、`muse-wonder`、`muse-ember`、`code-llama`、`muse-glimmer` |
+| deepseek | `deepseek-v`（V2/V3…）、`deepseek-r`（R1…）、`deepseek-coder`、`deepseek-llm`、`deepseek-moe`、`deepseek-r-distill`、`deepseek-r-zero`、`deepseek-speciale`、`deepseek-vl`、`janus` |
+| qwen | `qwen`、`qwq`、`qwen-coder`、`qwen-next`、`qwen-omni`、`qwen-vl` |
+| moonshot | `kimi`、`kimi-thinking`、`kimi-code`、`kimi-linear`、`kimi-vl`、`moonlight`、`moonshot-v1` |
+| zhipu | `glm`、`glm-air`、`glm-edge`、`glm-turbo`、`glm-v`、`glm-z1` |
+| minimax | `minimax-m`、`minimax-01` |
+| bytedance | `seed`、`seed-vl`、`coze`、`seed-code`、`seed-oss`、`seed-thinking`、`skylark` |
+| baidu | `ernie`、`ernie-x`、`ernie-open`、`ernie-open-vl`、`ernie-vl`、`qianfan-vl` |
+| tencent | `hunyuan-t`、`hunyuan-a`、`hy`、`hunyuan` |
+| xai | `grok`、`grok-fast`、`grok-code` |
+| mistral | `mistral-large`、`mistral-medium`、`mistral-small`、`mistral-nemo`、`mistral-7b`、`mixtral`、`codestral`、`devstral`、`magistral`、`ministral`、`mistral-5`、`mistral-saba`、`pixtral`、`voxtral` |
+| cohere | `command`、`command-a`、`aya`、`aya-vision`、`north`、`tiny-aya` |
+| amazon | `nova`、`titan-text`、`ergo` |
+| microsoft | `phi`、`aion`、`mai`、`mai-code` |
 | ibm | `granite` |
-| nvidia | `nemotron` |
-| stepfun | `step` |
+| nvidia | `nemotron`、`nemotron-cascade`、`nemotron-dory` |
+| stepfun | `step`、`step-vl` |
 | iflytek | `spark`、`spark-x` |
 | ai21 | `jurassic`、`jamba` |
-| allenai | `olmo`、`olmoe`、`olmo-think`、`olmo-hybrid` |
-| 01ai | `yi`、`yi-vl` |
-| internlm | `internlm` |
-| baichuan | `baichuan` |
-| tii | `falcon` |
-| liquid | `lfm`、`lfm-vl`、`lfm-thinking`、`lfm-omni` |
+| allenai | `olmo`、`olmoe`、`olmo-think`、`olmo-hybrid`、`molmo` |
+| 01ai | `yi`、`yi-vl`、`yi-coder` |
+| internlm | `internlm`、`internlm-xcomposer` |
+| baichuan | `baichuan`、`baichuan-omni` |
+| tii | `falcon`、`falcon-arabic`、`falcon-h1`、`falcon-mamba`、`falcon-vlm` |
+| liquid | `lfm`、`lfm-vl`、`lfm-thinking`、`lfm-omni`、`lfm-audio` |
+| huawei | `openpangu`、`openpangu-embedded`、`openpangu-r`、`openpangu-vl`、`pangu` |
+| inclusionai | `ling`、`ling-coder`、`ling-vl`、`llada`、`ming`、`ring` |
+| meituan | `longcat`、`longcat-omni`、`longcat-thinking` |
+| sensetime | `sensenova`、`sensenova-loop`、`sensenova-u` |
+| xiaomi | `mimo`、`mimo-vl` |
+| databricks | `dbrx`、`dolly`、`mpt` |
+| essentialai | `rnj` |
+| nousresearch | `capybara`、`deephermes`、`hermes`、`obsidian`、`yarn` |
+| primeintellect | `intellect` |
+| reflection | `beam` |
+| reka | `reka`、`rho` |
+| thinkingmachines | `inkling` |
+| upstage | `solar`、`solar-mini`、`solar-open`、`solar-pro`、`syn` |
+| arcee | `afm`、`arcee-nova`、`arcee-spark`、`supernova`、`trinity`、`virtuoso` |
+| perplexity | `pplx`、`sonar` |
+| snowflake | `arctic` |
+| togetherai | `dragonfly`、`gpt-jt`、`hybridagent`、`openchatkit`、`redpajama`、`stripedhyena` |
+| writer | `palmyra`、`palmyra-mini`、`palmyra-vision`、`palmyra-x` |
+| elyza | `elyza-diffusion`、`elyza-jp`、`elyza-shortcut`、`elyza-thinking` |
+| lgresearch | `exaone`、`exaone-deep`、`k-exaone` |
+| naver | `hyperclova-x`、`hyperclova-x-seed` |
+| preferrednetworks | `plamo`、`plamo-nict`、`plamo-prime` |
+| sakanaai | `evollm-jp`、`evovlm-jp`、`tinyswallow` |
+| alephalpha | `bienenelfe`、`luminous`、`pharia` |
+| eurollm | `eurollm`、`euromoe`、`eurovlm` |
+| huggingface | `idefics`、`smollm`、`smolvlm` |
+| openeurollm | `prelude` |
+| swissai | `apertus` |
+| aisingapore | `sea-lion`、`sea-lion-vl` |
+| inceptionai | `jais`、`jais-adapted` |
+| sarvam | `openhathi`、`sarvam` |
+| sber | `gigachat`、`gigachat-omni`、`gigachat-reasoning` |
+| yandex | `alice-ai`、`yandexgpt` |
 
 ## tier 判定
 
@@ -109,7 +145,13 @@ verified_at: 2026-09-24
 
 ## 基准白名单
 
-`SWE-bench Verified`、`GPQA Diamond`、`MMLU`、`MMLU-Pro`、`AIME 2024`、`AIME 2025`、`MMMU`、`HumanEval`
+`SWE-bench Verified`、`SWE-bench Pro`、`GPQA Diamond`、`MMLU`、`MMLU-Pro`、`AIME 2024`、`AIME 2025`、`MMMU`、`HumanEval`、`IFEval`、`FrontierCode 2.0 Main`、`Multilingual MMLU`、`MMMLU`、`Terminal-Bench 4.0`、`ARC-AGI-2`
+
+SWE-bench Pro 与 Verified 分开。厂商未说明 Pro 子集时，保留说明并不参与分组。同一型号可以有多个来源的同名成绩。评测条件不同时保留各条观测，计算时只用当前选中组的记录。IFEval 的整题严格通过率（prompt-level strict）不与逐指令、宽松或未注明口径的分数混算。HELM 的整题重算值在每条评测说明中注明算式和分母。Multilingual MMLU 单列多语言翻译题集，保留具体译本和设置，不能与原始英文 MMLU 或 14 种非英语的 MMMLU 混算。
+
+[Vals 的 Terminal-Bench 4.0](https://www.vals.ai/benchmarks/terminal-bench-4) 采用 66 题、mini-swe-agent、每题 8 小时、三次单轮通过率取均值的原始榜单。只在同供应方、同推理参数与档位、同输出上限及相同公开采样设置内分组。缺少 temperature 或 top_p 的数值时逐条注明，不推断服务端默认值。厂商自测独立列出。4.1 的验证器不混入。缺少可核实设置或来源日期有疑问的记录只用于查阅。
+
+[ARC-AGI-2](https://arcprize.org/leaderboard) 只取 120 道半私有题、明确档位且没有部分覆盖提示的成绩。[FrontierCode 2.0 Main](https://cognition.com/frontiercode) 只取主榜加权分，并保留实际工具。不同代理、不同重试次数的分数不做横向推断。
 
 ## 硬规则
 

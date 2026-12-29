@@ -1,0 +1,58 @@
+id: apertus-8b-instruct
+name: Apertus 8B Instruct
+vendor: swissai
+family: apertus
+tier: mid
+generation: '1.0'
+predecessor: null
+open_weights: true
+dates:
+  announced: 2025-09-02
+  ga: 2025-09-02
+  deprecated: null
+  retired: null
+specs:
+  context_window: 65536
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 8
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/swiss-ai/Apertus-8B-Instruct-2509/raw/main/config.json
+  layers: 32
+  d: 4096
+  heads: 32
+  kv: 8
+  vocab: 131072
+  attn: GQA
+benchmarks:
+  - name: MMLU
+    score: 60.9
+    reported_by: vendor
+    source: https://arxiv.org/html/2509.14233v1
+    evaluation:
+      benchmark_version: 英语，零样本思维链
+      harness: lm-evaluation-harness，技术报告表 17
+  - name: HumanEval
+    score: 67
+    reported_by: vendor
+    source: https://arxiv.org/html/2509.14233v1
+    evaluation:
+      benchmark_version: pass@10
+      harness: lm-evaluation-harness，零样本
+highlights:
+  - 由苏黎世联邦理工学院、洛桑联邦理工学院和瑞士国家超级计算中心合作开发
+  - 在 15 万亿个词元上预训练，语料覆盖超过 1000 种语言，采用 xIELU 激活函数
+sources:
+  - https://ethz.ch/en/news-and-events/eth-news/news/2025/09/press-release-apertus-a-fully-open-transparent-multilingual-language-model.html
+  - https://huggingface.co/swiss-ai/Apertus-8B-Instruct-2509
+  - https://arxiv.org/html/2509.14233v1
+  - https://huggingface.co/swiss-ai/Apertus-8B-Instruct-2509/raw/main/config.json
+verified_at: 2026-12-29

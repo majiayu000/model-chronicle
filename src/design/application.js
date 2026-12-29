@@ -36,6 +36,7 @@ class Component extends DCLogic {
           p.id !== undefined ||
           p.cmp !== undefined ||
           p.window !== undefined ||
+          p.month !== undefined ||
           p.history !== undefined ||
           p.archives !== undefined ||
           p.variants !== undefined ||
@@ -144,6 +145,7 @@ class Component extends DCLogic {
         5: "cost",
         6: "life",
         7: "compare",
+        8: "forecast",
       };
       if (map[e.key]) this.update({ view: map[e.key], id: null, hover: null });
       else if (e.key === "Escape" && this.state.view === "detail")
@@ -191,11 +193,40 @@ class Component extends DCLogic {
         }
       }
     }
-    const key = `${this.state.view}/${this.state.window}`;
+    const key = `${this.state.view}/${this.state.window}/${this.state.lifeMode}/${this.state.vendors}/${this.state.tiers}/${this.state.caps}`;
+    const inForecast = this.state.view === "forecast";
+    const previousCard = inForecast && window.history.state?.forecast;
+    const forecastId =
+      inForecast &&
+      (previousCard?.id || (this.state.id && `forecast-${this.state.id}`));
+    if (forecastId && this._forecastId !== forecastId) {
+      const card = document.getElementById(forecastId);
+      if (card) {
+        const archive = card.closest(".forecast-archive");
+        if (archive) archive.open = true;
+        const evidence = card.querySelector(".forecast-evidence");
+        if (evidence) evidence.open = previousCard?.open ?? true;
+        // 浏览器在 popstate 后恢复滚动位置，等这一帧完成再对齐目标。
+        requestAnimationFrame(() => {
+          if (card.isConnected && this._forecastId === forecastId) {
+            card.focus({ preventScroll: true });
+            if (previousCard) {
+              window.scrollBy(
+                0,
+                card.getBoundingClientRect().top - previousCard.top,
+              );
+            } else {
+              card.scrollIntoView({ block: "start" });
+            }
+          }
+        });
+      }
+    }
+    this._forecastId = forecastId;
     if (key !== this._timelineViewportKey) {
       this._timelineViewportKey = key;
-      const scroller = document.querySelector(".timeline-scroll");
-      if (scroller) scroller.scrollLeft = 0;
+      const scroller = document.querySelector(".timeline-scroll, .life-plot");
+      if (scroller) scroller.scrollTo(0, 0);
     }
   }
   componentWillUnmount() {
@@ -315,6 +346,15 @@ class Component extends DCLogic {
             : null,
         );
       }),
+      ...row.forecasts.map((f) =>
+        h("path", {
+          key: `forecast-${f.id}`,
+          d: f.connector,
+          className: "prediction-connector",
+          fill: "none",
+          "aria-hidden": true,
+        }),
+      ),
     );
   }
   heatmap(models, today, peak) {
@@ -338,6 +378,9 @@ class Component extends DCLogic {
             future = k > nowK,
             intensity = n / max;
           return {
+            month: k,
+            canPick: !future && n > 0,
+            selected: this.state.month === k,
             tip: k + (future ? " · 尚未到来" : " · " + n),
             label: `${k}：${future ? "尚未到来" : `${n} 个型号`}${k === nowK ? `，截至 ${today}` : ""}`,
             count: future ? "—" : n,
@@ -442,8 +485,10 @@ class Component extends DCLogic {
         ["cost", "能力成本"],
         ["life", "在役状态"],
         ["compare", "对比"],
+        ["forecast", "发布推测"],
       ].map(([k, label]) => ({
         label,
+        view: k,
         on: this.state.view === k,
         go: (e) => {
           e.preventDefault();
@@ -466,10 +511,39 @@ class Component extends DCLogic {
         cost: "COST",
         life: "LIFECYCLE",
         compare: "COMPARE",
+        forecast: "FORECAST",
         detail: "DETAIL",
       }[this.state.view] || "READY";
     v.hero = showHero && !v.isDetail;
     v.filterGap = v.hero ? 0 : 24;
+    v.pageTitle = v.isTimeline
+      ? "大模型编年史"
+      : v.nav.find((n) => n.on)?.label;
+    v.brandCount = MC.VENDORS.length;
+    v.lastReview = MC.models.reduce(
+      (last, m) => (m.verified_at > last ? m.verified_at : last),
+      "",
+    );
+    v.heatOpen = !!this.state.heatOpen;
+    v.toggleHeat = () => set({ heatOpen: !this.state.heatOpen });
+    v.pickMonth = (event) => {
+      const value = event.currentTarget.dataset.month;
+      set({
+        month: this.state.month === value ? null : value,
+        expandNews: false,
+      });
+    };
+    v.vendorSummary =
+      this.state.vendors.length === MC.VENDORS.length
+        ? "全部厂商"
+        : "已选 " + this.state.vendors.length + " 家";
+    v.clearVendors = () => set({ vendors: [] });
+    v.resetFilters = () =>
+      set({ vendors: MC.VENDORS.slice(), tiers: MC.TIERS.slice(), caps: [] });
+    v.anyFilters =
+      focus.canReset ||
+      this.state.tiers.length !== MC.TIERS.length ||
+      this.state.caps.length;
     const stats = v.statsModels;
     v.heroTotal = stats.length;
     v.statLabel = v.isTimeline
@@ -522,6 +596,7 @@ class Component extends DCLogic {
     v.nav.forEach((n, i) => {
       n.off = !n.on;
       n.key = i + 1;
+      n.href = MC.route.serialize({ ...this.state, view: n.view, id: null });
     });
     v.vendorChips.forEach((c) => {
       c.fg = c.on ? TX : FA;
@@ -547,7 +622,8 @@ class Component extends DCLogic {
       });
       v.trend.points.forEach((p) => {
         p.fill = p.open ? "#141518" : p.color;
-        p.tip = p.name + " · " + p.score + " · " + p.date;
+        p.layer = p.emphasis === 1 ? 3 : 2;
+        p.tip = p.name + " · " + p.score + " · " + p.date + " · " + p.protocol;
       });
       v.trend.bestClosedAny = v.trend.bestAll;
     }
@@ -607,7 +683,8 @@ class Component extends DCLogic {
       window.MCCatalog.download(v.exportModels, "model-selection.csv");
     v.goHome = (e) => {
       e.preventDefault();
-      set({ view: "timeline", id: null });
+      set({ view: "timeline", id: null, month: null, expandNews: false });
+      window.scrollTo(0, 0);
     };
     return v;
   }

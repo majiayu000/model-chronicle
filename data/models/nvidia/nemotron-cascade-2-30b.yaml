@@ -1,0 +1,69 @@
+id: nemotron-cascade-2-30b
+name: Nemotron-Cascade-2-30B-A3B
+vendor: nvidia
+family: nemotron-cascade
+tier: mid
+generation: "2"
+predecessor: nemotron-cascade-14b-thinking
+open_weights: true
+reasoning: true
+dates:
+  announced: 2026-03-19
+  ga: 2026-03-19
+  deprecated: null
+  retired: null
+specs:
+  context_window: 1000000
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 30
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  source: https://huggingface.co/nvidia/Nemotron-Cascade-2-30B-A3B/blob/main/config.json
+  layers: 52
+  d: 2688
+  heads: 32
+  kv: 2
+  experts: 128
+  topk: 6
+  shared: 1
+  vocab: 131072
+  total: 30
+  active: 3
+benchmarks:
+  - name: GPQA Diamond
+    score: 76.1
+    reported_by: vendor
+    source: https://huggingface.co/nvidia/Nemotron-Cascade-2-30B-A3B
+  - name: AIME 2025
+    score: 92.4
+    reported_by: vendor
+    source: https://huggingface.co/nvidia/Nemotron-Cascade-2-30B-A3B
+    evaluation:
+      harness: 不含工具辅助推理的主结果
+      tools: false
+  - name: MMLU-Pro
+    score: 79.8
+    reported_by: vendor
+    source: https://huggingface.co/nvidia/Nemotron-Cascade-2-30B-A3B
+  - name: SWE-bench Verified
+    score: 50.2
+    reported_by: vendor
+    source: https://huggingface.co/nvidia/Nemotron-Cascade-2-30B-A3B
+    evaluation:
+      harness: OpenHands
+highlights:
+  - 改用 Nemotron 3 Nano 基础模型，将分阶段强化学习与多领域在线蒸馏结合
+  - 支持切换思考模式，能通过工具执行 Python 代码
+sources:
+  - https://research.nvidia.com/labs/nemotron/nemotron-cascade-2/
+  - https://huggingface.co/nvidia/Nemotron-Cascade-2-30B-A3B
+  - https://huggingface.co/nvidia/Nemotron-Cascade-2-30B-A3B/blob/main/config.json
+verified_at: 2026-12-29

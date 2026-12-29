@@ -1,0 +1,49 @@
+id: olmo-2-7b-base
+name: OLMo 2 7B Base
+vendor: allenai
+family: olmo
+tier: small
+generation: 2 Base
+predecessor: olmo-1-7-7b
+open_weights: true
+dates:
+  announced: '2024-11-26'
+  ga: '2024-11-26'
+  deprecated: null
+  retired: null
+specs:
+  context_window: 4096
+  max_output: null
+  modalities_in:
+  - text
+  modalities_out:
+  - text
+  knowledge_cutoff: null
+  params_b: 7
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks:
+- name: MMLU
+  score: 63.7
+  reported_by: vendor
+  source: https://huggingface.co/allenai/OLMo-2-1124-7B
+- name: MMLU-Pro
+  score: 31
+  reported_by: vendor
+  source: https://huggingface.co/allenai/OLMo-2-1124-7B
+highlights:
+- 预训练使用 4 万亿个 token，公开权重和各阶段训练检查点
+sources:
+- https://docs.allenai.org/release_notes/olmo-release-notes
+- https://huggingface.co/allenai/OLMo-2-1124-7B
+- https://huggingface.co/allenai/OLMo-2-1124-7B/blob/main/config.json
+verified_at: '2026-12-29'
+arch:
+  type: dense
+  source: https://huggingface.co/allenai/OLMo-2-1124-7B/blob/main/config.json
+  layers: 32
+  d: 4096
+  heads: 32
+  kv: 32
+  vocab: 100352

@@ -1,0 +1,69 @@
+id: longcat-flash-lite
+name: LongCat-Flash-Lite
+vendor: meituan
+family: longcat
+tier: small
+generation: Flash Lite
+predecessor: null
+open_weights: true
+reasoning: false
+dates:
+  announced: 2026-02-05
+  ga: 2026-02-05
+  deprecated: null
+  retired: 2026-05-29
+specs:
+  context_window: 262144
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 68.5
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  active: 3
+  total: 68.5
+  source: https://huggingface.co/meituan-longcat/LongCat-Flash-Lite
+benchmarks:
+  - name: GPQA Diamond
+    score: 66.78
+    reported_by: vendor
+    source: https://huggingface.co/meituan-longcat/LongCat-Flash-Lite
+    evaluation:
+      harness: Avg@16
+  - name: MMLU
+    score: 85.52
+    reported_by: vendor
+    source: https://huggingface.co/meituan-longcat/LongCat-Flash-Lite
+    evaluation:
+      harness: Accuracy
+  - name: MMLU-Pro
+    score: 78.29
+    reported_by: vendor
+    source: https://huggingface.co/meituan-longcat/LongCat-Flash-Lite
+    evaluation:
+      harness: Accuracy
+  - name: AIME 2024
+    score: 72.19
+    reported_by: vendor
+    source: https://huggingface.co/meituan-longcat/LongCat-Flash-Lite
+    evaluation:
+      harness: Avg@32
+  - name: AIME 2025
+    score: 63.23
+    reported_by: vendor
+    source: https://huggingface.co/meituan-longcat/LongCat-Flash-Lite
+    evaluation:
+      harness: Avg@32
+highlights:
+  - 将 N-gram 嵌入表用于提升参数利用率，借助 YaRN 将上下文扩至 256K。
+  - 模型不启用思考模式，每个词元约激活 30 亿参数。原厂 API 于 2026 年 5 月 29 日停用。
+sources:
+  - https://huggingface.co/meituan-longcat/LongCat-Flash-Lite
+  - https://longcat.ai/platform/docs/ChangeLog.html
+verified_at: 2026-12-29

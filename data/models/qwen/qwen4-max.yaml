@@ -8,38 +8,60 @@ predecessor: qwen3-8-max
 open_weights: false
 reasoning: true
 dates:
-  announced: 2026-11-16
+  announced: 2026-11-11
   ga: 2026-11-16
   deprecated: null
   retired: null
 specs:
   context_window: 1000000
   max_output: 131072
-  modalities_in:
-    - text
-    - image
-    - video
-  modalities_out:
-    - text
+  modalities_in: [text, image, video]
+  modalities_out: [text]
   knowledge_cutoff: null
   params_b: 2400
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
+price_history:
+  - observed_at: 2026-11-23
+    input_per_mtok: 1.5
+    output_per_mtok: 4.5
+    source: https://www.alibabacloud.com/blog/qwen4-max-one-flagship-for-complex-work-at-a-price-that-scales_603806
+    note: 阿里云国际站发布后文章列示的 Model Studio 国际部署标准价，思考与非思考模式同价
+  - observed_at: 2026-12-29
+    input_per_mtok: 1.5
+    output_per_mtok: 4.5
+    source: https://www.alibabacloud.com/help/en/model-studio/qwen4-max
+    note: 百炼新加坡国际部署，单次输入不超过 1M token，思考与非思考模式的标准非缓存文本价
+arch:
+  type: moe
+  total: 2400
+  active: 71
+  source: https://qwen.ai/blog?id=qwen4-max
+benchmarks:
+  - name: Terminal-Bench 4.0
+    score: 48.485
+    reported_by: third_party
+    source: https://www.vals.ai/benchmarks/terminal-bench-4
+    model_snapshot: alibaba/qwen4-max
+    evaluation:
+      benchmark_version: Terminal-Bench 4.0 · 全部 66 题 · 4.0 验证器
+      tools: true
+      harness: Vals AI · mini-swe-agent · 仅 Bash · Harbor / Daytona · 每题 8 小时，无步数或费用上限，全部测试通过才计分 · 3 轮 pass@1 取平均（avg@3）
+      reasoning_effort: reasoning_effort=xhigh，max_output_tokens=262144，temperature=1，top_p=0.95
 highlights:
-  - 采用新的 Qwen4 架构，官方公布 2.4T 参数主干和百万 token 上下文
-  - 视觉能力原生接入；普通输出上限 131,072 token，思考与输出合计预算可达 262,144 token
+  - Qwen4 架构包含 2.4T 主干参数，每 token 激活 71B。另有 328B 的 N-gram 嵌入参数，未计入主干
+  - 原生支持图像和视频输入。普通输出上限 131,072 token，思考与输出合计预算可达 262,144 token
+  - 百炼 Token Plan 于 11 月 11 日预览，16 日正式上架。25 日起预览 ID 自动转到正式版并按正式价计费
 sources:
   - https://qwen.ai/blog?id=qwen4-max
   - https://www.alibabacloud.com/blog/alibaba-unveils-qwen4-max-new-ai-teammate-for-work-creativity-and-discovery_603783
   - https://www.alibabacloud.com/help/en/model-studio/qwen4-max
   - https://docs.modelstudio.console.alibabacloud.com/en/model-studio/text-generation-model
   - https://www.alibabacloud.com/blog/qwen4-max-one-flagship-for-complex-work-at-a-price-that-scales_603806
-verified_at: 2026-11-24
-price_history:
-  - observed_at: 2026-11-23
-    input_per_mtok: 1.5
-    output_per_mtok: 4.5
-    source: https://www.alibabacloud.com/blog/qwen4-max-one-flagship-for-complex-work-at-a-price-that-scales_603806
-    note: 阿里云国际站发布后文章列示的标准价
+  - https://help.aliyun.com/zh/model-studio/newly-released-models
+  - https://help.aliyun.com/zh/model-studio/model-depreciation
+  - https://github.com/QwenLM/Qwen4
+  - https://docs.qwencloud.com/changelog/models
+  - https://www.vals.ai/benchmarks/terminal-bench-4
+verified_at: 2026-12-29

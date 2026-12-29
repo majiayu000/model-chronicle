@@ -1,0 +1,42 @@
+id: palmyra-small
+name: Palmyra Small
+vendor: writer
+family: palmyra
+tier: small
+generation: 128M
+predecessor: null
+open_weights: true
+dates:
+  announced: 2023-02-14
+  ga: 2023-02-14
+  deprecated: null
+  retired: null
+specs:
+  context_window: 2048
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 0.128
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/Writer/palmyra-small/blob/main/config.json
+  layers: 12
+  d: 768
+  heads: 12
+  vocab: 50257
+benchmarks: []
+highlights:
+  - 以英语为主的轻量文本生成模型，适合关键词识别、文本解析和简单分类
+  - 首发即开放下载，可在本地继续训练
+sources:
+  - https://writer.com/blog/palmyra/
+  - https://www.prweb.com/releases/Writer_Launches_Three_New_Generative_AI_Models_for_the_Enterprise/prweb19166118.htm
+  - https://huggingface.co/Writer/palmyra-small
+  - https://huggingface.co/Writer/palmyra-small/blob/main/config.json
+verified_at: 2026-12-29

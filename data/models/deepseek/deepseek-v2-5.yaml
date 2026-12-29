@@ -19,12 +19,80 @@ specs:
   modalities_out:
     - text
   knowledge_cutoff: null
-  params_b: null
+  params_b: 236
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
-highlights: []
+arch:
+  type: moe
+  layers: 60
+  d: 5120
+  heads: 128
+  vocab: 102400
+  experts: 160
+  topk: 6
+  shared: 2
+  source: https://huggingface.co/deepseek-ai/DeepSeek-V2.5/raw/main/config.json
+  total: 236
+  active: 21
+benchmarks:
+  - name: HumanEval
+    score: 89
+    reported_by: vendor
+    source: https://huggingface.co/deepseek-ai/DeepSeek-V2.5
+    evaluation:
+      benchmark_version: HumanEval（Python）
+  - name: MMLU
+    score: 80.6
+    reported_by: vendor
+    source: https://github.com/deepseek-ai/DeepSeek-V3
+    evaluation:
+      benchmark_version: MMLU（EM）
+      harness: DeepSeek-V3 官方对照表，V2.5-0905 对话版
+  - name: MMLU-Pro
+    score: 66.2
+    reported_by: vendor
+    source: https://github.com/deepseek-ai/DeepSeek-V3
+    evaluation:
+      benchmark_version: MMLU-Pro（EM）
+      harness: DeepSeek-V3 官方对照表，V2.5-0905 对话版
+  - name: IFEval
+    score: 80.6
+    reported_by: vendor
+    source: https://github.com/deepseek-ai/DeepSeek-V3
+    evaluation:
+      benchmark_version: IFEval（Prompt Strict）
+      harness: DeepSeek-V3 官方对照表，V2.5-0905 对话版
+  - name: GPQA Diamond
+    score: 41.3
+    reported_by: vendor
+    source: https://github.com/deepseek-ai/DeepSeek-V3
+    evaluation:
+      benchmark_version: GPQA Diamond（Pass@1）
+      harness: DeepSeek-V3 官方对照表，V2.5-0905 对话版
+  - name: SWE-bench Verified
+    score: 22.6
+    reported_by: vendor
+    source: https://github.com/deepseek-ai/DeepSeek-V3
+    evaluation:
+      benchmark_version: SWE Verified（Resolved）
+      harness: DeepSeek-V3 官方对照表，V2.5-0905 对话版
+  - name: AIME 2024
+    score: 16.7
+    reported_by: vendor
+    source: https://github.com/deepseek-ai/DeepSeek-V3
+    evaluation:
+      benchmark_version: AIME 2024（Pass@1）
+      harness: DeepSeek-V3 官方对照表，V2.5-0905 对话版
+highlights:
+  - 合并 V2-Chat 与 Coder-V2-Instruct 的通用和编程能力
+  - 发布时，deepseek-chat 与 deepseek-coder 两个名称均可调用 V2.5
+  - 12 月 10 日起，deepseek-chat 升级到 V2.5-1210
 sources:
   - https://api-docs.deepseek.com/news/news0905/
-verified_at: 2026-09-25
+  - https://huggingface.co/deepseek-ai/DeepSeek-V2.5
+  - https://api-docs.deepseek.com/updates/
+  - https://huggingface.co/deepseek-ai/DeepSeek-V2.5/raw/main/config.json
+  - https://cdn.deepseek.com/api-docs/version_history_en.png
+  - https://github.com/deepseek-ai/DeepSeek-V3
+verified_at: 2026-12-29

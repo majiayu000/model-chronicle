@@ -3,32 +3,64 @@ name: Phi-4-multimodal-instruct
 vendor: microsoft
 family: phi
 tier: small
-generation: '4'
-predecessor: null
+generation: "4"
+predecessor: phi-3-5-vision-instruct
 open_weights: true
 dates:
-  announced: '2025-02-26'
-  ga: '2025-02-26'
+  announced: 2025-02-26
+  ga: 2025-02-26
   deprecated: null
   retired: null
 specs:
-  context_window: 128000
-  max_output: null
+  context_window: 131072
+  max_output: 4096
   modalities_in:
-  - text
-  - image
-  - audio
+    - text
+    - image
+    - audio
   modalities_out:
-  - text
-  knowledge_cutoff: null
+    - text
+  knowledge_cutoff: 2024-06
   params_b: 5.6
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
+arch:
+  type: dense
+  source: https://huggingface.co/microsoft/Phi-4-multimodal-instruct/blob/main/config.json
+  layers: 32
+  d: 3072
+  heads: 24
+  kv: 8
+  vocab: 200064
+  attn: GQA
+  vision: adapter
+  tokens: 5
+benchmarks:
+  - name: MMMU
+    score: 55.1
+    reported_by: vendor
+    source: https://huggingface.co/microsoft/Phi-4-multimodal-instruct
+    evaluation:
+      benchmark_version: MMMU 验证集
+      harness: 微软内部视觉语言评测流程，技术报告表 1
 highlights:
-- 统一处理文本、图像及音频输入
+  - 以 Phi-4-mini 为语言骨干，通过视觉和语音适配器处理图像与音频，输出文本
+  - 语言预训练语料约 5 万亿个 token，模型卡另列 1.1 万亿个图文 token 和 230 万小时语音
+  - 最大输出取自 Azure 托管端点的文本输出上限，自部署时以具体推理配置为准
+  - Foundry 计划于 2027 年 1 月 17 日停用该托管端点，建议转到 Managed Compute 的 microsoft--phi-4，自部署权重不受影响
 sources:
-- https://azure.microsoft.com/en-us/blog/empowering-innovation-the-next-generation-of-the-phi-family/
-- https://huggingface.co/microsoft/Phi-4-multimodal-instruct
-verified_at: '2026-09-30'
+  - https://azure.microsoft.com/en-us/blog/empowering-innovation-the-next-generation-of-the-phi-family/
+  - https://huggingface.co/microsoft/Phi-4-multimodal-instruct
+  - https://huggingface.co/microsoft/Phi-4-multimodal-instruct/blob/main/config.json
+  - https://learn.microsoft.com/en-us/azure/machine-learning/concept-models-featured?view=azureml-api-2
+  - https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+  - https://prices.azure.com/api/retail/prices?%24filter=productName+eq+%27Azure+Phi+Models%27+and+armRegionName+eq+%27eastus%27+and+priceType+eq+%27Consumption%27
+  - https://arxiv.org/pdf/2503.01743
+verified_at: 2026-12-29
+price_history:
+  - observed_at: 2026-12-29
+    input_per_mtok: 0.08
+    output_per_mtok: 0.32
+    source: https://prices.azure.com/api/retail/prices?%24filter=productName+eq+%27Azure+Phi+Models%27+and+armRegionName+eq+%27eastus%27+and+priceType+eq+%27Consumption%27
+    note: Azure 美东区按量文本推理，Phi-4-Mini MM 仅取文本，不含音频，每千 token 的标准零售价换算至每百万 token

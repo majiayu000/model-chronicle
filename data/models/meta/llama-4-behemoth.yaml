@@ -6,15 +6,6 @@ tier: flagship
 generation: "4"
 predecessor: llama-3-3-70b
 open_weights: false
-arch:
-  type: moe
-  active: 288
-  experts: 16
-  topk: 1
-  shared: 1
-  attn: GQA
-  vision: early
-  source: https://ai.meta.com/blog/llama-4-multimodal-intelligence/
 dates:
   announced: 2025-04-05
   ga: null
@@ -33,6 +24,15 @@ specs:
   pricing:
     input_per_mtok: null
     output_per_mtok: null
+arch:
+  type: moe
+  active: 288
+  experts: 16
+  topk: 1
+  shared: 1
+  attn: GQA
+  vision: early
+  source: https://ai.meta.com/blog/llama-4-multimodal-intelligence/
 benchmarks: []
 highlights:
   - 288B 激活参数、16 专家、近 2 万亿总参数的 MoE 模型

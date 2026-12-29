@@ -1,0 +1,50 @@
+id: jais-3-7b
+name: Jais-3-7B
+vendor: inceptionai
+family: jais
+tier: small
+generation: "3"
+predecessor: jais-2-8b-chat
+open_weights: true
+reasoning: true
+dates:
+  announced: 2026-10-15
+  ga: 2026-10-15
+  deprecated: null
+  retired: null
+specs:
+  context_window: 524288
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 7
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/inception42/Jais-3-7B/blob/main/config.json
+  layers: 36
+  d: 4096
+  heads: 32
+  kv: 8
+  vocab: 250624
+benchmarks:
+  - name: SWE-bench Verified
+    score: 70.2
+    reported_by: vendor
+    source: https://huggingface.co/inception42/Jais-3-7B
+    evaluation:
+      benchmark_version: SWE-bench Verified（离线）
+      harness: Pass@1
+highlights:
+  - 7B 稠密模型，将这一档的上下文扩展到 512K，支持多轮工具调用
+  - 基于 K2 Horizon，支持阿拉伯语与英语的思考模式
+sources:
+  - https://mbzuai.ac.ae/news-events/news/mbzuais-institute-foundation-models-inception42-launch-jais-3-arabic-native-ai/
+  - https://huggingface.co/inception42/Jais-3-7B
+  - https://huggingface.co/inception42/Jais-3-7B/blob/main/config.json
+verified_at: 2026-12-29

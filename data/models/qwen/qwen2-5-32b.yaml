@@ -1,0 +1,63 @@
+id: qwen2-5-32b
+name: Qwen2.5-32B
+vendor: qwen
+family: qwen
+tier: mid
+generation: "2.5"
+predecessor: qwen1-5-32b
+open_weights: true
+dates:
+  announced: 2024-09-19
+  ga: 2024-09-19
+  deprecated: null
+  retired: 2026-05-13
+specs:
+  context_window: 131072
+  max_output: 8192
+  modalities_in: [text]
+  modalities_out: [text]
+  knowledge_cutoff: null
+  params_b: 32.5
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  total: 32.5
+  layers: 64
+  heads: 40
+  kv: 8
+  attn: GQA
+  source: https://huggingface.co/Qwen/Qwen2.5-32B-Instruct
+benchmarks:
+  - name: MMLU
+    score: 83.3
+    reported_by: vendor
+    source: https://qwenlm.github.io/blog/qwen2.5-llm/
+    evaluation:
+      harness: 基础模型，5-shot
+    model_snapshot: Qwen2.5-32B（基础版）
+  - name: MMLU-Pro
+    score: 55.1
+    reported_by: vendor
+    source: https://qwenlm.github.io/blog/qwen2.5-llm/
+    evaluation:
+      harness: 基础模型，5-shot
+    model_snapshot: Qwen2.5-32B（基础版）
+  - name: HumanEval
+    score: 58.5
+    reported_by: vendor
+    source: https://qwenlm.github.io/blog/qwen2.5-llm/
+    evaluation:
+      harness: 基础模型，0-shot
+    model_snapshot: Qwen2.5-32B（基础版）
+highlights:
+  - 指令版可通过 YaRN 扩展至 128K 上下文，单次最多生成 8,192 个 token
+  - 百炼已停用 qwen2.5-32b-instruct 接口，公开权重仍可下载
+sources:
+  - https://qwenlm.github.io/blog/qwen2.5/
+  - https://qwenlm.github.io/blog/qwen2.5-llm/
+  - https://huggingface.co/Qwen/Qwen2.5-32B-Instruct
+  - https://help.aliyun.com/zh/model-studio/model-depreciation
+  - https://www.alibabacloud.com/help/en/model-studio/model-depreciation
+verified_at: 2026-12-29

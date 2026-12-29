@@ -1,0 +1,33 @@
+id: doubao-lite
+name: Doubao Lite
+vendor: bytedance
+family: seed
+tier: mid
+generation: 初代
+predecessor: null
+open_weights: false
+dates:
+  announced: null
+  ga: 2024-05-15
+  deprecated: 2025-09-15
+  retired: 2025-11-27
+specs:
+  context_window: 131072
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+  - 面向低延迟对话，首发提供 4K、32K 和 128K 上下文，均支持精调
+  - 方舟于 2025 年 8 月停用 128K 版，11 月 27 日将余下的通用 32K 端点迁至 Seed 1.6 Flash
+sources:
+  - https://docs.volcengine.com/docs/ark/model-release-announcement-2024?lang=zh
+  - https://docs.volcengine.com/docs/ark/model-deprecation-announcement-2025?lang=zh
+verified_at: 2026-12-29

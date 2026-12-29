@@ -1,0 +1,44 @@
+id: elyza-thinking-1-0-qwen-32b
+name: ELYZA-Thinking-1.0-Qwen-32B
+vendor: elyza
+family: elyza-thinking
+tier: flagship
+generation: 1.0 Qwen
+predecessor: null
+open_weights: true
+reasoning: true
+dates:
+  announced: 2025-05-01
+  ga: 2025-05-01
+  deprecated: null
+  retired: null
+specs:
+  context_window: 131072
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 32
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/elyza/ELYZA-Thinking-1.0-Qwen-32B/blob/main/config.json
+  layers: 64
+  d: 5120
+  heads: 40
+  kv: 8
+  attn: GQA
+  vocab: 152064
+benchmarks: []
+highlights:
+  - 在 Qwen2.5-32B-Instruct 上继续训练，强化日语逻辑推理
+  - 通过蒙特卡洛树搜索生成推理路径，用约 15 万条合成样本微调
+sources:
+  - https://zenn.dev/elyza/articles/bc68f53fc0a83b
+  - https://huggingface.co/elyza/ELYZA-Thinking-1.0-Qwen-32B
+  - https://huggingface.co/elyza/ELYZA-Thinking-1.0-Qwen-32B/blob/main/config.json
+verified_at: 2026-12-29

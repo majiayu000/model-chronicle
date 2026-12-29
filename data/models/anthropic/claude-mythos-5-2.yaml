@@ -18,6 +18,7 @@ specs:
   modalities_in:
     - text
     - image
+    - pdf
   modalities_out:
     - text
   knowledge_cutoff: 2026-06
@@ -25,12 +26,38 @@ specs:
   pricing:
     input_per_mtok: 8
     output_per_mtok: 40
-benchmarks: []
+price_history:
+  - observed_at: 2026-11-09
+    input_per_mtok: 8
+    output_per_mtok: 40
+    source: https://www.anthropic.com/claude-fable-and-mythos-5-2
+    note: 受限组织的标准 API 发布价
+  - observed_at: 2026-12-29
+    input_per_mtok: 8
+    output_per_mtok: 40
+    source: https://platform.claude.com/docs/en/about-claude/pricing
+    note: 经验证机构使用 Claude API 的标准非缓存文本价
+benchmarks:
+  - name: Terminal-Bench 4.0
+    score: 70.5
+    reported_by: vendor
+    source: https://www.anthropic.com/claude-fable-5-2-mythos-5-2-system-card
+    evaluation:
+      benchmark_version: Terminal-Bench 4.0，66 题
+      tools: true
+      reasoning_effort: max
+      harness: Claude Code 的 --bare 模式，系统卡 §8.5，共 660 次试验，评测时关闭防护，标准误为 1.8 个百分点
 highlights:
-  - 与 Claude Fable 5.2 同日公布，向符合条件的机构提供
-  - 支持百万 token 上下文与 128K 最大输出
+  - 与 Fable 5.2 共享基础模型，Claude API 仅向通过验证的组织开放
+  - 标准单价较 5.1 降低 20%
+  - 快速模式单独计费，每百万输入和输出 token 分别为 16 和 80 美元
 sources:
   - https://www.anthropic.com/claude-fable-and-mythos-5-2
   - https://platform.claude.com/docs/en/models/fable-5-2/whats-new-fable-5-2
   - https://platform.claude.com/docs/en/models/mythos-5-2/overview
-verified_at: 2026-11-25
+  - https://platform.claude.com/docs/en/about-claude/model-deprecations
+  - https://platform.claude.com/docs/en/build-with-claude/pdf-support
+  - https://platform.claude.com/docs/en/release-notes/overview
+  - https://platform.claude.com/docs/en/about-claude/pricing
+  - https://www.anthropic.com/claude-fable-5-2-mythos-5-2-system-card
+verified_at: 2026-12-29

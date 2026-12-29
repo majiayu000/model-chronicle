@@ -9,22 +9,47 @@ open_weights: true
 dates:
   announced: 2023-11-30
   ga: 2023-11-30
-  deprecated: null
-  retired: null
+  deprecated: 2025-04-02
+  retired: 2025-05-08
 specs:
   context_window: 32768
   max_output: null
-  modalities_in:
-    - text
-  modalities_out:
-    - text
+  modalities_in: [text]
+  modalities_out: [text]
   knowledge_cutoff: null
   params_b: 72
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
-highlights: []
+arch:
+  type: dense
+  total: 72
+  layers: 80
+  d: 8192
+  heads: 64
+  vocab: 151851
+  source: https://huggingface.co/Qwen/Qwen-72B
+benchmarks:
+  - name: MMLU
+    score: 77.4
+    reported_by: vendor
+    source: https://github.com/QwenLM/Qwen
+    evaluation:
+      harness: 基础模型
+  - name: HumanEval
+    score: 35.4
+    reported_by: vendor
+    source: https://github.com/QwenLM/Qwen
+    evaluation:
+      harness: 基础模型
+highlights:
+  - 使用 3 万亿 token 训练，与 1.8B 版本同时开放权重
+  - 权重支持 32,768 token。百炼下线公告中，qwen-72b-chat 接口的窗口为 32,000 token
+  - 百炼已停用该接口，公开权重仍可下载
 sources:
   - https://qwenlm.github.io/blog/qwen/
-verified_at: 2026-09-25
+  - https://github.com/QwenLM/Qwen
+  - https://help.aliyun.com/zh/model-studio/model-depreciation
+  - https://www.aliyun.com/notice/117139
+  - https://huggingface.co/Qwen/Qwen-72B
+verified_at: 2026-12-29

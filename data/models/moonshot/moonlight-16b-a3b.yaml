@@ -1,0 +1,70 @@
+id: moonlight-16b-a3b
+name: Moonlight 16B-A3B
+vendor: moonshot
+family: moonlight
+tier: small
+generation: 16B-A3B
+predecessor: null
+open_weights: true
+dates:
+  announced: 2025-02-23
+  ga: 2025-02-23
+  deprecated: null
+  retired: null
+specs:
+  context_window: 8192
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 16
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  total: 16
+  active: 3
+  layers: 27
+  d: 2048
+  heads: 16
+  experts: 64
+  topk: 6
+  shared: 2
+  vocab: 163840
+  source: https://huggingface.co/moonshotai/Moonlight-16B-A3B-Instruct/raw/main/config.json
+  tokens: 5.7
+benchmarks:
+  - name: MMLU
+    score: 70
+    reported_by: vendor
+    source: https://github.com/MoonshotAI/Moonlight
+    evaluation:
+      harness: Moonlight 基础模型，取自官方仓库的同规模模型对比表
+    model_snapshot: Moonlight 16B-A3B（基础版）
+  - name: MMLU-Pro
+    score: 42.4
+    reported_by: vendor
+    source: https://github.com/MoonshotAI/Moonlight
+    evaluation:
+      harness: Moonlight 基础模型，取自官方仓库的同规模模型对比表
+    model_snapshot: Moonlight 16B-A3B（基础版）
+  - name: HumanEval
+    score: 48.1
+    reported_by: vendor
+    source: https://github.com/MoonshotAI/Moonlight
+    evaluation:
+      harness: Moonlight 基础模型，取自官方仓库的同规模模型对比表
+    model_snapshot: Moonlight 16B-A3B（基础版）
+highlights:
+  - 以 Muon 优化器训练了 5.7 万亿 token，公开基础版和指令版两套权重
+  - 模型总参数约 160 亿，每个 token 激活约 30 亿参数
+sources:
+  - https://www.kimi.com/en/blog/
+  - https://github.com/MoonshotAI/Moonlight
+  - https://huggingface.co/moonshotai/Moonlight-16B-A3B
+  - https://huggingface.co/moonshotai/Moonlight-16B-A3B-Instruct
+  - https://huggingface.co/moonshotai/Moonlight-16B-A3B-Instruct/raw/main/config.json
+verified_at: 2026-12-29

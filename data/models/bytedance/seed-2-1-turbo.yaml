@@ -1,0 +1,38 @@
+id: seed-2-1-turbo
+name: Doubao Seed 2.1 Turbo
+vendor: bytedance
+family: seed
+tier: small
+generation: "2.1"
+predecessor: null
+open_weights: false
+reasoning: true
+dates:
+  announced: 2026-06-23
+  ga: 2026-06-23
+  deprecated: null
+  retired: null
+specs:
+  context_window: 262144
+  max_output: 262144
+  modalities_in:
+    - text
+    - image
+    - video
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+  - 与 Pro 同期开放，支持图像、视频理解和代码生成，可在 TRAE 与方舟调用
+  - 方舟提供多档思考强度，支持函数调用、联网搜索与知识库检索
+sources:
+  - https://seed.bytedance.com/zh/blog/seed2-1-officially-released-advancing-ai-productivity
+  - https://seed.bytedance.com/zh/seed2_1/
+  - https://console.volcengine.com/ark/region%3Acn-beijing/docs/model-release-announcement
+  - https://console.volcengine.com/ark/region%3Acn-beijing/model/detail?Id=doubao-seed-2-1-turbo
+verified_at: 2026-12-29

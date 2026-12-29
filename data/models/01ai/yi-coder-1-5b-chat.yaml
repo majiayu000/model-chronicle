@@ -1,0 +1,48 @@
+id: yi-coder-1-5b-chat
+name: Yi-Coder-1.5B-Chat
+vendor: 01ai
+family: yi-coder
+tier: small
+generation: 1 Chat
+predecessor: null
+open_weights: true
+dates:
+  announced: '2024-09-05'
+  ga: '2024-09-05'
+  deprecated: null
+  retired: null
+specs:
+  context_window: 131072
+  max_output: null
+  modalities_in:
+  - text
+  modalities_out:
+  - text
+  knowledge_cutoff: null
+  params_b: 1.5
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks:
+- name: HumanEval
+  score: 67.7
+  reported_by: vendor
+  source: https://github.com/01-ai/Yi-Coder
+  evaluation:
+    harness: DeepSeek-Coder Evaluation，0-shot
+    benchmark_version: 多语言 HumanEval 的 Python 子集
+highlights:
+- 面向代码问答与编辑的指令模型，支持 52 种编程语言
+sources:
+- https://github.com/01-ai/Yi-Coder
+- https://huggingface.co/01-ai/Yi-Coder-1.5B-Chat
+- https://huggingface.co/01-ai/Yi-Coder-1.5B-Chat/blob/main/config.json
+verified_at: '2026-12-29'
+arch:
+  type: dense
+  source: https://huggingface.co/01-ai/Yi-Coder-1.5B-Chat/blob/main/config.json
+  layers: 24
+  d: 2048
+  heads: 16
+  kv: 16
+  vocab: 64000

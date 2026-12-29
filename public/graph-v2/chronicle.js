@@ -36,41 +36,158 @@
     baichuan: { label: "百川智能", color: "#E69173" },
     tii: { label: "TII / Falcon", color: "#A3BA64" },
     liquid: { label: "Liquid AI", color: "#D69CCC" },
+    huawei: {
+      label: "华为",
+      searchLabel: "Huawei / 华为 盘古",
+      color: "#F07476",
+    },
+    inclusionai: {
+      label: "蚂蚁集团",
+      searchLabel: "inclusionAI / 蚂蚁集团 Ant Group 百灵",
+      color: "#5A97FA",
+    },
+    meituan: {
+      label: "美团",
+      searchLabel: "Meituan / 美团 LongCat",
+      color: "#FFC645",
+    },
+    sensetime: {
+      label: "商汤科技",
+      searchLabel: "SenseTime / 商汤科技 日日新",
+      color: "#DE8D7E",
+    },
+    xiaomi: {
+      label: "小米",
+      searchLabel: "Xiaomi / 小米 MiMo",
+      color: "#FF9752",
+    },
+    databricks: {
+      label: "Databricks",
+      searchLabel: "Databricks / MosaicML",
+      color: "#F88465",
+    },
+    essentialai: {
+      label: "Essential AI",
+      searchLabel: "Essential AI / Rnj",
+      color: "#DAA998",
+    },
+    nousresearch: {
+      label: "Nous Research",
+      searchLabel: "Nous Research / Hermes",
+      color: "#9A9EFA",
+    },
+    primeintellect: {
+      label: "Prime Intellect",
+      searchLabel: "Prime Intellect / INTELLECT",
+      color: "#95CD84",
+    },
+    reflection: {
+      label: "Reflection",
+      searchLabel: "Reflection AI / Beam",
+      color: "#96BECF",
+    },
+    reka: { label: "Reka", searchLabel: "Reka AI", color: "#B387DF" },
+    thinkingmachines: {
+      label: "Thinking Machines",
+      searchLabel: "Thinking Machines Lab / Inkling",
+      color: "#E4B8E5",
+    },
+    upstage: {
+      label: "Upstage",
+      searchLabel: "Upstage / Solar",
+      color: "#E9A85B",
+    },
+    arcee: {
+      label: "Arcee AI",
+      searchLabel: "Arcee AI / Trinity",
+      color: "#A1AAFA",
+    },
+    perplexity: {
+      label: "Perplexity",
+      searchLabel: "Perplexity / Sonar",
+      color: "#57B1BC",
+    },
+    snowflake: {
+      label: "Snowflake",
+      searchLabel: "Snowflake / Arctic",
+      color: "#66BBE8",
+    },
+    togetherai: {
+      label: "Together AI",
+      searchLabel: "Together AI",
+      color: "#6AD7B4",
+    },
+    writer: {
+      label: "Writer",
+      searchLabel: "Writer / Palmyra",
+      color: "#F197BB",
+    },
+    elyza: { label: "ELYZA", searchLabel: "ELYZA", color: "#F2A85E" },
+    lgresearch: {
+      label: "LG AI Research",
+      searchLabel: "LG AI Research / EXAONE",
+      color: "#DC849C",
+    },
+    naver: {
+      label: "NAVER",
+      searchLabel: "NAVER / HyperCLOVA",
+      color: "#52D293",
+    },
+    preferrednetworks: {
+      label: "Preferred Networks",
+      searchLabel: "Preferred Networks / PLaMo",
+      color: "#7FB5E3",
+    },
+    sakanaai: {
+      label: "Sakana AI",
+      searchLabel: "Sakana AI",
+      color: "#AEA0F2",
+    },
+    alephalpha: {
+      label: "Aleph Alpha",
+      searchLabel: "Aleph Alpha",
+      color: "#A598E4",
+    },
+    eurollm: { label: "EuroLLM", searchLabel: "EuroLLM", color: "#7C9DE4" },
+    huggingface: {
+      label: "Hugging Face",
+      searchLabel: "Hugging Face / SmolLM",
+      color: "#F8D749",
+    },
+    openeurollm: {
+      label: "OpenEuroLLM",
+      searchLabel: "OpenEuroLLM / Prelude",
+      color: "#81BADB",
+    },
+    swissai: {
+      label: "Swiss AI",
+      searchLabel: "Swiss AI / Apertus",
+      color: "#EB8187",
+    },
+    aisingapore: {
+      label: "AI Singapore",
+      searchLabel: "AI Singapore / SEA-LION",
+      color: "#F58982",
+    },
+    inceptionai: {
+      label: "Inception",
+      searchLabel: "Inception / G42 JAIS",
+      color: "#65B6D6",
+    },
+    sarvam: { label: "Sarvam AI", searchLabel: "Sarvam AI", color: "#FF995B" },
+    sber: { label: "Sber", searchLabel: "Sber / GigaChat", color: "#75CF92" },
+    yandex: {
+      label: "Yandex",
+      searchLabel: "Yandex / YandexGPT",
+      color: "#FAB85B",
+    },
   };
-  const VENDORS = [
-      "anthropic",
-      "openai",
-      "google",
-      "meta",
-      "deepseek",
-      "qwen",
-      "moonshot",
-      "zhipu",
-      "minimax",
-      "bytedance",
-      "baidu",
-      "tencent",
-      "xai",
-      "mistral",
-      "cohere",
-      "amazon",
-      "microsoft",
-      "ibm",
-      "nvidia",
-      "stepfun",
-      "iflytek",
-      "ai21",
-      "allenai",
-      "01ai",
-      "internlm",
-      "baichuan",
-      "tii",
-      "liquid",
-    ],
+  const VENDORS = Object.keys(V),
     TIERS = ["flagship", "mid", "small"];
   const TIER_LABEL = { flagship: "旗舰", mid: "中档", small: "小型" };
   const BENCH = [
     "SWE-bench Verified",
+    "SWE-bench Pro",
     "GPQA Diamond",
     "MMLU",
     "MMLU-Pro",
@@ -78,12 +195,20 @@
     "AIME 2025",
     "MMMU",
     "HumanEval",
+    "IFEval",
+    "FrontierCode 2.0 Main",
+    "Multilingual MMLU",
+    "MMMLU",
+    "Terminal-Bench 4.0",
+    "ARC-AGI-2",
   ];
   // Only schema-validated YAML records are shown and used in analysis.
   const verified = window.__CHRONICLE_MODELS__ || [];
   const all = verified.map((m) => ({
     ...m,
-    arch: m.arch || null,
+    arch: m.arch
+      ? { ...m.arch, total: m.arch.total ?? m.specs.params_b }
+      : null,
     reasoning: !!m.reasoning,
     sample: false,
   }));
@@ -109,7 +234,9 @@
       ? "未公开"
       : n >= 1e6
         ? Math.round(n / 1e5) / 10 + "M"
-        : Math.round(n / 1000) + "K";
+        : n < 1000
+          ? String(n)
+          : Math.round(n / 1000) + "K";
   const fmtParams = (n) =>
     n == null ? "未公开" : n >= 1000 ? n / 1000 + "T" : n + "B";
   const gapDays = (a, b) => Math.round((toTime(b) - toTime(a)) / 864e5);
@@ -119,20 +246,22 @@
       [ty, tm] = b.split("-").map(Number);
     return "约 " + ((ty - fy) * 12 + tm - fm) + " 个月";
   };
-  const bench = (m, n) => {
-    const x = m.benchmarks.find((b) => b.name === n);
-    return x ? x.score : null;
-  };
-  const benchRecord = (m, n) => m.benchmarks.find((b) => b.name === n) || null;
+  // A single model can have a vendor score and independent runs of the same benchmark.
+  const benchRecord = (m, n, group) =>
+    m.benchmarks.find(
+      (b) => b.name === n && (!group || b.comparison_group === group),
+    ) || null;
+  const bench = (m, n, group) => benchRecord(m, n, group)?.score ?? null;
   const comparisonGroups = (models, n) => {
     const groups = new Map();
-    models.forEach((m) => {
-      const b = benchRecord(m, n);
-      if (!b?.comparison_group || !b.evaluation) return;
-      const group = groups.get(b.comparison_group) || [];
-      group.push(m);
-      groups.set(b.comparison_group, group);
-    });
+    for (const m of models) {
+      for (const b of m.benchmarks) {
+        if (b.name !== n || !b.comparison_group || !b.evaluation) continue;
+        const group = groups.get(b.comparison_group) || [];
+        if (!group.includes(m)) group.push(m);
+        groups.set(b.comparison_group, group);
+      }
+    }
     return [...groups]
       .filter(([, group]) => group.length >= 2)
       .sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]));
@@ -144,6 +273,19 @@
       ? { name: group[0], models: group[1] }
       : { name: null, models: [] };
   };
+  const groups = BENCH.flatMap((benchmark) =>
+    comparisonGroups(all, benchmark).map(([, models]) => ({
+      benchmark,
+      models,
+    })),
+  );
+  const defaultBenchmark =
+    groups.slice().sort((a, b) => b.models.length - a.models.length)[0]
+      ?.benchmark || "GPQA Diamond";
+  const latestGroup = groups.sort(
+    (a, b) => b.models.at(-1).t - a.models.at(-1).t,
+  )[0];
+  const exampleIds = latestGroup?.models.slice(-3).map((m) => m.id) || [];
   const CAPS = {
     reasoning: "推理",
     code: "代码",
@@ -159,7 +301,8 @@
     if (
       (swe != null && swe >= 50) ||
       (he != null && he >= 85) ||
-      m.family.includes("coder")
+      m.family.includes("code") ||
+      m.family === "devstral"
     )
       c.push("code");
     if (m.specs.modalities_in.some((x) => x !== "text" && x !== "pdf"))
@@ -173,7 +316,7 @@
     m.paramsLabel =
       a && a.type === "moe"
         ? fmtParams(a.total) + " · 激活 " + fmtParams(a.active)
-        : fmtParams(m.specs.params_b);
+        : fmtParams(a?.total ?? m.specs.params_b);
     m.ctxLabel = fmtTokens(m.specs.context_window);
   });
   // Index once in release order, preserving the first match for same-day records.
@@ -232,7 +375,7 @@
             ? "多头注意力 MHA"
             : "注意力结构未公开";
     const attnDetail =
-      a.attn === "GQA" && a.heads
+      a.attn === "GQA" && a.heads && a.kv
         ? a.heads + " Q 头 / " + a.kv + " KV 头"
         : a.heads
           ? a.heads + " 头"
@@ -253,14 +396,14 @@
       layersLabel: a.layers ? "× " + a.layers + " 层" : "× ? 层",
       attnLabel,
       attnDetail,
-      ffnLabel: moe ? "MoE 前馈层" : "SwiGLU 前馈层",
+      ffnLabel: moe ? "MoE 前馈层" : "稠密前馈层",
       ffnDetail: moe ? "" : "d_model " + (a.d || "?"),
       vision: a.vision || null,
       visionLabel:
         a.vision === "early"
           ? "早期融合：图像 token 与文本共用主干"
           : a.vision === "adapter"
-            ? "视觉编码器 + 交叉注意力适配器"
+            ? "视觉编码器 + 适配器"
             : "",
       vocabLabel: a.vocab ? "词表 " + Math.round(a.vocab / 1000) + "K" : "",
       interleave: !!a.interleave,
@@ -308,6 +451,8 @@
     bench,
     benchRecord,
     comparisonGroups,
+    defaultBenchmark,
+    exampleIds,
     comparable,
     archDiagram,
     today,

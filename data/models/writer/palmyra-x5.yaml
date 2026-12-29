@@ -1,0 +1,51 @@
+id: palmyra-x5
+name: Palmyra X5
+vendor: writer
+family: palmyra-x
+tier: flagship
+generation: "5"
+predecessor: palmyra-x4
+open_weights: false
+reasoning: true
+dates:
+  announced: 2025-04-28
+  ga: 2025-04-28
+  deprecated: 2026-12-14
+  retired: null
+specs:
+  context_window: 1000000
+  max_output: 8192
+  modalities_in:
+    - text
+    - image
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: 0.6
+    output_per_mtok: 6
+price_history:
+  - observed_at: 2026-12-29
+    input_per_mtok: 0.6
+    output_per_mtok: 6
+    source: https://dev.writer.com/home/pricing
+    note: Writer 标准 API 文本价，已列为弃用。Writer Agent 单独计费。
+arch:
+  type: moe
+  source: https://research.writer.com/catalog/palmyra-x5/
+benchmarks:
+  - name: MMLU-Pro
+    score: 65.02
+    reported_by: vendor
+    source: https://research.writer.com/catalog/palmyra-x5/
+highlights:
+  - 采用混合注意力和专家路由，将上下文扩至 100 万个 token，支持自适应推理
+  - 首发同时接入 Writer 和 Amazon Bedrock，2025 年 8 月 12 日起聊天 API 支持图文混合输入
+sources:
+  - https://writer.com/blog/long-context-palmyra-x5-press-release/
+  - https://dev.writer.com/home/models
+  - https://dev.writer.com/home/changelog
+  - https://dev.writer.com/home/pricing
+  - https://research.writer.com/catalog/palmyra-x5/
+verified_at: 2026-12-29

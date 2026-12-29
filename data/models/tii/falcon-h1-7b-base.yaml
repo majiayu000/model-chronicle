@@ -1,0 +1,47 @@
+id: falcon-h1-7b-base
+name: Falcon-H1-7B-Base
+vendor: tii
+family: falcon-h1
+tier: small
+generation: H1 Base
+predecessor: null
+open_weights: true
+dates:
+  announced: '2025-05-21'
+  ga: '2025-05-21'
+  deprecated: null
+  retired: null
+specs:
+  context_window: 262144
+  max_output: null
+  modalities_in:
+  - text
+  modalities_out:
+  - text
+  knowledge_cutoff: null
+  params_b: 7
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks:
+- name: MMLU
+  score: 77.38
+  reported_by: vendor
+  source: https://huggingface.co/tiiuae/Falcon-H1-7B-Base
+- name: MMLU-Pro
+  score: 48.38
+  reported_by: vendor
+  source: https://huggingface.co/tiiuae/Falcon-H1-7B-Base
+- name: HumanEval
+  score: 67.68
+  reported_by: vendor
+  source: https://huggingface.co/tiiuae/Falcon-H1-7B-Base
+highlights:
+- 基座在同一模块中并行使用 Transformer 注意力和 Mamba 状态空间模型
+- 采用 44 层设计，可在 256K 窗口中处理长文档
+sources:
+- https://www.tii.ae/news/middle-easts-leading-ai-powerhouse-tii-launches-two-new-ai-models-falcon-arabic-first-arabic
+- https://huggingface.co/blog/tiiuae/falcon-h1
+- https://huggingface.co/tiiuae/Falcon-H1-7B-Base
+- https://huggingface.co/tiiuae/Falcon-H1-7B-Base/blob/main/config.json
+verified_at: '2026-12-29'

@@ -1,0 +1,32 @@
+id: plamo-1-0-lite
+name: PLaMo 1.0 Lite
+vendor: preferrednetworks
+family: plamo
+tier: small
+generation: 1.0 Lite
+predecessor: null
+open_weights: false
+dates:
+  announced: 2024-08-28
+  ga: 2024-08-28
+  deprecated: null
+  retired: null
+specs:
+  context_window: null
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 1
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+  - 面向车载设备、机器人和个人电脑，可在本地运行
+  - 训练使用 4 万亿个词元，包含 PLaMo-100B 生成的日英双语文本
+sources:
+  - https://www.preferred.jp/ja/news/pr20240828
+verified_at: 2026-12-29

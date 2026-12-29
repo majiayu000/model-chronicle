@@ -1,0 +1,57 @@
+id: intellect-2
+name: INTELLECT-2
+vendor: primeintellect
+family: intellect
+tier: flagship
+generation: "2"
+predecessor: intellect-1-instruct
+open_weights: true
+reasoning: true
+dates:
+  announced: 2025-05-11
+  ga: 2025-05-11
+  deprecated: null
+  retired: null
+specs:
+  context_window: 40960
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 32
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  total: 32
+  layers: 64
+  d: 5120
+  heads: 40
+  kv: 8
+  vocab: 152064
+  source: https://huggingface.co/PrimeIntellect/INTELLECT-2/blob/main/config.json
+benchmarks:
+  - name: AIME 2024
+    score: 78.8
+    reported_by: vendor
+    source: https://arxiv.org/pdf/2505.07291
+  - name: AIME 2025
+    score: 64.9
+    reported_by: vendor
+    source: https://arxiv.org/pdf/2505.07291
+  - name: GPQA Diamond
+    score: 66.8
+    reported_by: vendor
+    source: https://arxiv.org/pdf/2505.07291
+highlights:
+  - 以 QwQ-32B 为起点，使用分布式异步强化学习训练推理能力
+  - 训练时奖励答案正确性和思考长度，模型卡注明对指定长度的控制仍有限
+sources:
+  - https://www.primeintellect.ai/blog/intellect-2-release
+  - https://huggingface.co/PrimeIntellect/INTELLECT-2
+  - https://huggingface.co/PrimeIntellect/INTELLECT-2/blob/main/config.json
+  - https://arxiv.org/pdf/2505.07291
+verified_at: 2026-12-29

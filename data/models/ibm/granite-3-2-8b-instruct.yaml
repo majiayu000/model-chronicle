@@ -1,0 +1,61 @@
+id: granite-3-2-8b-instruct
+name: Granite 3.2 8B Instruct
+vendor: ibm
+family: granite
+tier: mid
+generation: "3.2"
+predecessor: granite-3-1-8b-instruct
+open_weights: true
+reasoning: true
+dates:
+  announced: 2025-02-07
+  ga: 2025-02-26
+  deprecated: 2025-11-24
+  retired: 2026-02-22
+specs:
+  context_window: 131072
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 8
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/ibm-granite/granite-3.2-8b-instruct/blob/main/config.json
+  layers: 40
+  d: 4096
+  heads: 32
+  kv: 8
+  vocab: 49155
+  attn: GQA
+benchmarks:
+  - name: MMLU
+    score: 66.79
+    reported_by: vendor
+    source: https://huggingface.co/ibm-granite/granite-3.2-8b-instruct
+  - name: HumanEval
+    score: 89.35
+    reported_by: vendor
+    source: https://huggingface.co/ibm-granite/granite-3.2-8b-instruct
+  - name: AIME 2024
+    score: 2.43
+    reported_by: vendor
+    source: https://huggingface.co/ibm-granite/granite-3.3-8b-instruct
+    evaluation:
+      harness: IBM Granite 3.3 数学评测表，同尺寸的 3.2 行
+highlights:
+  - 基于 Granite 3.1 8B Instruct 继续微调，新增可选的思考模式，能直接作答或逐步推理
+  - 2 月 7 日在达拉斯推出技术预览。IBM 多租户表列 2 月 20 日可用，更新日志在 2 月 26 日明确宣布正式开放。另有按需部署版本
+  - 弃用及撤下日期仅指 watsonx.ai 多租户服务。IBM 建议迁至 Granite 4.0-H-Small，公开权重仍可自行部署
+sources:
+  - https://huggingface.co/ibm-granite/granite-3.2-8b-instruct
+  - https://huggingface.co/ibm-granite/granite-3.2-8b-instruct/blob/main/config.json
+  - https://huggingface.co/ibm-granite/granite-3.3-8b-instruct
+  - https://www.ibm.com/docs/en/watsonx/saas?topic=models-foundation-model-lifecycle
+  - https://www.ibm.com/docs/en/watsonx/saas?topic=watsonx-whats-new
+verified_at: 2026-12-29

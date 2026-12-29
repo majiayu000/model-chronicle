@@ -1,0 +1,39 @@
+id: step-2
+name: Step-2
+vendor: stepfun
+family: step
+tier: flagship
+generation: "2"
+predecessor: step-1
+open_weights: false
+dates:
+  announced: 2024-03-23
+  ga: 2024-07-04
+  deprecated: null
+  retired: null
+specs:
+  context_window: null
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  source: https://www.tmtpost.com/7154259.html
+benchmarks: []
+highlights:
+  - 3 月发布预览版，7 月在世界人工智能大会推出正式版
+  - 万亿级 MoE 语言模型，采用专家参数共享和异构专家设计
+  - 国内平台于 2026 年 7 月 8 日下线 step-2-16k，另有独立的 Mini 型号
+sources:
+  - https://platform.stepfun.com/docs/zh/guides/models/deprecations
+  - https://www.stcn.com/article/detail/1156968.html
+  - https://www.cls.cn/detail/1723469
+  - https://www.tmtpost.com/7154259.html
+verified_at: 2026-12-29

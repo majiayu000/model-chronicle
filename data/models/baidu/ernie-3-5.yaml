@@ -1,0 +1,34 @@
+id: ernie-3-5
+name: ERNIE 3.5
+vendor: baidu
+family: ernie
+tier: flagship
+generation: "3.5"
+predecessor: null
+open_weights: false
+dates:
+  announced: 2023-05
+  ga: 2023-08-31
+  deprecated: null
+  retired: null
+specs:
+  context_window: 8000
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+  - 百度在 5 月推出文心 3.5，8 月 31 日搭载该版本的文心一言向公众开放
+  - 千帆早期使用 ERNIE-Bot 名称，后将接口更名为 ERNIE 3.5
+sources:
+  - https://cloud.baidu.com/news/news_8e4bb2cc-7971-4c52-99f6-e6e6eb1a01c1
+  - https://ir.baidu.com/news-releases/news-release-details/baidu-announces-second-quarter-2023-results/
+  - https://ai.baidu.com/ai-doc/WENXINWORKSHOP/flxu4ej5u
+verified_at: 2026-12-29

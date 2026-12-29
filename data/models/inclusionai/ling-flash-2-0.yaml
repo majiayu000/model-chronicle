@@ -1,0 +1,57 @@
+id: ling-flash-2-0
+name: Ling-flash-2.0
+vendor: inclusionai
+family: ling
+tier: mid
+generation: 2.0 Flash
+predecessor: null
+open_weights: true
+reasoning: false
+dates:
+  announced: 2025-09
+  ga: 2025-09
+  deprecated: null
+  retired: null
+specs:
+  context_window: 131072
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 100
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  active: 6.1
+  total: 100
+  source: https://huggingface.co/inclusionAI/Ling-flash-2.0
+benchmarks:
+  - name: MMLU
+    score: 87.98
+    reported_by: vendor
+    source: https://huggingface.co/inclusionAI/LLaDA2.0-flash
+  - name: MMLU-Pro
+    score: 76.84
+    reported_by: vendor
+    source: https://huggingface.co/inclusionAI/LLaDA2.0-flash
+  - name: HumanEval
+    score: 85.98
+    reported_by: vendor
+    source: https://huggingface.co/inclusionAI/LLaDA2.0-flash
+  - name: AIME 2025
+    score: 55.89
+    reported_by: vendor
+    source: https://huggingface.co/inclusionAI/LLaDA2.0-flash
+highlights:
+  - 百灵 2.0 的非思考模型，通过稀疏路由将激活规模控制在 61 亿参数。
+  - 使用超过 20 万亿词元训练，32K 窗口可通过 YaRN 扩至 128K。
+sources:
+  - https://huggingface.co/inclusionAI/Ling-flash-2.0
+  - https://huggingface.co/inclusionAI/Ling-flash-2.0/commits/main
+  - https://huggingface.co/inclusionAI/Ring-flash-2.0
+  - https://huggingface.co/inclusionAI/LLaDA2.0-flash
+verified_at: 2026-12-29

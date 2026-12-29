@@ -1,0 +1,42 @@
+id: gpt-5-1-instant
+name: GPT-5.1 Instant
+vendor: openai
+family: gpt
+tier: mid
+generation: "5.1"
+predecessor: gpt-5-instant
+open_weights: false
+reasoning: true
+dates:
+  announced: 2025-11-12
+  ga: 2025-11-12
+  deprecated: 2026-04-22
+  retired: 2026-07-23
+specs:
+  context_window: 128000
+  max_output: 16384
+  modalities_in:
+    - text
+    - image
+    - pdf
+  modalities_out:
+    - text
+  knowledge_cutoff: 2024-09
+  params_b: null
+  pricing:
+    input_per_mtok: 1.25
+    output_per_mtok: 10
+benchmarks: []
+highlights:
+  - 首次在 Instant 中加入自适应推理，根据问题难度决定是否先思考
+  - 11 月 12 日起在 ChatGPT 推出，次日以 gpt-5.1-chat-latest 开放 API
+  - 2026 年 3 月 11 日从 ChatGPT 下架，API 在 7 月 23 日停用，官方建议改用 GPT-5.6 Sol
+sources:
+  - https://openai.com/index/gpt-5-1/
+  - https://openai.com/index/gpt-5-1-for-developers/
+  - https://openai.com/index/introducing-gpt-5-2/
+  - https://help.openai.com/en/articles/9624314-model-release-notes
+  - https://developers.openai.com/api/docs/models/gpt-5.1-chat-latest
+  - https://developers.openai.com/api/docs/guides/file-inputs
+  - https://developers.openai.com/api/docs/deprecations
+verified_at: 2026-12-29

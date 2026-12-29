@@ -1,0 +1,51 @@
+id: lfm-2-24b-a2b
+name: LFM2-24B-A2B
+vendor: liquid
+family: lfm
+tier: flagship
+generation: "2"
+predecessor: null
+open_weights: true
+reasoning: false
+dates:
+  announced: 2026-02-24
+  ga: null
+  deprecated: null
+  retired: null
+specs:
+  context_window: 32768
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 24
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  source: https://huggingface.co/LiquidAI/LFM2-24B-A2B/blob/main/config.json
+  layers: 40
+  d: 2048
+  heads: 32
+  kv: 8
+  experts: 64
+  topk: 4
+  vocab: 65536
+  total: 24
+  active: 2.3
+  tokens: 17
+  attn: GQA
+benchmarks: []
+highlights:
+  - 公开可下载的早期权重，面向内存受限的设备端应用
+  - 64 个专家中每个 token 路由到 4 个，激活参数为 2.3B
+  - Liquid 已停止维护，权重仍可下载，官方建议使用 LFM2.5-24B-A2B
+sources:
+  - https://www.liquid.ai/blog/lfm2-24b-a2b
+  - https://huggingface.co/LiquidAI/LFM2-24B-A2B
+  - https://huggingface.co/LiquidAI/LFM2-24B-A2B/blob/main/config.json
+  - https://docs.liquid.ai/lfm/help/deprecations
+verified_at: 2026-12-29

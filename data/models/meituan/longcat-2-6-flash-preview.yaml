@@ -1,0 +1,38 @@
+id: longcat-2-6-flash-preview
+name: LongCat-2.6-Flash-Preview
+vendor: meituan
+family: longcat
+tier: flagship
+generation: 2.6 Flash Preview
+predecessor: longcat-2-5
+open_weights: false
+reasoning: true
+dates:
+  announced: 2026-12-18
+  ga: null
+  deprecated: null
+  retired: null
+specs:
+  context_window: 1048576
+  max_output: 262144
+  modalities_in:
+    - text
+    - image
+    - video
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+  - 以预览版开放，兼容 Claude Code、Codex 和 Hermes 等工具。
+  - 支持文本、图片和视频输入，推理过程与最终回答共享 256K 输出额度。
+sources:
+  - https://longcat.ai/platform/docs/ChangeLog.html
+  - https://longcat.ai/platform/docs/api/model-params
+  - https://longcat.ai/platform/docs/image-video-understanding
+  - https://longcat.ai/platform/docs/best-practices
+verified_at: 2026-12-29

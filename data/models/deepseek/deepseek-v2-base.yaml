@@ -1,0 +1,61 @@
+id: deepseek-v2-base
+name: DeepSeek-V2 Base
+vendor: deepseek
+family: deepseek-v
+tier: flagship
+generation: V2
+predecessor: null
+open_weights: true
+dates:
+  announced: 2024-05-06
+  ga: 2024-05-06
+  deprecated: null
+  retired: null
+specs:
+  context_window: 128000
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 236
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  layers: 60
+  d: 5120
+  heads: 128
+  vocab: 102400
+  type: moe
+  experts: 160
+  topk: 6
+  shared: 2
+  attn: MLA
+  total: 236
+  active: 21
+  source: https://huggingface.co/deepseek-ai/DeepSeek-V2/raw/main/config.json
+benchmarks:
+  - name: HumanEval
+    score: 48.8
+    reported_by: vendor
+    source: https://github.com/deepseek-ai/DeepSeek-V2
+    evaluation:
+      benchmark_version: HumanEval（Base）
+    model_snapshot: DeepSeek-V2 Base
+  - name: MMLU
+    score: 78.5
+    reported_by: vendor
+    source: https://github.com/deepseek-ai/DeepSeek-V2
+    evaluation:
+      benchmark_version: MMLU（Base）
+    model_snapshot: DeepSeek-V2 Base
+highlights:
+  - 使用多头潜在注意力和混合专家架构，基础权重文件与 DeepSeek-V2-Chat 分开发布
+  - 此处仅记录可下载的基础权重，未沿用对话 API 的价格、输出限制或退役日期
+sources:
+  - https://github.com/deepseek-ai/DeepSeek-V2
+  - https://huggingface.co/deepseek-ai/DeepSeek-V2
+  - https://huggingface.co/deepseek-ai/DeepSeek-V2/raw/main/config.json
+verified_at: 2026-12-29

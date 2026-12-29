@@ -1,0 +1,33 @@
+id: hcx-dash-002
+name: HyperCLOVA X DASH (HCX-DASH-002)
+vendor: naver
+family: hyperclova-x
+tier: small
+generation: DASH-002
+predecessor: hcx-dash-001
+open_weights: false
+dates:
+  announced: 2025-04-17
+  ga: 2025-04-17
+  deprecated: null
+  retired: null
+specs:
+  context_window: 32000
+  max_output: 4096
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+  - 面向调用量大的文本任务，支持函数调用
+  - 上下文从 4,096 扩至 32,000 个词元
+sources:
+  - https://guide.ncloud-docs.com/docs/en/clovastudio-releasenote
+  - https://guide.ncloud-docs.com/docs/en/clovastudio-model
+verified_at: 2026-12-29

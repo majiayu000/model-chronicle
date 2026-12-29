@@ -1,0 +1,61 @@
+id: reka-core
+name: Reka Core
+vendor: reka
+family: reka
+tier: flagship
+generation: Core
+predecessor: null
+open_weights: false
+dates:
+  announced: 2024-04-15
+  ga: 2024-04-15
+  deprecated: null
+  retired: null
+specs:
+  context_window: 128000
+  max_output: null
+  modalities_in:
+    - text
+    - image
+    - audio
+    - video
+  modalities_out:
+    - text
+  knowledge_cutoff: 2023-11
+  params_b: null
+  pricing:
+    input_per_mtok: 10
+    output_per_mtok: 25
+price_history:
+  - observed_at: 2024-04-15
+    input_per_mtok: 10
+    output_per_mtok: 25
+    source: https://publications.reka.ai/reka-core-press-release.pdf
+    note: 官方发布稿给出的首发 API 文本费率。
+benchmarks:
+  - name: MMLU
+    score: 83.2
+    reported_by: vendor
+    source: https://publications.reka.ai/reka-core-tech-report.pdf
+    evaluation:
+      harness: 表 5，Core v0.5，5-shot，直接作答
+  - name: HumanEval
+    score: 76.8
+    reported_by: vendor
+    source: https://publications.reka.ai/reka-core-tech-report.pdf
+    evaluation:
+      harness: 表 5，Core v0.5，0-shot
+  - name: MMMU
+    score: 56.3
+    reported_by: vendor
+    source: https://publications.reka.ai/reka-core-tech-report.pdf
+    evaluation:
+      harness: 表 5，Core v0.5，0-shot
+highlights:
+  - 支持图像、视频、音频和文本输入，可通过 API 或私有部署使用
+  - 技术报告区分 8K 标准窗口和 128K 长上下文版，后者面向检索和长文档任务
+sources:
+  - https://reka.ai/vision/news/reka-core-our-frontier-class-multimodal-language-model
+  - https://publications.reka.ai/reka-core-press-release.pdf
+  - https://publications.reka.ai/reka-core-tech-report.pdf
+verified_at: 2026-12-29

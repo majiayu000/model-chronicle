@@ -1,0 +1,54 @@
+id: voxtral-small
+name: Voxtral Small
+vendor: mistral
+family: voxtral
+tier: mid
+generation: "1.0"
+predecessor: null
+open_weights: true
+dates:
+  announced: 2025-07-15
+  ga: 2025-07-15
+  deprecated: null
+  retired: null
+specs:
+  context_window: 32000
+  max_output: null
+  modalities_in:
+    - text
+    - audio
+    - pdf
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 24.3
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+price_history:
+  - observed_at: 2026-12-29
+    input_per_mtok: 0.1
+    output_per_mtok: 0.3
+    source: https://docs.mistral.ai/models/voxtral-small-25-07
+    note: 仅计每百万文本 token 的非缓存价，音频按分钟另计
+arch:
+  type: dense
+  layers: 40
+  d: 5120
+  heads: 32
+  kv: 8
+  vocab: 131072
+  source: https://huggingface.co/mistralai/Voxtral-Small-24B-2507/raw/main/config.json
+benchmarks: []
+highlights:
+  - 面向长音频理解和多轮对话，技术报告列出的完整模型为 24.3B 参数
+  - 可结合音频与文本直接回答问题、翻译和生成摘要，也支持纯文本对话
+sources:
+  - https://mistral.ai/news/voxtral/
+  - https://docs.mistral.ai/resources/release-notes/2025-07-15-voxtral-audio-models-and-transcription-api
+  - https://arxiv.org/pdf/2507.13264
+  - https://huggingface.co/mistralai/Voxtral-Small-24B-2507
+  - https://docs.mistral.ai/models/voxtral-small-25-07
+  - https://huggingface.co/mistralai/Voxtral-Small-24B-2507/raw/main/config.json
+  - https://docs.mistral.ai/studio/document-processing/document-qna
+verified_at: 2026-12-29

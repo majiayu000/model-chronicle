@@ -3,30 +3,62 @@ name: LFM2.5-1.2B-Thinking
 vendor: liquid
 family: lfm-thinking
 tier: small
-generation: '2.5'
+generation: "2.5"
 predecessor: null
 open_weights: true
+reasoning: true
 dates:
-  announced: '2026-01-20'
-  ga: '2026-01-20'
+  announced: 2026-01-20
+  ga: 2026-01-20
   deprecated: null
   retired: null
 specs:
   context_window: 32768
   max_output: null
   modalities_in:
-  - text
+    - text
   modalities_out:
-  - text
+    - text
   knowledge_cutoff: null
-  params_b: 1.2
+  params_b: 1.17
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
+arch:
+  type: dense
+  source: https://huggingface.co/LiquidAI/LFM2.5-1.2B-Thinking/blob/main/config.json
+  layers: 16
+  d: 2048
+  heads: 32
+  kv: 8
+  vocab: 65536
+  tokens: 28
+  attn: GQA
+benchmarks:
+  - name: GPQA Diamond
+    score: 37.86
+    reported_by: vendor
+    source: https://huggingface.co/LiquidAI/LFM2.5-1.2B-Thinking
+    evaluation:
+      harness: 温度 0.6，五次运行均值
+  - name: MMLU-Pro
+    score: 49.65
+    reported_by: vendor
+    source: https://huggingface.co/LiquidAI/LFM2.5-1.2B-Thinking
+    evaluation:
+      harness: 温度 0.6，五次运行均值
+  - name: AIME 2025
+    score: 31.73
+    reported_by: vendor
+    source: https://huggingface.co/LiquidAI/LFM2.5-1.2B-Thinking
+    evaluation:
+      harness: 温度 0.6，五次运行均值
 highlights:
-- 输出思考过程的端侧推理模型
+  - 在最终回答前显式输出推理过程，支持 32K 上下文
+  - 官方标注的知识截止时间为 2024 年中
 sources:
-- https://www.liquid.ai/blog/lfm2-5-1-2b-thinking-on-device-reasoning-under-1gb
-verified_at: '2026-09-30'
-reasoning: true
+  - https://www.liquid.ai/blog/lfm2-5-1-2b-thinking-on-device-reasoning-under-1gb
+  - https://huggingface.co/LiquidAI/LFM2.5-1.2B-Thinking
+  - https://huggingface.co/LiquidAI/LFM2.5-1.2B-Thinking/blob/main/config.json
+  - https://docs.liquid.ai/lfm/key-concepts/thinking
+verified_at: 2026-12-29

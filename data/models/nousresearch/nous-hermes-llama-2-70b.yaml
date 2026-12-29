@@ -1,0 +1,44 @@
+id: nous-hermes-llama-2-70b
+name: Nous Hermes Llama 2 70B
+vendor: nousresearch
+family: hermes
+tier: mid
+generation: 1 Llama 2
+predecessor: null
+open_weights: true
+dates:
+  announced: null
+  ga: 2023-08
+  deprecated: null
+  retired: null
+specs:
+  context_window: 4096
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 70
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  total: 70
+  d: 8192
+  layers: 80
+  heads: 64
+  kv: 8
+  attn: GQA
+  vocab: 32001
+  source: https://huggingface.co/NousResearch/Nous-Hermes-Llama2-70b/blob/main/config.json
+benchmarks: []
+highlights:
+  - 将首代 Hermes 指令数据用于 Llama 2 70B，支持 Alpaca 格式的问答和写作任务
+sources:
+  - https://huggingface.co/NousResearch/Nous-Hermes-Llama2-70b
+  - https://huggingface.co/NousResearch/Nous-Hermes-Llama2-70b/commits/main
+  - https://huggingface.co/NousResearch/Nous-Hermes-Llama2-70b/discussions/1
+  - https://huggingface.co/NousResearch/Nous-Hermes-Llama2-70b/blob/main/config.json
+verified_at: 2026-12-29

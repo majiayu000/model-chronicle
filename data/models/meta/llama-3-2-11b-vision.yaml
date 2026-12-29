@@ -6,23 +6,13 @@ tier: mid
 generation: "3.2"
 predecessor: llama-3-1-70b
 open_weights: true
-arch:
-  type: dense
-  layers: 32
-  d: 4096
-  heads: 32
-  kv: 8
-  attn: GQA
-  vision: adapter
-  vocab: 128256
-  source: https://github.com/meta-llama/llama-models/blob/main/models/llama3_2/MODEL_CARD_VISION.md
 dates:
   announced: 2024-09-25
   ga: 2024-09-25
   deprecated: null
   retired: null
 specs:
-  context_window: 128000
+  context_window: 131072
   max_output: null
   modalities_in:
     - text
@@ -34,15 +24,36 @@ specs:
   pricing:
     input_per_mtok: null
     output_per_mtok: null
+arch:
+  type: dense
+  layers: 32
+  d: 4096
+  heads: 32
+  kv: 8
+  attn: GQA
+  vision: adapter
+  vocab: 128256
+  source: https://github.com/meta-llama/llama-models/blob/main/models/sku_list.py
 benchmarks:
   - name: MMMU
     score: 50.7
     reported_by: vendor
     source: https://github.com/meta-llama/llama-models/blob/main/models/llama3_2/MODEL_CARD_VISION.md
+    evaluation:
+      benchmark_version: MMMU 验证集
+      harness: 指令微调版，0-shot CoT，微平均准确率
+  - name: MMLU
+    score: 73
+    reported_by: vendor
+    source: https://github.com/meta-llama/llama-models/blob/main/models/llama3_2/MODEL_CARD_VISION.md
+    evaluation:
+      harness: 指令微调版，0-shot CoT，文本任务，宏平均准确率
 highlights:
-  - Llama 首批视觉模型，支持图像输入
-  - 可直接替换对应的文本模型
+  - 首批支持图像输入的 Llama，可直接替换对应的文本模型
+  - 在 32 层语言主干之外，视觉适配器通过 8 层交叉注意力接入图像特征
 sources:
   - https://ai.meta.com/blog/llama-3-2-connect-2024-vision-edge-mobile-devices/
   - https://github.com/meta-llama/llama-models/blob/main/models/llama3_2/MODEL_CARD_VISION.md
-verified_at: 2026-09-25
+  - https://github.com/meta-llama/llama-models/blob/main/models/sku_list.py
+  - https://github.com/meta-llama/llama-models/blob/main/models/sku_types.py
+verified_at: 2026-12-29

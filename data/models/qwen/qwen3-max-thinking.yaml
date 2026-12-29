@@ -8,10 +8,10 @@ predecessor: qwen3-max
 open_weights: false
 reasoning: true
 dates:
-  announced: 2026-01-25
-  ga: 2026-01-25
-  deprecated: null
-  retired: null
+  announced: 2026-01-23
+  ga: 2026-01-23
+  deprecated: 2026-06-08
+  retired: 2026-10-10
 specs:
   context_window: null
   max_output: null
@@ -22,9 +22,30 @@ specs:
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
+benchmarks:
+  - name: MMLU-Pro
+    score: 85.7
+    reported_by: vendor
+    source: https://huggingface.co/Qwen/Qwen3.5-397B-A17B
+    evaluation:
+      reasoning_effort: 思考模式
+  - name: SWE-bench Verified
+    score: 75.3
+    reported_by: vendor
+    source: https://huggingface.co/Qwen/Qwen3.5-397B-A17B
+    evaluation:
+      reasoning_effort: 思考模式
 highlights:
-  - 旗舰推理模型，支持按需检索与代码解释器
+  - 支持按需检索与代码解释器，Qwen 团队于 1 月 26 日发布技术介绍
+  - 百炼 1 月 23 日开放 qwen3-max-2026-01-23，可在思考和非思考模式间切换
+  - 百炼 6 月 8 日公布停服计划，7 月 6 日将该接口停服时间延至 10 月 10 日
 sources:
   - https://qwen.ai/blog?id=qwen3-max-thinking
-verified_at: 2026-09-25
+  - https://help.aliyun.com/zh/model-studio/newly-released-models
+  - https://help.aliyun.com/zh/model-studio/model-depreciation
+  - https://www.alibabacloud.com/help/en/model-studio/model-depreciation
+  - https://huggingface.co/Qwen/Qwen3.5-397B-A17B
+  - https://www.aliyun.com/notice/118345
+  - https://www.aliyun.com/notice/118420
+  - https://www.alibabacloud.com/blog/pushing-qwen3-max-thinking-beyond-its-limits_602834
+verified_at: 2026-12-29

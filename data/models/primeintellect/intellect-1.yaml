@@ -1,0 +1,49 @@
+id: intellect-1
+name: INTELLECT-1
+vendor: primeintellect
+family: intellect
+tier: flagship
+generation: 1 Base
+predecessor: null
+open_weights: true
+dates:
+  announced: 2024-11-29
+  ga: 2024-11-29
+  deprecated: null
+  retired: null
+specs:
+  context_window: 8192
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 10
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  total: 10
+  layers: 42
+  d: 4096
+  heads: 32
+  kv: 8
+  vocab: 128256
+  tokens: 1
+  source: https://huggingface.co/PrimeIntellect/INTELLECT-1/blob/main/config.json
+benchmarks:
+  - name: MMLU
+    score: 37.5
+    reported_by: vendor
+    source: https://huggingface.co/PrimeIntellect/INTELLECT-1
+highlights:
+  - 跨 5 个国家的算力节点共同完成预训练，累计使用 1 万亿个 token
+  - 2024 年 10 月启动协作训练，11 月公开基座、训练中间版本和指令版权重
+sources:
+  - https://www.primeintellect.ai/blog/intellect-1-release
+  - https://www.primeintellect.ai/blog/intellect-1
+  - https://huggingface.co/PrimeIntellect/INTELLECT-1
+  - https://huggingface.co/PrimeIntellect/INTELLECT-1/blob/main/config.json
+verified_at: 2026-12-29

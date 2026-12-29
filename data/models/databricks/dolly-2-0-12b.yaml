@@ -1,0 +1,34 @@
+id: dolly-2-0-12b
+name: Dolly 2.0 12B
+vendor: databricks
+family: dolly
+tier: flagship
+generation: "2.0"
+predecessor: dolly-1-0
+open_weights: true
+dates:
+  announced: 2023-04-12
+  ga: 2023-04-12
+  deprecated: null
+  retired: null
+specs:
+  context_window: null
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 12
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+  - 基于 Pythia-12B 微调，使用 Databricks 员工撰写的约 1.5 万条指令和回答
+  - 开放训练代码、指令数据和可供商业使用的模型权重
+sources:
+  - https://www.databricks.com/blog/2023/04/12/dolly-first-open-commercially-viable-instruction-tuned-llm
+  - https://github.com/databrickslabs/dolly
+  - https://www.databricks.com/blog/2023/03/24/hello-dolly-democratizing-magic-chatgpt-open-models.html
+verified_at: 2026-12-29

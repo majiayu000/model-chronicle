@@ -1,0 +1,36 @@
+id: qwen3-6-max-preview
+name: Qwen3.6-Max-Preview
+vendor: qwen
+family: qwen
+tier: flagship
+generation: "3.6"
+predecessor: qwen3-6-plus
+open_weights: false
+reasoning: true
+dates:
+  announced: 2026-04-14
+  ga: null
+  deprecated: 2026-06-08
+  retired: 2026-10-10
+specs:
+  context_window: null
+  max_output: null
+  modalities_in: [ text ]
+  modalities_out: [ text ]
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+  - 百炼国际 4 月 14 日、北京 4 月 20 日上架预览版，支持文本和深度思考，重点改进前端编程
+  - 百炼已停用 qwen3.6-max-preview 接口
+sources:
+  - https://help.aliyun.com/zh/model-studio/newly-released-models
+  - https://help.aliyun.com/zh/model-studio/model-depreciation
+  - https://www.alibabacloud.com/help/en/model-studio/model-depreciation
+  - https://docs.qwencloud.com/changelog/models
+  - https://www.aliyun.com/notice/118344
+  - https://www.aliyun.com/notice/118420
+verified_at: 2026-12-29

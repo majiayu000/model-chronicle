@@ -25,9 +25,26 @@ specs:
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
+benchmarks:
+- name: GPQA Diamond
+  score: 87.5
+  reported_by: vendor
+  source: https://x.ai/news/grok-4-fast
+  evaluation:
+    harness: pass@1
+- name: AIME 2025
+  score: 91.7
+  reported_by: vendor
+  source: https://x.ai/news/grok-4-fast
+  evaluation:
+    tools: false
+    harness: pass@1
 highlights:
-- 原生工具使用与实时搜索能力
+- 原生工具调用，支持实时检索 X、网页和新闻
+- 2026 年 5 月 15 日起，xAI 将 grok-4-0709 快照请求转给低推理强度的 Grok 4.3
 sources:
 - https://x.ai/news/grok-4
-verified_at: '2026-09-26'
+- https://docs.grok.com/developers/migration/may-15-retirement
+- https://x.ai/news/grok-4-fast
+- https://docs.grok.com/developers/release-notes
+verified_at: '2026-12-29'

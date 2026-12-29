@@ -1,0 +1,36 @@
+id: codestral-25-08
+name: Codestral 25.08
+vendor: mistral
+family: codestral
+tier: mid
+generation: "25.08"
+predecessor: codestral-25-01
+open_weights: false
+dates:
+  announced: 2025-07-30
+  ga: 2025-07-30
+  deprecated: 2026-11-30
+  retired: 2026-12-31
+specs:
+  context_window: 128000
+  max_output: null
+  modalities_in:
+    - text
+    - pdf
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+  - 面向编辑器实时补全，改善中间填充和多语言代码生成
+  - 原厂已弃用 codestral-2508 和 codestral-latest，计划于 2026 年 12 月 31 日退役
+sources:
+  - https://mistral.ai/news/codestral-25-08/
+  - https://docs.mistral.ai/resources/release-notes/2025-07-30-codestral-2508-release
+  - https://docs.mistral.ai/models/codestral-25-08
+  - https://docs.mistral.ai/studio/document-processing/document-qna
+verified_at: 2026-12-29

@@ -12,7 +12,7 @@ dates:
   deprecated: 2024-09-04
   retired: 2024-11-06
 specs:
-  context_window: null
+  context_window: 100000
   max_output: null
   modalities_in:
     - text
@@ -21,13 +21,29 @@ specs:
   knowledge_cutoff: null
   params_b: null
   pricing:
-    input_per_mtok: null
-    output_per_mtok: null
+    input_per_mtok: 11.02
+    output_per_mtok: 32.68
+price_history:
+  - observed_at: 2023-03-14
+    input_per_mtok: 11.02
+    output_per_mtok: 32.68
+    source: https://assets.claude.com/b0d46f8c8e2f4cca2833c17cb68435035c0bb5a9.pdf
+    note: 首发公告随附 Claude-v1 按量计费表
+  - observed_at: 2023-08-09
+    input_per_mtok: 11.02
+    output_per_mtok: 32.68
+    source: https://assets.claude.com/90df03aed08b794ab03c5a7bf28b2ad9cf26cf3c.pdf
+    note: Instant 1.2 公告所附价目表注明 Claude 1 仍可使用，价格与表中 Claude 2 一致
 benchmarks: []
 highlights:
-  - 结束与 Notion、Quora、DuckDuckGo 的封闭内测，通过聊天界面和开发者控制台 API 扩大提供
-  - 同日推出更轻、更便宜、更快的 Claude Instant
+  - 首发时用户可通过 Poe 聊天，开发者可用控制台 API，新客户需申请访问
+  - 同期推出轻量版 Claude Instant
+  - 2023 年 5 月 11 日将 API 上下文从 9K 扩展至 100K token
 sources:
   - https://www.anthropic.com/news/introducing-claude
   - https://platform.claude.com/docs/en/about-claude/model-deprecations
-verified_at: 2026-10-27
+  - https://assets.claude.com/b0d46f8c8e2f4cca2833c17cb68435035c0bb5a9.pdf
+  - https://www.anthropic.com/news/100k-context-windows
+  - https://www.anthropic.com/news/releasing-claude-instant-1-2
+  - https://assets.claude.com/90df03aed08b794ab03c5a7bf28b2ad9cf26cf3c.pdf
+verified_at: 2026-12-29

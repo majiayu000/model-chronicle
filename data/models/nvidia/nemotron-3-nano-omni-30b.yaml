@@ -1,0 +1,51 @@
+id: nemotron-3-nano-omni-30b
+name: Nemotron 3 Nano Omni 30B-A3B
+vendor: nvidia
+family: nemotron
+tier: small
+generation: 3 Nano Omni
+predecessor: nemotron-nano-12b-v2-vl
+open_weights: true
+reasoning: true
+dates:
+  announced: 2026-04-28
+  ga: 2026-04-28
+  deprecated: null
+  retired: null
+specs:
+  context_window: 262144
+  max_output: null
+  modalities_in:
+    - text
+    - image
+    - video
+    - audio
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 31
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  source: https://huggingface.co/nvidia/Nemotron-3-Nano-Omni-30B-A3B-Reasoning-BF16/blob/main/config.json
+  layers: 52
+  d: 2688
+  heads: 32
+  kv: 2
+  experts: 128
+  topk: 6
+  shared: 1
+  vocab: 131072
+  total: 31
+  active: 3
+benchmarks: []
+highlights:
+  - 在 Nemotron 3 Nano 的混合专家底座上加入视觉和音频编码器
+  - 可综合文档、视频画面和音频进行推理，返回文本或工具调用
+sources:
+  - https://blogs.nvidia.com/blog/nemotron-3-nano-omni-multimodal-ai-agents/
+  - https://huggingface.co/nvidia/Nemotron-3-Nano-Omni-30B-A3B-Reasoning-BF16
+  - https://huggingface.co/nvidia/Nemotron-3-Nano-Omni-30B-A3B-Reasoning-BF16/blob/main/config.json
+verified_at: 2026-12-29

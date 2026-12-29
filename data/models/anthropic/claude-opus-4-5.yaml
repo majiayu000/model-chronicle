@@ -10,22 +10,104 @@ reasoning: true
 dates:
   announced: 2025-11-24
   ga: 2025-11-24
-  deprecated: null
-  retired: null
+  deprecated: 2026-11-23
+  retired: 2027-01-22
 specs:
-  context_window: null
-  max_output: null
+  context_window: 200000
+  max_output: 64000
   modalities_in:
     - text
+    - image
+    - pdf
   modalities_out:
     - text
-  knowledge_cutoff: null
+  knowledge_cutoff: 2025-05
   params_b: null
   pricing:
     input_per_mtok: 5
     output_per_mtok: 25
-benchmarks: []
-highlights: []
+price_history:
+  - observed_at: 2025-11-24
+    input_per_mtok: 5
+    output_per_mtok: 25
+    source: https://www.anthropic.com/news/claude-opus-4-5
+    note: Claude API 标准文本发布价
+  - observed_at: 2026-05-27
+    input_per_mtok: 5
+    output_per_mtok: 25
+    source: https://www-cdn.anthropic.com/files/4zrzovbb/website/3684c2faafb97418665782cea0001f439f74b1d2.pdf
+    note: Claude API 全球标准价，取非缓存输入和普通输出，上下文不超过 200K
+  - observed_at: 2026-12-29
+    input_per_mtok: 5
+    output_per_mtok: 25
+    source: https://platform.claude.com/docs/en/about-claude/pricing
+    note: Claude API 标准非缓存文本价
+benchmarks:
+  - name: SWE-bench Verified
+    score: 80.9
+    reported_by: vendor
+    source: https://www.anthropic.com/claude-opus-4-5-system-card
+    evaluation:
+      benchmark_version: SWE-bench Verified full 500 problems
+      reasoning_effort: 无扩展思考
+      harness: 200K 上下文，5 次取均值
+  - name: GPQA Diamond
+    score: 86.95
+    reported_by: vendor
+    source: https://www.anthropic.com/claude-opus-4-5-system-card
+    evaluation:
+      benchmark_version: GPQA Diamond，198 题
+      reasoning_effort: high，64K 思考预算
+      harness: 200K 上下文，交错思考，5 次取均值
+  - name: MMMU
+    score: 80.72
+    reported_by: vendor
+    source: https://www.anthropic.com/claude-opus-4-5-system-card
+    evaluation:
+      benchmark_version: MMMU validation
+      reasoning_effort: high，64K 思考预算
+      harness: 200K 上下文，交错思考，5 次取均值
+  - name: AIME 2025
+    score: 92.77
+    reported_by: vendor
+    source: https://www.anthropic.com/claude-opus-4-5-system-card
+    evaluation:
+      benchmark_version: AIME 2025
+      tools: false
+      reasoning_effort: high，64K 思考预算
+      harness: 5 次取均值，厂商提示训练数据污染可能抬高分数
+  - name: MMMLU
+    score: 90.77
+    reported_by: vendor
+    source: https://www.anthropic.com/claude-opus-4-5-system-card
+    evaluation:
+      benchmark_version: MMMLU（14 种非英语，与 Okapi 多语言 MMLU 分列）
+      reasoning_effort: high，64K 思考预算
+      harness: 200K 上下文，交错思考，默认采样，覆盖 14 种非英语，10 次运行取均值
+  - name: SWE-bench Verified
+    score: 76.8
+    reported_by: third_party
+    source: https://github.com/SWE-bench/experiments/blob/40f164d5b8f1d249bf95a6df8b74b577fd8e519d/evaluation/verified/20260217_mini-v2.0.0_claude-4-5-opus-high/metadata.yaml
+    model_snapshot: anthropic/claude-opus-4-5-20251101
+    evaluation:
+      benchmark_version: SWE-bench Verified · 完整 500 题（0821947f）
+      tools: true
+      reasoning_effort: high，启用交错思考，未指定温度
+      harness: mini-SWE-agent 2.0.0 · LiteLLM · Docker 内仅 Bash，单次尝试，最多 250 步或 3 美元，单次命令限时 60 秒
+    comparison_group: SWE-bench Verified · mini-SWE-agent 2.0.0 · LiteLLM high
+highlights:
+  - 新增 effort 参数，可按任务调节推理与输出开销
+  - Claude API 于 2026 年 11 月 23 日宣布弃用，计划 2027 年 1 月 22 日停用
 sources:
   - https://www.anthropic.com/news/claude-opus-4-5
-verified_at: 2026-09-25
+  - https://platform.claude.com/docs/en/models/overview
+  - https://platform.claude.com/docs/en/about-claude/model-deprecations
+  - https://platform.claude.com/docs/en/release-notes/overview
+  - https://platform.claude.com/docs/en/models/opus-4-5/overview
+  - https://platform.claude.com/docs/en/build-with-claude/pdf-support
+  - https://platform.claude.com/docs/en/about-claude/pricing
+  - https://platform.claude.com/docs/en/build-with-claude/pdf-support.md
+  - https://www.anthropic.com/claude-opus-4-5-system-card
+  - https://github.com/SWE-bench/experiments/blob/40f164d5b8f1d249bf95a6df8b74b577fd8e519d/evaluation/verified/20260217_mini-v2.0.0_claude-4-5-opus-high/metadata.yaml
+  - https://www-cdn.anthropic.com/files/4zrzovbb/website/3684c2faafb97418665782cea0001f439f74b1d2.pdf
+verified_at: 2026-12-29

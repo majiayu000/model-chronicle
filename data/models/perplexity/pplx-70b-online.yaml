@@ -1,0 +1,33 @@
+id: pplx-70b-online
+name: pplx-70b-online
+vendor: perplexity
+family: pplx
+tier: flagship
+generation: Online
+predecessor: null
+open_weights: false
+dates:
+  announced: 2023-11-29
+  ga: 2023-11-29
+  deprecated: null
+  retired: null
+specs:
+  context_window: null
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 70
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+  - 在 Llama 2 70B 上微调，学习结合网页摘录回答日常问题和时效性问题
+  - 与 7B 版使用相同的检索片段，分别评估指令遵循、事实准确性和时效性
+sources:
+  - https://www.perplexity.ai/en-GB/hub/blog/introducing-pplx-online-llms
+  - https://www.perplexity.ai/en-GB/hub/blog/category/news?page=16
+verified_at: 2026-12-29

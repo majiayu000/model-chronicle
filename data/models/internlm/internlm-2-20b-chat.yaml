@@ -1,5 +1,5 @@
 id: internlm-2-20b-chat
-name: InternLM2-20B-Chat
+name: InternLM2-Chat-20B
 vendor: internlm
 family: internlm
 tier: mid
@@ -12,7 +12,7 @@ dates:
   deprecated: null
   retired: null
 specs:
-  context_window: null
+  context_window: 32768
   max_output: null
   modalities_in:
   - text
@@ -23,9 +23,42 @@ specs:
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
+benchmarks:
+- name: MMLU
+  score: 66.5
+  reported_by: vendor
+  source: https://huggingface.co/internlm/internlm2-chat-20b
+  evaluation:
+    harness: OpenCompass
+- name: HumanEval
+  score: 67.1
+  reported_by: vendor
+  source: https://huggingface.co/internlm/internlm2-chat-20b
+  evaluation:
+    harness: OpenCompass
+- name: HumanEval
+  score: 67.7
+  reported_by: vendor
+  source: https://arxiv.org/html/2403.17297v1
+  evaluation:
+    harness: 4-shot，InternLM2 技术报告表 13
 highlights:
-- 书生浦语第二代通用对话模型
+- 支持多轮工具调用，可配合代码解释器分析数据。
+- 训练窗口从 4K 扩展至 32K，官方另报告了 200K 长文本检索结果。
 sources:
 - https://github.com/InternLM/InternLM
-verified_at: '2026-09-30'
+- https://arxiv.org/html/2403.17297v1
+- https://huggingface.co/internlm/internlm2-chat-20b
+- https://huggingface.co/internlm/internlm2-chat-20b/blob/main/config.json
+- https://huggingface.co/internlm/internlm2-chat-20b/blob/main/modeling_internlm2.py
+verified_at: '2026-12-29'
+arch:
+  type: dense
+  source: https://huggingface.co/internlm/internlm2-chat-20b/blob/main/config.json
+  layers: 48
+  d: 6144
+  heads: 48
+  kv: 8
+  vocab: 92544
+  attn: GQA
+  ctxTrain: 32768

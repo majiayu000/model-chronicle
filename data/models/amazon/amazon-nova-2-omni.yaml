@@ -1,0 +1,58 @@
+id: amazon-nova-2-omni
+name: Amazon Nova 2 Omni (Preview)
+vendor: amazon
+family: nova
+tier: mid
+generation: 2 Omni
+predecessor: null
+open_weights: false
+reasoning: true
+dates:
+  announced: 2025-12-02
+  ga: null
+  deprecated: null
+  retired: null
+specs:
+  context_window: 1000000
+  max_output: null
+  modalities_in:
+    - text
+    - image
+    - video
+    - audio
+  modalities_out:
+    - text
+    - image
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks:
+  - name: MMLU-Pro
+    score: 80.7
+    reported_by: vendor
+    source: https://cdn.amazon.science/c5/3d/84514a224666b5be6de4b43ef4aa/nova-2-0-technical-report2.pdf
+    evaluation:
+      harness: 技术报告附录 A.1.1，逐步推理后给出选项
+  - name: AIME 2025
+    score: 92.1
+    reported_by: vendor
+    source: https://cdn.amazon.science/c5/3d/84514a224666b5be6de4b43ef4aa/nova-2-0-technical-report2.pdf
+    evaluation:
+      harness: 技术报告附录 A.1.3，逐步解题并标出最终答案
+highlights:
+  - 统一处理文字、图像、视频和语音，可输出文字或生成、编辑图像
+  - 支持 200 多种文本语言及 10 种语音输入语言
+  - 发布时仅向 Nova Forge 客户开放预览
+sources:
+  - https://aws.amazon.com/about-aws/whats-new/2025/12/amazon-nova-2-omni-preview/
+  - https://cdn.amazon.science/c5/3d/84514a224666b5be6de4b43ef4aa/nova-2-0-technical-report2.pdf
+  - https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/20251223190155/us-east-1/index.json
+verified_at: 2026-12-29
+price_history:
+  - observed_at: 2025-12-23
+    input_per_mtok: 0.3
+    output_per_mtok: 2.5
+    source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/20251223190155/us-east-1/index.json
+    note: Bedrock 美东一区全球跨区推理标准档，按量文本价，采用当月价目表归档日。预览不代表已公开商用

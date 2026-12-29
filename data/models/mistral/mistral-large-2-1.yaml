@@ -1,0 +1,47 @@
+id: mistral-large-2-1
+name: Mistral Large 2.1
+vendor: mistral
+family: mistral-large
+tier: flagship
+generation: "2.1"
+predecessor: mistral-large-2
+open_weights: true
+dates:
+  announced: 2024-11-18
+  ga: 2024-11-18
+  deprecated: 2026-02-27
+  retired: 2026-05-31
+specs:
+  context_window: 128000
+  max_output: null
+  modalities_in:
+    - text
+    - pdf
+  modalities_out:
+    - text
+  knowledge_cutoff: 2023-10
+  params_b: 123
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  layers: 88
+  d: 12288
+  heads: 96
+  kv: 8
+  vocab: 32768
+  source: https://huggingface.co/mistralai/Mistral-Large-Instruct-2411/raw/main/config.json
+benchmarks: []
+highlights:
+  - 2411 版更新了系统提示词，改进长文理解、代码生成和函数调用
+  - 123B 稠密模型，研究用途可下载权重
+sources:
+  - https://docs.mistral.ai/resources/release-notes/2024-11-18-mistral-large-2-1-and-pixtral-large-release
+  - https://mistral.ai/news/pixtral-large/
+  - https://huggingface.co/mistralai/Mistral-Large-Instruct-2411
+  - https://docs.mistral.ai/models/mistral-large-2-1-24-11
+  - https://huggingface.co/mistralai/Mistral-Large-Instruct-2411/raw/main/config.json
+  - https://docs.mistral.ai/studio/document-processing/document-qna
+  - https://huggingface.co/mistralai/Mistral-Large-Instruct-2411/raw/main/SYSTEM_PROMPT.txt
+verified_at: 2026-12-29

@@ -1,0 +1,43 @@
+id: dbrx-base
+name: DBRX Base
+vendor: databricks
+family: dbrx
+tier: flagship
+generation: Base
+predecessor: null
+open_weights: true
+dates:
+  announced: 2024-03-27
+  ga: 2024-03-27
+  deprecated: null
+  retired: null
+specs:
+  context_window: 32768
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 132
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  total: 132
+  active: 36
+  experts: 16
+  topk: 4
+  attn: GQA
+  tokens: 12
+  ctxTrain: 32768
+  source: https://www.databricks.com/blog/introducing-dbrx-new-state-art-open-llm
+benchmarks: []
+highlights:
+  - 使用 12 万亿个文本和代码 token 预训练，支持最长 32K 上下文
+  - 每个 token 从 16 个专家中选择 4 个，使用分组查询注意力
+sources:
+  - https://www.databricks.com/blog/introducing-dbrx-new-state-art-open-llm
+  - https://github.com/mosaicml/llm-foundry
+verified_at: 2026-12-29

@@ -1,0 +1,45 @@
+id: nemotron-sea-lion-v4-8-30b-a3b
+name: Nemotron-SEA-LION-v4.8-30B-A3B
+vendor: aisingapore
+family: sea-lion
+tier: mid
+generation: "4.8"
+predecessor: qwen-sea-lion-v4-5-27b-it
+open_weights: true
+dates:
+  announced: 2026-09-18
+  ga: 2026-09-18
+  deprecated: null
+  retired: null
+specs:
+  context_window: 262144
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 30
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  source: https://huggingface.co/aisingapore/Nemotron-SEA-LION-v4.8-30B-A3B/blob/main/config.json
+  d: 2688
+  heads: 32
+  kv: 2
+  vocab: 131072
+  experts: 128
+  topk: 6
+  shared: 1
+  active: 3
+benchmarks: []
+highlights:
+  - 与 NVIDIA 合作推出的首批 SEA-LION 混合专家模型，基于 Nemotron 3 Nano，每个 token 激活约 3B 参数
+  - 融合 Mamba 2 与 Transformer，使用 1,500 亿个 token 继续预训练
+sources:
+  - https://sea-lion.ai/blog/uplifting-ai-in-southeast-asia-sea-announcing-nemotron-sea-lion-v4-8-in-collaboration-with-nvidia/
+  - https://huggingface.co/aisingapore/Nemotron-SEA-LION-v4.8-30B-A3B
+  - https://huggingface.co/aisingapore/Nemotron-SEA-LION-v4.8-30B-A3B/blob/main/config.json
+verified_at: 2026-12-29

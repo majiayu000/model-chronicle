@@ -1,0 +1,48 @@
+id: ling-3-2-flash
+name: Ling-3.2-flash
+vendor: inclusionai
+family: ling
+tier: mid
+generation: 3.2 Flash
+predecessor: ling-3-1-flash
+open_weights: true
+reasoning: true
+dates:
+  announced: 2026-12
+  ga: 2026-12
+  deprecated: null
+  retired: null
+specs:
+  context_window: 1048576
+  max_output: null
+  modalities_in:
+    - text
+    - image
+    - video
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 560
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  active: 25
+  layers: 72
+  d: 4096
+  heads: 64
+  experts: 512
+  topk: 8
+  shared: 1
+  vocab: 157184
+  total: 560
+  source: https://huggingface.co/inclusionAI/Ling-3.2-flash
+benchmarks: []
+highlights:
+  - 在 5600 亿参数级引入原生多模态，支持文字、图像和视频输入。
+  - 可按请求关闭思考，官方长上下文部署方案使用 YaRN 扩展至 1M。
+sources:
+  - https://huggingface.co/inclusionAI/Ling-3.2-flash
+  - https://huggingface.co/inclusionAI/Ling-3.2-flash/commits/main
+verified_at: 2026-12-29

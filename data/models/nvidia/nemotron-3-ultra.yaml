@@ -4,34 +4,63 @@ vendor: nvidia
 family: nemotron
 tier: flagship
 generation: 3 Ultra
-predecessor: null
+predecessor: llama-3-1-nemotron-ultra-253b-v1
 open_weights: true
 reasoning: true
 dates:
-  announced: '2026-06-04'
-  ga: '2026-06-04'
+  announced: 2025-12-15
+  ga: 2026-06-04
   deprecated: null
   retired: null
 specs:
-  context_window: 1000000
+  context_window: 1048576
   max_output: null
   modalities_in:
-  - text
+    - text
   modalities_out:
-  - text
-  knowledge_cutoff: null
+    - text
+  knowledge_cutoff: 2025-09
   params_b: 550
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
-highlights:
-- 550B 总参数、55B 激活参数的长程智能体模型
-sources:
-- https://developer.nvidia.com/blog/nvidia-nemotron-3-ultra-powers-faster-more-efficient-reasoning-for-long-running-agents/
-verified_at: '2026-09-26'
 arch:
   type: moe
+  source: https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16/blob/main/config.json
+  d: 8192
+  heads: 64
+  kv: 2
+  experts: 512
+  topk: 22
+  shared: 1
+  vocab: 131072
   total: 550
   active: 55
-  source: https://developer.nvidia.com/blog/nvidia-nemotron-3-ultra-powers-faster-more-efficient-reasoning-for-long-running-agents/
+  mtp: true
+  tokens: 20
+  layers: 108
+  ctxTrain: 1048576
+benchmarks:
+  - name: MMLU-Pro
+    score: 86.8
+    reported_by: vendor
+    source: https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16
+    evaluation:
+      harness: NeMo Evaluator SDK
+  - name: SWE-bench Verified
+    score: 70.7
+    reported_by: vendor
+    source: https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16
+    evaluation:
+      harness: NeMo Evaluator SDK
+highlights:
+  - 总参数 550B，每个 token 激活 55B，面向长时间运行的智能体任务
+  - 默认上下文为 256K，可通过 vLLM 或 SGLang 设置为 1,048,576 个 token
+  - 2025 年 12 月预告时约为 500B，2026 年 6 月正式发布 550B 版本
+sources:
+  - https://developer.nvidia.com/blog/nvidia-nemotron-3-ultra-powers-faster-more-efficient-reasoning-for-long-running-agents/
+  - https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16
+  - https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16/blob/main/config.json
+  - https://nvidianews.nvidia.com/news/nvidia-debuts-nemotron-3-family-of-open-models/
+  - https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3-Ultra-Technical-Report.pdf
+verified_at: 2026-12-29

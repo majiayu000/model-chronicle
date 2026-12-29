@@ -1,0 +1,32 @@
+id: llama-3-1-elyza-jp-70b
+name: Llama-3.1-ELYZA-JP-70B
+vendor: elyza
+family: elyza-jp
+tier: flagship
+generation: Llama 3.1
+predecessor: llama-3-elyza-jp-70b
+open_weights: false
+dates:
+  announced: 2024-10-25
+  ga: null
+  deprecated: null
+  retired: null
+specs:
+  context_window: null
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 70
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+  - 切换到 Llama 3.1 底座，改进长文处理和日语指令遵循
+  - 在 ELYZA 演示站替换上一代 70B 版本
+sources:
+  - https://prtimes.jp/main/html/rd/p/000000052.000047565.html
+verified_at: 2026-12-29

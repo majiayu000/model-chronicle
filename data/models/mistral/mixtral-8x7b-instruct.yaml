@@ -1,0 +1,74 @@
+id: mixtral-8x7b-instruct
+name: Mixtral 8x7B Instruct
+vendor: mistral
+family: mixtral
+tier: mid
+generation: 8x7B
+predecessor: null
+open_weights: true
+dates:
+  announced: 2023-12-11
+  ga: 2023-12-11
+  deprecated: 2024-11-30
+  retired: 2025-03-30
+specs:
+  context_window: 32000
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 46.7
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  total: 46.7
+  active: 12.9
+  layers: 32
+  d: 4096
+  heads: 32
+  kv: 8
+  vocab: 32000
+  experts: 8
+  topk: 2
+  source: https://huggingface.co/mistralai/Mixtral-8x7B-Instruct-v0.1/raw/main/config.json
+benchmarks:
+  - name: MMLU-Pro
+    score: 33.5
+    reported_by: third_party
+    source: https://storage.googleapis.com/crfm-helm-public/capabilities/benchmark_output/runs/v1.0.0/mmlu_pro:subset=all,use_chain_of_thought=true,use_few_shot=false,model=mistralai_mixtral-8x7b-instruct-v0.1/stats.json
+    model_snapshot: mistralai/mixtral-8x7b-instruct-v0.1
+    evaluation:
+      benchmark_version: HELM Capabilities · MMLU-Pro test 固定 1,000 题（c29295d7）
+      tools: false
+      reasoning_effort: 0-shot，逐步推理，温度 1，top_p 1，最多 4096 token
+      harness: Stanford HELM Capabilities v1.15.0 · 同一提示，逐题 1 个回答，正则提取选项，按正确率计分
+    comparison_group: Stanford HELM · MMLU-Pro · 1000 题 · 4096 tokens
+  - name: IFEval
+    score: 44.92
+    reported_by: third_party
+    source: https://storage.googleapis.com/crfm-helm-public/capabilities/benchmark_output/runs/v1.0.0/ifeval:model=mistralai_mixtral-8x7b-instruct-v0.1/display_predictions.json
+    model_snapshot: mistralai/mixtral-8x7b-instruct-v0.1
+    evaluation:
+      benchmark_version: HELM Capabilities · IFEval 541 题（755bd85）
+      tools: false
+      reasoning_effort: 0-shot，直接作答，温度 0，top_p 1，最多 4096 token
+      harness: Stanford HELM Capabilities v1.15.0 · 每题 1 个回答，按逐题明细重算 prompt-level strict（全部指令通过的题数 / 541）
+    comparison_group: Stanford HELM · IFEval · 541 题 · 4096 tokens
+highlights:
+  - 与基础版同日发布，经监督微调和直接偏好优化训练
+  - 早期由 mistral-small 提供，后来改称 open-mixtral-8x7b。原厂已退役该端点，开放权重仍可使用
+sources:
+  - https://mistral.ai/news/mixtral-of-experts/
+  - https://mistral.ai/news/la-plateforme/
+  - https://docs.mistral.ai/resources/release-notes/2024-02-26-mistral-large-and-mistral-small-api-endpoints
+  - https://docs.mistral.ai/models/mixtral-8x7b-0-1
+  - https://huggingface.co/mistralai/Mixtral-8x7B-Instruct-v0.1
+  - https://huggingface.co/mistralai/Mixtral-8x7B-Instruct-v0.1/commits/main
+  - https://huggingface.co/mistralai/Mixtral-8x7B-Instruct-v0.1/raw/main/config.json
+  - https://storage.googleapis.com/crfm-helm-public/capabilities/benchmark_output/runs/v1.0.0/mmlu_pro:subset=all,use_chain_of_thought=true,use_few_shot=false,model=mistralai_mixtral-8x7b-instruct-v0.1/stats.json
+  - https://storage.googleapis.com/crfm-helm-public/capabilities/benchmark_output/runs/v1.0.0/ifeval:model=mistralai_mixtral-8x7b-instruct-v0.1/display_predictions.json
+verified_at: 2026-12-29

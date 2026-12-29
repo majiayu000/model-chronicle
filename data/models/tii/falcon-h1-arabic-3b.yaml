@@ -1,0 +1,33 @@
+id: falcon-h1-arabic-3b
+name: Falcon-H1-Arabic-3B
+vendor: tii
+family: falcon-arabic
+tier: small
+generation: H1
+predecessor: null
+open_weights: false
+dates:
+  announced: '2026-01-05'
+  ga: '2026-01-05'
+  deprecated: null
+  retired: null
+specs:
+  context_window: 131072
+  max_output: null
+  modalities_in:
+  - text
+  modalities_out:
+  - text
+  knowledge_cutoff: null
+  params_b: 3
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+- 采用并行的 Mamba 与 Transformer 混合架构，面向阿拉伯语及方言
+- 窗口延长到 128K，面向低延迟对话和设备端应用
+sources:
+- https://huggingface.co/blog/tiiuae/falcon-h1-arabic
+- https://falconllm.tii.ae/abu-dhabi-tii-launches-falcon-h1-arabic-establishing-the-worlds-leading-arabic-ai-model.html
+verified_at: '2026-12-29'

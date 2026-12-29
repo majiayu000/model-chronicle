@@ -8,26 +8,61 @@ predecessor: qwen3-6-27b
 open_weights: true
 reasoning: true
 dates:
-  announced: 2026-08-17
-  ga: 2026-08-17
+  announced: 2026-08-14
+  ga: 2026-08-14
   deprecated: null
   retired: null
 specs:
   context_window: 262144
-  max_output: null
-  modalities_in:
-    - text
-    - image
-    - video
-  modalities_out:
-    - text
+  max_output: 131072
+  modalities_in: [ text, image, video ]
+  modalities_out: [ text ]
   knowledge_cutoff: null
   params_b: 27
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
-highlights: []
+price_history:
+  - observed_at: 2026-12-29
+    input_per_mtok: 0.5
+    output_per_mtok: 3
+    source: https://www.alibabacloud.com/help/en/model-studio/qwen3-8-27b
+    note: 百炼新加坡国际部署，qwen3.8-27b 标准非缓存文本价
+arch:
+  type: dense
+  total: 27
+  layers: 64
+  d: 5120
+  heads: 24
+  kv: 4
+  mtp: true
+  source: https://huggingface.co/Qwen/Qwen3.8-27B
+benchmarks:
+  - name: GPQA Diamond
+    score: 89.2
+    reported_by: vendor
+    source: https://huggingface.co/Qwen/Qwen3.8-27B
+  - name: ARC-AGI-2
+    score: 1.53
+    reported_by: third_party
+    source: https://arcprize.org/results/alibaba-qwen3-8-27b
+    evaluation:
+      benchmark_version: ARC-AGI-2 · Semi-Private 120 题
+      tools: false
+      reasoning_effort: none
+      harness: ARC Prize · ARC-AGI Benchmarking · 直接预测输出网格，单轮评测，每题两次机会 · 逐型号输出上限未核实
+highlights:
+  - 8 月 14 日开放权重，百炼 8 月 17 日上线 API。原生窗口为 262,144 token，托管窗口为 1,000,000
+  - 支持视频理解，可调整思考强度和保留历史推理过程
+  - Qwen Cloud 更新日志将同名服务上线记在 8 月 19 日
 sources:
   - https://www.alibabacloud.com/blog/alibaba-unveils-qwen3-8-27b_603463
-verified_at: 2026-09-25
+  - https://github.com/QwenLM/Qwen3.8
+  - https://huggingface.co/Qwen/Qwen3.8-27B
+  - https://help.aliyun.com/zh/model-studio/newly-released-models
+  - https://www.alibabacloud.com/help/en/model-studio/qwen3-8-27b
+  - https://github.com/QwenLM/Qwen4/blob/main/tech_report.pdf
+  - https://docs.qwencloud.com/changelog/models
+  - https://arcprize.org/results/alibaba-qwen3-8-27b
+  - https://arcprize.org/policy
+verified_at: 2026-12-29

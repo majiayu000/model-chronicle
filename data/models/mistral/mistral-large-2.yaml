@@ -3,29 +3,50 @@ name: Mistral Large 2
 vendor: mistral
 family: mistral-large
 tier: flagship
-generation: '2'
+generation: "2"
 predecessor: mistral-large-1
 open_weights: true
 dates:
-  announced: '2024-07-24'
-  ga: '2024-07-24'
-  deprecated: null
-  retired: null
+  announced: 2024-07-24
+  ga: 2024-07-24
+  deprecated: 2024-11-30
+  retired: 2025-03-30
 specs:
   context_window: 128000
   max_output: null
   modalities_in:
-  - text
+    - text
   modalities_out:
-  - text
+    - text
   knowledge_cutoff: null
   params_b: 123
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
+price_history:
+  - observed_at: 2024-09-17
+    input_per_mtok: 2
+    output_per_mtok: 6
+    source: https://mistral.ai/news/september-24-release/
+    note: La Plateforme 在 9 月公告中公布的标准文本价
+arch:
+  type: dense
+  source: https://huggingface.co/mistralai/Mistral-Large-Instruct-2407
+benchmarks:
+  - name: HumanEval
+    score: 92
+    reported_by: vendor
+    source: https://huggingface.co/mistralai/Mistral-Large-Instruct-2407
+    evaluation:
+      harness: 2407 版模型卡的代码评测，Human Eval 原版
 highlights:
-- 123B 参数、128K 上下文，研究许可开放权重
+  - 参数量为 123B，上下文从 32K 扩展到 128K，权重按研究许可发布
+  - 原厂退役日期对应 2407 版，后续 2411 版单列为 Large 2.1
 sources:
-- https://mistral.ai/news/mistral-large-2407/
-verified_at: '2026-09-26'
+  - https://mistral.ai/news/mistral-large-2407/
+  - https://docs.mistral.ai/resources/release-notes/2024-07-24-mistral-large-2-release
+  - https://docs.mistral.ai/resources/release-notes/2024-11-18-mistral-large-2-1-and-pixtral-large-release
+  - https://docs.mistral.ai/models/mistral-large-2-0-24-07
+  - https://mistral.ai/news/september-24-release/
+  - https://huggingface.co/mistralai/Mistral-Large-Instruct-2407
+verified_at: 2026-12-29

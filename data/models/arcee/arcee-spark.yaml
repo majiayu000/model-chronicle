@@ -1,0 +1,48 @@
+id: arcee-spark
+name: Arcee Spark
+vendor: arcee
+family: arcee-spark
+tier: small
+generation: Spark
+predecessor: null
+open_weights: true
+dates:
+  announced: 2024-06-24
+  ga: 2024-06-24
+  deprecated: null
+  retired: null
+specs:
+  context_window: 128000
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 7
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/arcee-ai/Arcee-Spark/blob/main/config.json
+  layers: 28
+  d: 3584
+  heads: 28
+  kv: 4
+  vocab: 152064
+benchmarks:
+  - name: MMLU-Pro
+    score: 31.36
+    reported_by: third_party
+    source: https://huggingface.co/arcee-ai/Arcee-Spark
+    evaluation:
+      harness: Open LLM Leaderboard，5-shot
+highlights:
+  - 从 Qwen2 出发，用 180 万条样本微调，随后与 Qwen2-7B-Instruct 合并并进行偏好优化
+  - 面向多轮对话和详细问答，模型卡标注 128K 上下文，默认权重配置为 32768
+sources:
+  - https://www.arcee.ai/blog/arcee-spark-a-compact-efficient-7b-parameter-language-model
+  - https://huggingface.co/arcee-ai/Arcee-Spark
+  - https://huggingface.co/arcee-ai/Arcee-Spark/blob/main/config.json
+verified_at: 2026-12-29

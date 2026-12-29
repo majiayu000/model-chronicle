@@ -1,0 +1,43 @@
+id: elyza-japanese-llama-2-7b-instruct
+name: ELYZA-japanese-Llama-2-7b-instruct
+vendor: elyza
+family: elyza-jp
+tier: mid
+generation: Llama 2
+predecessor: null
+open_weights: true
+dates:
+  announced: 2023-08-29
+  ga: 2023-08-29
+  deprecated: null
+  retired: null
+specs:
+  context_window: 4096
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 7
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/elyza/ELYZA-japanese-Llama-2-7b-instruct/blob/main/config.json
+  layers: 32
+  d: 4096
+  heads: 32
+  kv: 32
+  attn: MHA
+  vocab: 32000
+benchmarks: []
+highlights:
+  - 以 Llama 2 为底座，先用日语语料继续预训练，再做指令微调
+  - 允许按许可条款商用，演示服务结束后仍提供权重下载
+sources:
+  - https://note.com/elyza/n/na405acaca130
+  - https://huggingface.co/elyza/ELYZA-japanese-Llama-2-7b-instruct
+  - https://huggingface.co/elyza/ELYZA-japanese-Llama-2-7b-instruct/blob/main/config.json
+verified_at: 2026-12-29

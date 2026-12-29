@@ -1,0 +1,33 @@
+id: plamo-3-nict-31b-base
+name: PLaMo 3 NICT 31B Base
+vendor: preferrednetworks
+family: plamo-nict
+tier: flagship
+generation: "3"
+predecessor: null
+open_weights: true
+dates:
+  announced: 2025-11-14
+  ga: 2025-11-14
+  deprecated: null
+  retired: null
+specs:
+  context_window: null
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 31
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+  - 与日本信息通信研究机构共同开发，使用 3 万亿个词元预训练
+  - 交替使用滑窗与常规注意力，开放日英双语基础权重
+sources:
+  - https://www.preferred.jp/ja/blog/tech/plamo_3_8b_31b
+  - https://huggingface.co/pfnet/plamo-3-nict-31b-base
+verified_at: 2026-12-29

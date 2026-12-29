@@ -1,0 +1,48 @@
+id: codeqwen1-5-7b
+name: CodeQwen1.5-7B
+vendor: qwen
+family: qwen-coder
+tier: mid
+generation: "1.5"
+predecessor: null
+open_weights: true
+dates:
+  announced: 2024-04-16
+  ga: 2024-04-16
+  deprecated: null
+  retired: 2026-10-10
+specs:
+  context_window: 65536
+  max_output: null
+  modalities_in: [text]
+  modalities_out: [text]
+  knowledge_cutoff: null
+  params_b: 7
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  layers: 32
+  d: 4096
+  heads: 32
+  kv: 4
+  source: https://huggingface.co/Qwen/CodeQwen1.5-7B-Chat/blob/main/config.json
+benchmarks:
+  - name: HumanEval
+    score: 51.8
+    reported_by: vendor
+    source: https://qwenlm.github.io/blog/codeqwen1.5/
+    evaluation:
+      harness: 基础模型，0-shot
+    model_snapshot: CodeQwen1.5-7B（基础版）
+highlights:
+  - 覆盖 92 种编程语言，支持 64K 上下文和代码库级问答
+  - 百炼已停用 codeqwen1.5-7b-chat 接口，公开权重仍可下载
+sources:
+  - https://qwenlm.github.io/blog/codeqwen1.5/
+  - https://huggingface.co/Qwen/CodeQwen1.5-7B-Chat
+  - https://huggingface.co/Qwen/CodeQwen1.5-7B-Chat/blob/main/config.json
+  - https://help.aliyun.com/zh/model-studio/model-depreciation
+  - https://www.alibabacloud.com/help/en/model-studio/model-depreciation
+verified_at: 2026-12-29

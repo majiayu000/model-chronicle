@@ -1,0 +1,33 @@
+id: deepseek-r1-lite-preview
+name: DeepSeek-R1-Lite-Preview
+vendor: deepseek
+family: deepseek-r
+tier: small
+generation: R1 Lite
+predecessor: null
+open_weights: false
+reasoning: true
+dates:
+  announced: 2024-11-20
+  ga: null
+  deprecated: null
+  retired: null
+specs:
+  context_window: null
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+  - 在网页端预览推理能力，实时展示中间思考过程
+  - 首发时尚未提供该预览版的 API 与开放权重
+sources:
+  - https://api-docs.deepseek.com/news/news1120/
+verified_at: 2026-12-29

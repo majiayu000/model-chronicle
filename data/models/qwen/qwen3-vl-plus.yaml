@@ -1,0 +1,38 @@
+id: qwen3-vl-plus
+name: Qwen3-VL-Plus
+vendor: qwen
+family: qwen-vl
+tier: mid
+generation: "3"
+predecessor: null
+open_weights: false
+reasoning: true
+dates:
+  announced: 2025-09-23
+  ga: 2025-09-23
+  deprecated: null
+  retired: null
+specs:
+  context_window: 262144
+  max_output: 32768
+  modalities_in: [text, image, video]
+  modalities_out: [text]
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+price_history:
+  - observed_at: 2026-12-29
+    input_per_mtok: 0.2
+    output_per_mtok: 1.6
+    source: https://www.alibabacloud.com/help/en/model-studio/qwen3-vl-plus
+    note: 百炼新加坡国际部署，qwen3-vl-plus 标准非缓存文本价，单次输入不超过 32K
+benchmarks: []
+highlights:
+  - 百炼托管视觉模型，支持切换思考模式、长视频理解及图形界面操作
+  - 9 月 23 日首个快照已上架，旧快照停用后仍有其他版本
+sources:
+  - https://help.aliyun.com/zh/model-studio/newly-released-models
+  - https://www.alibabacloud.com/help/en/model-studio/qwen3-vl-plus
+verified_at: 2026-12-29

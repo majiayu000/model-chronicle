@@ -1,0 +1,42 @@
+id: virtuoso-lite
+name: Virtuoso-Lite
+vendor: arcee
+family: virtuoso
+tier: small
+generation: Lite
+predecessor: null
+open_weights: true
+dates:
+  announced: 2025-01-28
+  ga: 2025-01-28
+  deprecated: null
+  retired: null
+specs:
+  context_window: 32768
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: 2024-06
+  params_b: 10
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/arcee-ai/Virtuoso-Lite/blob/main/config.json
+  layers: 40
+  d: 3072
+  heads: 12
+  kv: 4
+  vocab: 131072
+benchmarks: []
+highlights:
+  - 以 Falcon3 10B 为底座，使用约 11 亿个 token 的输出分布从 DeepSeek V3 蒸馏，适合本地助手和数据分析
+sources:
+  - https://www.arcee.ai/models/virtuoso-lite
+  - https://huggingface.co/arcee-ai/Virtuoso-Lite/commits/main
+  - https://huggingface.co/arcee-ai/Virtuoso-Lite
+  - https://huggingface.co/arcee-ai/Virtuoso-Lite/blob/main/config.json
+verified_at: 2026-12-29

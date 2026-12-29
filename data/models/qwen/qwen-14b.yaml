@@ -9,31 +9,48 @@ open_weights: true
 dates:
   announced: 2023-09-25
   ga: 2023-09-25
-  deprecated: null
-  retired: null
+  deprecated: 2025-04-02
+  retired: 2025-05-08
 specs:
   context_window: 8192
   max_output: null
-  modalities_in:
-    - text
-  modalities_out:
-    - text
+  modalities_in: [text]
+  modalities_out: [text]
   knowledge_cutoff: null
-  params_b: null
+  params_b: 14
   pricing:
     input_per_mtok: null
     output_per_mtok: null
+arch:
+  type: dense
+  total: 14
+  layers: 40
+  heads: 40
+  d: 5120
+  vocab: 151851
+  ctxTrain: 2048
+  source: https://huggingface.co/Qwen/Qwen-14B
 benchmarks:
   - name: MMLU
     score: 66.3
     reported_by: vendor
     source: https://github.com/QwenLM/Qwen
+    evaluation:
+      harness: 基础模型，5-shot
   - name: HumanEval
     score: 32.3
     reported_by: vendor
     source: https://github.com/QwenLM/Qwen
+    evaluation:
+      harness: 基础模型，0-shot
 highlights:
-  - 与 Qwen-14B-Chat 同日开源，发布于 ModelScope 和 Hugging Face
+  - 2023 年 9 月 25 日与 Qwen-14B-Chat 同时在 ModelScope 和 Hugging Face 开放权重
+  - 基础模型训练序列为 2,048 token，通过插值和注意力缩放可扩展到 8,192 token
+  - 百炼已停用上下文为 8,000 token 的 qwen-14b-chat 接口，公开权重仍可下载
 sources:
   - https://github.com/QwenLM/Qwen
-verified_at: 2026-10-20
+  - https://help.aliyun.com/zh/model-studio/model-depreciation
+  - https://huggingface.co/Qwen/Qwen-14B
+  - https://arxiv.org/pdf/2309.16609
+  - https://www.aliyun.com/notice/117139
+verified_at: 2026-12-29

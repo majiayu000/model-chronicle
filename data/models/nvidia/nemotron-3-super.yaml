@@ -4,34 +4,79 @@ vendor: nvidia
 family: nemotron
 tier: mid
 generation: 3 Super
-predecessor: null
+predecessor: llama-3-3-nemotron-super-49b-v1-5
 open_weights: true
 reasoning: true
 dates:
-  announced: '2026-03-11'
-  ga: '2026-03-11'
+  announced: 2025-12-15
+  ga: 2026-03-11
   deprecated: null
   retired: null
 specs:
-  context_window: 1000000
+  context_window: 1048576
   max_output: null
   modalities_in:
-  - text
+    - text
   modalities_out:
-  - text
-  knowledge_cutoff: null
+    - text
+  knowledge_cutoff: 2025-06
   params_b: 120
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
-highlights:
-- 混合 Mamba/Transformer MoE，面向多智能体推理
-sources:
-- https://developer.nvidia.com/blog/introducing-nemotron-3-super-an-open-hybrid-mamba-transformer-moe-for-agentic-reasoning/
-verified_at: '2026-09-26'
 arch:
   type: moe
+  source: https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16/blob/main/config.json
+  layers: 88
+  d: 4096
+  heads: 32
+  kv: 2
+  experts: 512
+  topk: 22
+  shared: 1
+  vocab: 131072
   total: 120
   active: 12
-  source: https://developer.nvidia.com/blog/introducing-nemotron-3-super-an-open-hybrid-mamba-transformer-moe-for-agentic-reasoning/
+  mtp: true
+  attn: GQA
+  tokens: 25
+  ctxTrain: 1048576
+benchmarks:
+  - name: MMLU-Pro
+    score: 83.73
+    reported_by: vendor
+    source: https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16
+    evaluation:
+      harness: NeMo Evaluator SDK
+  - name: AIME 2025
+    score: 90.21
+    reported_by: vendor
+    source: https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16
+    evaluation:
+      harness: NeMo Evaluator SDK
+      tools: false
+  - name: SWE-bench Verified
+    score: 60.47
+    reported_by: vendor
+    source: https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16
+    evaluation:
+      harness: OpenHands
+  - name: GPQA Diamond
+    score: 79.2
+    reported_by: vendor
+    source: https://huggingface.co/nvidia/Nemotron-Cascade-2-30B-A3B
+    evaluation:
+      harness: NVIDIA Cascade 2 对照表，Nemotron 3 Super 列
+highlights:
+  - 混合 Mamba、Transformer 与潜空间专家层，支持多 token 预测
+  - SWE-bench Verified 采用 OpenHands 结果，另有 OpenCode 和 Codex 评测
+  - 2025 年 12 月预告时约为 100B，2026 年 3 月公开的版本为 120B，每个 token 激活 12B 参数
+  - 默认上下文为 256K，可通过 vLLM 或 SGLang 设置为 1,048,576 个 token
+sources:
+  - https://developer.nvidia.com/blog/introducing-nemotron-3-super-an-open-hybrid-mamba-transformer-moe-for-agentic-reasoning/
+  - https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16
+  - https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16/blob/main/config.json
+  - https://nvidianews.nvidia.com/news/nvidia-debuts-nemotron-3-family-of-open-models/
+  - https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3-Super-Technical-Report.pdf
+  - https://huggingface.co/nvidia/Nemotron-Cascade-2-30B-A3B
+verified_at: 2026-12-29

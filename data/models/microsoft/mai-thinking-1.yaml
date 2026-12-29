@@ -1,0 +1,60 @@
+id: mai-thinking-1
+name: MAI Thinking 1
+vendor: microsoft
+family: mai
+tier: flagship
+generation: "1"
+predecessor: null
+open_weights: false
+reasoning: true
+dates:
+  announced: 2026-06-02
+  ga: null
+  deprecated: null
+  retired: null
+specs:
+  context_window: 256000
+  max_output: 64000
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 1000
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  total: 1000
+  active: 35
+  source: https://microsoft.ai/pdf/mai-thinking-1.pdf
+benchmarks:
+  - name: AIME 2025
+    score: 97
+    reported_by: vendor
+    source: https://microsoft.ai/pdf/mai-thinking-1.pdf
+    evaluation:
+      harness: 技术报告表 11，评测输出上限 256K
+  - name: GPQA Diamond
+    score: 84.2
+    reported_by: vendor
+    source: https://microsoft.ai/pdf/mai-thinking-1.pdf
+    evaluation:
+      harness: 技术报告表 11，评测输出上限 256K
+  - name: SWE-bench Verified
+    score: 73.5
+    reported_by: vendor
+    source: https://microsoft.ai/pdf/mai-thinking-1.pdf
+    evaluation:
+      harness: 技术报告表 11，智能体评测上下文 256K
+highlights:
+  - 6 月首度公布，8 月 12 日在 Microsoft Foundry 开放公开预览
+  - 稀疏专家模型，总参数约 1 万亿，每个 token 激活 350 亿参数
+  - Foundry 预览接口最多生成 64K token，含推理过程，评测报告采用更高的输出上限
+sources:
+  - https://microsoft.ai/news/building-a-hillclimbing-machine-launching-seven-new-mai-models/
+  - https://microsoft.ai/news/introducing-mai-thinking-1/
+  - https://microsoft.ai/pdf/mai-thinking-1.pdf
+  - https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/use-foundry-models-mai-thinking
+verified_at: 2026-12-29

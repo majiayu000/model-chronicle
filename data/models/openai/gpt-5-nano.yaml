@@ -6,17 +6,19 @@ tier: small
 generation: "5"
 predecessor: gpt-4-1-nano
 open_weights: false
+reasoning: true
 dates:
   announced: 2025-08-07
   ga: 2025-08-07
-  deprecated: null
-  retired: null
+  deprecated: 2026-06-11
+  retired: 2026-12-11
 specs:
   context_window: 400000
   max_output: 128000
   modalities_in:
     - text
     - image
+    - pdf
   modalities_out:
     - text
   knowledge_cutoff: 2024-05
@@ -29,6 +31,11 @@ benchmarks:
     score: 54.7
     reported_by: vendor
     source: https://openai.com/index/introducing-gpt-5-for-developers/
+    evaluation:
+      benchmark_version: SWE-bench Verified（477 题）
+      tools: true
+      reasoning_effort: high
+      harness: OpenAI 发布评测，排除 23 道无法稳定运行的题目
   - name: GPQA Diamond
     score: 71.2
     reported_by: vendor
@@ -45,9 +52,19 @@ benchmarks:
       benchmark_version: AIME 2025
       tools: false
       reasoning_effort: high
-highlights: []
+  - name: MMMU
+    score: 75.6
+    reported_by: vendor
+    source: https://openai.com/index/introducing-gpt-5-for-developers/
+    evaluation:
+      benchmark_version: MMMU
+      reasoning_effort: high
+highlights:
+  - 首发 GPT-5 系列中价格最低，面向摘要和分类等批量任务
+  - API 已停用，官方建议改用 GPT-6 Luna
 sources:
   - https://openai.com/index/introducing-gpt-5-for-developers/
   - https://developers.openai.com/api/docs/models/gpt-5-nano
-verified_at: 2026-09-26
-reasoning: true
+  - https://developers.openai.com/api/docs/guides/file-inputs
+  - https://developers.openai.com/api/docs/deprecations
+verified_at: 2026-12-29

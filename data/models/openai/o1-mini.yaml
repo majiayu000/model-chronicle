@@ -9,7 +9,7 @@ open_weights: false
 reasoning: true
 dates:
   announced: 2024-09-12
-  ga: 2024-09-12
+  ga: null
   deprecated: 2025-04-28
   retired: 2025-10-27
 specs:
@@ -22,12 +22,45 @@ specs:
   knowledge_cutoff: 2023-10
   params_b: null
   pricing:
-    input_per_mtok: 1.1
-    output_per_mtok: 4.4
-benchmarks: []
-highlights: []
+    input_per_mtok: null
+    output_per_mtok: null
+price_history:
+  - observed_at: 2024-10-01
+    input_per_mtok: 3
+    output_per_mtok: 12
+    source: https://openai.com/index/api-prompt-caching/
+    note: 提示缓存公告列出的非缓存文本单价
+benchmarks:
+  - name: MMLU
+    score: 85.2
+    reported_by: vendor
+    source: https://openai.com/index/openai-o1-mini-advancing-cost-efficient-reasoning/
+    evaluation:
+      benchmark_version: MMLU
+      harness: 0-shot CoT
+  - name: GPQA Diamond
+    score: 60
+    reported_by: vendor
+    source: https://openai.com/index/openai-o1-mini-advancing-cost-efficient-reasoning/
+    evaluation:
+      benchmark_version: GPQA Diamond
+      harness: 0-shot CoT
+  - name: HumanEval
+    score: 92.4
+    reported_by: vendor
+    source: https://openai.com/index/openai-o1-mini-advancing-cost-efficient-reasoning/
+    evaluation:
+      benchmark_version: HumanEval
+highlights:
+  - 与 o1-preview 同日开放早期预览，面向数学和编程任务
+  - 首发 80% 的价差以 o1-preview 为基准，后期模型页所列价格低于 2024 年 10 月的公告价
+  - API 停用时，官方建议改用 o4-mini
 sources:
   - https://openai.com/index/openai-o1-mini-advancing-cost-efficient-reasoning/
   - https://developers.openai.com/api/docs/models/o1-mini
   - https://developers.openai.com/api/docs/deprecations
+  - https://openai.com/index/api-prompt-caching/
+  - https://openai.com/index/introducing-openai-o1-preview/
+  - https://community.openai.com/t/new-reasoning-models-openai-o1-preview-and-o1-mini/938081
+  - https://developers.openai.com/api/docs/changelog
 verified_at: 2026-09-25

@@ -1,0 +1,46 @@
+id: mpt-7b-instruct
+name: MPT-7B-Instruct
+vendor: databricks
+family: mpt
+tier: small
+generation: 7B Instruct
+predecessor: null
+open_weights: true
+dates:
+  announced: 2023-05-05
+  ga: 2023-05-05
+  deprecated: null
+  retired: 2025-12-19
+specs:
+  context_window: 2048
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 6.7
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  layers: 32
+  d: 4096
+  heads: 32
+  vocab: 50368
+  tokens: 1
+  source: https://github.com/mosaicml/llm-foundry/blob/main/scripts/train/yamls/pretrain/mpt-7b.yaml
+benchmarks: []
+highlights:
+  - MosaicML 用 Dolly-15k 和 Anthropic Helpful and Harmless 数据微调，侧重短指令
+  - MosaicML Inference 在 2023 年 6 月列出的标价为每千 token 0.0005 美元
+  - Databricks 的按量服务于 2024 年 8 月 30 日停用，预留吞吐服务于 2025 年 12 月 19 日停用
+sources:
+  - https://www.databricks.com/blog/mpt-7b
+  - https://github.com/mosaicml/llm-foundry
+  - https://www.databricks.com/company/newsroom/press-releases/databricks-completes-acquisition-mosaicml
+  - https://www.databricks.com/blog/mpt-30b
+  - https://docs.databricks.com/aws/en/machine-learning/retired-models-policy
+  - https://github.com/mosaicml/llm-foundry/blob/main/scripts/train/yamls/pretrain/mpt-7b.yaml
+verified_at: 2026-12-29

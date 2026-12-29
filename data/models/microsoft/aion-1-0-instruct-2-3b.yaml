@@ -1,0 +1,53 @@
+id: aion-1-0-instruct-2-3b
+name: Aion 1.0 Instruct 2.3B
+vendor: microsoft
+family: aion
+tier: small
+generation: "1.0"
+predecessor: null
+open_weights: true
+dates:
+  announced: 2026-06-02
+  ga: 2026-11-19
+  deprecated: null
+  retired: null
+specs:
+  context_window: 32768
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: 2025-12
+  params_b: 2.29
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/microsoft/Aion-1.0-Instruct-2.3B
+  layers: 28
+  d: 2048
+  heads: 24
+  kv: 8
+  vocab: 200029
+  attn: GQA
+benchmarks:
+  - name: MMLU
+    score: 55.15
+    reported_by: vendor
+    source: https://huggingface.co/microsoft/Aion-1.0-Instruct-2.3B
+  - name: MMLU-Pro
+    score: 33.35
+    reported_by: vendor
+    source: https://huggingface.co/microsoft/Aion-1.0-Instruct-2.3B
+highlights:
+  - 6 月在 Edge Canary 和 Dev 开放预览，11 月 19 日在 Edge 正式可用并开放权重
+  - Windows 系统内置版另行推送，正式日期仅指 Edge 与公开权重
+  - 28 层中有 21 层采用滑动窗口注意力，7 层采用全局注意力
+sources:
+  - https://blogs.windows.com/msedgedev/2026/06/02/expanding-on-device-ai-in-microsoft-edge-new-models-and-apis-for-the-web/
+  - https://blogs.windows.com/msedgedev/2026/11/19/hybrid-intelligence-on-the-web-introducing-aion-instruct-and-prompt-api-in-microsoft-edge/
+  - https://devblogs.microsoft.com/foundry-on-windows/aion-instruct-local-ai-windows-gpu/
+  - https://huggingface.co/microsoft/Aion-1.0-Instruct-2.3B
+verified_at: 2026-12-29

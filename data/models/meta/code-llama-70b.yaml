@@ -1,0 +1,44 @@
+id: code-llama-70b
+name: Code Llama 70B
+vendor: meta
+family: code-llama
+tier: flagship
+generation: Code Llama
+predecessor: code-llama-34b
+open_weights: true
+dates:
+  announced: 2024-01-29
+  ga: 2024-01-29
+  deprecated: null
+  retired: null
+specs:
+  context_window: 100000
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 70
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  ctxTrain: 16384
+  source: https://arxiv.org/html/2308.12950v3
+benchmarks:
+  - name: HumanEval
+    score: 53
+    reported_by: vendor
+    source: https://arxiv.org/html/2308.12950v3
+    evaluation:
+      harness: 基础版，0-shot，贪心解码，pass@1
+highlights:
+  - 系列中后续推出的 70B 基础版，使用 1 万亿 token 的代码及相关数据继续训练
+  - 基础版可根据前后文补全中间的代码，推理时支持最多 10 万 token
+sources:
+  - https://ai.meta.com/blog/code-llama-large-language-model-coding/
+  - https://github.com/meta-llama/codellama/blob/main/MODEL_CARD.md
+  - https://arxiv.org/html/2308.12950v3
+verified_at: 2026-12-29

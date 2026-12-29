@@ -18,6 +18,7 @@ specs:
   modalities_in:
     - text
     - image
+    - pdf
   modalities_out:
     - text
   knowledge_cutoff: 2026-06
@@ -25,11 +26,78 @@ specs:
   pricing:
     input_per_mtok: 8
     output_per_mtok: 40
-benchmarks: []
+price_history:
+  - observed_at: 2026-11-09
+    input_per_mtok: 8
+    output_per_mtok: 40
+    source: https://www.anthropic.com/claude-fable-and-mythos-5-2
+    note: Claude API 标准文本发布价
+  - observed_at: 2026-12-29
+    input_per_mtok: 8
+    output_per_mtok: 40
+    source: https://platform.claude.com/docs/en/about-claude/pricing
+    note: Claude API 标准非缓存文本价
+benchmarks:
+  - name: FrontierCode 2.0 Main
+    score: 50.2
+    reported_by: third_party
+    source: https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card
+    evaluation:
+      benchmark_version: FrontierCode 2.0 Main，132 题
+      tools: true
+      reasoning_effort: 自适应思考，xhigh
+      harness: Cognition 在 Claude Code 中运行，2026 年 11 月重新计分，每题 mean@5
+  - name: Terminal-Bench 4.0
+    score: 65.152
+    reported_by: third_party
+    source: https://www.vals.ai/benchmarks/terminal-bench-4
+    model_snapshot: anthropic/claude-fable-5-2
+    evaluation:
+      benchmark_version: Terminal-Bench 4.0 · 全部 66 题 · 4.0 验证器
+      tools: true
+      harness: Vals AI · mini-swe-agent · 仅 Bash · Harbor / Daytona · 每题 8 小时，无步数或费用上限，全部测试通过才计分 · 3 轮 pass@1 取平均（avg@3） · temperature、top_p 未列数值
+      reasoning_effort: compute_effort=high，max_output_tokens=128000
+  - name: ARC-AGI-2
+    score: 90.42
+    reported_by: third_party
+    source: https://arcprize.org/results/anthropic-claude-fable-5-2
+    evaluation:
+      benchmark_version: ARC-AGI-2 · Semi-Private 120 题
+      tools: false
+      reasoning_effort: high
+      harness: ARC Prize · ARC-AGI Benchmarking · 直接预测输出网格，单轮评测，每题两次机会 · 逐型号输出上限未核实
+  - name: SWE-bench Pro
+    score: 93
+    reported_by: vendor
+    source: https://www.anthropic.com/claude-fable-5-2-mythos-5-2-system-card
+    evaluation:
+      benchmark_version: SWE-bench Pro（厂商未披露子集）
+      reasoning_effort: 自适应思考，max
+      harness: 系统卡 §8.2，活跃代码仓库中的跨文件修改任务，默认采样，5 次取均值
+  - name: Terminal-Bench 4.0
+    score: 67.6
+    reported_by: vendor
+    source: https://www.anthropic.com/claude-fable-5-2-mythos-5-2-system-card
+    evaluation:
+      benchmark_version: Terminal-Bench 4.0，66 题
+      tools: true
+      reasoning_effort: max
+      harness: Claude Code 的 --bare 模式，系统卡 §8.5，每题 10 次，共 660 次试验。禁止外网访问，多数任务可查离线索引，启用防护及服务端回退
 highlights:
   - 常开自适应思考，面向复杂推理与长程任务
   - 官方报告输出速度较 Fable 5.1 最多提升 30%，标准 API 单价下调
+  - 快速模式单独计费，每百万输入和输出 token 分别为 16 和 80 美元
 sources:
   - https://www.anthropic.com/claude-fable-and-mythos-5-2
   - https://platform.claude.com/docs/en/models/fable-5-2/overview
-verified_at: 2026-11-24
+  - https://platform.claude.com/docs/en/about-claude/model-deprecations
+  - https://platform.claude.com/docs/en/build-with-claude/pdf-support
+  - https://platform.claude.com/docs/en/release-notes/overview
+  - https://platform.claude.com/docs/en/about-claude/pricing
+  - https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card
+  - https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6
+  - https://www.vals.ai/benchmarks/terminal-bench-4
+  - https://arcprize.org/results/anthropic-claude-fable-5-2
+  - https://arcprize.org/policy
+  - https://www.anthropic.com/claude-fable-5-2-mythos-5-2-system-card
+verified_at: 2026-12-29

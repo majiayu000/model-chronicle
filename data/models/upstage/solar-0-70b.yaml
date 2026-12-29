@@ -1,0 +1,50 @@
+id: solar-0-70b
+name: SOLAR-0 70B
+vendor: upstage
+family: solar
+tier: flagship
+generation: "0"
+predecessor: null
+open_weights: true
+dates:
+  announced: 2023-08
+  ga: 2023-08
+  deprecated: null
+  retired: null
+specs:
+  context_window: 4096
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 70
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  total: 70
+  d: 8192
+  layers: 80
+  heads: 64
+  kv: 8
+  attn: GQA
+  vocab: 32000
+  source: https://huggingface.co/upstage/SOLAR-0-70b-16bit/blob/main/config.json
+benchmarks:
+  - name: MMLU
+    score: 70.6
+    reported_by: third_party
+    source: https://huggingface.co/upstage/SOLAR-0-70b-16bit
+    evaluation:
+      harness: Open LLM Leaderboard，Llama-2-70b-instruct-v2
+highlights:
+  - 在 Llama 2 70B 上做指令微调，早期权重名为 Llama-2-70b-instruct-v2
+  - 原始配置为 4,096 个 token，模型卡另给出通过 RoPE 缩放处理超过 10K 输入的方法
+sources:
+  - https://www.upstage.ai/news/solar-10-7b-emerges-as-worlds-top-pre-trained-llm
+  - https://huggingface.co/upstage/SOLAR-0-70b-16bit
+  - https://huggingface.co/upstage/SOLAR-0-70b-16bit/blob/main/config.json
+verified_at: 2026-12-29

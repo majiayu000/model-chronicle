@@ -1,0 +1,52 @@
+id: olmoe-1b-7b-base
+name: OLMoE 1B-7B Base
+vendor: allenai
+family: olmoe
+tier: small
+generation: 1 Base
+predecessor: null
+open_weights: true
+dates:
+  announced: '2024-09-03'
+  ga: '2024-09-03'
+  deprecated: null
+  retired: null
+specs:
+  context_window: 4096
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 6.9
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks:
+  - name: MMLU
+    score: 54.1
+    reported_by: vendor
+    source: https://huggingface.co/allenai/OLMoE-1B-7B-0924
+highlights:
+  - 使用 5 万亿个 token 预训练，每个 token 从 64 个专家中选择 8 个
+  - 论文按包含词表的口径计算，总参数 69 亿，每个 token 激活 13 亿
+sources:
+  - https://docs.allenai.org/release_notes/olmo-release-notes
+  - https://allenai.org/blog/olmoe-an-open-small-and-state-of-the-art-mixture-of-experts-model-c258432d0514
+  - https://huggingface.co/allenai/OLMoE-1B-7B-0924
+  - https://huggingface.co/allenai/OLMoE-1B-7B-0924/blob/main/config.json
+  - https://arxiv.org/html/2409.02060v1
+verified_at: '2026-12-29'
+arch:
+  type: moe
+  source: https://huggingface.co/allenai/OLMoE-1B-7B-0924/blob/main/config.json
+  layers: 16
+  d: 2048
+  heads: 16
+  kv: 16
+  experts: 64
+  topk: 8
+  vocab: 50304
+  total: 6.9
+  active: 1.3

@@ -6,8 +6,9 @@ tier: mid
 generation: X2
 predecessor: null
 open_weights: false
+reasoning: true
 dates:
-  announced: 2026-06
+  announced: 2026-06-11
   ga: null
   deprecated: null
   retired: null
@@ -24,10 +25,13 @@ specs:
   pricing:
     input_per_mtok: null
     output_per_mtok: null
+arch:
+  type: moe
+  source: https://www.wuxi.gov.cn/doc/2026/06/13/4790697.shtml
 benchmarks: []
 highlights:
-- 星火深度推理系列，支持视觉理解
+- 支持图文理解和视觉推理，可分析文档、表格与场景中的信息
 sources:
 - https://static.cninfo.com.cn/finalpage/2026-08-21/1225485550.PDF
-verified_at: '2026-09-30'
-reasoning: true
+- https://www.wuxi.gov.cn/doc/2026/06/13/4790697.shtml
+verified_at: 2026-09-30

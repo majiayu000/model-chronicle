@@ -1,0 +1,34 @@
+id: hcx-005
+name: HyperCLOVA X HCX-005
+vendor: naver
+family: hyperclova-x
+tier: flagship
+generation: "005"
+predecessor: hcx-003
+open_weights: false
+dates:
+  announced: 2025-04-17
+  ga: 2025-04-17
+  deprecated: null
+  retired: null
+specs:
+  context_window: 128000
+  max_output: 4096
+  modalities_in:
+    - text
+    - image
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+  - CLOVA Studio 的多模态型号，可结合图片和文字执行指令
+  - 支持函数调用，后续加入参数高效微调
+sources:
+  - https://guide.ncloud-docs.com/docs/en/clovastudio-releasenote
+  - https://guide.ncloud-docs.com/docs/en/clovastudio-model
+verified_at: 2026-12-29

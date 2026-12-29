@@ -1,0 +1,51 @@
+id: alice-ai-foundation-80b-a3b-base
+name: AliceAI-Foundation-80B-A3B-Base
+vendor: yandex
+family: alice-ai
+tier: mid
+generation: Foundation
+predecessor: null
+open_weights: true
+dates:
+  announced: 2026-09-18
+  ga: 2026-09-18
+  deprecated: null
+  retired: null
+specs:
+  context_window: 262144
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 80
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  source: https://huggingface.co/yandex/AliceAI-Foundation-80B-A3B-Base
+  active: 3
+  layers: 48
+  d: 2048
+  experts: 512
+  topk: 10
+  shared: 1
+  vocab: 129024
+benchmarks:
+  - name: MMLU-Pro
+    score: 66.8
+    reported_by: vendor
+    source: https://huggingface.co/yandex/AliceAI-Foundation-80B-A3B-Base
+    evaluation:
+      harness: 5-shot，CoT
+highlights:
+  - 从头训练的混合专家基础模型，每个 token 激活约 3B 参数
+  - 每 3 层 KDA 线性注意力后接 1 层门控注意力，共 48 层，支持 256K 上下文
+sources:
+  - https://habr.com/ru/companies/yandex/articles/1083300/
+  - https://huggingface.co/yandex/AliceAI-Foundation-80B-A3B-Base
+  - https://huggingface.co/organizations/yandex/activity/models
+  - https://huggingface.co/yandex/AliceAI-Foundation-80B-A3B-Base/commits/main
+verified_at: 2026-12-29

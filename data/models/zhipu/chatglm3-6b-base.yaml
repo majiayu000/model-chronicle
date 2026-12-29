@@ -1,0 +1,49 @@
+id: chatglm3-6b-base
+name: ChatGLM3-6B-Base
+vendor: zhipu
+family: glm
+tier: small
+generation: "3"
+predecessor: null
+open_weights: true
+dates:
+  announced: 2023-10-27
+  ga: 2023-10-27
+  deprecated: null
+  retired: null
+specs:
+  context_window: 8192
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 6
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  layers: 28
+  d: 4096
+  heads: 32
+  kv: 2
+  source: https://huggingface.co/zai-org/chatglm3-6b-base/raw/main/config.json
+benchmarks:
+  - name: MMLU
+    score: 61.4
+    reported_by: vendor
+    source: https://github.com/zai-org/ChatGLM3
+    evaluation:
+      benchmark_version: MMLU（0-shot）
+    model_snapshot: ChatGLM3-6B-Base
+highlights:
+  - 与 ChatGLM3 对话版同期开放的中英双语预训练权重，适合继续训练
+  - 官方按 8K 窗口列示，模型配置中的序列长度上限不能代替实际评测长度
+sources:
+  - https://github.com/zai-org/ChatGLM3/blob/bd5bfb247316f4cff396a4c079217da40c6c772d/README.md
+  - https://github.com/zai-org/ChatGLM3
+  - https://huggingface.co/zai-org/chatglm3-6b-base
+  - https://huggingface.co/zai-org/chatglm3-6b-base/raw/main/config.json
+verified_at: 2026-12-29

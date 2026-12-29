@@ -1,0 +1,63 @@
+id: deepseek-r1-zero
+name: DeepSeek-R1-Zero
+vendor: deepseek
+family: deepseek-r-zero
+tier: flagship
+generation: R1 Zero
+predecessor: null
+open_weights: true
+reasoning: true
+dates:
+  announced: 2025-01-20
+  ga: 2025-01-20
+  deprecated: null
+  retired: null
+specs:
+  context_window: 128000
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 671
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  layers: 61
+  d: 7168
+  heads: 128
+  vocab: 129280
+  experts: 256
+  topk: 8
+  shared: 1
+  total: 671
+  active: 37
+  attn: MLA
+  source: https://huggingface.co/deepseek-ai/DeepSeek-R1-Zero/raw/main/config.json
+benchmarks:
+  - name: AIME 2024
+    score: 71
+    reported_by: vendor
+    source: https://arxiv.org/html/2501.12948v1
+    evaluation:
+      benchmark_version: AIME 2024（Pass@1）
+      harness: 技术报告表 2
+  - name: GPQA Diamond
+    score: 73.3
+    reported_by: vendor
+    source: https://arxiv.org/html/2501.12948v1
+    evaluation:
+      benchmark_version: GPQA Diamond（Pass@1）
+      harness: 技术报告表 2
+highlights:
+  - 与 R1 同日公开，以 V3-Base 为起点，直接进行大规模强化学习
+  - 未先进行监督微调，原始模型仍有重复输出和语言混杂问题
+sources:
+  - https://api-docs.deepseek.com/zh-cn/news/news250120/
+  - https://github.com/deepseek-ai/DeepSeek-R1
+  - https://arxiv.org/html/2501.12948v1
+  - https://huggingface.co/deepseek-ai/DeepSeek-R1-Zero/raw/main/config.json
+verified_at: 2026-12-29

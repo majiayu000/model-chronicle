@@ -1,0 +1,57 @@
+id: phi-3-medium-4k
+name: Phi-3-medium-4K
+vendor: microsoft
+family: phi
+tier: flagship
+generation: 3 medium
+predecessor: null
+open_weights: true
+dates:
+  announced: 2024-04-23
+  ga: 2024-05-21
+  deprecated: null
+  retired: 2025-08-30
+specs:
+  context_window: 4096
+  max_output: 4096
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: 2023-10
+  params_b: 14
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/microsoft/Phi-3-medium-4k-instruct/raw/main/config.json
+  layers: 40
+  d: 5120
+  heads: 40
+  kv: 10
+  vocab: 32064
+  tokens: 4.8
+benchmarks:
+  - name: MMLU
+    score: 78
+    reported_by: vendor
+    source: https://huggingface.co/microsoft/Phi-3-medium-4k-instruct
+    evaluation:
+      harness: 官方模型卡，5-shot
+  - name: HumanEval
+    score: 62.2
+    reported_by: vendor
+    source: https://huggingface.co/microsoft/Phi-3-medium-4k-instruct
+    evaluation:
+      harness: 官方模型卡，0-shot
+highlights:
+  - 独立的 4K 指令版权重。4 月公布，5 月与 128K 版同日开放
+  - 最大输出采用 Azure 托管规格。Foundry 已于 2025 年 8 月 30 日停用原端点，建议改用 Phi-4，自部署权重不受影响
+sources:
+  - https://azure.microsoft.com/en-us/blog/introducing-phi-3-redefining-whats-possible-with-slms/
+  - https://huggingface.co/microsoft/Phi-3-medium-4k-instruct
+  - https://huggingface.co/microsoft/Phi-3-medium-4k-instruct/raw/main/config.json
+  - https://learn.microsoft.com/en-us/azure/machine-learning/concept-models-featured?view=azureml-api-2
+  - https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/retired-models
+verified_at: 2026-12-29

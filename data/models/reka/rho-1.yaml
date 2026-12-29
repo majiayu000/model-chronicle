@@ -1,0 +1,37 @@
+id: rho-1
+name: Rho-1
+vendor: reka
+family: rho
+tier: flagship
+generation: "1"
+predecessor: null
+open_weights: false
+reasoning: true
+dates:
+  announced: 2026-10-05
+  ga: null
+  deprecated: null
+  retired: null
+specs:
+  context_window: null
+  max_output: null
+  modalities_in:
+    - text
+    - image
+    - video
+  modalities_out:
+    - text
+    - image
+    - video
+  knowledge_cutoff: null
+  params_b: 19
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+  - 19B 多模态推理模型的研究预览，单一网络可理解和生成文字、图像与视频
+  - 理解与生成共用注意力状态，可围绕同一场景连续问答、定位和编辑
+sources:
+  - https://reka.ai/labs/research/rho-1-collapsing-the-multimodal-stack
+verified_at: 2026-12-29

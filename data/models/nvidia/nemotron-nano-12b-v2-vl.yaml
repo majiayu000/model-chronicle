@@ -1,0 +1,49 @@
+id: nemotron-nano-12b-v2-vl
+name: Nemotron Nano 12B v2 VL
+vendor: nvidia
+family: nemotron
+tier: small
+generation: Nano v2 VL
+predecessor: null
+open_weights: true
+dates:
+  announced: 2025-10-28
+  ga: 2025-10-28
+  deprecated: null
+  retired: null
+specs:
+  context_window: 131072
+  max_output: null
+  modalities_in:
+    - text
+    - image
+    - video
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 12.6
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/nvidia/NVIDIA-Nemotron-Nano-12B-v2-VL-BF16/blob/main/config.json
+  layers: 62
+  d: 5120
+  heads: 40
+  kv: 8
+  vocab: 132096
+benchmarks:
+  - name: MMMU
+    score: 68
+    reported_by: vendor
+    source: https://huggingface.co/nvidia/NVIDIA-Nemotron-Nano-12B-v2-VL-BF16
+    evaluation:
+      harness: MMMU 验证集，由 ChatGPT 判分
+highlights:
+  - 可结合多张图片、视频或文档截图完成视觉问答和摘要
+  - 支持最多 4 张图片或 128 帧视频，输入与回答共用 128K 窗口，部分部署需先提取视频帧
+sources:
+  - https://huggingface.co/nvidia/NVIDIA-Nemotron-Nano-12B-v2-VL-BF16
+  - https://huggingface.co/nvidia/NVIDIA-Nemotron-Nano-12B-v2-VL-BF16/blob/main/config.json
+verified_at: 2026-12-29

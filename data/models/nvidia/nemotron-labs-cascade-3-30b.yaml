@@ -1,0 +1,57 @@
+id: nemotron-labs-cascade-3-30b
+name: Nemotron-Labs Cascade-3 30B-A3B
+vendor: nvidia
+family: nemotron-cascade
+tier: mid
+generation: "3"
+predecessor: nemotron-cascade-2-30b
+open_weights: true
+reasoning: true
+dates:
+  announced: 2026-12-18
+  ga: 2026-12-18
+  deprecated: null
+  retired: null
+specs:
+  context_window: 1048576
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 31.577937344
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  source: https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B
+  layers: 52
+  d: 2688
+  heads: 32
+  kv: 2
+  experts: 128
+  topk: 6
+  shared: 1
+  vocab: 131072
+  total: 31.577937344
+  active: 3
+benchmarks:
+  - name: GPQA Diamond
+    score: 84.8
+    reported_by: vendor
+    source: https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B
+  - name: SWE-bench Verified
+    score: 75.7
+    reported_by: vendor
+    source: https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B
+    evaluation:
+      harness: mini-swe-agent 2.1.0，温度 1.0，top-p 0.95
+highlights:
+  - 沿用 Cascade 2 的 Nemotron 3 Nano 底座，重点训练软件工程、终端与前端编程任务
+  - 型号中的 30B 是近似值，权重索引列出约 315.8 亿个参数，每个 token 激活约 30 亿
+sources:
+  - https://research.nvidia.com/labs/nemotron/nemotron-cascade-3/
+  - https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B
+verified_at: 2026-12-29

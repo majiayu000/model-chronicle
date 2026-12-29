@@ -1,0 +1,62 @@
+id: phi-4-mini-flash-reasoning
+name: Phi-4-mini-flash-reasoning
+vendor: microsoft
+family: phi
+tier: small
+generation: 4 mini flash
+predecessor: phi-4-mini-reasoning
+open_weights: true
+reasoning: true
+dates:
+  announced: 2025-06
+  ga: 2025-06
+  deprecated: null
+  retired: null
+specs:
+  context_window: 64000
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: 2025-02
+  params_b: 3.8
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/microsoft/Phi-4-mini-flash-reasoning/blob/main/config.json
+  layers: 32
+  d: 2560
+  heads: 40
+  kv: 20
+  vocab: 200064
+  tokens: 5
+benchmarks:
+  - name: AIME 2024
+    score: 52.29
+    reported_by: vendor
+    source: https://huggingface.co/microsoft/Phi-4-mini-flash-reasoning
+    evaluation:
+      harness: 64 次采样的 pass@1 均值
+  - name: AIME 2025
+    score: 33.59
+    reported_by: vendor
+    source: https://huggingface.co/microsoft/Phi-4-mini-flash-reasoning
+    evaluation:
+      harness: 64 次采样的 pass@1 均值
+  - name: GPQA Diamond
+    score: 45.08
+    reported_by: vendor
+    source: https://huggingface.co/microsoft/Phi-4-mini-flash-reasoning
+    evaluation:
+      harness: 8 次采样的 pass@1 均值
+highlights:
+  - 使用 SambaY 混合架构和差分注意力，加快长推理序列生成
+  - 微软模型卡将权重发布记为 6 月，Azure 介绍文章发表于 7 月 9 日
+sources:
+  - https://azure.microsoft.com/en-us/blog/reasoning-reimagined-introducing-phi-4-mini-flash-reasoning/
+  - https://huggingface.co/microsoft/Phi-4-mini-flash-reasoning
+  - https://huggingface.co/microsoft/Phi-4-mini-flash-reasoning/blob/main/config.json
+verified_at: 2026-12-29

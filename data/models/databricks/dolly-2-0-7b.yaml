@@ -1,0 +1,33 @@
+id: dolly-2-0-7b
+name: Dolly 2.0 7B
+vendor: databricks
+family: dolly
+tier: mid
+generation: "2.0"
+predecessor: null
+open_weights: true
+dates:
+  announced: null
+  ga: 2023-04
+  deprecated: null
+  retired: null
+specs:
+  context_window: null
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 7
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+  - Dolly 2.0 的中等规模指令模型，官方推理示例可切换 3B、7B 和 12B 三档
+sources:
+  - https://github.com/databrickslabs/dolly/commit/905e58a1ef9f5f22ba39285855f39b20b41003fe
+  - https://github.com/databrickslabs/dolly/blob/master/examples/pipeline.py
+  - https://www.databricks.com/blog/2023/04/12/dolly-first-open-commercially-viable-instruction-tuned-llm
+verified_at: 2026-12-29

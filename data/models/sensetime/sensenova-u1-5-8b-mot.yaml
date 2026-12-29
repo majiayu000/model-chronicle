@@ -1,0 +1,37 @@
+id: sensenova-u1-5-8b-mot
+name: SenseNova-U1.5-8B-MoT
+vendor: sensetime
+family: sensenova-u
+tier: small
+generation: U1.5
+predecessor: sensenova-u1-8b-mot
+open_weights: true
+dates:
+  announced: 2026-08-20
+  ga: 2026-08-20
+  deprecated: null
+  retired: null
+specs:
+  context_window: 262144
+  max_output: null
+  modalities_in:
+    - text
+    - image
+  modalities_out:
+    - text
+    - image
+  knowledge_cutoff: null
+  params_b: 8
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+  - 支持视觉问答和图文交错回答，改进信息图中文字的渲染与排版。
+  - 语言主干配置的最大序列长度为 262144。
+sources:
+  - https://huggingface.co/sensenova/SenseNova-U1.5-8B-MoT
+  - https://huggingface.co/sensenova/SenseNova-U1.5-8B-MoT/blob/main/config.json
+  - https://github.com/OpenSenseNova/SenseNova-U1/blob/main/docs/u1.5_model.md
+  - https://github.com/OpenSenseNova/SenseNova-U1/blob/main/README.md
+verified_at: 2026-12-29

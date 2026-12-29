@@ -14,20 +14,98 @@ dates:
   retired: 2026-02-19
 specs:
   context_window: 200000
+  # 公告给出 128K 上限，常规 API 与测试版的输出上限未区分。
   max_output: null
   modalities_in:
     - text
     - image
   modalities_out:
     - text
-  knowledge_cutoff: null
+  knowledge_cutoff: 2024-10
   params_b: null
   pricing:
     input_per_mtok: 3
     output_per_mtok: 15
-benchmarks: []
-highlights: []
+price_history:
+  - observed_at: 2025-02-24
+    input_per_mtok: 3
+    output_per_mtok: 15
+    source: https://www.anthropic.com/news/claude-3-7-sonnet
+    note: 标准和扩展思考模式同价，思考 token 计入输出
+benchmarks:
+  - name: SWE-bench Verified
+    score: 62.3
+    reported_by: vendor
+    source: https://www.anthropic.com/news/claude-3-7-sonnet
+    evaluation:
+      benchmark_version: SWE-bench Verified full 500 problems
+      tools: true
+      reasoning_effort: 无扩展思考
+      harness: pass@1，使用 Bash、编辑与规划工具，11 道环境不兼容的题按失败计
+  - name: GPQA Diamond
+    score: 78.2
+    reported_by: vendor
+    source: https://www.anthropic.com/news/claude-3-7-sonnet
+    evaluation:
+      benchmark_version: GPQA Diamond
+      reasoning_effort: 64K 扩展思考
+      harness: pass@1，未使用并行候选筛选
+  - name: AIME 2024
+    score: 61.3
+    reported_by: vendor
+    source: https://www.anthropic.com/news/claude-3-7-sonnet
+    evaluation:
+      benchmark_version: AIME 2024
+      reasoning_effort: 64K 扩展思考
+      harness: pass@1，未使用并行候选筛选
+  - name: MMMU
+    score: 75
+    reported_by: vendor
+    source: https://www.anthropic.com/news/claude-3-7-sonnet
+    evaluation:
+      benchmark_version: MMMU validation
+      reasoning_effort: 64K 扩展思考
+  - name: IFEval
+    score: 93.2
+    reported_by: vendor
+    source: https://www.anthropic.com/news/claude-3-7-sonnet
+    evaluation:
+      benchmark_version: IFEval
+      reasoning_effort: 64K 扩展思考
+      harness: 发布公告中的指令遵循得分，未注明逐题或逐指令计分，也未区分严格和宽松口径
+  - name: MMLU-Pro
+    score: 78.4
+    reported_by: third_party
+    source: https://storage.googleapis.com/crfm-helm-public/capabilities/benchmark_output/runs/v1.0.0/mmlu_pro:subset=all,use_chain_of_thought=true,use_few_shot=false,model=anthropic_claude-3-7-sonnet-20250219/stats.json
+    model_snapshot: anthropic/claude-3-7-sonnet-20250219
+    evaluation:
+      benchmark_version: HELM Capabilities · MMLU-Pro test 固定 1,000 题（c29295d7）
+      tools: false
+      reasoning_effort: 0-shot，逐步推理，温度 1，top_p 1，最多 4096 token
+      harness: Stanford HELM Capabilities v1.15.0 · 同一提示，逐题 1 个回答，正则提取选项，按正确率计分
+    comparison_group: Stanford HELM · MMLU-Pro · 1000 题 · 4096 tokens
+  - name: IFEval
+    score: 75.42
+    reported_by: third_party
+    source: https://storage.googleapis.com/crfm-helm-public/capabilities/benchmark_output/runs/v1.0.0/ifeval:model=anthropic_claude-3-7-sonnet-20250219/display_predictions.json
+    model_snapshot: anthropic/claude-3-7-sonnet-20250219
+    evaluation:
+      benchmark_version: HELM Capabilities · IFEval 541 题（755bd85）
+      tools: false
+      reasoning_effort: 0-shot，直接作答，温度 0，top_p 1，最多 4096 token
+      harness: Stanford HELM Capabilities v1.15.0 · 每题 1 个回答，按逐题明细重算 prompt-level strict（全部指令通过的题数 / 541）
+    comparison_group: Stanford HELM · IFEval · 541 题 · 4096 tokens
+highlights:
+  - 首个支持快速回答和扩展思考两种模式的 Claude 模型
+  - API 允许调用方设置思考预算，发布公告列出的最高输出为 128K token
 sources:
   - https://www.anthropic.com/news/claude-3-7-sonnet
   - https://platform.claude.com/docs/en/about-claude/model-deprecations
-verified_at: 2026-09-25
+  - https://www.anthropic.com/claude-3-7-sonnet-system-card
+  - https://platform.claude.com/docs/en/release-notes/overview
+  - https://storage.googleapis.com/crfm-helm-public/capabilities/benchmark_output/runs/v1.0.0/mmlu_pro:subset=all,use_chain_of_thought=true,use_few_shot=false,model=anthropic_claude-3-7-sonnet-20250219/stats.json
+  - https://storage.googleapis.com/crfm-helm-public/capabilities/benchmark_output/runs/v1.0.0/ifeval:model=anthropic_claude-3-7-sonnet-20250219/display_predictions.json
+  - https://www.anthropic.com/transparency
+  - https://docs.cloud.google.com/gemini/platform/models/deprecations/partner-models
+  - https://www-cdn.anthropic.com/files/4zrzovbb/website/3684c2faafb97418665782cea0001f439f74b1d2.pdf
+verified_at: 2026-12-29

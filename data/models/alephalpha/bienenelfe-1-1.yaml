@@ -1,0 +1,73 @@
+id: bienenelfe-1-1
+name: Bienenelfe 1.1
+vendor: alephalpha
+family: bienenelfe
+tier: flagship
+generation: '1.1'
+predecessor: bienenelfe-1
+open_weights: true
+reasoning: true
+dates:
+  announced: 2026-11-23
+  ga: 2026-11-23
+  deprecated: null
+  retired: null
+specs:
+  context_window: 262144
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: 2026-06
+  params_b: 75
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  source: https://huggingface.co/Aleph-Alpha/Bienenelfe-1.1
+  total: 75
+  active: 3.44
+  experts: 384
+  topk: 6
+  shared: 1
+  layers: 50
+  d: 2560
+  heads: 48
+  kv: 4
+  vocab: 128000
+  ctxTrain: 262144
+benchmarks:
+  - name: GPQA Diamond
+    score: 87.1
+    reported_by: vendor
+    source: https://huggingface.co/Aleph-Alpha/Bienenelfe-1.1
+    evaluation:
+      benchmark_version: 英语
+      harness: Aleph Alpha eval-framework
+      reasoning_effort: 高
+  - name: AIME 2025
+    score: 98.3
+    reported_by: vendor
+    source: https://huggingface.co/Aleph-Alpha/Bienenelfe-1.1
+    evaluation:
+      benchmark_version: 英语
+      harness: Aleph Alpha eval-framework
+      reasoning_effort: 高
+  - name: SWE-bench Verified
+    score: 70.4
+    reported_by: vendor
+    source: https://huggingface.co/Aleph-Alpha/Bienenelfe-1.1
+    evaluation:
+      benchmark_version: Verified
+      harness: Harbor
+      reasoning_effort: 高
+highlights:
+  - 在初代训练检查点上继续训练，改用两层稠密网络和 48 层混合专家网络，并引入稀疏注意力
+  - 每个词元激活约 3.44B 参数，原生上下文为 256K，可外推至 1,048,576 个词元
+sources:
+  - https://aleph-alpha.com/en/model-documentation/
+  - https://huggingface.co/Aleph-Alpha/Bienenelfe-1.1
+  - https://aleph-alpha.com/en/blog/bienenelfe-1-1/
+verified_at: 2026-12-29

@@ -18,14 +18,24 @@ specs:
   - text
   modalities_out:
   - text
-  knowledge_cutoff: null
-  params_b: null
+  knowledge_cutoff: 2024-03
+  params_b: 52
   pricing:
     input_per_mtok: null
     output_per_mtok: null
+arch:
+  type: moe
+  total: 52
+  active: 12
+  source: https://huggingface.co/ai21labs/AI21-Jamba-Mini-1.6
 benchmarks: []
 highlights:
-- 256K 长上下文，支持私有部署
+- 改进长文档检索和基于上下文的问答，支持通过 AI21 Studio 或私有环境部署
+- AI21 将 jamba-mini-1.6-2025-03 的弃用日期列为 2025 年 8 月 3 日，下载权重需登录并接受条款
+- 支持函数调用、JSON 结构化输出和基于所给文档作答，以 Jamba Open Model License 开放权重
 sources:
 - https://www.ai21.com/blog/introducing-jamba-1-6/
-verified_at: '2026-09-30'
+- https://huggingface.co/ai21labs/AI21-Jamba-Mini-1.6
+- https://docs.ai21.com/changelog
+- https://docs.ai21.com/docs/jamba-foundation-models
+verified_at: '2026-12-29'

@@ -1,0 +1,33 @@
+id: yandexgpt-5-1-pro
+name: YandexGPT 5.1 Pro
+vendor: yandex
+family: yandexgpt
+tier: flagship
+generation: "5.1"
+predecessor: yandexgpt-5-pro
+open_weights: false
+reasoning: false
+dates:
+  announced: 2025-08-28
+  ga: null
+  deprecated: null
+  retired: null
+specs:
+  context_window: 32768
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+  - 通过 Yandex Cloud 的 RC 分支开放测试，保留 32K 上下文，不支持推理模式
+sources:
+  - https://yandex.cloud/en/docs/ai-studio/release-notes/
+  - https://yandex.cloud/en/docs/ai-studio/concepts/generation/models
+verified_at: 2026-12-29

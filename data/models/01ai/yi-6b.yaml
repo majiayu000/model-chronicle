@@ -18,14 +18,40 @@ specs:
   - text
   modalities_out:
   - text
-  knowledge_cutoff: null
+  knowledge_cutoff: '2023-06'
   params_b: 6
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
+benchmarks:
+- name: MMLU
+  score: 63.24
+  reported_by: vendor
+  source: https://arxiv.org/html/2403.04652v1
+  evaluation:
+    harness: 5-shot
+- name: HumanEval
+  score: 15.9
+  reported_by: vendor
+  source: https://arxiv.org/html/2403.04652v1
+  evaluation:
+    harness: pass@1
 highlights:
-- 中英双语开放权重基座模型
+- 以 3 万亿个词元训练的中英双语基座，训练窗口为 4K。
+- 官方说明推理时可外推至 32K，200K 版另有独立权重。
 sources:
 - https://github.com/01-ai/Yi
-verified_at: '2026-09-30'
+- https://huggingface.co/01-ai/Yi-6B
+- https://huggingface.co/01-ai/Yi-6B/blob/main/config.json
+- https://arxiv.org/html/2403.04652v1
+verified_at: '2026-12-29'
+arch:
+  type: dense
+  source: https://huggingface.co/01-ai/Yi-6B/blob/main/config.json
+  layers: 32
+  d: 4096
+  heads: 32
+  kv: 4
+  vocab: 64000
+  attn: GQA
+  ctxTrain: 4096

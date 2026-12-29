@@ -8,7 +8,7 @@ predecessor: o1-mini
 open_weights: false
 reasoning: true
 dates:
-  announced: 2025-01-31
+  announced: 2024-12-20
   ga: 2025-01-31
   deprecated: 2026-04-22
   retired: 2026-10-23
@@ -22,12 +22,86 @@ specs:
   knowledge_cutoff: 2023-10
   params_b: null
   pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+price_history:
+  - observed_at: 2026-12-29
     input_per_mtok: 1.1
     output_per_mtok: 4.4
-benchmarks: []
-highlights: []
+    source: https://developers.openai.com/api/docs/models/o3-mini
+    note: 原厂归档页在复核时列示的标准文本价，接口此前已下线，首发当天价格未核实
+benchmarks:
+  - name: SWE-bench Verified
+    score: 49.3
+    reported_by: vendor
+    source: https://openai.com/index/openai-o3-mini/
+    evaluation:
+      benchmark_version: SWE-bench Verified（477 题）
+      reasoning_effort: high
+      harness: OpenAI 首发图表
+  - name: GPQA Diamond
+    score: 79.7
+    reported_by: vendor
+    source: https://openai.com/index/openai-o3-mini/
+    evaluation:
+      benchmark_version: GPQA Diamond
+      reasoning_effort: high
+      harness: OpenAI 首发图表
+  - name: AIME 2024
+    score: 87.3
+    reported_by: vendor
+    source: https://openai.com/index/openai-o3-mini/
+    evaluation:
+      benchmark_version: AIME 2024
+      reasoning_effort: high
+      harness: OpenAI 首发图表
+  - name: AIME 2025
+    score: 86.5
+    reported_by: vendor
+    source: https://openai.com/index/introducing-o3-and-o4-mini/
+    evaluation:
+      benchmark_version: AIME 2025
+      tools: false
+      reasoning_effort: high
+  - name: MMLU
+    score: 86.9
+    reported_by: vendor
+    source: https://github.com/openai/simple-evals/blob/245dba1f578c15e7ef1e7a040e99a4068436d3bb/README.md#benchmark-results
+    evaluation:
+      benchmark_version: MMLU
+      reasoning_effort: high
+      harness: OpenAI simple-evals 245dba1f
+    model_snapshot: o3-mini-high
+  - name: HumanEval
+    score: 97.6
+    reported_by: vendor
+    source: https://github.com/openai/simple-evals/blob/245dba1f578c15e7ef1e7a040e99a4068436d3bb/README.md#benchmark-results
+    evaluation:
+      benchmark_version: HumanEval
+      reasoning_effort: high
+      harness: OpenAI simple-evals 245dba1f
+    model_snapshot: o3-mini-high
+  - name: IFEval
+    score: 93.9
+    reported_by: vendor
+    source: https://openai.com/index/gpt-4-1/
+    evaluation:
+      benchmark_version: IFEval
+      harness: OpenAI GPT-4.1 发布附表，未标明严格或宽松评分方式
+      reasoning_effort: high
+highlights:
+  - 2024 年 12 月预告，次年 1 月正式开放，支持低、中、高三档推理强度
+  - API 停用时，官方建议改用 GPT-5.6 Sol
 sources:
   - https://openai.com/index/openai-o3-mini/
   - https://developers.openai.com/api/docs/models/o3-mini
   - https://developers.openai.com/api/docs/deprecations
+  - https://openai.com/policies/early-access-terms/
+  - https://openai.com/index/introducing-o3-and-o4-mini/
+  - https://arxiv.org/pdf/2508.10925
+  - https://github.com/openai/simple-evals
+  - https://community.openai.com/t/launching-o3-mini-in-the-api/1109387
+  - https://developers.openai.com/api/docs/changelog
+  - https://openai.com/index/gpt-4-1/
+  - https://github.com/openai/simple-evals/blob/245dba1f578c15e7ef1e7a040e99a4068436d3bb/README.md#benchmark-results
 verified_at: 2026-09-25

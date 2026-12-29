@@ -1,0 +1,31 @@
+id: yandexgpt-2
+name: YandexGPT 2
+vendor: yandex
+family: yandexgpt
+tier: flagship
+generation: "2"
+predecessor: yandexgpt
+open_weights: false
+dates:
+  announced: 2023-09-07
+  ga: 2023-09-07
+  deprecated: null
+  retired: null
+specs:
+  context_window: null
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+  - 可针对不同读者调整措辞，改写文本的风格和体裁，向 Alice 的多种终端开放
+sources:
+  - https://yandex.ru/company/news/02-07-09-2023
+verified_at: 2026-12-29

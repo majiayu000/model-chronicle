@@ -1,0 +1,35 @@
+id: sensenova-6-8-flash
+name: SenseNova 6.8 Flash
+vendor: sensetime
+family: sensenova
+tier: mid
+generation: "6.8"
+predecessor: null
+open_weights: false
+dates:
+  announced: 2026-11-02
+  ga: 2026-11-02
+  deprecated: null
+  retired: null
+specs:
+  context_window: null
+  max_output: null
+  modalities_in:
+    - text
+    - image
+  modalities_out:
+    - text
+    - image
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+  - 通过长期记忆跨会话跟踪任务，支持数据分析、网页和演示文稿生成。
+  - 发布时已在 SenseNova Token Plan 开放。
+sources:
+  - https://sensetime.com/cn/news/sensenova-6-8-flash-release-20261103-1421
+  - https://token.sensetime.com/docs/guides/account/model-list
+verified_at: 2026-12-29

@@ -1,0 +1,52 @@
+id: gigachat-2-pro
+name: GigaChat 2 Pro
+vendor: sber
+family: gigachat
+tier: mid
+generation: "2"
+predecessor: gigachat-pro
+open_weights: false
+dates:
+  announced: 2025-03-13
+  ga: 2025-03-13
+  deprecated: null
+  retired: null
+specs:
+  context_window: 128000
+  max_output: null
+  modalities_in:
+    - text
+    - image
+    - audio
+    - pdf
+  modalities_out:
+    - text
+    - image
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks:
+  - name: MMLU
+    score: 82
+    reported_by: vendor
+    source: https://developers.sber.ru/docs/ru/gigachat/models/gigachat-2-pro
+    evaluation:
+      benchmark_version: 英语原版
+      harness: 5-shot
+  - name: HumanEval
+    score: 91
+    reported_by: vendor
+    source: https://developers.sber.ru/docs/ru/gigachat/models/gigachat-2-pro
+    evaluation:
+      harness: 零样本
+highlights:
+  - 面向长文摘要、文本编辑和复杂指令，支持图像和音频分析
+  - 原厂 API 通过内置函数读取 PDF 文档和生成图像
+sources:
+  - https://habr.com/ru/companies/sberdevices/articles/890552/
+  - https://developers.sber.ru/docs/ru/gigachat/changelog
+  - https://developers.sber.ru/docs/ru/gigachat/models/gigachat-2-pro
+  - https://developers.sber.ru/docs/ru/gigachat/guides/working-with-files
+verified_at: 2026-12-29

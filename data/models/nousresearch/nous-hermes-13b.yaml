@@ -1,0 +1,42 @@
+id: nous-hermes-13b
+name: Nous Hermes 13B
+vendor: nousresearch
+family: hermes
+tier: mid
+generation: "1"
+predecessor: null
+open_weights: true
+dates:
+  announced: null
+  ga: 2023-06
+  deprecated: null
+  retired: null
+specs:
+  context_window: 2048
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 13
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  total: 13
+  d: 5120
+  layers: 40
+  heads: 40
+  vocab: 32001
+  source: https://huggingface.co/NousResearch/Nous-Hermes-13b/blob/main/config.json
+benchmarks: []
+highlights:
+  - 使用超过 30 万条指令微调，数据以 GPT-4 合成的通用问答、角色对话和代码任务为主
+sources:
+  - https://huggingface.co/NousResearch/Nous-Hermes-13b
+  - https://huggingface.co/NousResearch/Nous-Hermes-13b/commits/main
+  - https://huggingface.co/NousResearch/Nous-Hermes-13b/discussions/1
+  - https://huggingface.co/NousResearch/Nous-Hermes-13b/blob/main/config.json
+verified_at: 2026-12-29

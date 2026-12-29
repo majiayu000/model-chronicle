@@ -4,34 +4,77 @@ vendor: nvidia
 family: nemotron
 tier: small
 generation: 3 Nano
-predecessor: null
+predecessor: nemotron-nano-9b-v2
 open_weights: true
 reasoning: true
 dates:
-  announced: '2025-12-15'
-  ga: '2025-12-15'
+  announced: 2025-12-15
+  ga: 2025-12-15
   deprecated: null
   retired: null
 specs:
   context_window: 1000000
-  max_output: null
+  max_output: 1000000
   modalities_in:
-  - text
+    - text
   modalities_out:
-  - text
-  knowledge_cutoff: null
+    - text
+  knowledge_cutoff: 2025-06
   params_b: 31.6
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
-highlights:
-- 开放权重的 31.6B 总参数、3.2B 激活参数模型
-sources:
-- https://research.nvidia.com/labs/nemotron/Nemotron-3/
-verified_at: '2026-09-26'
 arch:
   type: moe
+  source: https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16/blob/main/config.json
+  layers: 52
+  d: 2688
+  heads: 32
+  kv: 2
+  experts: 128
+  topk: 6
+  shared: 1
+  vocab: 131072
   total: 31.6
   active: 3.2
-  source: https://research.nvidia.com/labs/nemotron/Nemotron-3/
+  tokens: 25
+  attn: GQA
+  ctxTrain: 524288
+benchmarks:
+  - name: MMLU-Pro
+    score: 78.3
+    reported_by: vendor
+    source: https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16
+    evaluation:
+      harness: NeMo Evaluator SDK / NeMo Skills
+  - name: AIME 2025
+    score: 89.1
+    reported_by: vendor
+    source: https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16
+    evaluation:
+      harness: NeMo Evaluator SDK / NeMo Skills
+      tools: false
+  - name: GPQA Diamond
+    score: 73
+    reported_by: vendor
+    source: https://huggingface.co/nvidia/Nemotron-Cascade-2-30B-A3B
+    evaluation:
+      harness: NVIDIA Cascade 2 对照表，Nemotron 3 Nano 列
+  - name: SWE-bench Verified
+    score: 38.8
+    reported_by: vendor
+    source: https://huggingface.co/nvidia/Nemotron-Cascade-2-30B-A3B
+    evaluation:
+      harness: OpenHands，NVIDIA Cascade 2 对照表的 Nemotron 3 Nano 列
+highlights:
+  - 总参数 31.6B，每个 token 激活 3.2B 参数（不含嵌入层），计入嵌入层为 3.6B
+  - AIME 2025 主结果不调用工具，允许使用工具时为 99.2
+  - 长上下文训练混用 512K 和 4K 序列，推理默认 256K，最长支持 100 万个 token
+sources:
+  - https://research.nvidia.com/labs/nemotron/Nemotron-3/
+  - https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16
+  - https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16/blob/main/config.json
+  - https://nvidianews.nvidia.com/news/nvidia-debuts-nemotron-3-family-of-open-models/
+  - https://arxiv.org/pdf/2512.20848
+  - https://huggingface.co/nvidia/Nemotron-Cascade-2-30B-A3B
+verified_at: 2026-12-29

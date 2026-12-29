@@ -3,11 +3,11 @@ name: 讯飞星火 V1.0
 vendor: iflytek
 family: spark
 tier: flagship
-generation: '1.0'
+generation: "1.0"
 predecessor: null
 open_weights: false
 dates:
-  announced: '2023-05-06'
+  announced: 2023-05-06
   ga: null
   deprecated: null
   retired: null
@@ -25,7 +25,8 @@ specs:
     output_per_mtok: null
 benchmarks: []
 highlights:
-- 星火通用认知大模型的独立发布版本
+- 首版发布时展示了中英文文本生成、知识问答和数学解题等能力，首批应用覆盖教育、办公、汽车和数字员工
 sources:
 - https://edu.iflytek.com/about-us/news/company-news/83.html
-verified_at: '2026-09-30'
+- https://static.cninfo.com.cn/finalpage/2024-04-23/1219744478.PDF
+verified_at: 2026-12-29

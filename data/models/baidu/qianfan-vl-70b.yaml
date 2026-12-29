@@ -1,0 +1,34 @@
+id: qianfan-vl-70b
+name: Qianfan-VL-70B
+vendor: baidu
+family: qianfan-vl
+tier: flagship
+generation: "1.0"
+predecessor: null
+open_weights: true
+reasoning: true
+dates:
+  announced: 2025-09-22
+  ga: 2025-09-22
+  deprecated: null
+  retired: null
+specs:
+  context_window: 32000
+  max_output: null
+  modalities_in:
+    - text
+    - image
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 70
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+  - 采用 Llama 3.1 语言架构，面向复杂视觉推理与数据合成
+sources:
+  - https://github.com/baidubce/Qianfan-VL
+  - https://huggingface.co/baidu/Qianfan-VL-70B
+verified_at: 2026-12-29

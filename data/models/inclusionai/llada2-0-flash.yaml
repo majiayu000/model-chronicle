@@ -1,0 +1,61 @@
+id: llada2-0-flash
+name: LLaDA2.0-flash
+vendor: inclusionai
+family: llada
+tier: flagship
+generation: "2.0"
+predecessor: null
+open_weights: true
+dates:
+  announced: 2025-10
+  ga: 2025-11
+  deprecated: null
+  retired: null
+specs:
+  context_window: 32768
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 100
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  active: 6.1
+  layers: 32
+  heads: 32
+  experts: 256
+  topk: 8
+  total: 100
+  source: https://huggingface.co/inclusionAI/LLaDA2.0-flash
+benchmarks:
+  - name: MMLU
+    score: 87.69
+    reported_by: vendor
+    source: https://huggingface.co/inclusionAI/LLaDA2.0-flash
+  - name: MMLU-Pro
+    score: 73.36
+    reported_by: vendor
+    source: https://huggingface.co/inclusionAI/LLaDA2.0-flash
+  - name: HumanEval
+    score: 94.51
+    reported_by: vendor
+    source: https://huggingface.co/inclusionAI/LLaDA2.0-flash
+  - name: AIME 2025
+    score: 60
+    reported_by: vendor
+    source: https://huggingface.co/inclusionAI/LLaDA2.0-flash
+highlights:
+  - 以分块扩散并行预测词元，正式版本的上下文窗口扩展到 32K。
+  - 10 月开放预览权重，11 月发布正式权重。模型卡的参数统计不含嵌入层。
+sources:
+  - https://huggingface.co/inclusionAI/LLaDA2.0-flash
+  - https://huggingface.co/inclusionAI/LLaDA2.0-flash/blob/main/config.json
+  - https://github.com/inclusionAI/LLaDA2.0/blob/main/README.md
+  - https://huggingface.co/inclusionAI/LLaDA2.0-flash-preview/commits/main
+  - https://huggingface.co/inclusionAI/LLaDA2.0-flash/commits/main
+verified_at: 2026-12-29

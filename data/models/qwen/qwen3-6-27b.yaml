@@ -4,37 +4,30 @@ vendor: qwen
 family: qwen
 tier: mid
 generation: "3.6"
-predecessor: null
+predecessor: qwen3-5-27b
 open_weights: true
 reasoning: true
 dates:
-  announced: 2026-04-21
-  ga: 2026-04-21
+  announced: 2026-04-22
+  ga: 2026-04-22
   deprecated: null
   retired: null
 specs:
   context_window: 262144
-  max_output: null
-  modalities_in:
-    - text
-    - image
-  modalities_out:
-    - text
+  max_output: 65536
+  modalities_in: [text, image, video]
+  modalities_out: [text]
   knowledge_cutoff: null
   params_b: 27
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks:
-  - name: GPQA Diamond
-    score: 87.8
-    reported_by: vendor
-    source: https://qwen.ai/blog?id=qwen3.6-27b
-highlights: []
-sources:
-  - https://qwen.ai/blog?id=qwen3.6-27b
-  - https://huggingface.co/Qwen/Qwen3.6-27B
-verified_at: 2026-09-25
+price_history:
+  - observed_at: 2026-12-29
+    input_per_mtok: 0.6
+    output_per_mtok: 3.6
+    source: https://www.alibabacloud.com/help/en/model-studio/qwen3-6-27b
+    note: 百炼新加坡国际部署，qwen3.6-27b 标准非缓存文本价
 arch:
   type: dense
   total: 27
@@ -44,3 +37,34 @@ arch:
   kv: 4
   mtp: true
   source: https://huggingface.co/Qwen/Qwen3.6-27B
+benchmarks:
+  - name: GPQA Diamond
+    score: 87.8
+    reported_by: vendor
+    source: https://huggingface.co/Qwen/Qwen3.6-27B
+  - name: MMLU-Pro
+    score: 86.2
+    reported_by: vendor
+    source: https://huggingface.co/Qwen/Qwen3.6-27B
+  - name: SWE-bench Verified
+    score: 77.2
+    reported_by: vendor
+    source: https://huggingface.co/Qwen/Qwen3.6-27B
+    evaluation:
+      tools: true
+      harness: Qwen 内部智能体，使用 Bash 和文件编辑工具，200K 上下文，temperature=1.0，top_p=0.95
+  - name: MMMU
+    score: 82.9
+    reported_by: vendor
+    source: https://huggingface.co/Qwen/Qwen3.6-27B
+highlights:
+  - 4 月 22 日中英文公告发布并开放权重，百炼北京同日上架，支持图像和视频输入
+  - Qwen Cloud 更新日志将同名服务上线记在 4 月 23 日
+sources:
+  - https://qwen.ai/blog?id=qwen3.6-27b
+  - https://huggingface.co/Qwen/Qwen3.6-27B
+  - https://help.aliyun.com/zh/model-studio/newly-released-models
+  - https://github.com/QwenLM/Qwen3.8
+  - https://www.alibabacloud.com/help/en/model-studio/qwen3-6-27b
+  - https://docs.qwencloud.com/changelog/models
+verified_at: 2026-12-29

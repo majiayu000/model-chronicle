@@ -1,0 +1,50 @@
+id: jais-3-32b
+name: Jais-3-32B
+vendor: inceptionai
+family: jais
+tier: mid
+generation: "3"
+predecessor: jais-family-30b-8k-chat
+open_weights: true
+reasoning: true
+dates:
+  announced: 2026-10-15
+  ga: 2026-10-15
+  deprecated: null
+  retired: null
+specs:
+  context_window: 524288
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 32
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/inception42/Jais-3-32B/blob/main/config.json
+  layers: 64
+  d: 5120
+  heads: 64
+  kv: 8
+  vocab: 250624
+benchmarks:
+  - name: SWE-bench Verified
+    score: 72.4
+    reported_by: vendor
+    source: https://huggingface.co/inception42/Jais-3-32B
+    evaluation:
+      benchmark_version: SWE-bench Verified（离线）
+      harness: Pass@1
+highlights:
+  - Jais 3 最大的稠密模型，采用 64 层解码器，支持 512K 上下文和工具调用
+  - 基于 K2 Horizon，支持阿拉伯语与英语的思考模式
+sources:
+  - https://mbzuai.ac.ae/news-events/news/mbzuais-institute-foundation-models-inception42-launch-jais-3-arabic-native-ai/
+  - https://huggingface.co/inception42/Jais-3-32B
+  - https://huggingface.co/inception42/Jais-3-32B/blob/main/config.json
+verified_at: 2026-12-29

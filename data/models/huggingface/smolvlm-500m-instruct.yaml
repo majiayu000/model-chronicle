@@ -1,0 +1,49 @@
+id: smolvlm-500m-instruct
+name: SmolVLM 500M Instruct
+vendor: huggingface
+family: smolvlm
+tier: mid
+generation: '1'
+predecessor: null
+open_weights: true
+dates:
+  announced: 2025-01-23
+  ga: 2025-01-23
+  deprecated: null
+  retired: null
+specs:
+  context_window: 8192
+  max_output: null
+  modalities_in:
+    - text
+    - image
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 0.5
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/HuggingFaceTB/SmolVLM-500M-Instruct/raw/main/config.json
+  layers: 32
+  d: 960
+  heads: 15
+  kv: 5
+  vocab: 49280
+  attn: GQA
+benchmarks:
+  - name: MMMU
+    score: 33.7
+    reported_by: vendor
+    source: https://huggingface.co/HuggingFaceTB/SmolVLM-256M-Instruct
+highlights:
+  - 接入 SmolLM2-360M，用专用分隔词元标记图块位置，减少多图输入的开销
+  - 可输入多张图片和文字，生成图片描述、问答或故事
+sources:
+  - https://huggingface.co/blog/smolervlm
+  - https://huggingface.co/HuggingFaceTB/SmolVLM-500M-Instruct
+  - https://huggingface.co/HuggingFaceTB/SmolVLM-500M-Instruct/raw/main/config.json
+  - https://huggingface.co/HuggingFaceTB/SmolVLM-256M-Instruct
+verified_at: 2026-12-29

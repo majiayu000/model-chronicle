@@ -1,0 +1,42 @@
+id: idefics-9b-instruct
+name: IDEFICS 9B Instruct
+vendor: huggingface
+family: idefics
+tier: small
+generation: '1'
+predecessor: null
+open_weights: true
+dates:
+  announced: 2023-08-22
+  ga: 2023-08-22
+  deprecated: null
+  retired: null
+specs:
+  context_window: 2048
+  max_output: null
+  modalities_in:
+    - text
+    - image
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 9
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/HuggingFaceM4/idefics-9b-instruct/raw/main/config.json
+  layers: 32
+  d: 4096
+  heads: 32
+  vocab: 32000
+benchmarks: []
+highlights:
+  - 小尺寸版以 32 层语言解码器处理交错的多图与文本
+  - 基于公开数据复现 Flamingo 的图文交互方式，指令版针对对话做微调
+sources:
+  - https://huggingface.co/blog/idefics
+  - https://huggingface.co/HuggingFaceM4/idefics-9b-instruct
+  - https://huggingface.co/HuggingFaceM4/idefics-9b-instruct/raw/main/config.json
+verified_at: 2026-12-29

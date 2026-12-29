@@ -24,19 +24,80 @@ specs:
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks:
-  - name: AIME 2025
-    score: 87.5
-    reported_by: vendor
-    source: https://api-docs.deepseek.com/news/news250528/
-highlights: []
-sources:
-  - https://api-docs.deepseek.com/news/news250528/
-  - https://github.com/deepseek-ai/DeepSeek-R1
-verified_at: 2026-09-25
 arch:
   type: moe
+  layers: 61
+  d: 7168
+  heads: 128
+  vocab: 129280
+  experts: 256
+  topk: 8
+  shared: 1
   total: 671
   active: 37
   attn: MLA
-  source: https://github.com/deepseek-ai/DeepSeek-R1
+  source: https://huggingface.co/deepseek-ai/DeepSeek-R1-0528/raw/main/config.json
+  mtp: true
+benchmarks:
+  - name: MMLU-Pro
+    score: 85
+    reported_by: vendor
+    source: https://huggingface.co/deepseek-ai/DeepSeek-R1-0528
+    evaluation:
+      benchmark_version: MMLU-Pro（EM）
+      harness: 评测最多生成 64K token，采样题每题生成 16 个回答以估计 Pass@1
+  - name: GPQA Diamond
+    score: 81
+    reported_by: vendor
+    source: https://huggingface.co/deepseek-ai/DeepSeek-R1-0528
+    evaluation:
+      benchmark_version: GPQA Diamond（Pass@1）
+      harness: 评测最多生成 64K token，采样题每题生成 16 个回答以估计 Pass@1
+  - name: AIME 2024
+    score: 91.4
+    reported_by: vendor
+    source: https://huggingface.co/deepseek-ai/DeepSeek-R1-0528
+    evaluation:
+      benchmark_version: AIME 2024（Pass@1）
+      harness: 评测最多生成 64K token，采样题每题生成 16 个回答以估计 Pass@1
+  - name: AIME 2025
+    score: 87.5
+    reported_by: vendor
+    source: https://huggingface.co/deepseek-ai/DeepSeek-R1-0528
+    evaluation:
+      benchmark_version: AIME 2025（Pass@1）
+      harness: 评测最多生成 64K token，采样题每题生成 16 个回答以估计 Pass@1
+  - name: SWE-bench Verified
+    score: 57.6
+    reported_by: vendor
+    source: https://huggingface.co/deepseek-ai/DeepSeek-R1-0528
+    evaluation:
+      benchmark_version: SWE Verified（Resolved）
+      harness: 评测最多生成 64K token，采样题每题生成 16 个回答以估计 Pass@1
+  - name: MMLU
+    score: 89.9
+    reported_by: third_party
+    source: https://arxiv.org/html/2508.06471v1
+    evaluation:
+      benchmark_version: MMLU（EM）
+      harness: 智谱 GLM-4.5 技术报告表 6，DeepSeek R1 0528 对照列
+  - name: IFEval
+    score: 80
+    reported_by: third_party
+    source: https://arxiv.org/html/2508.06471v1
+    evaluation:
+      benchmark_version: IFEval（Prompt Strict）
+      harness: 智谱 GLM-4.5 技术报告表 6，DeepSeek R1 0528 对照列
+highlights:
+  - 在复杂推理任务中使用更长的思考过程，改进前端代码生成
+  - 支持 JSON 输出和函数调用，API 调用方式不变
+  - 8 月 21 日起，deepseek-reasoner 由 V3.1 的思考模式响应
+sources:
+  - https://api-docs.deepseek.com/news/news250528/
+  - https://github.com/deepseek-ai/DeepSeek-R1
+  - https://huggingface.co/deepseek-ai/DeepSeek-R1-0528
+  - https://huggingface.co/deepseek-ai/DeepSeek-R1-0528/raw/main/config.json
+  - https://api-docs.deepseek.com/updates/
+  - https://api-docs.deepseek.com/news/news250821/
+  - https://arxiv.org/html/2508.06471v1
+verified_at: 2026-09-25

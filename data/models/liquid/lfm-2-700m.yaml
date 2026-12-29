@@ -3,29 +3,49 @@ name: LFM2-700M
 vendor: liquid
 family: lfm
 tier: small
-generation: '2'
+generation: "2"
 predecessor: null
 open_weights: true
 dates:
-  announced: '2025-07-10'
-  ga: '2025-07-10'
+  announced: 2025-07-10
+  ga: 2025-07-10
   deprecated: null
   retired: null
 specs:
-  context_window: null
+  context_window: 32768
   max_output: null
   modalities_in:
-  - text
+    - text
   modalities_out:
-  - text
+    - text
   knowledge_cutoff: null
-  params_b: 0.7
+  params_b: 0.742489344
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
+arch:
+  type: dense
+  source: https://huggingface.co/LiquidAI/LFM2-700M/blob/main/config.json
+  layers: 16
+  d: 1536
+  heads: 24
+  kv: 8
+  vocab: 65536
+  tokens: 10
+  attn: GQA
+benchmarks:
+  - name: MMLU
+    score: 49.9
+    reported_by: vendor
+    source: https://huggingface.co/LiquidAI/LFM2-700M
+    evaluation:
+      harness: 5 样本
 highlights:
-- 面向端侧部署，采用短卷积与注意力混合架构
+  - 面向端侧部署，16 层中有 10 个短卷积块和 6 个分组查询注意力块，支持 32K 上下文
+  - 官方已停止维护，权重仍可下载，新项目建议使用 LFM2.5-1.2B-Instruct
 sources:
-- https://www.liquid.ai/blog/liquid-foundation-models-v2-our-second-series-of-generative-ai-models
-verified_at: '2026-09-30'
+  - https://www.liquid.ai/blog/liquid-foundation-models-v2-our-second-series-of-generative-ai-models
+  - https://huggingface.co/LiquidAI/LFM2-700M
+  - https://huggingface.co/LiquidAI/LFM2-700M/blob/main/config.json
+  - https://docs.liquid.ai/lfm/help/deprecations
+verified_at: 2026-12-29

@@ -1,0 +1,70 @@
+id: seed-oss-36b-instruct
+name: Seed-OSS-36B-Instruct
+vendor: bytedance
+family: seed-oss
+tier: flagship
+generation: 36B
+predecessor: null
+open_weights: true
+reasoning: true
+dates:
+  announced: 2025-08-20
+  ga: 2025-08-20
+  deprecated: null
+  retired: null
+specs:
+  context_window: 524288
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 36
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  total: 36
+  attn: GQA
+  layers: 64
+  d: 5120
+  heads: 80
+  kv: 8
+  vocab: 155136
+  source: https://huggingface.co/ByteDance-Seed/Seed-OSS-36B-Instruct/blob/main/config.json
+benchmarks:
+  - name: MMLU-Pro
+    score: 82.7
+    reported_by: vendor
+    source: https://huggingface.co/ByteDance-Seed/Seed-OSS-36B-Instruct
+  - name: MMLU
+    score: 87.4
+    reported_by: vendor
+    source: https://huggingface.co/ByteDance-Seed/Seed-OSS-36B-Instruct
+  - name: GPQA Diamond
+    score: 71.4
+    reported_by: vendor
+    source: https://huggingface.co/ByteDance-Seed/Seed-OSS-36B-Instruct
+  - name: AIME 2024
+    score: 91.7
+    reported_by: vendor
+    source: https://huggingface.co/ByteDance-Seed/Seed-OSS-36B-Instruct
+  - name: AIME 2025
+    score: 84.7
+    reported_by: vendor
+    source: https://huggingface.co/ByteDance-Seed/Seed-OSS-36B-Instruct
+  - name: SWE-bench Verified
+    score: 56
+    reported_by: vendor
+    source: https://huggingface.co/ByteDance-Seed/Seed-OSS-36B-Instruct
+    evaluation:
+      harness: OpenHands
+highlights:
+  - 36B 稠密开源指令模型，支持 512K 上下文，可按任务分配思考预算
+  - 支持函数调用、长文理解与多步代码任务，SWE-bench Verified 采用 OpenHands 框架
+sources:
+  - https://huggingface.co/ByteDance-Seed/Seed-OSS-36B-Instruct
+  - https://huggingface.co/ByteDance-Seed/Seed-OSS-36B-Instruct/blob/main/config.json
+verified_at: 2026-12-29

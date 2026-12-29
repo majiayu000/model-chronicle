@@ -1,5 +1,5 @@
 id: deepseek-v2-lite
-name: DeepSeek-V2-Lite
+name: DeepSeek-V2-Lite-Chat
 vendor: deepseek
 family: deepseek-v
 tier: small
@@ -24,8 +24,38 @@ specs:
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
-highlights: []
+arch:
+  type: moe
+  layers: 27
+  d: 2048
+  heads: 16
+  vocab: 102400
+  experts: 64
+  topk: 6
+  shared: 2
+  total: 16
+  active: 2.4
+  source: https://huggingface.co/deepseek-ai/DeepSeek-V2-Lite-Chat/raw/main/config.json
+  attn: MLA
+benchmarks:
+  - name: MMLU
+    score: 55.7
+    reported_by: vendor
+    source: https://github.com/deepseek-ai/DeepSeek-V2
+    model_snapshot: DeepSeek-V2-Lite-Chat (SFT)
+    evaluation:
+      benchmark_version: MMLU（官方 Chat 对比表）
+  - name: HumanEval
+    score: 57.3
+    reported_by: vendor
+    source: https://github.com/deepseek-ai/DeepSeek-V2
+    model_snapshot: DeepSeek-V2-Lite-Chat (SFT)
+    evaluation:
+      benchmark_version: HumanEval（官方 Chat 对比表）
+highlights:
+  - 面向较小部署规模的 16B MoE 模型，仅激活 2.4B 参数
+  - 监督微调的对话版，支持 32K 上下文。预训练权重与对话版分开列示
 sources:
   - https://github.com/deepseek-ai/DeepSeek-V2
+  - https://huggingface.co/deepseek-ai/DeepSeek-V2-Lite-Chat/raw/main/config.json
 verified_at: 2026-09-25

@@ -1,0 +1,59 @@
+id: granite-3-0-1b-a400m-instruct
+name: Granite 3.0 1B-A400M Instruct
+vendor: ibm
+family: granite
+tier: small
+generation: "3.0"
+predecessor: null
+open_weights: true
+dates:
+  announced: 2024-10-21
+  ga: 2024-10-21
+  deprecated: null
+  retired: null
+specs:
+  context_window: 4096
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 1.3
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  source: https://huggingface.co/ibm-granite/granite-3.0-1b-a400m-instruct/blob/main/config.json
+  layers: 24
+  d: 1024
+  heads: 16
+  kv: 8
+  experts: 32
+  topk: 8
+  vocab: 49155
+  attn: GQA
+  total: 1.3
+  active: 0.4
+  tokens: 10
+benchmarks:
+  - name: MMLU
+    score: 32
+    reported_by: vendor
+    source: https://github.com/ibm-granite/granite-3.0-language-models/blob/main/paper.pdf
+    evaluation:
+      harness: IBM 技术报告表 11，5-shot
+  - name: MMLU-Pro
+    score: 12.21
+    reported_by: vendor
+    source: https://github.com/ibm-granite/granite-3.0-language-models/blob/main/paper.pdf
+    evaluation:
+      harness: IBM 技术报告表 11，5-shot
+highlights:
+  - Granite 3.0 的稀疏专家指令模型，1.3B 总参数，每个 token 激活 0.4B 参数
+sources:
+  - https://huggingface.co/ibm-granite/granite-3.0-1b-a400m-instruct
+  - https://huggingface.co/ibm-granite/granite-3.0-1b-a400m-instruct/blob/main/config.json
+  - https://github.com/ibm-granite/granite-3.0-language-models/blob/main/paper.pdf
+verified_at: 2026-12-29

@@ -12,21 +12,60 @@ dates:
   deprecated: null
   retired: null
 specs:
-  context_window: null
+  context_window: 65536
   max_output: null
   modalities_in:
   - text
   modalities_out:
   - text
-  knowledge_cutoff: null
+  knowledge_cutoff: '2024-12'
   params_b: 32
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
+benchmarks:
+- name: MMLU
+  score: 86.4
+  reported_by: vendor
+  source: https://huggingface.co/allenai/Olmo-3.1-32B-Think
+  evaluation:
+    harness: Olmo 3 对话评测，0-shot，57 个科目的多项选择准确率
+    reasoning_effort: 温度 0.6，top_p 0.95，评测最多生成 32,768 个 token
+- name: AIME 2024
+  score: 80.6
+  reported_by: vendor
+  source: https://huggingface.co/allenai/Olmo-3.1-32B-Think
+  evaluation:
+    harness: Olmo 3 对话评测，0-shot，每题采样 32 次，按 Minerva 提取答案并做灵活精确匹配
+    reasoning_effort: 温度 0.6，top_p 0.95，评测最多生成 32,768 个 token
+- name: AIME 2025
+  score: 78.1
+  reported_by: vendor
+  source: https://huggingface.co/allenai/Olmo-3.1-32B-Think
+  evaluation:
+    harness: Olmo 3 对话评测，0-shot，每题采样 32 次，按 Minerva 提取答案并做灵活精确匹配
+    reasoning_effort: 温度 0.6，top_p 0.95，评测最多生成 32,768 个 token
+- name: IFEval
+  score: 93.8
+  reported_by: vendor
+  source: https://huggingface.co/allenai/Olmo-3.1-32B-Think
+  evaluation:
+    harness: Olmo 3 对话评测，0-shot，使用原厂自定义评分
+    reasoning_effort: 温度 0.6，top_p 0.95，评测最多生成 32,768 个 token
 highlights:
-- Olmo 3 后续发布的 32B 推理版本
+- 在 Olmo 3 32B Think 上继续强化学习 21 天，提升数学与指令跟随表现
 sources:
 - https://allenai.org/blog/olmo3
-verified_at: '2026-09-30'
+- https://huggingface.co/allenai/Olmo-3.1-32B-Think
+- https://huggingface.co/allenai/Olmo-3.1-32B-Think/blob/main/config.json
+- https://arxiv.org/html/2512.13961v1
+verified_at: '2026-12-29'
 reasoning: true
+arch:
+  type: dense
+  source: https://huggingface.co/allenai/Olmo-3.1-32B-Think/blob/main/config.json
+  layers: 64
+  d: 5120
+  heads: 40
+  kv: 8
+  vocab: 100278

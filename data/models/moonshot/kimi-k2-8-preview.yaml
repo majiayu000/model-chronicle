@@ -1,0 +1,37 @@
+id: kimi-k2-8-preview
+name: Kimi K2.8 Preview
+vendor: moonshot
+family: kimi-code
+tier: flagship
+generation: K2.8
+predecessor: kimi-k2-7-code
+open_weights: false
+reasoning: true
+dates:
+  announced: 2026-09-11
+  ga: null
+  deprecated: null
+  retired: null
+specs:
+  context_window: 1048576
+  max_output: null
+  modalities_in:
+    - text
+    - image
+    - video
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+  - Kimi Code 中的预览模型，沿用 kimi-for-coding 接口，支持图像、视频及百万 token 上下文
+  - 与 K2.7 Code 相比，新增三档推理强度，支持关闭思考
+  - Kimi Code Plan 公告计划于 2027 年 1 月 12 日停止提供此预览版
+sources:
+  - https://www.kimi.com/code/docs/kimi-code/whats-new.html
+  - https://www.kimi.com/code/docs/kimi-code/models.html
+verified_at: 2026-12-29

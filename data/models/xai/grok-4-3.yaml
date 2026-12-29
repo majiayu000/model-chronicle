@@ -1,0 +1,50 @@
+id: grok-4-3
+name: Grok 4.3
+vendor: xai
+family: grok
+tier: flagship
+generation: "4.3"
+predecessor: grok-4-20
+open_weights: false
+reasoning: true
+dates:
+  announced: 2026-04
+  ga: 2026-04-30
+  deprecated: null
+  retired: null
+specs:
+  context_window: 1000000
+  max_output: null
+  modalities_in:
+    - text
+    - image
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+price_history:
+  - observed_at: 2026-05-15
+    input_per_mtok: 1.25
+    output_per_mtok: 2.5
+    source: https://docs.grok.com/developers/migration/may-15-retirement
+    note: xAI 迁移指南列出的标准价，同日旧端点开始按此价计费。
+  - observed_at: 2026-12-29
+    input_per_mtok: 1.25
+    output_per_mtok: 2.5
+    source: https://docs.grok.com/developers/models/grok-4.3
+    note: Grok API 实时标准文本价，提示少于 20 万 token，不含缓存。
+benchmarks: []
+highlights:
+  - SpaceX 披露发布月份为 4 月，Vercel AI Gateway 记录 4 月 30 日开放调用
+  - 支持调节推理强度，从关闭推理到多档思考
+  - 2026 年 5 月 15 日起承接 Grok 3、Grok 4 Fast 和 Grok 4.1 Fast 等旧端点的请求
+sources:
+  - https://docs.grok.com/developers/models/grok-4.3
+  - https://www.sec.gov/Archives/edgar/data/1181412/000162828026036936/spaceexplorationtechnologi.htm
+  - https://vercel.com/ai-gateway/models/spacexai/grok-4.3
+  - https://www.linkedin.com/posts/xai_grok-43-is-now-live-on-the-xai-api-its-activity-7457512213935955968-CoGT
+  - https://docs.grok.com/developers/migration/may-15-retirement
+verified_at: 2026-12-29

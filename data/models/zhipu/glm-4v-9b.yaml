@@ -1,0 +1,50 @@
+id: glm-4v-9b
+name: GLM-4V-9B
+vendor: zhipu
+family: glm-v
+tier: small
+generation: 4V
+predecessor: visualglm-6b
+open_weights: true
+dates:
+  announced: 2024-06-05
+  ga: 2024-06-05
+  deprecated: null
+  retired: null
+specs:
+  context_window: 8000
+  max_output: null
+  modalities_in:
+    - text
+    - image
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 14
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  layers: 40
+  d: 4096
+  heads: 32
+  kv: 2
+  source: https://huggingface.co/zai-org/glm-4v-9b/raw/main/config.json
+benchmarks:
+  - name: MMMU
+    score: 47.2
+    reported_by: vendor
+    source: https://github.com/zai-org/GLM-4/blob/main/README_20240605.md
+    evaluation:
+      benchmark_version: MMMU
+highlights:
+  - 基于 GLM-4-9B 加入视觉理解，支持 1120 × 1120 图像和中英双语多轮对话
+  - 9B 是语言基座规模，官方权重仓库列出的完整模型约为 14B
+sources:
+  - https://github.com/zai-org/GLM-4
+  - https://www.zhipuai.cn/zh/news/86
+  - https://github.com/zai-org/GLM-4/blob/main/README_20240605.md
+  - https://huggingface.co/zai-org/glm-4v-9b/raw/main/config.json
+  - https://huggingface.co/zai-org/glm-4v-9b
+verified_at: 2026-12-29

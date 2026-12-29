@@ -1,0 +1,32 @@
+id: glm-4-air
+name: GLM-4-Air
+vendor: zhipu
+family: glm-air
+tier: mid
+generation: "4"
+predecessor: null
+open_weights: false
+dates:
+  announced: 2024-06-05
+  ga: 2024-06-05
+  deprecated: null
+  retired: null
+specs:
+  context_window: 128000
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+  - 在 6 月 5 日开放日正式推出，面向开发者提供 128K 上下文
+  - 智谱公布的输出速度为每秒 71 个 token
+sources:
+  - https://www.zhipuai.cn/zh/news/86
+verified_at: 2026-12-29

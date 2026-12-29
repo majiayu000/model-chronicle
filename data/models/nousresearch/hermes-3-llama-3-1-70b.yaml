@@ -1,0 +1,58 @@
+id: hermes-3-llama-3-1-70b
+name: Hermes 3 Llama 3.1 70B
+vendor: nousresearch
+family: hermes
+tier: mid
+generation: "3"
+predecessor: hermes-2-pro-llama-3-70b
+open_weights: true
+dates:
+  announced: 2024-08
+  ga: 2024-08
+  deprecated: null
+  retired: null
+specs:
+  context_window: 131072
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 70
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  total: 70
+  d: 8192
+  layers: 80
+  heads: 64
+  kv: 8
+  attn: GQA
+  vocab: 128256
+  source: https://huggingface.co/NousResearch/Hermes-3-Llama-3.1-70B/blob/main/config.json
+benchmarks:
+  - name: MMLU
+    score: 79.09
+    reported_by: vendor
+    source: https://nousresearch.com/assets/nous-web/releases/Hermes-3-Technical-Report.pdf
+    evaluation:
+      harness: Hermes 3 技术报告，5-shot
+  - name: MMLU-Pro
+    score: 47.24
+    reported_by: vendor
+    source: https://nousresearch.com/assets/nous-web/releases/Hermes-3-Technical-Report.pdf
+    evaluation:
+      harness: Hermes 3 技术报告，5-shot
+highlights:
+  - 迁至 Llama 3.1 70B，以合成指令和回复为主进行训练，上下文扩至 128K
+  - 改进长对话、角色扮演与工具调用，支持结构化输出
+sources:
+  - https://huggingface.co/NousResearch/Hermes-3-Llama-3.1-70B
+  - https://nousresearch.com/releases
+  - https://nousresearch.com/freedom-at-the-frontier-hermes-3
+  - https://huggingface.co/NousResearch/Hermes-3-Llama-3.1-70B/blob/main/config.json
+  - https://nousresearch.com/assets/nous-web/releases/Hermes-3-Technical-Report.pdf
+verified_at: 2026-12-29

@@ -1,0 +1,32 @@
+id: qwen-omni-turbo
+name: Qwen-Omni-Turbo
+vendor: qwen
+family: qwen-omni
+tier: small
+generation: "Omni"
+predecessor: null
+open_weights: false
+dates:
+  announced: 2025-02-14
+  ga: 2025-02-14
+  deprecated: null
+  retired: 2026-10-10
+specs:
+  context_window: null
+  max_output: null
+  modalities_in: [text, image, audio, video]
+  modalities_out: [text, audio]
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+  - 支持四种输入混合使用，可同时流式生成文字与语音，并提供四种音色
+  - 百炼已停用 qwen-omni-turbo 和 qwen-omni-turbo-latest 接口
+sources:
+  - https://help.aliyun.com/zh/model-studio/newly-released-models
+  - https://help.aliyun.com/zh/model-studio/model-depreciation
+  - https://www.alibabacloud.com/help/en/model-studio/model-depreciation
+verified_at: 2026-12-29

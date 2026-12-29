@@ -1,0 +1,34 @@
+id: gpt-5-1-pro
+name: GPT-5.1 Pro
+vendor: openai
+family: gpt-pro
+tier: flagship
+generation: "5.1"
+predecessor: gpt-5-pro
+open_weights: false
+dates:
+  announced: 2025-11-12
+  ga: 2025-11-19
+  deprecated: null
+  retired: null
+specs:
+  context_window: null
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+  - 在 ChatGPT Pro 的模型菜单中接替 GPT-5 Pro，改进复杂写作、数据科学和商业问题的回答
+  - 2026 年 3 月 11 日从 ChatGPT 下架，此日期仅适用于产品端
+sources:
+  - https://help.openai.com/en/articles/6825453-chatgpt-release-notes
+  - https://help.openai.com/en/articles/9624314-model-release-notes
+  - https://openai.com/index/gpt-5-1/
+verified_at: 2026-12-29

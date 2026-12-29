@@ -1,0 +1,56 @@
+id: kimi-k3-2-flash
+name: Kimi K3.2 Flash
+vendor: moonshot
+family: kimi
+tier: small
+generation: K3.2
+predecessor: null
+open_weights: false
+reasoning: true
+dates:
+  announced: 2026-12-21
+  ga: 2026-12-21
+  deprecated: null
+  retired: null
+specs:
+  context_window: 1048576
+  max_output: 1048576
+  modalities_in:
+    - text
+    - image
+    - video
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: 0.3
+    output_per_mtok: 1.2
+price_history:
+  - observed_at: 2026-12-29
+    input_per_mtok: 0.3
+    output_per_mtok: 1.2
+    source: https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart
+    note: 国际站标准按量 API，非缓存输入，全上下文统一单价
+benchmarks:
+  - name: GPQA Diamond
+    score: 93.2
+    reported_by: vendor
+    source: https://platform.kimi.com/docs/guide/kimi-k3-2-flash-quickstart
+highlights:
+  - Kimi 首款 Flash 模型，原生支持图像与视频，适合低延迟任务
+  - 12 月 21 日已向部分 Kimi Code 会员开放，研究索引标为 22 日，中文公告于 25 日宣布分批上线
+  - 开放平台已列出 API，发布文将模型权重列为后续开放项
+  - API 提供五档推理强度，输出上限与输入共享 1,048,576 token 窗口
+sources:
+  - https://www.kimi.com/code/docs/kimi-code/whats-new.html
+  - https://www.kimi.com/en/blog/
+  - https://www.kimi.com/news/kimi-k3-2-flash
+  - https://www.kimi.com/en/blog/kimi-k3-2-flash
+  - https://platform.kimi.com/docs/guide/kimi-k3-2-flash-quickstart
+  - https://platform.kimi.com/docs/changelog
+  - https://platform.kimi.com/docs/pricing/chat
+  - https://platform.kimi.com/docs/api/models-overview
+  - https://platform.kimi.ai/docs/api/chat
+  - https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart
+verified_at: 2026-12-29

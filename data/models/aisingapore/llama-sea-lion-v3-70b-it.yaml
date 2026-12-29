@@ -1,0 +1,42 @@
+id: llama-sea-lion-v3-70b-it
+name: Llama-SEA-LION-v3-70B-IT
+vendor: aisingapore
+family: sea-lion
+tier: flagship
+generation: "3"
+predecessor: null
+open_weights: true
+dates:
+  announced: 2024-12-19
+  ga: 2024-12-19
+  deprecated: null
+  retired: null
+specs:
+  context_window: 131072
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 70
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/aisingapore/Llama-SEA-LION-v3-70B-IT/blob/main/config.json
+  layers: 80
+  d: 8192
+  heads: 64
+  kv: 8
+  vocab: 128256
+  attn: GQA
+benchmarks: []
+highlights:
+  - SEA-LION 首个 70B 型号，在 Llama 3.1 基础上加入东南亚语言和文化数据，支持 128K 上下文
+sources:
+  - https://sea-lion.ai/blog/sea-lion-v3/
+  - https://huggingface.co/aisingapore/Llama-SEA-LION-v3-70B-IT
+  - https://huggingface.co/aisingapore/Llama-SEA-LION-v3-70B-IT/blob/main/config.json
+verified_at: 2026-12-29

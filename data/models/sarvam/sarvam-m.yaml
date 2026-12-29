@@ -1,0 +1,63 @@
+id: sarvam-m
+name: Sarvam-M
+vendor: sarvam
+family: sarvam
+tier: mid
+generation: M
+predecessor: null
+open_weights: true
+reasoning: true
+dates:
+  announced: 2025-05-23
+  ga: 2025-05-23
+  deprecated: null
+  retired: null
+specs:
+  context_window: 32768
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 24
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/sarvamai/sarvam-m/blob/main/config.json
+  layers: 40
+  d: 5120
+  heads: 32
+  kv: 8
+  vocab: 131072
+  attn: GQA
+benchmarks:
+  - name: MMLU
+    score: 87
+    reported_by: vendor
+    source: https://www.sarvam.ai/blogs/sarvam-m
+    evaluation:
+      reasoning_effort: 开启思考模式
+  - name: GPQA Diamond
+    score: 48
+    reported_by: vendor
+    source: https://www.sarvam.ai/blogs/sarvam-m
+    evaluation:
+      reasoning_effort: 开启思考模式
+  - name: HumanEval
+    score: 88
+    reported_by: vendor
+    source: https://www.sarvam.ai/blogs/sarvam-m
+    evaluation:
+      reasoning_effort: 开启思考模式
+highlights:
+  - 基于 Mistral Small 24B，可切换思考和直接回答模式，支持印度语言的本地文字与拉丁转写
+  - 开放权重配置为 32K 上下文，原厂聊天 API 上限为 8,192 token，现已停用该型号
+sources:
+  - https://www.sarvam.ai/blogs/sarvam-m
+  - https://huggingface.co/sarvamai/sarvam-m
+  - https://huggingface.co/sarvamai/sarvam-m/blob/main/config.json
+  - https://docs.sarvam.ai/api/getting-started/models/sarvam-m
+verified_at: 2026-12-29

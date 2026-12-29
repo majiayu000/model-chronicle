@@ -1,0 +1,60 @@
+id: ernie-4-5-0-3b
+name: ERNIE-4.5-0.3B
+vendor: baidu
+family: ernie-open
+tier: small
+generation: "4.5"
+predecessor: null
+open_weights: true
+dates:
+  announced: 2025-06-30
+  ga: 2025-06-30
+  deprecated: null
+  retired: null
+specs:
+  context_window: 131072
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 0.36
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  total: 0.36
+  layers: 18
+  d: 1024
+  heads: 16
+  kv: 2
+  vocab: 103424
+  source: https://huggingface.co/baidu/ERNIE-4.5-0.3B-PT/blob/main/config.json
+benchmarks:
+  - name: MMLU
+    score: 34.3
+    reported_by: vendor
+    source: https://ernie.baidu.com/blog/publication/ERNIE_Technical_Report.pdf
+  - name: MMLU-Pro
+    score: 18.9
+    reported_by: vendor
+    source: https://ernie.baidu.com/blog/publication/ERNIE_Technical_Report.pdf
+  - name: AIME 2024
+    score: 0.4
+    reported_by: vendor
+    source: https://ernie.baidu.com/blog/publication/ERNIE_Technical_Report.pdf
+  - name: AIME 2025
+    score: 0.2
+    reported_by: vendor
+    source: https://ernie.baidu.com/blog/publication/ERNIE_Technical_Report.pdf
+highlights:
+  - 系列中的稠密小模型，名称为 0.3B，官方模型卡列出的参数量为 0.36B
+sources:
+  - https://ernie.baidu.com/zh/research/posts/ernie4.5/
+  - https://huggingface.co/baidu/ERNIE-4.5-0.3B-PT
+  - https://huggingface.co/baidu/ERNIE-4.5-0.3B-PT/blob/main/config.json
+  - https://ernie.baidu.com/blog/publication/ERNIE_Technical_Report.pdf
+verified_at: 2026-12-29
+reasoning: false

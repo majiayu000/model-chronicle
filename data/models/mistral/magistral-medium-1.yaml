@@ -1,0 +1,54 @@
+id: magistral-medium-1
+name: Magistral Medium 1.0
+vendor: mistral
+family: magistral
+tier: mid
+generation: "1.0"
+predecessor: null
+open_weights: false
+reasoning: true
+dates:
+  announced: 2025-06-10
+  ga: null
+  deprecated: 2025-10-31
+  retired: 2025-11-30
+specs:
+  context_window: 40000
+  max_output: null
+  modalities_in:
+    - text
+    - pdf
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks:
+  - name: AIME 2024
+    score: 73.59
+    reported_by: vendor
+    source: https://huggingface.co/mistralai/Magistral-Small-2506
+    evaluation:
+      harness: pass@1
+  - name: AIME 2025
+    score: 64.95
+    reported_by: vendor
+    source: https://huggingface.co/mistralai/Magistral-Small-2506
+    evaluation:
+      harness: pass@1
+  - name: GPQA Diamond
+    score: 70.83
+    reported_by: vendor
+    source: https://huggingface.co/mistralai/Magistral-Small-2506
+highlights:
+  - 首批 Magistral 推理模型之一，面向复杂分析、数学和多步规划
+  - 首发时通过 Le Chat 和 La Plateforme 提供预览
+sources:
+  - https://mistral.ai/news/magistral/
+  - https://docs.mistral.ai/resources/release-notes/2025-06-10-magistral-medium-and-small-release
+  - https://docs.mistral.ai/models/magistral-medium-1-0-25-06
+  - https://huggingface.co/mistralai/Magistral-Small-2506
+  - https://docs.mistral.ai/studio/document-processing/document-qna
+verified_at: 2026-12-29

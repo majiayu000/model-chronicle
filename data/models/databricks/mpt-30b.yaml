@@ -1,0 +1,49 @@
+id: mpt-30b
+name: MPT-30B
+vendor: databricks
+family: mpt
+tier: flagship
+generation: 30B
+predecessor: null
+open_weights: true
+dates:
+  announced: 2023-06-22
+  ga: 2023-06-22
+  deprecated: null
+  retired: null
+specs:
+  context_window: 8192
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 30
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  layers: 48
+  d: 7168
+  heads: 56
+  vocab: 50368
+  tokens: 1.05
+  source: https://github.com/mosaicml/llm-foundry/blob/main/scripts/train/yamls/pretrain/mpt-30b.yaml
+benchmarks:
+  - name: HumanEval
+    score: 25
+    reported_by: vendor
+    source: https://www.databricks.com/blog/mpt-30b
+    evaluation:
+      harness: 表 2，0-shot，序列长度 1,024，pass@1
+highlights:
+  - MosaicML 先用 2K 序列预训练，再以 8K 序列继续训练 500 亿个 token
+  - 延长上下文的阶段增加了代码数据比例，基座按 Apache 2.0 许可开放
+sources:
+  - https://www.databricks.com/blog/mpt-30b
+  - https://github.com/mosaicml/llm-foundry
+  - https://www.databricks.com/company/newsroom/press-releases/databricks-completes-acquisition-mosaicml
+  - https://github.com/mosaicml/llm-foundry/blob/main/scripts/train/yamls/pretrain/mpt-30b.yaml
+verified_at: 2026-12-29

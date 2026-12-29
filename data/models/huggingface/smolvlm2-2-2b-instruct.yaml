@@ -1,0 +1,46 @@
+id: smolvlm2-2-2b-instruct
+name: SmolVLM2-2.2B-Instruct
+vendor: huggingface
+family: smolvlm
+tier: flagship
+generation: '2'
+predecessor: smolvlm-2-2b-instruct
+open_weights: true
+dates:
+  announced: 2025-02-20
+  ga: 2025-02-20
+  deprecated: null
+  retired: null
+specs:
+  context_window: 8192
+  max_output: null
+  modalities_in:
+    - text
+    - image
+    - video
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 2.2
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/HuggingFaceTB/SmolVLM2-2.2B-Instruct/raw/main/config.json
+  layers: 24
+  d: 2048
+  vocab: 49280
+benchmarks:
+  - name: MMMU
+    score: 42
+    reported_by: vendor
+    source: https://huggingface.co/HuggingFaceTB/SmolVLM2-2.2B-Instruct
+highlights:
+  - 增加视频理解，可将视频、图片和文字交错输入，用文字回答问题
+  - 官方模型卡报告的视频推理显存占用为 5.2 GB
+sources:
+  - https://huggingface.co/blog/smolvlm2
+  - https://huggingface.co/HuggingFaceTB/SmolVLM2-2.2B-Instruct
+  - https://huggingface.co/HuggingFaceTB/SmolVLM2-2.2B-Instruct/raw/main/config.json
+verified_at: 2026-12-29

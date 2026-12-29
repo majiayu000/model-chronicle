@@ -1,0 +1,44 @@
+id: ming-flash-omni-2-0
+name: Ming-flash-omni-2.0
+vendor: inclusionai
+family: ming
+tier: flagship
+generation: Flash Omni 2.0
+predecessor: null
+open_weights: true
+dates:
+  announced: 2025-10-27
+  ga: 2026-02-11
+  deprecated: null
+  retired: null
+specs:
+  context_window: 32768
+  max_output: null
+  modalities_in:
+    - text
+    - image
+    - audio
+    - video
+  modalities_out:
+    - text
+    - image
+    - audio
+  knowledge_cutoff: null
+  params_b: 100
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  active: 6
+  total: 100
+  source: https://huggingface.co/inclusionAI/Ming-flash-omni-2.0
+benchmarks: []
+highlights:
+  - 2025 年 10 月开放预览，次年 2 月正式推出 2.0。
+  - 以 Ling 2.0 混合专家为主干，支持图文、视频与音频输入，以及图像、声音和文本生成。
+sources:
+  - https://huggingface.co/inclusionAI/Ming-flash-omni-2.0
+  - https://github.com/inclusionAI/Ming/blob/main/README.md
+  - https://huggingface.co/inclusionAI/Ming-flash-omni-2.0/blob/main/config.json
+verified_at: 2026-12-29

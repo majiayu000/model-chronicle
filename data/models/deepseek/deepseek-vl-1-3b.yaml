@@ -1,0 +1,56 @@
+id: deepseek-vl-1-3b
+name: DeepSeek-VL-1.3B
+vendor: deepseek
+family: deepseek-vl
+tier: small
+generation: "1"
+predecessor: null
+open_weights: true
+dates:
+  announced: 2024-03-11
+  ga: 2024-03-11
+  deprecated: null
+  retired: null
+specs:
+  context_window: 4096
+  max_output: null
+  modalities_in:
+    - text
+    - image
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 1.3
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  layers: 24
+  d: 2048
+  heads: 16
+  kv: 16
+  vocab: 102400
+  vision: adapter
+  source: https://huggingface.co/deepseek-ai/deepseek-vl-1.3b-chat/raw/main/config.json
+benchmarks:
+  - name: MMMU
+    score: 32.2
+    reported_by: vendor
+    source: https://arxiv.org/html/2403.05525v1
+    evaluation:
+      benchmark_version: MMMU（图文理解）
+  - name: MMLU
+    score: 32.5
+    reported_by: vendor
+    source: https://arxiv.org/html/2403.05525v1
+    evaluation:
+      benchmark_version: MMLU（Chat）
+highlights:
+  - 首代视觉语言模型，同步发布基座和对话权重
+  - 采用 SigLIP 视觉编码器，以两层感知机连接语言主干
+sources:
+  - https://github.com/deepseek-ai/DeepSeek-VL
+  - https://arxiv.org/html/2403.05525v1
+  - https://huggingface.co/deepseek-ai/deepseek-vl-1.3b-chat/raw/main/config.json
+verified_at: 2026-12-29

@@ -1,0 +1,56 @@
+id: hyperclova-x-seed-think-14b
+name: HyperCLOVA X SEED 14B Think
+vendor: naver
+family: hyperclova-x-seed
+tier: flagship
+generation: SEED Think
+predecessor: hyperclova-x-seed-vision-instruct-3b
+open_weights: true
+reasoning: true
+dates:
+  announced: 2025-07-22
+  ga: 2025-07-22
+  deprecated: null
+  retired: null
+specs:
+  context_window: 32768
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 14.74
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/naver-hyperclovax/HyperCLOVAX-SEED-Think-14B/blob/main/config.json
+  layers: 38
+  d: 6144
+  heads: 48
+  kv: 8
+  attn: GQA
+  vocab: 110592
+benchmarks:
+  - name: MMLU
+    score: 71.21
+    reported_by: vendor
+    source: https://huggingface.co/naver-hyperclovax/HyperCLOVAX-SEED-Think-14B
+    evaluation:
+      reasoning_effort: 非推理模式
+  - name: HumanEval
+    score: 94.51
+    reported_by: vendor
+    source: https://huggingface.co/naver-hyperclovax/HyperCLOVAX-SEED-Think-14B
+    evaluation:
+      reasoning_effort: 推理模式
+highlights:
+  - 基于 HyperCLOVA X THINK 剪枝和蒸馏，支持工具调用
+  - 可要求模型直接回答、强制推理或指定预期推理长度
+sources:
+  - https://www.navercorp.com/en/media/pressReleasesDetail?seq=33144
+  - https://huggingface.co/naver-hyperclovax/HyperCLOVAX-SEED-Think-14B
+  - https://huggingface.co/naver-hyperclovax/HyperCLOVAX-SEED-Think-14B/blob/main/config.json
+verified_at: 2026-12-29

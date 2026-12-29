@@ -17,20 +17,112 @@ specs:
   modalities_in:
     - text
     - image
+    - pdf
   modalities_out:
     - text
-  knowledge_cutoff: null
+  knowledge_cutoff: 2024-04
   params_b: null
   pricing:
     input_per_mtok: 3
     output_per_mtok: 15
+price_history:
+  - observed_at: 2024-10-22
+    input_per_mtok: 3
+    output_per_mtok: 15
+    source: https://www.anthropic.com/news/3-5-models-and-computer-use
+    note: 升级公告确认沿用原版 Sonnet 3.5 的标准价格，金额见原版发布页
 benchmarks:
   - name: SWE-bench Verified
     score: 49
     reported_by: vendor
     source: https://www.anthropic.com/news/3-5-models-and-computer-use
-highlights: []
+    evaluation:
+      benchmark_version: SWE-bench Verified
+      tools: true
+      harness: Anthropic 2024 年 10 月模型卡表 2，检查补丁能否通过全部测试
+  - name: GPQA Diamond
+    score: 65
+    reported_by: vendor
+    source: https://assets.anthropic.com/m/1cd9d098ac3e6467/original/Claude-3-Model-Card-October-Addendum.pdf
+    evaluation:
+      benchmark_version: GPQA Diamond
+      reasoning_effort: 0-shot CoT
+  - name: MMLU
+    score: 90.5
+    reported_by: vendor
+    source: https://assets.anthropic.com/m/1cd9d098ac3e6467/original/Claude-3-Model-Card-October-Addendum.pdf
+    evaluation:
+      benchmark_version: MMLU
+      reasoning_effort: 5-shot CoT
+  - name: MMLU-Pro
+    score: 78
+    reported_by: vendor
+    source: https://assets.anthropic.com/m/1cd9d098ac3e6467/original/Claude-3-Model-Card-October-Addendum.pdf
+    evaluation:
+      benchmark_version: MMLU-Pro
+      reasoning_effort: 0-shot CoT
+  - name: HumanEval
+    score: 93.7
+    reported_by: vendor
+    source: https://assets.anthropic.com/m/1cd9d098ac3e6467/original/Claude-3-Model-Card-October-Addendum.pdf
+    evaluation:
+      benchmark_version: HumanEval
+      harness: 0-shot
+  - name: AIME 2024
+    score: 16
+    reported_by: vendor
+    source: https://assets.anthropic.com/m/1cd9d098ac3e6467/original/Claude-3-Model-Card-October-Addendum.pdf
+    evaluation:
+      benchmark_version: AIME 2024 I 和 II
+      reasoning_effort: 0-shot CoT
+      harness: 单次作答，不使用多数投票
+  - name: MMMU
+    score: 70.4
+    reported_by: vendor
+    source: https://assets.anthropic.com/m/1cd9d098ac3e6467/original/Claude-3-Model-Card-October-Addendum.pdf
+    evaluation:
+      benchmark_version: MMMU validation
+      reasoning_effort: 0-shot CoT
+  - name: IFEval
+    score: 90.2
+    reported_by: vendor
+    source: https://assets.anthropic.com/m/1cd9d098ac3e6467/original/Claude-3-Model-Card-October-Addendum.pdf
+    evaluation:
+      benchmark_version: IFEval
+      harness: Claude 3 模型卡 10 月附录表 7，未注明逐题或逐指令计分，也未区分严格和宽松口径
+  - name: MMLU-Pro
+    score: 77.7
+    reported_by: third_party
+    source: https://storage.googleapis.com/crfm-helm-public/capabilities/benchmark_output/runs/v1.0.0/mmlu_pro:subset=all,use_chain_of_thought=true,use_few_shot=false,model=anthropic_claude-3-5-sonnet-20241022/stats.json
+    model_snapshot: anthropic/claude-3-5-sonnet-20241022
+    evaluation:
+      benchmark_version: HELM Capabilities · MMLU-Pro test 固定 1,000 题（c29295d7）
+      tools: false
+      reasoning_effort: 0-shot，逐步推理，温度 1，top_p 1，最多 4096 token
+      harness: Stanford HELM Capabilities v1.15.0 · 同一提示，逐题 1 个回答，正则提取选项，按正确率计分
+    comparison_group: Stanford HELM · MMLU-Pro · 1000 题 · 4096 tokens
+  - name: IFEval
+    score: 78
+    reported_by: third_party
+    source: https://storage.googleapis.com/crfm-helm-public/capabilities/benchmark_output/runs/v1.0.0/ifeval:model=anthropic_claude-3-5-sonnet-20241022/display_predictions.json
+    model_snapshot: anthropic/claude-3-5-sonnet-20241022
+    evaluation:
+      benchmark_version: HELM Capabilities · IFEval 541 题（755bd85）
+      tools: false
+      reasoning_effort: 0-shot，直接作答，温度 0，top_p 1，最多 4096 token
+      harness: Stanford HELM Capabilities v1.15.0 · 每题 1 个回答，按逐题明细重算 prompt-level strict（全部指令通过的题数 / 541）
+    comparison_group: Stanford HELM · IFEval · 541 题 · 4096 tokens
+highlights:
+  - 10 月升级版首次开放电脑操作测试，可根据截图点击和输入
+  - 11 月 1 日起 Claude API 支持直接提交 PDF
 sources:
   - https://www.anthropic.com/news/3-5-models-and-computer-use
   - https://platform.claude.com/docs/en/about-claude/model-deprecations
-verified_at: 2026-09-25
+  - https://assets.anthropic.com/m/1cd9d098ac3e6467/original/Claude-3-Model-Card-October-Addendum.pdf
+  - https://platform.claude.com/docs/en/release-notes/overview
+  - https://storage.googleapis.com/crfm-helm-public/capabilities/benchmark_output/runs/v1.0.0/mmlu_pro:subset=all,use_chain_of_thought=true,use_few_shot=false,model=anthropic_claude-3-5-sonnet-20241022/stats.json
+  - https://storage.googleapis.com/crfm-helm-public/capabilities/benchmark_output/runs/v1.0.0/ifeval:model=anthropic_claude-3-5-sonnet-20241022/display_predictions.json
+  - https://www.anthropic.com/news/claude-3-5-sonnet
+  - https://docs.cloud.google.com/gemini/platform/models/deprecations/partner-models
+  - https://www-cdn.anthropic.com/files/4zrzovbb/website/3684c2faafb97418665782cea0001f439f74b1d2.pdf
+verified_at: 2026-12-29

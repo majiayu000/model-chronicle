@@ -1,0 +1,41 @@
+id: ring-1t
+name: Ring-1T
+vendor: inclusionai
+family: ring
+tier: flagship
+generation: 2.0 1T
+predecessor: null
+open_weights: true
+reasoning: true
+dates:
+  announced: 2025-09
+  ga: 2025-10
+  deprecated: null
+  retired: null
+specs:
+  context_window: 131072
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 1000
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  active: 50
+  total: 1000
+  source: https://huggingface.co/inclusionAI/Ring-1T
+benchmarks: []
+highlights:
+  - 9 月底先开放预览，10 月正式推出并开放权重。
+  - 基于 Ling-1T-base 继续做可验证奖励强化学习，原生 64K 窗口可通过 YaRN 扩至 128K。
+sources:
+  - https://huggingface.co/inclusionAI/Ring-1T
+  - https://huggingface.co/inclusionAI/Ring-1T/commits/main
+  - https://github.com/inclusionAI/Ring-V2/blob/main/README.md
+  - https://www.antgroup.com/en/technology/new-tech-Technology-Antfocuses-Tabcomnent-detail/20241028001
+verified_at: 2026-12-29

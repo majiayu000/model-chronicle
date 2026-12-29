@@ -1,0 +1,44 @@
+id: nous-capybara-34b
+name: Nous Capybara 34B v1.9
+vendor: nousresearch
+family: capybara
+tier: flagship
+generation: "1.9"
+predecessor: null
+open_weights: true
+dates:
+  announced: 2023-11-14
+  ga: 2023-11-14
+  deprecated: null
+  retired: null
+specs:
+  context_window: 200000
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 34
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  total: 34
+  d: 7168
+  layers: 60
+  heads: 56
+  kv: 8
+  attn: GQA
+  vocab: 64000
+  source: https://huggingface.co/NousResearch/Nous-Capybara-34B/blob/main/config.json
+benchmarks: []
+highlights:
+  - 以 Yi 34B 200K 为底座，在 Capybara 数据集上进行三轮微调
+  - 采用自建的多轮对话与合成指令数据，支持最多 20 万个 token 的上下文
+sources:
+  - https://huggingface.co/NousResearch/Nous-Capybara-34B
+  - https://nousresearch.com/releases
+  - https://huggingface.co/NousResearch/Nous-Capybara-34B/blob/main/config.json
+verified_at: 2026-12-29

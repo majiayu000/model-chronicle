@@ -3,37 +3,65 @@ name: Step 3.7 Flash
 vendor: stepfun
 family: step
 tier: small
-generation: '3.7'
+generation: "3.7"
 predecessor: step-3-5-flash
 open_weights: true
+reasoning: true
 dates:
-  announced: '2026-05-29'
-  ga: '2026-05-29'
+  announced: 2026-05-29
+  ga: 2026-05-29
   deprecated: null
   retired: null
 specs:
   context_window: 262144
   max_output: null
   modalities_in:
-  - text
-  - image
+    - text
+    - image
+    - video
   modalities_out:
-  - text
+    - text
   knowledge_cutoff: null
   params_b: 198
   pricing:
-    input_per_mtok: null
-    output_per_mtok: null
-benchmarks: []
-highlights:
-- 支持图文理解和可调推理强度
-sources:
-- https://static.stepfun.com/blog/step-3.7-flash/
-- https://huggingface.co/stepfun-ai/Step-3.7-Flash
-verified_at: '2026-09-30'
-reasoning: true
+    input_per_mtok: 0.2
+    output_per_mtok: 1.15
+price_history:
+  - observed_at: 2026-12-29
+    input_per_mtok: 0.2
+    output_per_mtok: 1.15
+    source: https://platform.stepfun.ai/docs/en/guides/pricing/details
+    note: 国际站 step-3.7-flash 标准按量非缓存文本价
 arch:
   type: moe
+  layers: 45
+  d: 4096
+  vocab: 128896
+  experts: 288
+  topk: 8
   total: 198
   active: 11
-  source: https://huggingface.co/stepfun-ai/Step-3.7-Flash
+  mtp: true
+  vision: adapter
+  source: https://huggingface.co/stepfun-ai/Step-3.7-Flash/raw/main/config.json
+benchmarks:
+  - name: SWE-bench Verified
+    score: 76.5
+    reported_by: vendor
+    source: https://static.stepfun.com/blog/step-3.7-flash/
+    evaluation:
+      benchmark_version: SWE-bench Verified
+      harness: 阶跃官方 Benchmarks 总表的 Step 3.7 Flash 主列，未披露此项的具体运行框架
+highlights:
+  - 在 196B 语言主干上加入 1.8B 视觉编码器，支持图像和视频输入
+  - 可选 low、medium、high 三档推理强度，保留 256K 上下文
+sources:
+  - https://static.stepfun.com/blog/step-3.7-flash/
+  - https://huggingface.co/stepfun-ai/Step-3.7-Flash
+  - https://platform.stepfun.ai/docs/en/guides/models/step-3.7-flash
+  - https://www.stepfun.com/news/step-3-7-flash
+  - https://huggingface.co/stepfun-ai/Step-3.7-Flash/raw/main/config.json
+  - https://platform.stepfun.ai/docs/en/guides/pricing/details
+  - https://platform.stepfun.com/docs/zh/guides/models/vision
+  - https://huggingface.co/stepfun-ai/Step-3.7-Flash/raw/751ea538f42a40aad8949f79fb35a67e48086fc1/README.md
+verified_at: 2026-12-29

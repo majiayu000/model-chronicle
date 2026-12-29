@@ -1,0 +1,44 @@
+id: hermes-2-pro-llama-3-70b
+name: Hermes 2 Pro Llama 3 70B
+vendor: nousresearch
+family: hermes
+tier: mid
+generation: 2 Pro
+predecessor: nous-hermes-2-llama-2-70b
+open_weights: true
+dates:
+  announced: 2024-06-27
+  ga: 2024-06-27
+  deprecated: null
+  retired: null
+specs:
+  context_window: 8192
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 70
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  total: 70
+  d: 8192
+  layers: 80
+  heads: 64
+  kv: 8
+  attn: GQA
+  vocab: 128256
+  source: https://huggingface.co/NousResearch/Hermes-2-Pro-Llama-3-70B/blob/main/config.json
+benchmarks: []
+highlights:
+  - 在 Llama 3 70B 上联合训练通用对话、函数调用和严格 JSON 输出
+  - 与上一代 70B 模型相比，配置上下文从 4K 增至 8K
+sources:
+  - https://huggingface.co/NousResearch/Hermes-2-Pro-Llama-3-70B
+  - https://nousresearch.com/releases
+  - https://huggingface.co/NousResearch/Hermes-2-Pro-Llama-3-70B/blob/main/config.json
+verified_at: 2026-12-29

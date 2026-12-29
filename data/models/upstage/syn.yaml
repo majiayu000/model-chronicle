@@ -1,0 +1,34 @@
+id: syn
+name: Syn
+vendor: upstage
+family: syn
+tier: flagship
+generation: "1"
+predecessor: null
+open_weights: false
+dates:
+  announced: 2025-03-25
+  ga: 2025-03-25
+  deprecated: null
+  retired: 2026-10-30
+specs:
+  context_window: 32768
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: 2024-01
+  params_b: 10.7
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+  - Upstage 与 KARAKURI 联合开发，支持日语和英语对话，侧重指令遵循与结构化文本处理
+  - Upstage 于 2026 年 10 月 30 日停止支持 syn 及其所有版本，Syn Pro 仍单独列出
+sources:
+  - https://www.upstage.ai/news/introducing-upstage-japan
+  - https://console.upstage.ai/docs/models/history
+  - https://console.upstage.ai/docs/resources/changelog
+verified_at: 2026-12-29

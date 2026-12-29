@@ -8,26 +8,60 @@ predecessor: minimax-m2-5
 open_weights: true
 reasoning: true
 dates:
-  announced: '2026-03-18'
-  ga: '2026-03-18'
+  announced: 2026-03-18
+  ga: 2026-03-18
   deprecated: null
-  retired: null
+  retired: 2026-11-18
 specs:
-  context_window: null
+  context_window: 204800
   max_output: null
   modalities_in:
-  - text
+    - text
   modalities_out:
-  - text
+    - text
   knowledge_cutoff: null
   params_b: null
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
+arch:
+  type: moe
+  layers: 62
+  d: 3072
+  heads: 48
+  kv: 8
+  experts: 256
+  topk: 8
+  vocab: 200064
+  mtp: true
+  source: https://huggingface.co/MiniMaxAI/MiniMax-M2.7/raw/main/config.json
+  active: 10
+benchmarks:
+  - name: SWE-bench Verified
+    score: 79.9
+    reported_by: vendor
+    source: https://huggingface.co/MiniMaxAI/MiniMax-M3/resolve/main/figures/benchmark.jpeg
+    evaluation:
+      tools: true
+      harness: Claude Code，替换默认系统提示，4 次平均
+  - name: GPQA Diamond
+    score: 89.8
+    reported_by: vendor
+    source: https://arxiv.org/html/2605.26494v1
+    evaluation:
+      tools: false
+      harness: 单次采样
 highlights:
-- 面向复杂代码、专业办公与 Agent Teams 任务
+  - 面向复杂代码、专业办公与 Agent Teams 任务
+  - 2026 年 10 月 19 日停止向新用户开放，M Plan 与 Token Plan 同日起转发至 M3.1 Flash，按量 API 于 11 月 18 日停用
 sources:
-- https://www.minimax.io/news/minimax-m27-en
-- https://huggingface.co/MiniMaxAI/MiniMax-M2.7
-verified_at: '2026-09-26'
+  - https://www.minimax.io/news/minimax-m27-en
+  - https://huggingface.co/MiniMaxAI/MiniMax-M2.7
+  - https://huggingface.co/MiniMaxAI/MiniMax-M2.7/raw/main/config.json
+  - https://platform.minimax.io/docs/release-notes/models
+  - https://platform.minimax.io/docs/faq/models
+  - https://www.minimax.io/blog/minimax-m3
+  - https://huggingface.co/MiniMaxAI/MiniMax-M3/resolve/main/figures/benchmark.jpeg
+  - https://arxiv.org/html/2605.26494v1
+  - https://huggingface.co/MiniMaxAI/MiniMax-M2.7/raw/main/chat_template.jinja
+verified_at: 2026-12-29

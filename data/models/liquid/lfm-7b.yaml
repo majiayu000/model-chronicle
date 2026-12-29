@@ -1,0 +1,50 @@
+id: lfm-7b
+name: LFM-7B
+vendor: liquid
+family: lfm
+tier: mid
+generation: "1"
+predecessor: null
+open_weights: false
+dates:
+  announced: 2025-01-20
+  ga: 2025-01-20
+  deprecated: null
+  retired: null
+specs:
+  context_window: 32000
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 7.7
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks:
+  - name: MMLU
+    score: 69.34
+    reported_by: vendor
+    source: https://www.liquid.ai/blog/introducing-lfm-7b-setting-new-standards-for-efficient-language-models
+    evaluation:
+      harness: 5-shot
+  - name: MMLU-Pro
+    score: 42.42
+    reported_by: vendor
+    source: https://www.liquid.ai/blog/introducing-lfm-7b-setting-new-standards-for-efficient-language-models
+    evaluation:
+      harness: 5-shot
+  - name: HumanEval
+    score: 63.41
+    reported_by: vendor
+    source: https://www.liquid.ai/blog/introducing-lfm-7b-setting-new-standards-for-efficient-language-models
+    evaluation:
+      harness: pass@1
+highlights:
+  - 采用非 Transformer 架构，面向多语言聊天、代码生成和指令跟随
+  - 曾在 Liquid Playground 和 AWS Marketplace 提供，官方已标记该代弃用，日期未注明
+sources:
+  - https://www.liquid.ai/blog/introducing-lfm-7b-setting-new-standards-for-efficient-language-models
+verified_at: 2026-12-29

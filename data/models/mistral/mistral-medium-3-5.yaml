@@ -3,34 +3,65 @@ name: Mistral Medium 3.5
 vendor: mistral
 family: mistral-medium
 tier: mid
-generation: '3.5'
-predecessor: mistral-medium-3
+generation: "3.5"
+predecessor: mistral-medium-3-1
 open_weights: true
 reasoning: true
 dates:
-  announced: '2026-05-22'
-  ga: '2026-05-22'
-  deprecated: null
-  retired: null
+  announced: 2026-04-28
+  ga: null
+  deprecated: 2026-10-31
+  retired: 2027-04-30
 specs:
-  context_window: null
+  context_window: 256000
   max_output: null
   modalities_in:
-  - text
+    - text
+    - image
+    - pdf
   modalities_out:
-  - text
-  knowledge_cutoff: null
+    - text
+  knowledge_cutoff: 2024-11
   params_b: 128
   pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+price_history:
+  - observed_at: 2026-05-22
     input_per_mtok: 1.5
     output_per_mtok: 7.5
+    source: https://mistral.ai/news/vibe-remote-agents-mistral-medium-3-5/
+    note: Vibe 公开预览公告列出的标准 API 价
+arch:
+  type: dense
+  layers: 88
+  d: 12288
+  heads: 96
+  kv: 8
+  vocab: 131072
+  source: https://huggingface.co/mistralai/Mistral-Medium-3.5-128B/raw/main/config.json
 benchmarks:
-- name: SWE-bench Verified
-  score: 77.6
-  reported_by: vendor
-  source: https://mistral.ai/news/vibe-remote-agents-mistral-medium-3-5/
+  - name: SWE-bench Verified
+    score: 77.6
+    reported_by: vendor
+    source: https://mistral.ai/news/vibe-remote-agents-mistral-medium-3-5/
+  - name: AIME 2025
+    score: 86.3
+    reported_by: vendor
+    source: https://huggingface.co/mistralai/Mistral-Medium-3.5-128B
+    evaluation:
+      reasoning_effort: 最高推理强度
+      harness: 官方模型卡，avg@16
 highlights:
-- 开放权重，面向长程代码与生产力任务
+  - 128B 稠密模型把指令、推理和编程合并在同一套权重中，支持按请求调整推理强度
+  - 4 月 28 日发布日志列出开放权重，5 月 22 日的 Vibe 公告仍标为公开预览
+  - 原厂 API 已弃用，计划于 2027 年 4 月 30 日停用，建议迁移至 Large 4
 sources:
-- https://mistral.ai/news/vibe-remote-agents-mistral-medium-3-5/
-verified_at: '2026-09-26'
+  - https://docs.mistral.ai/resources/release-notes/2026-04-28-mistral-medium-3-5-release
+  - https://mistral.ai/news/vibe-remote-agents-mistral-medium-3-5/
+  - https://huggingface.co/mistralai/Mistral-Medium-3.5-128B
+  - https://docs.mistral.ai/models/mistral-medium-3-5-26-04
+  - https://huggingface.co/mistralai/Mistral-Medium-3.5-128B/raw/main/config.json
+  - https://docs.mistral.ai/studio/document-processing/document-qna
+  - https://huggingface.co/mistralai/Mistral-Medium-3.5-128B/raw/main/SYSTEM_PROMPT.txt
+verified_at: 2026-09-26

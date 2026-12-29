@@ -1,0 +1,61 @@
+id: pixtral-12b
+name: Pixtral 12B
+vendor: mistral
+family: pixtral
+tier: small
+generation: 12B
+predecessor: null
+open_weights: true
+dates:
+  announced: 2024-09-11
+  ga: 2024-09-17
+  deprecated: 2025-12-02
+  retired: 2025-12-31
+specs:
+  context_window: 128000
+  max_output: null
+  modalities_in:
+    - text
+    - image
+    - pdf
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 12
+  pricing:
+    input_per_mtok: 0.15
+    output_per_mtok: 0.15
+arch:
+  type: dense
+  layers: 40
+  d: 5120
+  heads: 32
+  kv: 8
+  vocab: 131072
+  source: https://huggingface.co/mistralai/Pixtral-12B-2409/raw/main/params.json
+benchmarks:
+  - name: MMMU
+    score: 52.5
+    reported_by: vendor
+    source: https://huggingface.co/mistralai/Pixtral-12B-2409
+    evaluation:
+      harness: CoT
+  - name: MMLU
+    score: 69.2
+    reported_by: vendor
+    source: https://huggingface.co/mistralai/Pixtral-12B-2409
+    evaluation:
+      harness: 5-shot
+highlights:
+  - 首款 Pixtral 图文模型，在 12B 解码器之外配有 400M 参数的视觉编码器
+  - 保留原始图像尺寸和宽高比，支持在长文本中交错输入多张图片
+  - 模型卡列出 9 月 11 日，9 月 17 日官方公告确认已向用户开放
+sources:
+  - https://mistral.ai/news/pixtral-12b/
+  - https://docs.mistral.ai/resources/release-notes/2024-09-17-pixtral-12b-and-mistral-small-2409-release
+  - https://mistral.ai/news/september-24-release/
+  - https://docs.mistral.ai/models/pixtral-12b-24-09
+  - https://huggingface.co/mistralai/Pixtral-12B-2409/raw/main/params.json
+  - https://huggingface.co/mistralai/Pixtral-12B-2409
+  - https://docs.mistral.ai/studio/document-processing/document-qna
+verified_at: 2026-12-29

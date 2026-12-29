@@ -10,32 +10,64 @@ reasoning: true
 dates:
   announced: 2025-04-29
   ga: 2025-04-29
-  deprecated: null
-  retired: null
+  deprecated: 2026-06-08
+  retired: 2026-10-10
 specs:
-  context_window: 131072
+  context_window: 32768
   max_output: null
-  modalities_in:
-    - text
-  modalities_out:
-    - text
+  modalities_in: [text]
+  modalities_out: [text]
   knowledge_cutoff: null
   params_b: 235
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
-highlights: []
-sources:
-  - https://qwenlm.github.io/blog/qwen3/
-verified_at: 2026-09-25
 arch:
   type: moe
   total: 235
-  active: 22
-  experts: 128
-  topk: 8
   layers: 94
   heads: 64
   kv: 4
-  source: https://qwenlm.github.io/blog/qwen3/
+  attn: GQA
+  active: 22
+  experts: 128
+  topk: 8
+  d: 4096
+  source: https://huggingface.co/Qwen/Qwen3-235B-A22B
+benchmarks:
+  - name: GPQA Diamond
+    score: 71.1
+    reported_by: vendor
+    source: https://arxiv.org/pdf/2505.09388
+    evaluation:
+      reasoning_effort: 思考模式
+      harness: 每题采样 10 次取平均准确率，技术报告表 11
+  - name: AIME 2024
+    score: 85.7
+    reported_by: vendor
+    source: https://arxiv.org/pdf/2505.09388
+    evaluation:
+      reasoning_effort: 思考模式
+      harness: 两卷共 30 题，每题采样 64 次取平均准确率，技术报告表 11
+  - name: AIME 2025
+    score: 81.5
+    reported_by: vendor
+    source: https://arxiv.org/pdf/2505.09388
+    evaluation:
+      reasoning_effort: 思考模式
+      harness: 两卷共 30 题，每题采样 64 次取平均准确率，技术报告表 11
+highlights:
+  - 同一套权重可切换思考与非思考模式
+  - 原生窗口为 32,768 token，启用 YaRN 后可扩展至 131,072 token
+  - 百炼已停用 qwen3-235b-a22b 接口，公开权重仍可下载
+sources:
+  - https://qwenlm.github.io/blog/qwen3/
+  - https://huggingface.co/Qwen/Qwen3-235B-A22B
+  - https://help.aliyun.com/zh/model-studio/model-depreciation
+  - https://www.alibabacloud.com/help/en/model-studio/model-depreciation
+  - https://www.aliyun.com/notice/118345
+  - https://www.aliyun.com/notice/118420
+  - https://huggingface.co/Qwen/Qwen3-235B-A22B/blob/main/config.json
+  - https://help.aliyun.com/zh/model-studio/newly-released-models
+  - https://arxiv.org/pdf/2505.09388
+verified_at: 2026-12-29

@@ -1,0 +1,70 @@
+id: openpangu-embedded-7b-v1-1
+name: openPangu-Embedded-7B-V1.1
+vendor: huawei
+family: openpangu-embedded
+tier: mid
+generation: 7B V1.1
+predecessor: openpangu-embedded-7b
+open_weights: true
+reasoning: true
+dates:
+  announced: 2025-09
+  ga: 2025-09
+  deprecated: null
+  retired: null
+specs:
+  context_window: 32768
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 7
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  layers: 34
+  attn: GQA
+  heads: 32
+  kv: 8
+  total: 7
+  source: https://gitcode.com/openpangu/openPangu-Embedded-7B-V1.1
+benchmarks:
+  - name: MMLU-Pro
+    score: 75.54
+    reported_by: vendor
+    source: https://gitcode.com/openpangu/openPangu-Embedded-7B-V1.1
+    evaluation:
+      reasoning_effort: 慢思考
+      harness: Exact Match
+  - name: GPQA Diamond
+    score: 73.23
+    reported_by: vendor
+    source: https://gitcode.com/openpangu/openPangu-Embedded-7B-V1.1
+    evaluation:
+      reasoning_effort: 慢思考
+      harness: Avg@4
+  - name: AIME 2024
+    score: 79.38
+    reported_by: vendor
+    source: https://gitcode.com/openpangu/openPangu-Embedded-7B-V1.1
+    evaluation:
+      reasoning_effort: 慢思考
+      harness: Avg@16
+  - name: AIME 2025
+    score: 70
+    reported_by: vendor
+    source: https://gitcode.com/openpangu/openPangu-Embedded-7B-V1.1
+    evaluation:
+      reasoning_effort: 慢思考
+      harness: Avg@16
+highlights:
+  - 训练规模提升至约 25 万亿词元，模型可按问题复杂度自行选择快慢思考。
+  - 70 亿参数不含词嵌入层，基准取慢思考列。
+sources:
+  - https://gitcode.com/openpangu/openPangu-Embedded-7B-V1.1
+  - https://gitcode.com/openpangu/openPangu-Embedded-7B-V1.1/commits/main
+verified_at: 2026-12-29

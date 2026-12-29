@@ -18,32 +18,88 @@ specs:
   modalities_in:
     - text
     - image
+    - pdf
   modalities_out:
     - text
   knowledge_cutoff: null
   params_b: 1050
   pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+price_history:
+  - observed_at: 2026-10-07
     input_per_mtok: 1.36
     output_per_mtok: 4.18
-arch:
-  type: moe
-  total: 1050
-  source: https://docs.mistral.ai/models/mistral-large-latest
-  active: 52
-benchmarks: []
-highlights:
-  - 10 月 6 日 API 公开预览；10 月 29 日公开权重；API 官方模型卡标注 11 月 5 日 GA
-  - 原生多模态 MoE，1.05T 总参数、52B 激活参数，支持百万 token 上下文
-  - 保留 10 月复核记录中的发布价；新标准 API 价格单列于价格历史
-sources:
-  - https://mistral.ai/news/mistral-large-4/
-  - https://docs.mistral.ai/models/mistral-large-latest
-  - https://mistral.ai/news/mistral-large-4-oss/
-  - https://huggingface.co/blog/mistral-large4
-verified_at: 2026-11-24
-price_history:
+    source: https://s5labs.io/resources/insights/mistral-large-4-preview-weights-pending/
+    note: S5 Labs 当日摘录的原厂标准价，排除首发促销和缓存输入
+  - observed_at: 2026-10-29
+    input_per_mtok: 0.7
+    output_per_mtok: 2.1
+    source: https://mistral.ai/news/mistral-large-4-oss/
+    note: Mistral 在开放权重的同日公布新标准价
   - observed_at: 2026-11-24
     input_per_mtok: 0.7
     output_per_mtok: 2.1
-    source: https://docs.mistral.ai/models/mistral-large-latest
-    note: 复核时的 La Plateforme 标准 API 价格
+    source: https://docs.mistral.ai/models/mistral-large-4-0
+    note: 保留 11 月 24 日复核记录，原厂型号卡现使用固定版本地址
+  - observed_at: 2026-12-29
+    input_per_mtok: 0.7
+    output_per_mtok: 2.1
+    source: https://docs.mistral.ai/models/mistral-large-4-0
+    note: 原厂型号卡的非缓存文本价
+arch:
+  type: moe
+  attn: MLA
+  ctxTrain: 40000
+  total: 1050
+  active: 52
+  layers: 72
+  d: 6144
+  heads: 64
+  kv: 64
+  vocab: 204800
+  experts: 128
+  topk: 4
+  shared: 1
+  source: https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/raw/main/config.json
+benchmarks:
+  - name: Terminal-Bench 4.0
+    score: 26.263
+    reported_by: third_party
+    source: https://www.vals.ai/benchmarks/terminal-bench-4
+    model_snapshot: mistralai/mistral-large-4-oss
+    evaluation:
+      benchmark_version: Terminal-Bench 4.0 · 全部 66 题 · 4.0 验证器
+      tools: true
+      harness: Vals AI · mini-swe-agent · 仅 Bash · Harbor / Daytona · 每题 8 小时，无步数或费用上限，全部测试通过才计分 · 3 轮 pass@1 取平均（avg@3）
+      reasoning_effort: reasoning_effort=high，max_output_tokens=256000，temperature=1，top_p=0.95
+  - name: FrontierCode 2.0 Main
+    score: 19.65
+    reported_by: third_party
+    source: https://cognition.com/frontiercode
+    evaluation:
+      benchmark_version: FrontierCode 2.0 · Main 132 题 · 2026-11-11 重评后口径
+      tools: true
+      reasoning_effort: high
+      harness: Cognition · Mistral Vibe · 允许查询文档和报错，违规获取解答记零分 · 采用加权 Score，未核实逐型号重复次数
+highlights:
+  - 10 月 6 日开放 API 预览，首两周五折。10 月 29 日发布权重，11 月留存的原厂型号卡记录显示 11 月 5 日正式可用
+  - 第二阶段预训练序列长 40K，API 支持 1M 上下文和低、中、高三档推理强度
+  - 每个专家层从 128 个路由专家中选择 4 个，另有 1 个共享专家。计入嵌入和输出层后，每个 token 激活约 52B 参数
+  - 1.6B 视觉编码器处理图像，再将图像特征投影到语言模型的输入空间
+sources:
+  - https://mistral.ai/news/mistral-large-4/
+  - https://docs.mistral.ai/resources/release-notes/2026-10-06-mistral-large-4-public-preview
+  - https://mistral.ai/news/mistral-large-4-oss/
+  - https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B
+  - https://huggingface.co/blog/mistral-large4
+  - https://s5labs.io/resources/insights/mistral-large-4-preview-weights-pending/
+  - https://docs.mistral.ai/models/mistral-large-4-0
+  - https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/raw/main/config.json
+  - https://docs.mistral.ai/studio/document-processing/document-qna
+  - https://docs.mistral.ai/resources/release-notes/2026-10-29-mistral-large-4-reasoning-effort-update
+  - https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/resolve/main/assets/technical_report.pdf
+  - https://www.vals.ai/benchmarks/terminal-bench-4
+  - https://cognition.com/frontiercode
+  - https://cognition.com/blog/frontier-code-2.0
+verified_at: 2026-11-24

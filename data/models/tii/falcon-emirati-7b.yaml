@@ -1,0 +1,33 @@
+id: falcon-emirati-7b
+name: Falcon-Emirati-7B
+vendor: tii
+family: falcon-arabic
+tier: small
+generation: Emirati
+predecessor: falcon-h1-arabic-7b
+open_weights: false
+dates:
+  announced: '2026-10-06'
+  ga: '2026-10-06'
+  deprecated: null
+  retired: null
+specs:
+  context_window: null
+  max_output: null
+  modalities_in:
+  - text
+  modalities_out:
+  - text
+  knowledge_cutoff: null
+  params_b: 7
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+- 基于 Falcon-H1-Arabic 7B，扩展阿联酋方言、习语与本地文化知识
+- 通过 Falcon Chat 提供方言对话
+sources:
+- https://www.tii.ae/news/tii-launches-falcon-emirati-alongside-new-arabic-ai-models-speech-and-visual-text
+- https://huggingface.co/blog/tiiuae/falcon-emirati
+verified_at: '2026-12-29'

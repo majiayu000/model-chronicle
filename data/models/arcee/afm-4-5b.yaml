@@ -1,0 +1,59 @@
+id: afm-4-5b
+name: AFM-4.5B
+vendor: arcee
+family: afm
+tier: small
+generation: 4.5B
+predecessor: null
+open_weights: true
+reasoning: false
+dates:
+  announced: 2025-06-18
+  ga: 2025-07-29
+  deprecated: null
+  retired: null
+specs:
+  context_window: 65536
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 4.5
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/arcee-ai/AFM-4.5B/blob/main/config.json
+  layers: 36
+  d: 2560
+  heads: 20
+  kv: 4
+  vocab: 128005
+  attn: GQA
+  total: 4.5
+benchmarks:
+  - name: GPQA Diamond
+    score: 27.78
+    reported_by: vendor
+    source: https://huggingface.co/arcee-ai/AFM-4.5B
+    evaluation:
+      harness: Arcee 内部评测，0-shot
+  - name: MMLU
+    score: 65.88
+    reported_by: vendor
+    source: https://huggingface.co/arcee-ai/AFM-4.5B
+    evaluation:
+      harness: Arcee 内部评测
+highlights:
+  - Arcee 自行预训练的稠密语言模型，使用分组查询注意力和平方 ReLU 激活函数
+  - 正式版经过 8 万亿个 token 的训练，再以监督微调和强化学习优化通用对话、检索和写作
+sources:
+  - https://www.arcee.ai/blog/preview-afm-4-5b
+  - https://www.arcee.ai/blog/announcing-the-official-launch-of-afm-4-5b
+  - https://www.arcee.ai/blog/extending-afm-4-5b-to-64k-context-length
+  - https://huggingface.co/arcee-ai/AFM-4.5B
+  - https://huggingface.co/arcee-ai/AFM-4.5B/blob/main/config.json
+verified_at: 2026-12-29

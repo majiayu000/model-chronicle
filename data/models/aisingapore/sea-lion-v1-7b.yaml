@@ -1,0 +1,50 @@
+id: sea-lion-v1-7b
+name: SEA-LION-v1-7B
+vendor: aisingapore
+family: sea-lion
+tier: mid
+generation: "1"
+predecessor: null
+open_weights: true
+dates:
+  announced: 2023-12
+  ga: 2023-12
+  deprecated: null
+  retired: null
+specs:
+  context_window: 2048
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 7
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/aisingapore/SEA-LION-v1-7B/blob/main/config.json
+  layers: 32
+  d: 4096
+  heads: 32
+  vocab: 256000
+  attn: MHA
+benchmarks:
+  - name: MMLU
+    score: 26.87
+    reported_by: third_party
+    source: https://huggingface.co/aisingapore/SEA-LION-v1-7B
+    evaluation:
+      benchmark_version: 英语原版
+      harness: Hugging Face LLM Leaderboard
+highlights:
+  - 使用 9,800 亿个 token 预训练，覆盖英语、中文、泰语、马来语等 11 种语言
+  - 后续指令版在这一基础模型上加入英语和印度尼西亚语等问答数据
+sources:
+  - https://docs.sea-lion.ai/models/sea-lion-v1
+  - https://huggingface.co/aisingapore/SEA-LION-v1-7B
+  - https://huggingface.co/aisingapore/SEA-LION-v1-7B/blob/main/config.json
+  - https://huggingface.co/aisingapore/SEA-LION-v1-7B-IT
+verified_at: 2026-12-29

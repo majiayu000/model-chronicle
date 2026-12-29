@@ -1,0 +1,38 @@
+id: ernie-4-5-turbo
+name: ERNIE 4.5 Turbo
+vendor: baidu
+family: ernie
+tier: flagship
+generation: "4.5"
+predecessor: ernie-4-5
+open_weights: false
+dates:
+  announced: null
+  ga: 2025-04-24
+  deprecated: null
+  retired: null
+specs:
+  context_window: 128000
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  source: https://home.baidu.com/home/index/news_detail/id/18025
+benchmarks: []
+highlights:
+  - 千帆于 4 月 24 日上架 32K 和 128K 文本接口，次日在百度开发者大会发布
+  - 改进逻辑推理与代码生成，增强多模态理解，视觉接口另列为 Turbo VL
+  - 大会公布的价格为每百万 token 输入 0.8 元、输出 3.2 元
+sources:
+  - https://home.baidu.com/home/index/news_detail/id/18023
+  - https://ai.baidu.com/ai-doc/WENXINWORKSHOP/flxu4ej5u
+  - https://home.baidu.com/home/index/news_detail/id/18025
+verified_at: 2026-12-29

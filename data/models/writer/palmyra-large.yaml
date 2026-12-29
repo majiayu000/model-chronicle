@@ -1,0 +1,42 @@
+id: palmyra-large
+name: Palmyra Large
+vendor: writer
+family: palmyra
+tier: flagship
+generation: 20B
+predecessor: null
+open_weights: true
+dates:
+  announced: 2023-02-14
+  ga: 2023-02-14
+  deprecated: null
+  retired: null
+specs:
+  context_window: 2048
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 20
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/Writer/palmyra-large/blob/main/config.json
+  layers: 44
+  d: 6144
+  heads: 48
+  vocab: 50257
+benchmarks: []
+highlights:
+  - 采用超过 8000 亿个 token 预训练，语料以英语为主
+  - 首发通过 Writer 企业平台和 API 提供，现有公开权重，模型卡已标记停止维护
+sources:
+  - https://writer.com/blog/palmyra/
+  - https://www.prweb.com/releases/Writer_Launches_Three_New_Generative_AI_Models_for_the_Enterprise/prweb19166118.htm
+  - https://huggingface.co/Writer/palmyra-large
+  - https://huggingface.co/Writer/palmyra-large/blob/main/config.json
+verified_at: 2026-12-29

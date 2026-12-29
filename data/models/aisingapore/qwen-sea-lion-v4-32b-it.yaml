@@ -1,0 +1,44 @@
+id: qwen-sea-lion-v4-32b-it
+name: Qwen-SEA-LION-v4-32B-IT
+vendor: aisingapore
+family: sea-lion
+tier: mid
+generation: "4"
+predecessor: gemma-sea-lion-v3-9b-it
+open_weights: true
+reasoning: true
+dates:
+  announced: 2025-10-17
+  ga: null
+  deprecated: null
+  retired: null
+specs:
+  context_window: 32768
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 32
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/aisingapore/Qwen-SEA-LION-v4-32B-IT/blob/main/config.json
+  layers: 64
+  d: 5120
+  heads: 64
+  kv: 8
+  vocab: 151936
+  attn: GQA
+benchmarks: []
+highlights:
+  - 基于 Qwen3-32B 的实验版，使用 1,000 亿个 token 继续预训练，覆盖 7 种东南亚语言
+  - 原生上下文为 32,768 token，可切换思考模式并调用函数
+sources:
+  - https://sea-lion.ai/blog/qwen-sea-lion-v4-advanced-reasoning/
+  - https://huggingface.co/aisingapore/Qwen-SEA-LION-v4-32B-IT
+  - https://huggingface.co/aisingapore/Qwen-SEA-LION-v4-32B-IT/blob/main/config.json
+verified_at: 2026-12-29

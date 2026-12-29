@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { createContext, runInContext } from "node:vm";
 import { describe, expect, it } from "vitest";
+import { makeModel } from "./fixture";
 
 const records = JSON.parse(readFileSync(new URL("../src/generated/models.json", import.meta.url), "utf8"));
 function load() {
@@ -114,6 +115,66 @@ describe("catalog search and tools", () => {
     expect(tools.filter(records, { modality: "pdf" })).toEqual(actualPdf);
   });
 
+  it("combines inclusive output, launch price, reasoning and existing filters without using historical prices", () => {
+    const { tools } = load();
+    const priced = makeModel({
+      reasoning: true, open_weights: true,
+      specs: {
+        max_output: 8192, context_window: 128000, modalities_in: ["image"],
+        pricing: { input_per_mtok: 0.075, output_per_mtok: 1.25 },
+      },
+      price_history: [{ observed_at: "2025-02-01", input_per_mtok: 0, output_per_mtok: 0, source: "https://example.com/a" }],
+    });
+    const filters = { context: "128000", output: "8192", inputPrice: "0.075", outputPrice: "1.25", reasoning: "1", open: "1", modality: "image" };
+    expect(tools.filter([priced], filters)).toEqual([priced]);
+    for (const diff of [{ inputPrice: 0 }, { outputPrice: "1.249" }, { output: 8193 }, { context: 128001 }]) {
+      expect(tools.filter([priced], { ...filters, ...diff })).toEqual([]);
+    }
+    for (const reasoning of [undefined, false]) {
+      expect(tools.filter([{ ...priced, reasoning }], filters)).toEqual([]);
+    }
+    const unknown = makeModel({ price_history: priced.price_history });
+    for (const key of ["output", "context", "inputPrice", "outputPrice"]) {
+      expect(tools.filter([unknown], { [key]: 0 })).toEqual([]);
+      expect(tools.filter([unknown], { [key]: "" })).toEqual([unknown]);
+    }
+    const free = makeModel({ specs: { pricing: { input_per_mtok: 0, output_per_mtok: 0 } } });
+    expect(tools.filter([free, unknown], { inputPrice: "0", outputPrice: "0" })).toEqual([free]);
+  });
+
+  it("excludes confirmed lifecycle dates only once reached, retaining undated and pending models", () => {
+    const { tools } = load();
+    const unknown = makeModel(), pending = makeModel({ dates: { retired: "2026-09-15" } });
+    const thisMonth = makeModel({ dates: { deprecated: "2026-09" } });
+    const models = [
+      unknown, pending, thisMonth, makeModel({ dates: { deprecated: "2026-09-14" } }),
+      makeModel({ dates: { retired: "2026-08" } }), makeModel({ dates: { retired: "2026-09-01" } }),
+    ];
+    expect(tools.filter(models, {}, "2026-09-14")).toEqual(models);
+    expect(tools.filter(models, { exclude: "1" }, "2026-09-14")).toEqual([unknown, pending, thisMonth]);
+    expect(tools.filter(models, { exclude: "1" }, "2026-10-01")).toEqual([unknown]);
+  });
+
+  it("sorts verified values first, preserving ties, source order and CSV row order", () => {
+    const { tools } = load();
+    const unknown = makeModel({ id: "unknown", dates: { ga: "2026-01-01" } });
+    const first = makeModel({ id: "first", specs: { max_output: 2048, context_window: 100000, pricing: { input_per_mtok: 1, output_per_mtok: 5 } } });
+    const second = makeModel({ id: "second", specs: { max_output: 8192, context_window: 50000, pricing: { input_per_mtok: 2, output_per_mtok: 0 } } });
+    const models = [unknown, first, second];
+    for (const sort of ["context", "inputPrice", "oldest"]) {
+      expect(tools.filter(models, { sort })).toEqual([first, second, unknown]);
+    }
+    for (const sort of ["output", "outputPrice"]) {
+      expect(tools.filter(models, { sort })).toEqual([second, first, unknown]);
+    }
+    expect(tools.filter(models, { sort: "newest" })).toEqual([unknown, first, second]);
+    expect(models).toEqual([unknown, first, second]);
+    const [head, ...rows] = tools.csv(tools.filter(models, { sort: "outputPrice" })).split("\r\n");
+    expect(head).toContain('"modalities_in","open_weights","reasoning","deprecated","retired"');
+    expect(rows.map(row => row.split('"')[1])).toEqual(["second", "first", "unknown"]);
+    expect(rows[2]).toMatch(/"false","","",""$/);
+  });
+
   it("calculates explicit usage without inventing missing prices", () => {
     const { tools } = load();
     const price = { input_per_mtok: 2, output_per_mtok: 10 };
@@ -133,4 +194,39 @@ describe("catalog search and tools", () => {
     expect(csv).toContain('""');
     expect(csv).toContain(model.verified_at);
   });
+});
+
+it("combines output modality with input and publication filters", () => {
+  const { tools } = load();
+  const audio = structuredClone(records[0]);
+  audio.specs.modalities_in = ["text","audio"];
+  audio.specs.modalities_out = ["text","audio"];
+  const text = structuredClone(audio);
+  text.specs.modalities_out = ["text"];
+  expect(tools.filter([audio,text], {modality:"audio",produces:"audio"})).toEqual([audio]);
+});
+
+it("keeps launch pricing separate from individually dated estimates", () => {
+  const { tools } = load();
+  const history = [
+    { observed_at: "2025-01-01", input_per_mtok: 1, output_per_mtok: 4, source: "https://example.com/a" },
+    { observed_at: "2025-02-02", input_per_mtok: 0.5, output_per_mtok: 2, source: "https://example.com/b" },
+  ];
+  const model = makeModel({ specs: { pricing: { input_per_mtok: 2, output_per_mtok: 8 } }, price_history: history });
+  const prices = tools.priceOptions(model);
+  expect(prices.map(p => p.key)).toEqual(["launch", "2025-01-01", "2025-02-02"]);
+  expect(prices.at(-1).sources).toEqual([history[1].source]);
+  expect(prices.map(p => tools.estimate(p, 3000, 1000, 1000))).toEqual([14, 7, 3.5]);
+  const partial = makeModel({ specs: { pricing: { input_per_mtok: 0, output_per_mtok: null } }, price_history: history });
+  expect(tools.priceOptions(partial).map(p => p.key)).toEqual(["2025-01-01", "2025-02-02"]);
+  expect(tools.priceOptions({ ...partial, price_history: [] })).toEqual([]);
+});
+
+it("preserves the comparison order when opening the usage calculator", () => {
+  const { mc } = load();
+  const selected = mc.models.slice(0, 4).map(m => m.id).reverse();
+  const link = cmp => mc.ext2({ ...mc.initState(), view: "compare", cmp }, () => {}).cp.priceHref;
+  expect(link(selected)).toBe("./model/calculator.html?cmp=" + selected.join(","));
+  expect(link(selected.slice(0, 1))).toBeNull();
+  expect(link([])).toBeNull();
 });

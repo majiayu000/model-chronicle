@@ -28,11 +28,34 @@ specs:
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
+price_history:
+  - observed_at: 2026-07-21
+    input_per_mtok: 1.5
+    output_per_mtok: 9
+    source: https://deepmind.google/models/model-cards/gemini-3-6-flash/
+    note: Gemini 3.6 Flash 模型卡中的 3.5 Flash 标准文本对照价，不含缓存
+benchmarks:
+  - name: Terminal-Bench 4.0
+    score: 6.061
+    reported_by: third_party
+    source: https://www.vals.ai/benchmarks/terminal-bench-4
+    model_snapshot: google/gemini-3.5-flash
+    evaluation:
+      benchmark_version: Terminal-Bench 4.0 · 全部 66 题 · 4.0 验证器
+      tools: true
+      harness: Vals AI · mini-swe-agent · 仅 Bash · Harbor / Daytona · 每题 8 小时，无步数或费用上限，全部测试通过才计分 · 3 轮 pass@1 取平均（avg@3） · top_p 未列数值
+      reasoning_effort: reasoning_effort=high，max_output_tokens=65536，temperature=1
+    comparison_group: Vals AI · Terminal-Bench 4.0 · Gemini 3 · high
 highlights:
-  - 官方于 2026-10-08 宣布弃用，原型号请求自动路由到 Gemini 3.6 Flash
+  - 在 Gemini 3 Flash 的基础上改进多步编程与工具调用，支持调节思考强度
+  - 2026 年 10 月 8 日起从 AI Studio 移除，Gemini API 的旧请求自动转至 Gemini 3.6 Flash
 sources:
   - https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-5/
   - https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash
   - https://ai.google.dev/gemini-api/docs/changelog
-verified_at: 2026-09-25
+  - https://aistudio.google.com/docs/deprecations
+  - https://deepmind.google/models/model-cards/gemini-3-5-flash/
+  - https://deepmind.google/models/model-cards/gemini-3-6-flash/
+  - https://aistudio.google.com/docs/changelog
+  - https://www.vals.ai/benchmarks/terminal-bench-4
+verified_at: 2026-12-29

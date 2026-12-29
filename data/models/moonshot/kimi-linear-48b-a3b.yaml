@@ -1,0 +1,68 @@
+id: kimi-linear-48b-a3b
+name: Kimi Linear 48B-A3B
+vendor: moonshot
+family: kimi-linear
+tier: small
+generation: 48B-A3B
+predecessor: null
+open_weights: true
+dates:
+  announced: 2025-10-30
+  ga: 2025-10-30
+  deprecated: null
+  retired: null
+specs:
+  context_window: 1048576
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 48
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  total: 48
+  active: 3
+  layers: 27
+  d: 2304
+  heads: 32
+  experts: 256
+  topk: 8
+  shared: 1
+  vocab: 163840
+  source: https://huggingface.co/moonshotai/Kimi-Linear-48B-A3B-Instruct/raw/main/config.json
+  tokens: 5.7
+benchmarks:
+  - name: GPQA Diamond
+    score: 71.7
+    reported_by: vendor
+    source: https://arxiv.org/html/2510.26692v1
+    evaluation:
+      harness: 指令版，8 次平均
+  - name: MMLU-Pro
+    score: 72.7
+    reported_by: vendor
+    source: https://arxiv.org/html/2510.26692v1
+    evaluation:
+      harness: 指令版，精确匹配
+  - name: AIME 2025
+    score: 58.6
+    reported_by: vendor
+    source: https://arxiv.org/html/2510.26692v1
+    evaluation:
+      harness: 指令版，64 次平均
+highlights:
+  - 混合使用 Kimi Delta Attention 与多头潜在注意力，减少长上下文所需的缓存
+  - 训练使用 5.7 万亿 token，公开基础版与指令版权重
+sources:
+  - https://arxiv.org/abs/2510.26692
+  - https://github.com/MoonshotAI/Kimi-Linear
+  - https://huggingface.co/moonshotai/Kimi-Linear-48B-A3B-Instruct
+  - https://huggingface.co/moonshotai/Kimi-Linear-48B-A3B-Instruct/commits/main
+  - https://huggingface.co/moonshotai/Kimi-Linear-48B-A3B-Instruct/raw/main/config.json
+  - https://arxiv.org/html/2510.26692v1
+verified_at: 2026-12-29

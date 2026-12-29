@@ -1,0 +1,50 @@
+id: lfm-2-2-6b
+name: LFM2-2.6B
+vendor: liquid
+family: lfm
+tier: mid
+generation: "2"
+predecessor: lfm-3b
+open_weights: true
+dates:
+  announced: 2025-09-23
+  ga: 2025-09-23
+  deprecated: null
+  retired: null
+specs:
+  context_window: 32768
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 2.56927232
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/LiquidAI/LFM2-2.6B/blob/main/config.json
+  layers: 30
+  d: 2048
+  heads: 32
+  kv: 8
+  vocab: 65536
+  tokens: 10
+  attn: GQA
+benchmarks:
+  - name: MMLU
+    score: 64.42
+    reported_by: vendor
+    source: https://huggingface.co/LiquidAI/LFM2-2.6B
+highlights:
+  - 将短卷积与分组查询注意力扩展至 30 层，支持端侧工具调用
+  - 官方已标记弃用，未给出具体日期
+  - Liquid 已停止维护，权重仍可下载，官方建议使用 LFM3-1.7B
+sources:
+  - https://www.liquid.ai/blog/introducing-lfm2-2-6b-redefining-efficiency-in-language-models
+  - https://huggingface.co/LiquidAI/LFM2-2.6B
+  - https://huggingface.co/LiquidAI/LFM2-2.6B/blob/main/config.json
+  - https://docs.liquid.ai/lfm/help/deprecations
+verified_at: 2026-12-29

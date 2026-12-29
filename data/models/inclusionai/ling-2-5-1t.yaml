@@ -1,0 +1,41 @@
+id: ling-2-5-1t
+name: Ling-2.5-1T
+vendor: inclusionai
+family: ling
+tier: flagship
+generation: 2.5 1T
+predecessor: ling-1t
+open_weights: true
+reasoning: false
+dates:
+  announced: 2026-02
+  ga: 2026-02
+  deprecated: null
+  retired: null
+specs:
+  context_window: 1048576
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 1000
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  active: 63
+  total: 1000
+  source: https://huggingface.co/inclusionAI/Ling-2.5-1T
+benchmarks: []
+highlights:
+  - 将预训练规模扩大至 29 万亿词元，结合正确性与过程冗余奖励优化即时回答。
+  - 窗口从 256K 经 YaRN 扩展至 1M。
+sources:
+  - https://huggingface.co/inclusionAI/Ling-2.5-1T
+  - https://huggingface.co/inclusionAI/Ling-2.5-1T/commits/main
+  - https://github.com/inclusionAI/Ling-V2.5/blob/main/README.md
+  - https://huggingface.co/inclusionAI/Ling-2.5-1T/blob/main/config.json
+verified_at: 2026-12-29

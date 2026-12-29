@@ -1,0 +1,45 @@
+id: palmyra-vision
+name: Palmyra Vision
+vendor: writer
+family: palmyra-vision
+tier: flagship
+generation: Vision
+predecessor: null
+open_weights: true
+dates:
+  announced: 2024-02-27
+  ga: 2024-02-27
+  deprecated: 2026-07-13
+  retired: null
+specs:
+  context_window: 4096
+  max_output: null
+  modalities_in:
+    - text
+    - image
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/Writer/palmyra-vision/blob/main/config.json
+  layers: 28
+  d: 3584
+  heads: 28
+  kv: 4
+  vocab: 152064
+benchmarks: []
+highlights:
+  - 在 Writer 的图像分析应用中首发，支持根据图片生成描述、解读图表和提取手写内容
+  - 2025 年 3 月 20 日开放独立的视觉 API，另有可下载的图文模型权重
+sources:
+  - https://writer.com/blog/palmyra-vision/
+  - https://dev.writer.com/home/changelog
+  - https://dev.writer.com/home/models
+  - https://huggingface.co/Writer/palmyra-vision
+  - https://huggingface.co/Writer/palmyra-vision/blob/main/config.json
+verified_at: 2026-12-29

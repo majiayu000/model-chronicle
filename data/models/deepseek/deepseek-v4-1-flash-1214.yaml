@@ -1,0 +1,81 @@
+id: deepseek-v4-1-flash-1214
+name: DeepSeek-V4.1-Flash-1214
+vendor: deepseek
+family: deepseek-v
+tier: mid
+generation: 4.1-1214
+predecessor: deepseek-v4-1-flash-1017
+open_weights: true
+reasoning: true
+dates:
+  announced: 2026-12-14
+  ga: 2026-12-14
+  deprecated: null
+  retired: null
+specs:
+  context_window: 1000000
+  max_output: 393216
+  modalities_in:
+    - text
+    - image
+    - pdf
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+price_history:
+  - observed_at: 2026-12-29
+    input_per_mtok: 0.3
+    output_per_mtok: 1.2
+    source: https://api-docs.deepseek.com/quick_start/pricing/
+    note: deepseek-flash 高峰时段非缓存文本价，非高峰时段半价
+arch:
+  type: moe
+  layers: 40
+  d: 5120
+  heads: 64
+  kv: 1
+  vocab: 129280
+  experts: 384
+  topk: 6
+  shared: 1
+  source: https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/raw/main/config.json
+benchmarks:
+  - name: FrontierCode 2.0 Main
+    score: 26.16
+    reported_by: third_party
+    source: https://cognition.com/frontiercode
+    evaluation:
+      benchmark_version: FrontierCode 2.0 · Main 132 题 · 2026-11-11 重评后口径
+      tools: true
+      reasoning_effort: high
+      harness: Cognition · Devin CLI · 允许查询文档和报错，违规获取解答记零分 · 采用加权 Score，未核实逐型号重复次数
+  - name: ARC-AGI-2
+    score: 1.67
+    reported_by: third_party
+    source: https://arcprize.org/results/deepseek-v4-1-flash-1214
+    evaluation:
+      benchmark_version: ARC-AGI-2 · Semi-Private 120 题
+      tools: false
+      reasoning_effort: none
+      harness: ARC Prize · ARC-AGI Benchmarking · 直接预测输出网格，单轮评测，每题两次机会 · 逐型号输出上限未核实
+highlights:
+  - 网页、App 和 API 同步升级，调用名沿用 deepseek-flash。API 最大输出为 384K（393,216）token
+  - 并行调用工具，减少多步任务中等待工具返回的时间
+  - 支持长程电脑操作，借助外部框架读取屏幕并完成界面操作
+  - 文件接口可解析 PDF 并将图文内容拼入对话上下文
+sources:
+  - https://api-docs.deepseek.com/news/news261214/
+  - https://api-docs.deepseek.com/zh-cn/updates/
+  - https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214
+  - https://api-docs.deepseek.com/quick_start/pricing/
+  - https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/raw/main/config.json
+  - https://api-docs.deepseek.com/api/create-chat-completion/
+  - https://cognition.com/frontiercode
+  - https://cognition.com/blog/frontier-code-2.0
+  - https://arcprize.org/results/deepseek-v4-1-flash-1214
+  - https://arcprize.org/policy
+verified_at: 2026-12-29

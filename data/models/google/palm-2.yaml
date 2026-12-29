@@ -23,8 +23,20 @@ specs:
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
-highlights: []
+benchmarks:
+  - name: MMLU
+    score: 78.3
+    reported_by: vendor
+    source: https://arxiv.org/html/2305.10403v3
+    evaluation:
+      harness: PaLM 2 (L)，5-shot
+highlights:
+  - 提供 Gecko、Otter、Bison 和 Unicorn 四个尺寸，覆盖设备端到云端
+  - 发布时已用于 Bard 的多语言和编程功能，技术报告另列 PaLM 2 (L) 评测
+  - Vertex AI 的 text-bison 和 chat-bison 分别于 2023 年 6 月 7 日、7 月 10 日正式可用，两个端点均于 2025 年 4 月 21 日下线
 sources:
   - https://blog.google/innovation-and-ai/products/google-palm-2-ai-large-language-model/
-verified_at: 2026-09-25
+  - https://arxiv.org/html/2305.10403v3
+  - https://docs.cloud.google.com/vertex-ai/docs/core-release-notes
+  - https://docs.cloud.google.com/gemini/platform/models/model-versions
+verified_at: 2026-12-29

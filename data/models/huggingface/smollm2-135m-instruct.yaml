@@ -1,0 +1,51 @@
+id: smollm2-135m-instruct
+name: SmolLM2-135M-Instruct
+vendor: huggingface
+family: smollm
+tier: small
+generation: '2'
+predecessor: smollm-135m-instruct
+open_weights: true
+dates:
+  announced: 2024-10-31
+  ga: 2024-10-31
+  deprecated: null
+  retired: null
+specs:
+  context_window: 8192
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 0.135
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct/raw/main/config.json
+  layers: 30
+  d: 576
+  heads: 9
+  kv: 3
+  vocab: 49152
+  attn: GQA
+benchmarks:
+  - name: MMLU
+    score: 29.3
+    reported_by: vendor
+    source: https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct
+    evaluation:
+      benchmark_version: 填空式
+      harness: LightEval，零样本，指令版
+highlights:
+  - 沿用 30 层结构，预训练数据增至 2 万亿个词元
+  - 经过监督微调与直接偏好优化，支持改写与摘要
+sources:
+  - https://huggingface.co/posts/merve/530868300006432
+  - https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct
+  - https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct/commits/main
+  - https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct/raw/main/config.json
+verified_at: 2026-12-29

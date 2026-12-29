@@ -4,7 +4,7 @@ vendor: qwen
 family: qwen
 tier: small
 generation: "3.5"
-predecessor: null
+predecessor: qwen3-4b
 open_weights: true
 reasoning: true
 dates:
@@ -13,21 +13,41 @@ dates:
   deprecated: null
   retired: null
 specs:
-  context_window: null
+  context_window: 262144
   max_output: null
-  modalities_in:
-    - text
-    - image
-  modalities_out:
-    - text
+  modalities_in: [text, image, video]
+  modalities_out: [text]
   knowledge_cutoff: null
   params_b: 4
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
-highlights: []
+arch:
+  type: dense
+  total: 4
+  layers: 32
+  d: 2560
+  heads: 16
+  kv: 4
+  mtp: true
+  source: https://huggingface.co/Qwen/Qwen3.5-4B
+benchmarks:
+  - name: MMLU-Pro
+    score: 79.1
+    reported_by: vendor
+    source: https://huggingface.co/Qwen/Qwen3.5-4B
+  - name: GPQA Diamond
+    score: 76.2
+    reported_by: vendor
+    source: https://huggingface.co/Qwen/Qwen3.5-4B
+  - name: MMMU
+    score: 77.6
+    reported_by: vendor
+    source: https://huggingface.co/Qwen/Qwen3.5-4B
+highlights:
+  - 图像和视频可直接作为输入，使用线性注意力和门控注意力，原生窗口为 262,144 token
+  - 默认开启思考模式，按模型卡额外配置后，上下文可扩展到 1,010,000 token
 sources:
   - https://github.com/QwenLM/Qwen3.8/blob/main/README.md
   - https://huggingface.co/Qwen/Qwen3.5-4B
-verified_at: 2026-09-25
+verified_at: 2026-12-29

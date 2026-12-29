@@ -1,0 +1,43 @@
+id: llada-moe-7b-a1b-instruct
+name: LLaDA-MoE-7B-A1B-Instruct
+vendor: inclusionai
+family: llada
+tier: small
+generation: MoE
+predecessor: null
+open_weights: true
+dates:
+  announced: 2025-09-11
+  ga: null
+  deprecated: null
+  retired: null
+specs:
+  context_window: 8192
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 7
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  active: 1.4
+  layers: 16
+  heads: 16
+  experts: 64
+  topk: 8
+  total: 7
+  source: https://huggingface.co/inclusionAI/LLaDA-MoE-7B-A1B-Instruct
+benchmarks: []
+highlights:
+  - 早期扩散语言模型的指令微调版，官方模型卡将这批权重标为预发布。
+  - 从头预训练约 20 万亿个词元，每次激活约 14 亿参数。
+sources:
+  - https://huggingface.co/inclusionAI/LLaDA-MoE-7B-A1B-Instruct
+  - https://huggingface.co/inclusionAI/LLaDA-MoE-7B-A1B-Instruct/blob/main/config.json
+  - https://www.inclusion-ai.org/LLaDA-Research/models/llada-moe-7b-a1b/
+verified_at: 2026-12-29

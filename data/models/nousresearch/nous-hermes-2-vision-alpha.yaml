@@ -1,0 +1,46 @@
+id: nous-hermes-2-vision-alpha
+name: Nous Hermes 2 Vision Alpha
+vendor: nousresearch
+family: hermes
+tier: small
+generation: 2 Vision Alpha
+predecessor: null
+open_weights: true
+dates:
+  announced: 2023-12
+  ga: null
+  deprecated: null
+  retired: null
+specs:
+  context_window: 32768
+  max_output: null
+  modalities_in:
+    - text
+    - image
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  d: 4096
+  layers: 32
+  heads: 32
+  kv: 8
+  attn: GQA
+  vision: adapter
+  vocab: 32002
+  source: https://huggingface.co/NousResearch/Nous-Hermes-2-Vision-Alpha/blob/main/config.json
+benchmarks: []
+highlights:
+  - 将 SigLIP 400M 视觉编码器接入 OpenHermes 2.5 Mistral 7B，支持图文输入
+  - 训练集专门加入了函数调用示例，方便根据图像内容调用外部工具
+sources:
+  - https://huggingface.co/NousResearch/Nous-Hermes-2-Vision-Alpha
+  - https://huggingface.co/NousResearch/Nous-Hermes-2-Vision-Alpha/commits/main
+  - https://huggingface.co/NousResearch/Nous-Hermes-2-Vision-Alpha/discussions/1
+  - https://huggingface.co/NousResearch/Nous-Hermes-2-Vision-Alpha/blob/main/config.json
+verified_at: 2026-12-29

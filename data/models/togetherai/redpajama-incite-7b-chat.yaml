@@ -1,0 +1,44 @@
+id: redpajama-incite-7b-chat
+name: RedPajama-INCITE-7B-Chat
+vendor: togetherai
+family: redpajama
+tier: flagship
+generation: "1"
+predecessor: null
+open_weights: true
+dates:
+  announced: 2023-05-05
+  ga: 2023-06-06
+  deprecated: null
+  retired: 2024-08-22
+specs:
+  context_window: 2048
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 6.9
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/togethercomputer/RedPajama-INCITE-7B-Chat/blob/main/config.json
+  layers: 32
+  d: 4096
+  heads: 32
+  vocab: 50432
+benchmarks: []
+highlights:
+  - 5 月预览使用训练到 8000 亿个 token 的底座，6 月正式版完成 1 万亿个 token 的预训练
+  - 用 Dolly 2.0 和 Open Assistant 数据微调，并接入 OpenChatKit
+  - Together AI 于 2024 年 8 月 22 日移除该型号的托管推理接口，公开权重仍可下载
+sources:
+  - https://www.together.ai/blog/redpajama-models-v1
+  - https://www.together.ai/blog/redpajama-7b
+  - https://docs.together.ai/docs/deprecations
+  - https://huggingface.co/togethercomputer/RedPajama-INCITE-7B-Chat
+  - https://huggingface.co/togethercomputer/RedPajama-INCITE-7B-Chat/blob/main/config.json
+verified_at: 2026-12-29

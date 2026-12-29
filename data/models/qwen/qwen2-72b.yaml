@@ -4,27 +4,62 @@ vendor: qwen
 family: qwen
 tier: flagship
 generation: "2"
-predecessor: qwen1-5-72b
+predecessor: qwen1-5-110b
 open_weights: true
 dates:
   announced: 2024-06-07
   ga: 2024-06-07
-  deprecated: null
-  retired: null
+  deprecated: 2025-12-25
+  retired: 2026-03-30
 specs:
   context_window: 131072
   max_output: null
-  modalities_in:
-    - text
-  modalities_out:
-    - text
+  modalities_in: [text]
+  modalities_out: [text]
   knowledge_cutoff: null
   params_b: 72.71
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
-highlights: []
+arch:
+  type: dense
+  layers: 80
+  d: 8192
+  heads: 64
+  kv: 8
+  total: 72.71
+  attn: GQA
+  ctxTrain: 32768
+  source: https://huggingface.co/Qwen/Qwen2-72B-Instruct/blob/main/config.json
+benchmarks:
+  - name: MMLU
+    score: 84.2
+    reported_by: vendor
+    source: https://qwenlm.github.io/blog/qwen2/
+    evaluation:
+      harness: 基础模型，5-shot
+    model_snapshot: Qwen2-72B（基础版）
+  - name: MMLU-Pro
+    score: 55.6
+    reported_by: vendor
+    source: https://qwenlm.github.io/blog/qwen2/
+    evaluation:
+      harness: 基础模型，5-shot
+    model_snapshot: Qwen2-72B（基础版）
+  - name: HumanEval
+    score: 64.6
+    reported_by: vendor
+    source: https://qwenlm.github.io/blog/qwen2/
+    evaluation:
+      harness: 基础模型，EvalPlus 0-shot
+    model_snapshot: Qwen2-72B（基础版）
+highlights:
+  - 基础模型使用 32K 序列预训练。指令版借助 YaRN 可处理 128K 上下文
+  - 百炼已停用 qwen2-72b-instruct 接口，公开权重仍可下载
 sources:
   - https://qwenlm.github.io/blog/qwen2/
-verified_at: 2026-09-25
+  - https://huggingface.co/Qwen/Qwen2-72B-Instruct
+  - https://huggingface.co/Qwen/Qwen2-72B-Instruct/blob/main/config.json
+  - https://help.aliyun.com/zh/model-studio/model-depreciation
+  - https://www.aliyun.com/notice/117824
+verified_at: 2026-12-29

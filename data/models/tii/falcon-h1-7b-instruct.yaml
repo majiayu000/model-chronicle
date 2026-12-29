@@ -1,0 +1,59 @@
+id: falcon-h1-7b-instruct
+name: Falcon-H1-7B-Instruct
+vendor: tii
+family: falcon-h1
+tier: small
+generation: H1
+predecessor: null
+open_weights: true
+dates:
+  announced: '2025-05-21'
+  ga: '2025-05-21'
+  deprecated: null
+  retired: null
+specs:
+  context_window: 262144
+  max_output: null
+  modalities_in:
+  - text
+  modalities_out:
+  - text
+  knowledge_cutoff: null
+  params_b: 7
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks:
+- name: MMLU
+  score: 76.83
+  reported_by: vendor
+  source: https://huggingface.co/tiiuae/Falcon-H1-7B-Instruct
+- name: MMLU-Pro
+  score: 51.75
+  reported_by: vendor
+  source: https://huggingface.co/tiiuae/Falcon-H1-7B-Instruct
+- name: HumanEval
+  score: 86.59
+  reported_by: vendor
+  source: https://huggingface.co/tiiuae/Falcon-H1-7B-Instruct
+- name: GPQA Diamond
+  score: 56.9
+  reported_by: vendor
+  source: https://huggingface.co/tiiuae/Falcon-H1-7B-Instruct
+- name: AIME 2024
+  score: 16.04
+  reported_by: vendor
+  source: https://huggingface.co/tiiuae/Falcon-H1-7B-Instruct
+- name: AIME 2025
+  score: 13.96
+  reported_by: vendor
+  source: https://huggingface.co/tiiuae/Falcon-H1-7B-Instruct
+highlights:
+- 指令版在同一模块中并行使用 Transformer 注意力和 Mamba 状态空间模型
+- 采用 44 层设计，可在 256K 窗口中处理长文档
+sources:
+- https://www.tii.ae/news/middle-easts-leading-ai-powerhouse-tii-launches-two-new-ai-models-falcon-arabic-first-arabic
+- https://huggingface.co/blog/tiiuae/falcon-h1
+- https://huggingface.co/tiiuae/Falcon-H1-7B-Instruct
+- https://huggingface.co/tiiuae/Falcon-H1-7B-Instruct/blob/main/config.json
+verified_at: '2026-12-29'

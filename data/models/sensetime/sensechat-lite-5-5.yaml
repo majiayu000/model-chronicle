@@ -1,0 +1,31 @@
+id: sensechat-lite-5-5
+name: SenseChat Lite-5.5
+vendor: sensetime
+family: sensenova
+tier: small
+generation: 5.5 Lite
+predecessor: null
+open_weights: false
+dates:
+  announced: 2024-07-05
+  ga: null
+  deprecated: null
+  retired: null
+specs:
+  context_window: null
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+  - 面向移动设备的端侧语言模型，可与云端模型协同运行。
+sources:
+  - https://www.sensetime.com/cn/news/51168272
+verified_at: 2026-12-29

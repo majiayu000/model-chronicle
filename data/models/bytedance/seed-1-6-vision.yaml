@@ -1,0 +1,37 @@
+id: seed-1-6-vision
+name: Doubao Seed 1.6 Vision
+vendor: bytedance
+family: seed-vl
+tier: flagship
+generation: "1.6"
+predecessor: seed-1-5-vision-pro
+open_weights: false
+reasoning: true
+dates:
+  announced: null
+  ga: 2025-08
+  deprecated: 2026-07-03
+  retired: 2026-09-21
+specs:
+  context_window: 131072
+  max_output: 65536
+  modalities_in:
+    - text
+    - image
+    - video
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+  - 面向视觉推理，改进图像问答、审核、巡检和教育场景的理解能力
+  - 方舟于 2026 年 9 月 21 日停用原模型，存量在线接入点转至 Seed 2.0 Lite（260428 LTS）
+sources:
+  - https://docs.volcengine.com/docs/ark/model-release-announcement-2025?lang=zh
+  - https://console.volcengine.com/ark/region%3Acn-beijing/model/detail?Id=doubao-seed-1-6-vision
+  - https://docs.volcengine.com/docs/ark/model-deprecation-notice?lang=zh
+verified_at: 2026-12-29

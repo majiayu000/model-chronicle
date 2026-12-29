@@ -14,18 +14,73 @@ dates:
   retired: null
 specs:
   context_window: 1000000
-  max_output: null
+  max_output: 128000
   modalities_in:
     - text
+    - image
+    - pdf
   modalities_out:
     - text
-  knowledge_cutoff: null
+  knowledge_cutoff: 2026-06
   params_b: null
   pricing:
     input_per_mtok: 4
     output_per_mtok: 20
-benchmarks: []
-highlights: []
+price_history:
+  - observed_at: 2026-09-22
+    input_per_mtok: 4
+    output_per_mtok: 20
+    source: https://www.anthropic.com/claude-opus-5-5
+    note: Claude API 标准文本发布价
+  - observed_at: 2026-12-29
+    input_per_mtok: 4
+    output_per_mtok: 20
+    source: https://platform.claude.com/docs/en/about-claude/pricing
+    note: Claude API 标准非缓存文本价
+benchmarks:
+  - name: FrontierCode 2.0 Main
+    score: 47.3
+    reported_by: third_party
+    source: https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card
+    evaluation:
+      benchmark_version: FrontierCode 2.0 Main，132 题
+      tools: true
+      reasoning_effort: 自适应思考，max
+      harness: Cognition 在 Claude Code 中运行，2026 年 11 月重新计分，每题 mean@5
+  - name: Terminal-Bench 4.0
+    score: 65.152
+    reported_by: third_party
+    source: https://www.vals.ai/benchmarks/terminal-bench-4
+    model_snapshot: anthropic/claude-opus-5-5
+    evaluation:
+      benchmark_version: Terminal-Bench 4.0 · 全部 66 题 · 4.0 验证器
+      tools: true
+      harness: Vals AI · mini-swe-agent · 仅 Bash · Harbor / Daytona · 每题 8 小时，无步数或费用上限，全部测试通过才计分 · 3 轮 pass@1 取平均（avg@3） · top_p 未列数值
+      reasoning_effort: compute_effort=max，max_output_tokens=128000，temperature=1
+    comparison_group: Vals AI · Terminal-Bench 4.0 · Claude · T=1 · max
+  - name: ARC-AGI-2
+    score: 93.33
+    reported_by: third_party
+    source: https://arcprize.org/results/anthropic-claude-opus-5-5
+    evaluation:
+      benchmark_version: ARC-AGI-2 · Semi-Private 120 题
+      tools: false
+      reasoning_effort: high
+      harness: ARC Prize · ARC-AGI Benchmarking · 直接预测输出网格，单轮评测，每题两次机会 · 逐型号输出上限未核实
+highlights:
+  - 自适应思考始终开启，推理深度由 effort 控制
+  - 标准输入和输出单价均较 Opus 5 降低 20%
 sources:
   - https://www.anthropic.com/claude-opus-5-5
-verified_at: 2026-09-25
+  - https://platform.claude.com/docs/en/models/opus-5-5/overview
+  - https://platform.claude.com/docs/en/models/overview
+  - https://platform.claude.com/docs/en/release-notes/overview
+  - https://platform.claude.com/docs/en/about-claude/model-deprecations
+  - https://platform.claude.com/docs/en/build-with-claude/pdf-support
+  - https://platform.claude.com/docs/en/about-claude/pricing
+  - https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card
+  - https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6
+  - https://www.vals.ai/benchmarks/terminal-bench-4
+  - https://arcprize.org/results/anthropic-claude-opus-5-5
+  - https://arcprize.org/policy
+verified_at: 2026-12-29

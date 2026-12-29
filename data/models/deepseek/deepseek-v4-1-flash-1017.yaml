@@ -18,20 +18,81 @@ specs:
   modalities_in:
     - text
     - image
+    - pdf
   modalities_out:
     - text
   knowledge_cutoff: null
   params_b: null
   pricing:
-    input_per_mtok: null
-    output_per_mtok: null
-benchmarks: []
+    input_per_mtok: 0.3
+    output_per_mtok: 1.2
+arch:
+  type: moe
+  layers: 40
+  d: 5120
+  heads: 64
+  kv: 1
+  vocab: 129280
+  experts: 384
+  topk: 6
+  shared: 1
+  mtp: true
+  source: https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017/raw/main/config.json
+benchmarks:
+  - name: Terminal-Bench 4.0
+    score: 31.818
+    reported_by: third_party
+    source: https://www.vals.ai/benchmarks/terminal-bench-4
+    model_snapshot: deepseek/deepseek-v4.1-flash-1017
+    evaluation:
+      benchmark_version: Terminal-Bench 4.0 · 全部 66 题 · 4.0 验证器
+      tools: true
+      harness: Vals AI · mini-swe-agent · 仅 Bash · Harbor / Daytona · 每题 8 小时，无步数或费用上限，全部测试通过才计分 · 3 轮 pass@1 取平均（avg@3）
+      reasoning_effort: reasoning_effort=max，max_output_tokens=384000，temperature=1，top_p=1
+  - name: FrontierCode 2.0 Main
+    score: 19.78
+    reported_by: third_party
+    source: https://cognition.com/frontiercode
+    evaluation:
+      benchmark_version: FrontierCode 2.0 · Main 132 题 · 2026-11-11 重评后口径
+      tools: true
+      reasoning_effort: high
+      harness: Cognition · Devin CLI · 允许查询文档和报错，违规获取解答记零分 · 采用加权 Score，未核实逐型号重复次数
+  - name: ARC-AGI-2
+    score: 2.08
+    reported_by: third_party
+    source: https://arcprize.org/results/deepseek-v4-1-flash-1017
+    evaluation:
+      benchmark_version: ARC-AGI-2 · Semi-Private 120 题
+      tools: false
+      reasoning_effort: none
+      harness: ARC Prize · ARC-AGI Benchmarking · 直接预测输出网格，单轮评测，每题两次机会 · 逐型号输出上限未核实
+  - name: Terminal-Bench 4.0
+    score: 42.3
+    reported_by: vendor
+    source: https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017
+    evaluation:
+      benchmark_version: Terminal-Bench 4.0
+      tools: true
+      harness: DeepSeek 官方评测使用 Claude Code，与 Vals AI 的 mini-swe-agent 测试环境不同
 highlights:
-  - 厂商单独发布更新并开放新权重，重点提升长程编程与复杂任务能力
-  - 官方网页、App 与 deepseek-flash API 同步切换到这一版本
+  - 加强长程编程和自动化任务能力，并缩短输出与运行时间
+  - 10 月 17 日沿用 9 月 10 日的峰谷定价，发布价按高峰时段非缓存文本计，闲时减半
+  - 11 月 13 日起，deepseek-flash 可接收并解析 PDF 等文件
+  - 12 月 14 日起，网页、App 与 deepseek-flash API 升级至 1214 版
 sources:
   - https://api-docs.deepseek.com/news/news261017/
   - https://api-docs.deepseek.com/updates/
   - https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017
   - https://intl.cloud.baidu.com/en/doc/qianfan/s/7m95lyy43-intl-en
-verified_at: 2026-11-24
+  - https://api-docs.deepseek.com/zh-cn/updates/
+  - https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017/raw/main/config.json
+  - https://www.vals.ai/benchmarks/terminal-bench-4
+  - https://cognition.com/frontiercode
+  - https://cognition.com/blog/frontier-code-2.0
+  - https://arcprize.org/results/deepseek-v4-1-flash-1017
+  - https://arcprize.org/policy
+  - https://api-docs.deepseek.com/img/v4.1_260910_price_en.jpeg
+  - https://api-docs.deepseek.com/news/news261113/
+  - https://api-docs.deepseek.com/news/news261214/
+verified_at: 2026-12-29

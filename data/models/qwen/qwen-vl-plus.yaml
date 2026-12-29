@@ -1,0 +1,39 @@
+id: qwen-vl-plus
+name: Qwen-VL-Plus
+vendor: qwen
+family: qwen-vl
+tier: mid
+generation: "1"
+predecessor: qwen-vl
+open_weights: false
+dates:
+  announced: 2023-11-28
+  ga: 2024-01-25
+  deprecated: 2026-04-13
+  retired: 2026-10-10
+specs:
+  context_window: null
+  max_output: null
+  modalities_in: [ text, image ]
+  modalities_out: [ text ]
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks:
+  - name: MMMU
+    score: 45.2
+    reported_by: vendor
+    source: https://qwenlm.github.io/blog/qwen-vl/
+highlights:
+  - 11 月 28 日公布文档问答成绩，次年 1 月 25 日的官方文章确认已开放 API，支持百万像素图像
+  - 百炼北京与新加坡于 2026 年 10 月 10 日停用 qwen-vl-plus 接口
+sources:
+  - https://github.com/QwenLM/Qwen-VL
+  - https://qwenlm.github.io/blog/qwen-vl/
+  - https://help.aliyun.com/zh/model-studio/model-depreciation
+  - https://www.alibabacloud.com/help/en/model-studio/model-depreciation
+  - https://www.aliyun.com/notice/118177
+  - https://www.aliyun.com/notice/118420
+verified_at: 2026-12-29

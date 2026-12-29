@@ -1,0 +1,50 @@
+id: phi-2
+name: Phi-2
+vendor: microsoft
+family: phi
+tier: small
+generation: "2"
+predecessor: phi-1-5
+open_weights: true
+dates:
+  announced: 2023-11
+  ga: 2023-12-12
+  deprecated: null
+  retired: null
+specs:
+  context_window: 2048
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 2.7
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/microsoft/phi-2/blob/main/config.json
+  layers: 32
+  d: 2560
+  heads: 32
+  kv: 32
+  vocab: 51200
+  tokens: 1.4
+benchmarks:
+  - name: MMLU
+    score: 56.7
+    reported_by: vendor
+    source: https://www.microsoft.com/en-us/research/blog/phi-2-the-surprising-power-of-small-language-models/
+    evaluation:
+      harness: Microsoft Research 表 2，5-shot
+highlights:
+  - 在 Microsoft Ignite 2023 公布，12 月 12 日进入 Azure AI Studio 模型目录
+  - 基于合成数据与网页语料训练的 2.7B 基础模型，未进行指令微调
+sources:
+  - https://www.microsoft.com/en-us/research/blog/phi-2-the-surprising-power-of-small-language-models/
+  - https://news.microsoft.com/ignite-2023-book-of-news/
+  - https://huggingface.co/microsoft/phi-2
+  - https://huggingface.co/microsoft/phi-2/blob/main/config.json
+verified_at: 2026-12-29

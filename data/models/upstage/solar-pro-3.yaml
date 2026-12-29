@@ -1,0 +1,40 @@
+id: solar-pro-3
+name: Solar Pro 3
+vendor: upstage
+family: solar-pro
+tier: flagship
+generation: "3"
+predecessor: solar-pro-2
+open_weights: false
+reasoning: true
+dates:
+  announced: 2026-01-26
+  ga: 2026-01-26
+  deprecated: 2026-09-30
+  retired: 2026-10-30
+specs:
+  context_window: 128000
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: 2025-07
+  params_b: 102
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  total: 102
+  active: 12
+  source: https://console.upstage.ai/docs/models/history
+benchmarks: []
+highlights:
+  - 改用混合专家架构，每个 token 激活 12B 参数，支持并行调用工具
+  - Upstage 于 2026 年 9 月 30 日公告停用计划，10 月 30 日结束对全部版本的 API 支持
+sources:
+  - https://www.upstage.ai/blog/en/solar-pro-3-0127
+  - https://console.upstage.ai/docs/models/history
+  - https://console.upstage.ai/docs/resources/changelog
+verified_at: 2026-12-29

@@ -1,0 +1,48 @@
+id: sea-lion-v1-3b
+name: SEA-LION-v1-3B
+vendor: aisingapore
+family: sea-lion
+tier: small
+generation: "1"
+predecessor: null
+open_weights: true
+dates:
+  announced: 2023-12
+  ga: 2023-12
+  deprecated: null
+  retired: null
+specs:
+  context_window: 2048
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 3
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/aisingapore/SEA-LION-v1-3B/blob/main/config.json
+  layers: 32
+  d: 2560
+  heads: 20
+  vocab: 256000
+  attn: MHA
+benchmarks:
+  - name: MMLU
+    score: 24.07
+    reported_by: third_party
+    source: https://huggingface.co/aisingapore/SEA-LION-v1-3B
+    evaluation:
+      benchmark_version: 英语原版
+      harness: Hugging Face LLM Leaderboard
+highlights:
+  - 首批面向东南亚的基础语言模型，采用 MPT 架构和专为当地语言设计的分词器
+sources:
+  - https://docs.sea-lion.ai/models/sea-lion-v1
+  - https://huggingface.co/aisingapore/SEA-LION-v1-3B
+  - https://huggingface.co/aisingapore/SEA-LION-v1-3B/blob/main/config.json
+verified_at: 2026-12-29

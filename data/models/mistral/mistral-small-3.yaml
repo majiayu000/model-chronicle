@@ -3,29 +3,74 @@ name: Mistral Small 3
 vendor: mistral
 family: mistral-small
 tier: small
-generation: '3'
-predecessor: null
+generation: "3"
+predecessor: mistral-small-2
 open_weights: true
 dates:
-  announced: '2025-01-30'
-  ga: '2025-01-30'
-  deprecated: null
-  retired: null
+  announced: 2025-01-30
+  ga: 2025-01-30
+  deprecated: 2025-11-06
+  retired: 2025-11-30
 specs:
-  context_window: null
+  context_window: 32000
   max_output: null
   modalities_in:
-  - text
+    - text
+    - pdf
   modalities_out:
-  - text
-  knowledge_cutoff: null
+    - text
+  knowledge_cutoff: 2023-10
   params_b: 24
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
+arch:
+  type: dense
+  layers: 40
+  d: 5120
+  heads: 32
+  kv: 8
+  vocab: 131072
+  source: https://huggingface.co/mistralai/Mistral-Small-24B-Instruct-2501/raw/main/config.json
+benchmarks:
+  - name: MMLU-Pro
+    score: 66.3
+    reported_by: vendor
+    source: https://huggingface.co/mistralai/Mistral-Small-24B-Instruct-2501
+    model_snapshot: Mistral Small 3（指令版）
+    evaluation:
+      harness: 指令版，5-shot CoT
+  - name: HumanEval
+    score: 84.8
+    reported_by: vendor
+    source: https://huggingface.co/mistralai/Mistral-Small-24B-Instruct-2501
+    model_snapshot: Mistral Small 3（指令版）
+    evaluation:
+      harness: 指令版，pass@1
+  - name: MMLU
+    score: 80.73
+    reported_by: vendor
+    source: https://huggingface.co/mistralai/Mistral-Small-24B-Base-2501
+    evaluation:
+      harness: 基础版，5-shot
+    model_snapshot: Mistral Small 3（基础版）
+  - name: MMLU-Pro
+    score: 54.37
+    reported_by: vendor
+    source: https://huggingface.co/mistralai/Mistral-Small-24B-Base-2501
+    evaluation:
+      harness: 基础版，5-shot CoT
+    model_snapshot: Mistral Small 3（基础版）
 highlights:
-- 24B 参数的低延迟开放权重模型
+  - 24B 参数的低延迟模型，基础版和指令版都采用 Apache 2.0 许可
+  - 原厂托管 API 已退役，开放权重仍可本地部署
 sources:
-- https://mistral.ai/news/mistral-small-3/
-verified_at: '2026-09-26'
+  - https://mistral.ai/news/mistral-small-3/
+  - https://docs.mistral.ai/resources/release-notes/2025-01-30-mistral-small-3-release
+  - https://docs.mistral.ai/models/mistral-small-3-0-25-01
+  - https://huggingface.co/mistralai/Mistral-Small-24B-Instruct-2501/raw/main/config.json
+  - https://huggingface.co/mistralai/Mistral-Small-24B-Instruct-2501
+  - https://docs.mistral.ai/studio/document-processing/document-qna
+  - https://huggingface.co/mistralai/Mistral-Small-24B-Instruct-2501/raw/main/SYSTEM_PROMPT.txt
+  - https://huggingface.co/mistralai/Mistral-Small-24B-Base-2501
+verified_at: 2026-12-29

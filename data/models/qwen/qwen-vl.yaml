@@ -1,0 +1,39 @@
+id: qwen-vl
+name: Qwen-VL
+vendor: qwen
+family: qwen-vl
+tier: mid
+generation: "1"
+predecessor: null
+open_weights: true
+dates:
+  announced: 2023-08-22
+  ga: 2023-08-22
+  deprecated: null
+  retired: 2026-03-30
+specs:
+  context_window: 8192
+  max_output: null
+  modalities_in: [text, image]
+  modalities_out: [text]
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  layers: 32
+  d: 4096
+  heads: 32
+  source: https://huggingface.co/Qwen/Qwen-VL/blob/main/config.json
+benchmarks: []
+highlights:
+  - 以 Qwen-7B 初始化语言部分，通过交叉注意力连接视觉编码器，同时发布基础与对话权重
+  - 百炼已停用 qwen-vl-v1 和 qwen-vl-chat-v1 接口，公开权重仍可下载
+sources:
+  - https://github.com/QwenLM/Qwen-VL
+  - https://huggingface.co/Qwen/Qwen-VL
+  - https://huggingface.co/Qwen/Qwen-VL/blob/main/config.json
+  - https://help.aliyun.com/zh/model-studio/model-depreciation
+verified_at: 2026-12-29

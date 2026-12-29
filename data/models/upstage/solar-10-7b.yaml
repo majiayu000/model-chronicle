@@ -1,0 +1,53 @@
+id: solar-10-7b
+name: SOLAR 10.7B
+vendor: upstage
+family: solar
+tier: flagship
+generation: 1.0 Base
+predecessor: null
+open_weights: true
+dates:
+  announced: 2023-12
+  ga: 2023-12
+  deprecated: null
+  retired: null
+specs:
+  context_window: 4096
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 10.7
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  total: 10.7
+  layers: 48
+  d: 4096
+  heads: 32
+  kv: 8
+  attn: GQA
+  vocab: 32000
+  source: https://huggingface.co/upstage/SOLAR-10.7B-v1.0/blob/main/config.json
+benchmarks:
+  - name: MMLU
+    score: 65.48
+    reported_by: third_party
+    source: https://arxiv.org/pdf/2312.15166
+    evaluation:
+      harness: 论文表 2，Open LLM Leaderboard
+highlights:
+  - 用 Mistral 7B 权重初始化，通过深度扩展将 32 层增至 48 层，再继续预训练
+  - 保留稠密架构，另有经过指令和偏好微调的 Instruct 版本
+sources:
+  - https://huggingface.co/upstage/SOLAR-10.7B-v1.0
+  - https://www.upstage.ai/news/solar-10-7b-emerges-as-worlds-top-pre-trained-llm
+  - https://www.upstage.ai/blog/en/introducing-solar-mini-compact-yet-powerful
+  - https://console.upstage.ai/docs/models/history
+  - https://huggingface.co/upstage/SOLAR-10.7B-v1.0/blob/main/config.json
+  - https://arxiv.org/pdf/2312.15166
+verified_at: 2026-12-29

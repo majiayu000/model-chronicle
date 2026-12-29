@@ -1,0 +1,54 @@
+id: internlm-2-1-8b
+name: InternLM2-1.8B
+vendor: internlm
+family: internlm
+tier: small
+generation: 2 Base
+predecessor: null
+open_weights: true
+dates:
+  announced: '2024-01-31'
+  ga: '2024-01-31'
+  deprecated: null
+  retired: null
+specs:
+  context_window: 32768
+  max_output: null
+  modalities_in:
+  - text
+  modalities_out:
+  - text
+  knowledge_cutoff: null
+  params_b: 1.8
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks:
+- name: MMLU
+  score: 46.9
+  reported_by: vendor
+  source: https://huggingface.co/internlm/internlm2-1_8b
+  evaluation:
+    harness: OpenCompass
+- name: HumanEval
+  score: 25
+  reported_by: vendor
+  source: https://huggingface.co/internlm/internlm2-1_8b
+  evaluation:
+    harness: OpenCompass
+highlights:
+- 二代轻量级基座，面向低成本部署与下游训练
+sources:
+- https://github.com/InternLM/InternLM
+- https://arxiv.org/html/2403.17297v1
+- https://huggingface.co/internlm/internlm2-1_8b
+- https://huggingface.co/internlm/internlm2-1_8b/blob/main/config.json
+verified_at: '2026-12-29'
+arch:
+  type: dense
+  source: https://huggingface.co/internlm/internlm2-1_8b/blob/main/config.json
+  layers: 24
+  d: 2048
+  heads: 16
+  kv: 8
+  vocab: 92544

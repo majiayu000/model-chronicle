@@ -1,0 +1,73 @@
+id: inkling-2-mini
+name: Inkling 2 Mini
+vendor: thinkingmachines
+family: inkling
+tier: small
+generation: "2"
+predecessor: null
+open_weights: true
+reasoning: true
+dates:
+  announced: 2026-11-20
+  ga: 2026-11-20
+  deprecated: null
+  retired: null
+specs:
+  context_window: 1048576
+  max_output: null
+  modalities_in:
+    - text
+    - image
+  modalities_out:
+    - text
+  knowledge_cutoff: 2026-09
+  params_b: 26.4
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+price_history:
+  - observed_at: 2026-12-29
+    input_per_mtok: 0.15
+    output_per_mtok: 0.5
+    source: https://tinker-docs.thinkingmachines.ai/tinker/models/models_and_pricing/
+    note: Tinker Serving 公测版 256K 实例，标准文本输入与输出，未计缓存折扣。
+arch:
+  type: moe
+  total: 26.4
+  active: 3.4
+  layers: 24
+  experts: 128
+  topk: 8
+  shared: 0
+  d: 2304
+  heads: 24
+  kv: 8
+  vocab: 201024
+  source: https://thinkingmachines.ai/model-card/inkling-2-mini/
+benchmarks:
+  - name: GPQA Diamond
+    score: 86.6
+    reported_by: vendor
+    source: https://thinkingmachines.ai/model-card/inkling-2-mini/
+  - name: Terminal-Bench 4.0
+    score: 6.566
+    reported_by: third_party
+    source: https://www.vals.ai/benchmarks/terminal-bench-4
+    model_snapshot: thinkingmachines/inkling-2-mini
+    evaluation:
+      benchmark_version: Terminal-Bench 4.0 · 全部 66 题 · 4.0 验证器
+      tools: true
+      harness: Vals AI · mini-swe-agent · 仅 Bash · Harbor / Daytona · 每题 8 小时，无步数或费用上限，全部测试通过才计分 · 3 轮 pass@1 取平均（avg@3）
+      reasoning_effort: reasoning_effort=0.99，max_output_tokens=1024000，temperature=1，top_p=1
+    comparison_group: Vals AI · Terminal-Bench 4.0 · Inkling 2 · 0.99
+highlights:
+  - 24 层中有 12 层共享权重并重复运行 3 次，每个 token 实际经过 48 层计算
+  - 单次通过激活 3.4B 参数，计入重复计算后相当于 5.4B
+  - 大部分权重使用 NVFP4，模型约占 20 GB 内存，可在笔记本上离线运行
+sources:
+  - https://thinkingmachines.ai/news/inkling-2-mini/
+  - https://thinkingmachines.ai/model-card/inkling-2-mini/
+  - https://huggingface.co/thinkingmachines/Inkling-2-Mini/blob/main/config.json
+  - https://tinker-docs.thinkingmachines.ai/tinker/models/models_and_pricing/
+  - https://www.vals.ai/benchmarks/terminal-bench-4
+verified_at: 2026-12-29

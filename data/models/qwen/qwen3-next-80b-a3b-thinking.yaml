@@ -1,0 +1,68 @@
+id: qwen3-next-80b-a3b-thinking
+name: Qwen3-Next-80B-A3B-Thinking
+vendor: qwen
+family: qwen-next
+tier: mid
+generation: "3"
+predecessor: null
+open_weights: true
+reasoning: true
+dates:
+  announced: 2025-09-11
+  ga: 2025-09-11
+  deprecated: null
+  retired: 2026-10-10
+specs:
+  context_window: 262144
+  max_output: null
+  modalities_in: [text]
+  modalities_out: [text]
+  knowledge_cutoff: null
+  params_b: 80
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  total: 80
+  active: 3
+  experts: 512
+  topk: 10
+  shared: 1
+  layers: 48
+  d: 2048
+  heads: 16
+  kv: 2
+  mtp: true
+  source: https://huggingface.co/Qwen/Qwen3-Next-80B-A3B-Thinking
+benchmarks:
+  - name: MMLU-Pro
+    score: 82.7
+    reported_by: vendor
+    source: https://huggingface.co/Qwen/Qwen3-Next-80B-A3B-Thinking
+    evaluation:
+      reasoning_effort: 仅思考模式
+  - name: AIME 2025
+    score: 87.8
+    reported_by: vendor
+    source: https://huggingface.co/Qwen/Qwen3-Next-80B-A3B-Thinking
+    evaluation:
+      reasoning_effort: 仅思考模式
+  - name: GPQA Diamond
+    score: 77.2
+    reported_by: vendor
+    source: https://huggingface.co/Qwen/Qwen3.5-9B
+    evaluation:
+      reasoning_effort: 仅思考模式
+highlights:
+  - 只支持思考模式，与同日发布的另一版本使用独立权重
+  - 混用 Gated DeltaNet 和门控注意力，原生窗口为 262,144 token，需额外配置才能扩展至百万级
+  - 百炼已停用 qwen3-next-80b-a3b-thinking 接口，公开权重仍可下载
+sources:
+  - https://github.com/QwenLM/Qwen3.8
+  - https://huggingface.co/Qwen/Qwen3-Next-80B-A3B-Thinking
+  - https://help.aliyun.com/zh/model-studio/newly-released-models
+  - https://help.aliyun.com/zh/model-studio/model-depreciation
+  - https://www.alibabacloud.com/help/en/model-studio/model-depreciation
+  - https://huggingface.co/Qwen/Qwen3.5-9B
+verified_at: 2026-12-29

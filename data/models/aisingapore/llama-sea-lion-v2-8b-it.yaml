@@ -1,0 +1,43 @@
+id: llama-sea-lion-v2-8b-it
+name: Llama-SEA-LION-v2-8B-IT
+vendor: aisingapore
+family: sea-lion
+tier: mid
+generation: "2"
+predecessor: sea-lion-v1-7b
+open_weights: true
+dates:
+  announced: 2024-07
+  ga: 2024-07
+  deprecated: null
+  retired: null
+specs:
+  context_window: 8192
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 8
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/aisingapore/Llama-SEA-LION-v2-8B-IT/blob/main/config.json
+  layers: 32
+  d: 4096
+  heads: 32
+  kv: 8
+  vocab: 128256
+  attn: GQA
+benchmarks: []
+highlights:
+  - 改用 Llama 3 8B Instruct 继续预训练，上下文扩至 8,192 token
+  - 使用英语、印度尼西亚语、泰语和越南语等做指令微调
+sources:
+  - https://docs.sea-lion.ai/models/sea-lion-v2
+  - https://huggingface.co/aisingapore/Llama-SEA-LION-v2-8B-IT
+  - https://huggingface.co/aisingapore/Llama-SEA-LION-v2-8B-IT/blob/main/config.json
+verified_at: 2026-12-29

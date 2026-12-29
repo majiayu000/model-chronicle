@@ -1,0 +1,34 @@
+id: gemma-3-270m
+name: Gemma 3 270M
+vendor: google
+family: gemma
+tier: small
+generation: "3"
+predecessor: null
+open_weights: true
+dates:
+  announced: 2025-08-14
+  ga: 2025-08-14
+  deprecated: null
+  retired: null
+specs:
+  context_window: 32000
+  max_output: 32000
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: 2024-08
+  params_b: 0.27
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+  - 纯文本小模型，约 1.7 亿参数用于嵌入，1 亿参数用于 Transformer 模块
+  - 面向端侧指令跟随、结构化文本和任务微调，输入输出共用 32K token
+sources:
+  - https://developers.googleblog.com/en/introducing-gemma-3-270m/
+  - https://gemma.ai/models/gemma-3/
+  - https://gemma.ai/models/releases/
+verified_at: 2026-12-29

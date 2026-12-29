@@ -1,0 +1,43 @@
+id: command-r-08-2024
+name: Command R (08-2024)
+vendor: cohere
+family: command
+tier: mid
+generation: R 08-2024
+predecessor: command-r
+open_weights: true
+dates:
+  announced: 2024-08-30
+  ga: 2024-08-30
+  deprecated: null
+  retired: null
+specs:
+  context_window: 128000
+  max_output: 4000
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: 2024-06
+  params_b: 32
+  pricing:
+    input_per_mtok: 0.15
+    output_per_mtok: 0.6
+price_history:
+  - observed_at: 2026-12-29
+    input_per_mtok: 0.15
+    output_per_mtok: 0.6
+    source: https://docs.cohere.com/v2/docs/command-r
+    note: Cohere 模型文档列出的标准文本价。
+benchmarks: []
+highlights:
+  - 参数量从初版的 350 亿变为 320 亿，加强多语言检索、工具选择和输出格式控制
+  - 新增可选安全模式，独立发布模型权重和 API 价格
+  - Cohere 将此版列为原始版弃用后的迁移选项
+sources:
+  - https://docs.cohere.com/changelog/command-gets-refreshed
+  - https://huggingface.co/CohereLabs/c4ai-command-r-08-2024
+  - https://docs.cohere.com/v2/docs/models
+  - https://docs.cohere.com/v2/docs/deprecations
+  - https://docs.cohere.com/v2/docs/command-r
+verified_at: 2026-12-29

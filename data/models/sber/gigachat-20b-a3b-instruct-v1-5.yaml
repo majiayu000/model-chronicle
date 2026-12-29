@@ -1,0 +1,46 @@
+id: gigachat-20b-a3b-instruct-v1-5
+name: GigaChat 20B-A3B Instruct v1.5
+vendor: sber
+family: gigachat
+tier: small
+generation: "1.5"
+predecessor: gigachat-20b-a3b-instruct
+open_weights: true
+dates:
+  announced: 2025-01-30
+  ga: 2025-01-30
+  deprecated: null
+  retired: null
+specs:
+  context_window: 131072
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 20
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  source: https://huggingface.co/ai-sage/GigaChat-20B-A3B-instruct-v1.5/blob/main/config.json
+  layers: 28
+  d: 2048
+  heads: 16
+  kv: 8
+  vocab: 128256
+  experts: 64
+  topk: 6
+  shared: 2
+  active: 3
+benchmarks: []
+highlights:
+  - 沿用 20B 混合专家架构，更新指令对齐，厂商报告的俄语 Arena Hard 得分从 20.8 提高到 29.6
+sources:
+  - https://huggingface.co/ai-sage/GigaChat-20B-A3B-instruct-v1.5/commits/main
+  - https://huggingface.co/ai-sage/GigaChat-20B-A3B-instruct-v1.5
+  - https://huggingface.co/ai-sage/GigaChat-20B-A3B-instruct-v1.5/blob/main/config.json
+  - https://www.llmreference.com/model/gigachat-20b-a3b-v1-5
+verified_at: 2026-12-29

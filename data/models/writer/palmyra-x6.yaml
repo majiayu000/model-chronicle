@@ -1,0 +1,59 @@
+id: palmyra-x6
+name: Palmyra X6
+vendor: writer
+family: palmyra-x
+tier: flagship
+generation: "6"
+predecessor: palmyra-x5
+open_weights: false
+dates:
+  announced: 2026-08-06
+  ga: 2026-08-06
+  deprecated: null
+  retired: null
+specs:
+  context_window: 1000000
+  max_output: 8192
+  modalities_in:
+    - text
+    - image
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 744
+  pricing:
+    input_per_mtok: 2
+    output_per_mtok: 8
+price_history:
+  - observed_at: 2026-12-29
+    input_per_mtok: 2
+    output_per_mtok: 8
+    source: https://dev.writer.com/home/pricing
+    note: Writer 标准 API 文本价。
+arch:
+  type: moe
+  source: https://arxiv.org/html/2608.16620v1
+  total: 744
+  active: 40
+  experts: 256
+  topk: 8
+  shared: 1
+  layers: 78
+  d: 6144
+  heads: 64
+  attn: MLA
+  vocab: 154880
+  mtp: true
+benchmarks: []
+highlights:
+  - 在 GLM-5.2 上使用 626 条经过验证的合成工具调用轨迹做监督微调
+  - 面向长时间运行的多步骤任务，支持图像分析、外部工具调用和任务委派
+  - Writer 的产品更新日志于 8 月 6 日标明已可用，8 月 13 日的发布稿披露价格
+sources:
+  - https://support.writer.com/articles/1313908954-what-s-new-at-writer
+  - https://writer.com/blog/palmyra-x6-major-harness-release/
+  - https://research.writer.com/catalog/palmyra-x6/
+  - https://dev.writer.com/home/models
+  - https://dev.writer.com/home/pricing
+  - https://arxiv.org/html/2608.16620v1
+verified_at: 2026-12-29

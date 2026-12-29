@@ -3,17 +3,18 @@ name: ERNIE-4.5-300B-A47B
 vendor: baidu
 family: ernie-open
 tier: flagship
-generation: '4.5'
+generation: "4.5"
 predecessor: null
 open_weights: true
+reasoning: false
 dates:
-  announced: '2025-06-30'
-  ga: '2025-06-30'
+  announced: 2025-06-30
+  ga: 2025-06-30
   deprecated: null
   retired: null
 specs:
-  context_window: null
-  max_output: null
+  context_window: 131072
+  max_output: 12288
   modalities_in:
   - text
   modalities_out:
@@ -23,15 +24,48 @@ specs:
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
-highlights:
-- ERNIE 4.5 开源系列的大规模 MoE 型号
-sources:
-- https://ernie.baidu.com/blog/posts/ernie4.5/
-- https://ernie.baidu.com/blog/posts/plas/
-verified_at: '2026-09-26'
 arch:
   type: moe
   total: 300
   active: 47
-  source: https://ernie.baidu.com/blog/posts/plas/
+  experts: 64
+  topk: 8
+  shared: 0
+  layers: 54
+  d: 8192
+  heads: 64
+  kv: 8
+  vocab: 103424
+  source: https://huggingface.co/baidu/ERNIE-4.5-300B-A47B-PT/blob/main/config.json
+  attn: GQA
+  mtp: true
+benchmarks:
+- name: MMLU
+  score: 86.5
+  reported_by: vendor
+  source: https://ernie.baidu.com/blog/publication/ERNIE_Technical_Report.pdf
+- name: MMLU-Pro
+  score: 78.4
+  reported_by: vendor
+  source: https://ernie.baidu.com/blog/publication/ERNIE_Technical_Report.pdf
+- name: AIME 2024
+  score: 54.8
+  reported_by: vendor
+  source: https://ernie.baidu.com/blog/publication/ERNIE_Technical_Report.pdf
+- name: AIME 2025
+  score: 35.1
+  reported_by: vendor
+  source: https://ernie.baidu.com/blog/publication/ERNIE_Technical_Report.pdf
+highlights:
+- 开源文本后训练版采用非思考模式，每个 token 激活 47B 参数，支持多 token 预测
+- 权重配置的上下文为 131,072 token，星河将此模型映射到 ernie-4.5-turbo-128k-preview，最大输出 12,288 token
+- 四项成绩取自技术报告的后训练评测，未使用 Base 版成绩
+sources:
+- https://ernie.baidu.com/blog/posts/ernie4.5/
+- https://ernie.baidu.com/blog/posts/plas/
+- https://ernie.baidu.com/zh/research/posts/ernie4.5/
+- https://huggingface.co/baidu/ERNIE-4.5-300B-A47B-PT
+- https://huggingface.co/baidu/ERNIE-4.5-300B-A47B-PT/blob/main/config.json
+- https://ernie.baidu.com/blog/publication/ERNIE_Technical_Report.pdf
+- https://ai.baidu.com/ai-doc/AISTUDIO/rm344erns
+verified_at: 2026-12-29

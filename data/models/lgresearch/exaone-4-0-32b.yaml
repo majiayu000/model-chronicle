@@ -1,0 +1,62 @@
+id: exaone-4-0-32b
+name: EXAONE 4.0 32B
+vendor: lgresearch
+family: exaone
+tier: flagship
+generation: "4.0"
+predecessor: exaone-3-5-32b-instruct
+open_weights: true
+reasoning: true
+dates:
+  announced: 2025-07-15
+  ga: 2025-07-15
+  deprecated: null
+  retired: null
+specs:
+  context_window: 131072
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 32
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/LGAI-EXAONE/EXAONE-4.0-32B/blob/main/config.json
+  layers: 64
+  d: 5120
+  heads: 40
+  kv: 8
+  attn: GQA
+  vocab: 102400
+benchmarks:
+  - name: MMLU-Pro
+    score: 81.8
+    reported_by: vendor
+    source: https://huggingface.co/LGAI-EXAONE/EXAONE-4.0-32B
+    evaluation:
+      reasoning_effort: 推理模式
+  - name: GPQA Diamond
+    score: 75.4
+    reported_by: vendor
+    source: https://huggingface.co/LGAI-EXAONE/EXAONE-4.0-32B
+    evaluation:
+      reasoning_effort: 推理模式
+  - name: AIME 2025
+    score: 85.3
+    reported_by: vendor
+    source: https://huggingface.co/LGAI-EXAONE/EXAONE-4.0-32B
+    evaluation:
+      reasoning_effort: 推理模式
+highlights:
+  - 同一模型可切换直接回答和推理模式，支持工具调用
+  - 每三个局部滑窗注意力层搭配一个全局注意力层
+sources:
+  - https://www.lg.co.kr/media/release/29154
+  - https://huggingface.co/LGAI-EXAONE/EXAONE-4.0-32B
+  - https://huggingface.co/LGAI-EXAONE/EXAONE-4.0-32B/blob/main/config.json
+verified_at: 2026-12-29

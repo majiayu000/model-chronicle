@@ -26,21 +26,65 @@ specs:
   pricing:
     input_per_mtok: 0.15
     output_per_mtok: 0.6
-benchmarks: []
+price_history:
+  - observed_at: 2026-10-19
+    input_per_mtok: 0.15
+    output_per_mtok: 0.6
+    source: https://www.minimax.io/blog/minimax-m31f
+    note: 正式版 API 发布价，按非缓存输入计费
+  - observed_at: 2026-12-29
+    input_per_mtok: 0.15
+    output_per_mtok: 0.6
+    source: https://platform.minimax.io/docs/pricing/overview
+    note: 标准按量 API，非缓存输入
+arch:
+  type: moe
+  total: 428
+  active: 23
+  layers: 60
+  d: 6144
+  heads: 64
+  kv: 4
+  experts: 128
+  topk: 4
+  shared: 1
+  vocab: 200064
+  source: https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash/raw/main/config.json
+benchmarks:
+  - name: Terminal-Bench 4.0
+    score: 38.1
+    reported_by: vendor
+    source: https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash
+    evaluation:
+      benchmark_version: Terminal-Bench 4.0
+      tools: true
+      harness: Codex 0.149.1，官方权重
+  - name: Terminal-Bench 4.0
+    score: 25.253
+    reported_by: third_party
+    source: https://www.vals.ai/benchmarks/terminal-bench-4
+    model_snapshot: minimax/MiniMax-M3.1-flash
+    evaluation:
+      benchmark_version: Terminal-Bench 4.0 · 全部 66 题 · 4.0 验证器
+      tools: true
+      harness: Vals AI · mini-swe-agent · 仅 Bash · Harbor / Daytona · 每题 8 小时，无步数或费用上限，全部测试通过才计分 · 3 轮 pass@1 取平均（avg@3）
+      reasoning_effort: compute_effort=max，max_output_tokens=262144，temperature=1，top_p=0.95
+    comparison_group: Vals AI · Terminal-Bench 4.0 · MiniMax M3.1 / M4 · max
 highlights:
-  - 9 月 27 日上线预览，10 月 19 日正式开放 API，随后发布模型权重
+  - 9 月 27 日在 MiniMax Code 上线预览，10 月 19 日正式开放 API，随后发布模型权重
   - 支持文本、图像和视频输入，百万 token 上下文，约 428B 总参数和 23B 激活参数
-  - 全模型采用稀疏注意力，并支持五档推理深度
+  - 各层均采用稀疏注意力，用 DSpark 替换此前的多 token 预测方案，支持五档推理深度
+  - API 默认输出上限为 128K，可提高到 512K
 sources:
-  - https://x.com/MiniMaxAgent/status/2104079819881517400
+  - https://x.com/MiniMax_Code/status/2104079819881517400
   - https://platform.minimax.io/docs/guides/text-generation
   - https://www.minimax.io/m-plan
   - https://www.minimax.io/blog/minimax-m31f
   - https://code.minimax.io/tools/m3.1-flash
   - https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash
-verified_at: 2026-11-24
-arch:
-  type: moe
-  total: 428
-  active: 23
-  source: https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash
+  - https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash/raw/main/config.json
+  - https://platform.minimax.io/docs/guides/text-models-matrix
+  - https://platform.minimax.io/docs/release-notes/models
+  - https://platform.minimax.io/docs/pricing/overview
+  - https://www.vals.ai/benchmarks/terminal-bench-4
+verified_at: 2026-12-29

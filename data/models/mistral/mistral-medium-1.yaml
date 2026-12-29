@@ -1,0 +1,34 @@
+id: mistral-medium-1
+name: Mistral Medium 1.0
+vendor: mistral
+family: mistral-medium
+tier: mid
+generation: "1"
+predecessor: null
+open_weights: false
+dates:
+  announced: 2023-12-11
+  ga: null
+  deprecated: 2024-11-30
+  retired: 2025-06-16
+specs:
+  context_window: 32000
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+  - 随 La Plateforme 首次公测推出，支持英、法、意、德、西五种语言和代码
+  - 后来使用的 mistral-medium-2312 和 mistral-medium-latest 指向同一款原型模型
+sources:
+  - https://mistral.ai/news/la-plateforme/
+  - https://docs.mistral.ai/resources/release-notes/2024-02-26-mistral-large-and-mistral-small-api-endpoints
+  - https://docs.mistral.ai/models/mistral-medium-1-0-23-12
+verified_at: 2026-12-29

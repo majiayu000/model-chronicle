@@ -9,24 +9,48 @@ open_weights: true
 dates:
   announced: 2023-08-03
   ga: 2023-08-03
-  deprecated: null
-  retired: null
+  deprecated: 2025-04-02
+  retired: 2025-05-08
 specs:
   context_window: 2048
   max_output: null
-  modalities_in:
-    - text
-  modalities_out:
-    - text
+  modalities_in: [text]
+  modalities_out: [text]
   knowledge_cutoff: null
-  params_b: null
+  params_b: 7
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
+arch:
+  type: dense
+  total: 7
+  layers: 32
+  heads: 32
+  d: 4096
+  vocab: 151851
+  source: https://huggingface.co/Qwen/Qwen-7B
+benchmarks:
+  - name: MMLU
+    score: 58.2
+    reported_by: vendor
+    source: https://github.com/QwenLM/Qwen
+    evaluation:
+      harness: 基础模型，官方仓库更新版，5-shot
+  - name: HumanEval
+    score: 29.9
+    reported_by: vendor
+    source: https://github.com/QwenLM/Qwen
+    evaluation:
+      harness: 基础模型，官方仓库更新版，0-shot
 highlights:
-  - 通义千问首批开源权重，与 Qwen-7B-Chat 同日发布于 ModelScope 和 Hugging Face
-  - 2023-09-25 更新版将上下文从 2048 扩展到 8192
+  - 2023 年 8 月 3 日与 Qwen-7B-Chat 同时在 ModelScope 和 Hugging Face 开放权重
+  - 首版上下文为 2,048 token，9 月 25 日更新至 8,192，后续可外推至 32K。架构和评测采用更新版
+  - 百炼已停用上下文为 7,500 token 的 qwen-7b-chat 接口，公开权重仍可下载
 sources:
   - https://github.com/QwenLM/Qwen
-verified_at: 2026-10-20
+  - https://qwenlm.github.io/blog/qwen/
+  - https://help.aliyun.com/zh/model-studio/model-depreciation
+  - https://huggingface.co/Qwen/Qwen-7B
+  - https://arxiv.org/pdf/2309.16609
+  - https://www.aliyun.com/notice/117139
+verified_at: 2026-12-29

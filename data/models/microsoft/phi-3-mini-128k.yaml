@@ -4,28 +4,56 @@ vendor: microsoft
 family: phi
 tier: small
 generation: 3 mini
-predecessor: null
+predecessor: phi-2
 open_weights: true
 dates:
-  announced: '2024-04-23'
-  ga: '2024-04-23'
+  announced: 2024-04-23
+  ga: 2024-04-23
   deprecated: null
-  retired: null
+  retired: 2025-08-30
 specs:
-  context_window: 128000
-  max_output: null
+  context_window: 131072
+  max_output: 4096
   modalities_in:
-  - text
+    - text
   modalities_out:
-  - text
-  knowledge_cutoff: null
+    - text
+  knowledge_cutoff: 2023-10
   params_b: 3.8
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
+arch:
+  type: dense
+  source: https://huggingface.co/microsoft/Phi-3-mini-128k-instruct/blob/main/config.json
+  layers: 32
+  d: 3072
+  heads: 32
+  kv: 32
+  vocab: 32064
+  tokens: 4.9
+benchmarks:
+  - name: MMLU
+    score: 69.7
+    reported_by: vendor
+    source: https://huggingface.co/microsoft/Phi-3-mini-128k-instruct
+    evaluation:
+      harness: 5-shot，2024 年 6 月版
+  - name: HumanEval
+    score: 60.4
+    reported_by: vendor
+    source: https://huggingface.co/microsoft/Phi-3-mini-128k-instruct
+    evaluation:
+      harness: 0-shot，2024 年 6 月版
 highlights:
-- Phi-3-mini 的长上下文开放权重版本
+  - 通过 LongRoPE 将上下文扩展至 128K，Azure 所列单次输出上限为 4,096 个 token
+  - 首版使用 3.3 万亿个训练 token，所列 4.9 万亿个训练 token 和评测结果对应 2024 年 6 月更新版
+  - Azure AI Foundry 于 2025 年 8 月 30 日停用该型号，微软仍提供模型权重
 sources:
-- https://azure.microsoft.com/en-us/blog/introducing-phi-3-redefining-whats-possible-with-slms/
-verified_at: '2026-09-26'
+  - https://azure.microsoft.com/en-us/blog/introducing-phi-3-redefining-whats-possible-with-slms/
+  - https://huggingface.co/microsoft/Phi-3-mini-128k-instruct
+  - https://huggingface.co/microsoft/Phi-3-mini-128k-instruct/blob/main/config.json
+  - https://arxiv.org/pdf/2404.14219v1
+  - https://learn.microsoft.com/en-us/azure/machine-learning/concept-models-featured?view=azureml-api-2
+  - https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/retired-models
+verified_at: 2026-12-29

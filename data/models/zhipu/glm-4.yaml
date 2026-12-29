@@ -1,0 +1,33 @@
+id: glm-4
+name: GLM-4
+vendor: zhipu
+family: glm
+tier: flagship
+generation: "4"
+predecessor: null
+open_weights: false
+dates:
+  announced: 2024-01-16
+  ga: null
+  deprecated: null
+  retired: null
+specs:
+  context_window: 128000
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+  - 在智谱技术开放日发布，首发型号为 GLM-4-0116
+  - All Tools 能自动规划任务，调用浏览器、代码解释器与图像生成工具
+sources:
+  - https://www.zhipuai.cn/zh/news/8
+  - https://www.zhipuai.cn/zh/news/86
+verified_at: 2026-12-29

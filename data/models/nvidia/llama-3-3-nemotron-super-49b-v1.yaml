@@ -1,0 +1,46 @@
+id: llama-3-3-nemotron-super-49b-v1
+name: Llama 3.3 Nemotron Super 49B v1
+vendor: nvidia
+family: nemotron
+tier: mid
+generation: Super v1
+predecessor: null
+open_weights: true
+reasoning: true
+dates:
+  announced: 2025-03-18
+  ga: 2025-03-18
+  deprecated: null
+  retired: null
+specs:
+  context_window: 131072
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 49
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/nvidia/Llama-3_3-Nemotron-Super-49B-v1/blob/main/config.json
+  layers: 80
+  d: 8192
+  vocab: 128256
+benchmarks:
+  - name: AIME 2025
+    score: 58.4
+    reported_by: vendor
+    source: https://huggingface.co/nvidia/Llama-3_3-Nemotron-Super-49B-v1
+    evaluation:
+      harness: pass@1
+      reasoning_effort: 开启推理
+highlights:
+  - 以 Llama 3.3 70B 为基础，经架构搜索和剪枝压缩到 49B，支持按需推理
+sources:
+  - https://huggingface.co/nvidia/Llama-3_3-Nemotron-Super-49B-v1
+  - https://huggingface.co/nvidia/Llama-3_3-Nemotron-Super-49B-v1/blob/main/config.json
+verified_at: 2026-12-29

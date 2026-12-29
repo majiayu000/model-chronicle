@@ -1,0 +1,65 @@
+id: mistral-5-flash
+name: Mistral 5 Flash
+vendor: mistral
+family: mistral-5
+tier: mid
+generation: "5"
+predecessor: null
+open_weights: true
+reasoning: true
+dates:
+  announced: 2026-12-17
+  ga: null
+  deprecated: null
+  retired: null
+specs:
+  context_window: 1000000
+  max_output: 256000
+  modalities_in:
+    - text
+    - image
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 422.1
+  pricing:
+    input_per_mtok: 0.21
+    output_per_mtok: 0.6
+price_history:
+  - observed_at: 2026-12-17
+    input_per_mtok: 0.21
+    output_per_mtok: 0.6
+    source: https://docs.mistral.ai/resources/release-notes/2026-12-17-mistral-5-nano-and-flash-public-preview
+    note: 公开预览首日的非缓存文本价
+  - observed_at: 2026-12-29
+    input_per_mtok: 0.21
+    output_per_mtok: 0.6
+    source: https://docs.mistral.ai/models/mistral-5-flash
+    note: 公开预览期间的标准文本价
+arch:
+  type: moe
+  total: 422.1
+  active: 24.1
+  mtp: true
+  layers: 92
+  d: 5632
+  heads: 32
+  kv: 1
+  vocab: 262144
+  experts: 512
+  topk: 10
+  shared: 1
+  source: https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview/raw/main/params.json
+benchmarks: []
+highlights:
+  - 适合跨多个步骤调用工具，能在长会话中处理编程任务
+  - 支持图文输入和三档推理强度，最大输出为 256K token
+  - 与 NVIDIA 联合预训练，公开预览时同步发布了 NemoChonk 权重
+sources:
+  - https://mistral.ai/news/mistral-5/
+  - https://docs.mistral.ai/resources/release-notes/2026-12-17-mistral-5-nano-and-flash-public-preview
+  - https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview
+  - https://docs.mistral.ai/models/mistral-5-flash
+  - https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview/raw/main/params.json
+  - https://docs.mistral.ai/inference/model-features
+verified_at: 2026-12-29

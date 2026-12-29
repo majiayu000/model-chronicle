@@ -10,7 +10,7 @@ reasoning: true
 dates:
   announced: 2025-03-25
   ga: 2025-06-17
-  deprecated: null
+  deprecated: 2026-11-02
   retired: null
 specs:
   context_window: 1048576
@@ -23,15 +23,57 @@ specs:
     - pdf
   modalities_out:
     - text
-  knowledge_cutoff: null
+  knowledge_cutoff: 2025-01
   params_b: null
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
-highlights: []
+price_history:
+  - observed_at: 2025-06-17
+    input_per_mtok: 1.25
+    output_per_mtok: 10
+    source: https://developers.googleblog.com/gemini-2-5-thinking-model-updates/
+    note: 正式版标准文本价，适用于输入不超过 200K token 的请求
+arch:
+  type: moe
+  source: https://arxiv.org/html/2507.06261v2
+benchmarks:
+  - name: SWE-bench Verified
+    score: 59.6
+    reported_by: vendor
+    source: https://arxiv.org/html/2507.06261v2
+    evaluation:
+      tools: true
+      harness: gemini-2.5-pro，Google 内部智能体，单次尝试，pass@1
+  - name: GPQA Diamond
+    score: 86.4
+    reported_by: vendor
+    source: https://arxiv.org/html/2507.06261v2
+    evaluation:
+      harness: gemini-2.5-pro，AI Studio 默认采样，单次尝试，pass@1
+  - name: AIME 2025
+    score: 88
+    reported_by: third_party
+    source: https://arxiv.org/html/2507.06261v2
+    evaluation:
+      harness: gemini-2.5-pro，MathArena 结果，由 Gemini 2.5 技术报告转引
+  - name: MMMU
+    score: 82
+    reported_by: vendor
+    source: https://arxiv.org/html/2507.06261v2
+    evaluation:
+      harness: gemini-2.5-pro，AI Studio 默认采样，单次尝试，pass@1
+highlights:
+  - 采用稀疏混合专家架构，支持多模态推理和可调的思考预算
+  - Google AI Studio 于 2026 年 11 月 2 日移除该选项，12 月 1 日起 Gemini API 旧端点转到 Gemini 3.8 Flash，按目标型号计费
 sources:
   - https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-model-thinking-updates-march-2025/
   - https://blog.google/products-and-platforms/products/gemini/gemini-2-5-model-family-expands/
   - https://ai.google.dev/gemini-api/docs/models/gemini-2.5-pro
-verified_at: 2026-09-25
+  - https://aistudio.google.com/docs/changelog
+  - https://aistudio.google.com/docs/deprecations
+  - https://developers.googleblog.com/gemini-2-5-thinking-model-updates/
+  - https://storage.googleapis.com/gweb-developer-goog-blog-assets/images/gemini_2-5_family_1-1__dark_dev.original.png
+  - https://aistudio.google.com/docs/models/gemini-2.5-pro
+  - https://arxiv.org/html/2507.06261v2
+verified_at: 2026-12-29

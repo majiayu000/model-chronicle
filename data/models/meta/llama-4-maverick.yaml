@@ -6,6 +6,24 @@ tier: mid
 generation: "4"
 predecessor: llama-3-2-11b-vision
 open_weights: true
+dates:
+  announced: 2025-04-05
+  ga: 2025-04-05
+  deprecated: null
+  retired: null
+specs:
+  context_window: 1048576
+  max_output: null
+  modalities_in:
+    - text
+    - image
+  modalities_out:
+    - text
+  knowledge_cutoff: 2024-08
+  params_b: 400
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
 arch:
   type: moe
   active: 17
@@ -20,43 +38,68 @@ arch:
   vision: early
   vocab: 202048
   interleave: true
-  source: https://github.com/meta-llama/llama-models/blob/main/models/llama4/MODEL_CARD.md
-dates:
-  announced: 2025-04-05
-  ga: 2025-04-05
-  deprecated: null
-  retired: null
-specs:
-  context_window: 1000000
-  max_output: null
-  modalities_in:
-    - text
-    - image
-  modalities_out:
-    - text
-  knowledge_cutoff: 2024-08
-  params_b: 400
-  pricing:
-    input_per_mtok: null
-    output_per_mtok: null
+  source: https://github.com/meta-pytorch/torchtune/blob/main/torchtune/models/llama4/_model_builders.py
 benchmarks:
   - name: MMMU
     score: 73.4
     reported_by: vendor
     source: https://github.com/meta-llama/llama-models/blob/main/models/llama4/MODEL_CARD.md
+    model_snapshot: Llama 4 Maverick（指令微调版）
+    evaluation:
+      harness: 指令微调版，0-shot，准确率
   - name: MMLU-Pro
     score: 80.5
     reported_by: vendor
     source: https://github.com/meta-llama/llama-models/blob/main/models/llama4/MODEL_CARD.md
+    model_snapshot: Llama 4 Maverick（指令微调版）
+    evaluation:
+      harness: 指令微调版，0-shot，宏平均准确率
   - name: GPQA Diamond
     score: 69.8
     reported_by: vendor
     source: https://github.com/meta-llama/llama-models/blob/main/models/llama4/MODEL_CARD.md
+    model_snapshot: Llama 4 Maverick（指令微调版）
+    evaluation:
+      harness: 指令微调版，0-shot，准确率
+  - name: MMLU-Pro
+    score: 81
+    reported_by: third_party
+    source: https://storage.googleapis.com/crfm-helm-public/capabilities/benchmark_output/runs/v1.2.0/mmlu_pro:subset=all,use_chain_of_thought=true,use_few_shot=false,model=meta_llama-4-maverick-17b-128e-instruct-fp8/stats.json
+    model_snapshot: meta/llama-4-maverick-17b-128e-instruct-fp8
+    evaluation:
+      benchmark_version: HELM Capabilities · MMLU-Pro test 固定 1,000 题（c29295d7）
+      tools: false
+      reasoning_effort: 0-shot，逐步推理，温度 1，top_p 1，最多 4096 token
+      harness: Stanford HELM Capabilities v1.15.0 · 同一提示，逐题 1 个回答，正则提取选项，按正确率计分
+    comparison_group: Stanford HELM · MMLU-Pro · 1000 题 · 4096 tokens
+  - name: IFEval
+    score: 85.77
+    reported_by: third_party
+    source: https://storage.googleapis.com/crfm-helm-public/capabilities/benchmark_output/runs/v1.2.0/ifeval:model=meta_llama-4-maverick-17b-128e-instruct-fp8/display_predictions.json
+    model_snapshot: meta/llama-4-maverick-17b-128e-instruct-fp8
+    evaluation:
+      benchmark_version: HELM Capabilities · IFEval 541 题（755bd85）
+      tools: false
+      reasoning_effort: 0-shot，直接作答，温度 0，top_p 1，最多 4096 token
+      harness: Stanford HELM Capabilities v1.15.0 · 每题 1 个回答，按逐题明细重算 prompt-level strict（全部指令通过的题数 / 541）
+    comparison_group: Stanford HELM · IFEval · 541 题 · 4096 tokens
+  - name: MMLU
+    score: 85.5
+    reported_by: vendor
+    source: https://github.com/meta-llama/llama-models/blob/main/models/llama4/MODEL_CARD.md
+    evaluation:
+      harness: 预训练版，5-shot，macro_avg/acc_char
+    model_snapshot: Llama 4 Maverick（预训练版）
 highlights:
-  - 首批 MoE 架构 Llama：17B 激活、128 专家、400B 总参数
-  - 原生多模态（早期融合），支持 1M 上下文
-  - 由 Llama 4 Behemoth 共蒸馏训练
+  - 采用 MoE 架构，激活 17B 参数，128 个路由专家，共 400B 参数
+  - 采用多模态早期融合，指令版上下文为 1,048,576 token，基础版为 262,144 token
+  - 通过蒸馏学习 Llama 4 Behemoth 的能力，交替使用稠密层与混合专家层
 sources:
   - https://ai.meta.com/blog/llama-4-multimodal-intelligence/
   - https://github.com/meta-llama/llama-models/blob/main/models/llama4/MODEL_CARD.md
-verified_at: 2026-09-25
+  - https://storage.googleapis.com/crfm-helm-public/capabilities/benchmark_output/runs/v1.2.0/mmlu_pro:subset=all,use_chain_of_thought=true,use_few_shot=false,model=meta_llama-4-maverick-17b-128e-instruct-fp8/stats.json
+  - https://storage.googleapis.com/crfm-helm-public/capabilities/benchmark_output/runs/v1.2.0/ifeval:model=meta_llama-4-maverick-17b-128e-instruct-fp8/display_predictions.json
+  - https://github.com/meta-llama/llama-models/blob/main/models/sku_types.py
+  - https://github.com/meta-pytorch/torchtune/blob/main/torchtune/models/llama4/_model_builders.py
+  - https://github.com/meta-pytorch/torchtune/blob/main/torchtune/models/llama4/_component_builders.py
+verified_at: 2026-12-29

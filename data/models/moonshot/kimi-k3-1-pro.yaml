@@ -13,11 +13,12 @@ dates:
   deprecated: null
   retired: null
 specs:
-  context_window: 1000000
-  max_output: null
+  context_window: 1048576
+  max_output: 1048576
   modalities_in:
     - text
     - image
+    - video
   modalities_out:
     - text
   knowledge_cutoff: null
@@ -29,13 +30,77 @@ arch:
   type: moe
   total: 2800
   active: 104
+  layers: 93
+  d: 7168
+  heads: 96
+  experts: 896
+  topk: 16
+  shared: 2
+  vocab: 163840
   source: https://huggingface.co/moonshotai/Kimi-K3.1-Pro
-benchmarks: []
+benchmarks:
+  - name: GPQA Diamond
+    score: 94.2
+    reported_by: vendor
+    source: https://huggingface.co/moonshotai/Kimi-K3.1-Pro
+    evaluation:
+      reasoning_effort: max
+      harness: temperature 1.0，top_p 0.95
+  - name: Terminal-Bench 4.0
+    score: 65.7
+    reported_by: vendor
+    source: https://huggingface.co/moonshotai/Kimi-K3.1-Pro
+    evaluation:
+      benchmark_version: Terminal-Bench 4.0
+      tools: true
+      reasoning_effort: max
+      harness: Claude Code，temperature 1.0，top_p 0.95
+  - name: Terminal-Bench 4.0
+    score: 63.636
+    reported_by: third_party
+    source: https://www.vals.ai/benchmarks/terminal-bench-4
+    model_snapshot: kimi/kimi-k3.1-pro
+    evaluation:
+      benchmark_version: Terminal-Bench 4.0 · 全部 66 题 · 4.0 验证器
+      tools: true
+      harness: Vals AI · mini-swe-agent · 仅 Bash · Harbor / Daytona · 每题 8 小时，无步数或费用上限，全部测试通过才计分 · 3 轮 pass@1 取平均（avg@3）
+      reasoning_effort: reasoning_effort=max，max_output_tokens=262144，temperature=1，top_p=0.95
+    comparison_group: Vals AI · Terminal-Bench 4.0 · Kimi K3 · max
+  - name: FrontierCode 2.0 Main
+    score: 17.51
+    reported_by: third_party
+    source: https://cognition.com/frontiercode
+    evaluation:
+      benchmark_version: FrontierCode 2.0 · Main 132 题 · 2026-11-11 重评后口径
+      tools: true
+      reasoning_effort: high
+      harness: Cognition · Devin CLI · 允许查询文档和报错，违规获取解答记零分 · 采用加权 Score，未核实逐型号重复次数
 highlights:
-  - 基于 Kimi K3 做大规模联合强化学习，提升编程、长程任务及 3D 创作能力
-  - 官方模型卡列出 2.8T 总参数、104B 激活参数，已公开权重
+  - 在 K3 上进行大规模联合强化学习，改进长程编程、3D 创作与金融建模
+  - 主干采用 69 层 Kimi Delta Attention 和 24 层门控稀疏注意力，官方 API 支持文本、图片和视频输入
+  - Highspeed 提供相同模型能力，输出速度约为标准版的 2 至 3 倍
+  - API 默认最多输出 131,072 token，可提高到 1,048,576，实际可用长度需扣除输入
 sources:
-  - https://www.moonshot.ai/ja
+  - https://www.kimi.com/en/blog/
   - https://www.kimi.com/en/blog/kimi-k3-1-pro
+  - https://www.kimi.com/news/kimi-k3-1-pro
+  - https://platform.kimi.com/docs/models
+  - https://www.kimi.com/code/docs/kimi-code/models.html
   - https://huggingface.co/moonshotai/Kimi-K3.1-Pro
-verified_at: 2026-11-24
+  - https://huggingface.co/moonshotai/Kimi-K3.1-Pro/raw/main/config.json
+  - https://platform.kimi.com/docs/pricing/chat
+  - https://platform.kimi.com/docs/api/models-overview
+  - https://platform.kimi.ai/docs/api/chat
+  - https://platform.kimi.ai/docs/pricing/chat
+  - https://www.vals.ai/benchmarks/terminal-bench-4
+  - https://cognition.com/frontiercode
+  - https://cognition.com/blog/frontier-code-2.0
+  - https://platform.kimi.com/docs/guide/use-kimi-vision-model
+  - https://platform.kimi.ai/docs/guide/kimi-k3-1-pro-quickstart
+verified_at: 2026-12-29
+price_history:
+  - observed_at: 2026-12-29
+    input_per_mtok: 2
+    output_per_mtok: 10
+    source: https://platform.kimi.ai/docs/pricing/chat
+    note: Kimi 国际站常规按量版标准文本价格，未使用缓存、高速版或批处理

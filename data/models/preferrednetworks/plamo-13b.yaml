@@ -1,0 +1,43 @@
+id: plamo-13b
+name: PLaMo-13B
+vendor: preferrednetworks
+family: plamo
+tier: flagship
+generation: 13B
+predecessor: null
+open_weights: true
+dates:
+  announced: 2023-09-28
+  ga: 2023-09-28
+  deprecated: null
+  retired: null
+specs:
+  context_window: 4096
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 13
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/pfnet/plamo-13b/blob/main/config.json
+  layers: 40
+  d: 5120
+  heads: 40
+  attn: GQA
+  vocab: 50432
+benchmarks: []
+highlights:
+  - 使用日英双语开放数据训练，按 Apache 2.0 许可开放权重
+  - 在 LLaMA 架构上引入分组查询注意力和并行层
+sources:
+  - https://www.preferred.jp/ja/news/pr20230928
+  - https://huggingface.co/pfnet/plamo-13b
+  - https://www.preferred.jp/ja/blog/tech/llm-plamo
+  - https://huggingface.co/pfnet/plamo-13b/blob/main/config.json
+verified_at: 2026-12-29

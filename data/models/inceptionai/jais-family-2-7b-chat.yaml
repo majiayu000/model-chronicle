@@ -1,0 +1,42 @@
+id: jais-family-2-7b-chat
+name: Jais-Family-2.7B-Chat
+vendor: inceptionai
+family: jais
+tier: small
+generation: "1"
+predecessor: null
+open_weights: true
+dates:
+  announced: 2024-08-05
+  ga: 2024-08-05
+  deprecated: null
+  retired: null
+specs:
+  context_window: 2048
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 2.7
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/inception42/jais-family-2p7b-chat
+benchmarks:
+  - name: MMLU
+    score: 32.7
+    reported_by: vendor
+    source: https://huggingface.co/inception42/jais-family-2p7b-chat
+    evaluation:
+      benchmark_version: 英语原版
+      harness: LM-harness，零样本
+highlights:
+  - 从头预训练的双语模型，聊天微调同时使用人工整理和合成的问答数据
+sources:
+  - https://inception42.ai/news/Jais-70B-Launch
+  - https://huggingface.co/inception42/jais-family-2p7b-chat
+verified_at: 2026-12-29

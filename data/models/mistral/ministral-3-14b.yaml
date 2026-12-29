@@ -1,0 +1,83 @@
+id: ministral-3-14b
+name: Ministral 3 14B
+vendor: mistral
+family: ministral
+tier: flagship
+generation: "3"
+predecessor: null
+open_weights: true
+reasoning: true
+dates:
+  announced: 2025-12-02
+  ga: 2025-12-02
+  deprecated: null
+  retired: null
+specs:
+  context_window: 256000
+  max_output: null
+  modalities_in:
+    - text
+    - image
+    - pdf
+  modalities_out:
+    - text
+  knowledge_cutoff: 2023-10
+  params_b: 14
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+price_history:
+  - observed_at: 2026-12-29
+    input_per_mtok: 0.2
+    output_per_mtok: 0.2
+    source: https://docs.mistral.ai/models/ministral-3-14b-25-12
+    note: 原厂托管 API 的标准文本价，推理版权重另行提供
+arch:
+  type: dense
+  layers: 40
+  d: 5120
+  heads: 32
+  kv: 8
+  vocab: 131072
+  source: https://huggingface.co/mistralai/Ministral-3-14B-Instruct-2512/raw/main/config.json
+benchmarks:
+  - name: AIME 2025
+    score: 85
+    reported_by: vendor
+    source: https://huggingface.co/mistralai/Ministral-3-14B-Instruct-2512
+    model_snapshot: Ministral 3 14B（推理版）
+    evaluation:
+      harness: 推理版
+  - name: AIME 2024
+    score: 89.8
+    reported_by: vendor
+    source: https://huggingface.co/mistralai/Ministral-3-14B-Instruct-2512
+    model_snapshot: Ministral 3 14B（推理版）
+    evaluation:
+      harness: 推理版
+  - name: GPQA Diamond
+    score: 71.2
+    reported_by: vendor
+    source: https://huggingface.co/mistralai/Ministral-3-14B-Instruct-2512
+    model_snapshot: Ministral 3 14B（推理版）
+    evaluation:
+      harness: 推理版
+  - name: MMLU
+    score: 79.4
+    reported_by: vendor
+    source: https://huggingface.co/mistralai/Ministral-3-14B-Instruct-2512
+    evaluation:
+      harness: 基础版，5-shot
+    model_snapshot: Ministral 3 14B（基础版）
+highlights:
+  - 该系列最大的图文模型，采用稠密架构，支持 256K 图文上下文
+  - 基础版、指令版和推理版分别提供权重，均支持图像输入
+sources:
+  - https://mistral.ai/news/mistral-3/
+  - https://docs.mistral.ai/resources/release-notes/2025-12-02-mistral-large-3-and-ministral-3-release
+  - https://docs.mistral.ai/models/ministral-3-14b-25-12
+  - https://huggingface.co/mistralai/Ministral-3-14B-Instruct-2512/raw/main/config.json
+  - https://huggingface.co/mistralai/Ministral-3-14B-Instruct-2512
+  - https://docs.mistral.ai/studio/document-processing/document-qna
+  - https://huggingface.co/mistralai/Ministral-3-14B-Instruct-2512/raw/main/SYSTEM_PROMPT.txt
+verified_at: 2026-12-29

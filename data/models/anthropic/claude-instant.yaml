@@ -1,0 +1,41 @@
+id: claude-instant
+name: Claude Instant
+vendor: anthropic
+family: instant
+tier: small
+generation: "1"
+predecessor: null
+open_weights: false
+dates:
+  announced: 2023-03-14
+  ga: 2023-03-14
+  deprecated: 2024-09-04
+  retired: 2024-11-06
+specs:
+  context_window: 100000
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: 1.63
+    output_per_mtok: 5.51
+price_history:
+  - observed_at: 2023-03-14
+    input_per_mtok: 1.63
+    output_per_mtok: 5.51
+    source: https://assets.claude.com/b0d46f8c8e2f4cca2833c17cb68435035c0bb5a9.pdf
+    note: 首发公告随附 Claude Instant 按量计费表
+benchmarks: []
+highlights:
+  - 与初代 Claude 同日推出，面向低延迟、高吞吐量的文本处理任务
+  - 首发价目表列出 9K 上下文，2023 年 5 月扩展到 100K token
+sources:
+  - https://www.anthropic.com/news/introducing-claude
+  - https://assets.claude.com/b0d46f8c8e2f4cca2833c17cb68435035c0bb5a9.pdf
+  - https://www.anthropic.com/news/100k-context-windows
+  - https://platform.claude.com/docs/en/about-claude/model-deprecations
+verified_at: 2026-12-29

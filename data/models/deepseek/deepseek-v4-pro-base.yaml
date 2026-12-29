@@ -1,0 +1,80 @@
+id: deepseek-v4-pro-base
+name: DeepSeek-V4-Pro-Base
+vendor: deepseek
+family: deepseek-v
+tier: flagship
+generation: "4"
+predecessor: null
+open_weights: true
+dates:
+  announced: 2026-04-24
+  ga: 2026-04-24
+  deprecated: null
+  retired: null
+specs:
+  context_window: 1000000
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 1600
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  layers: 61
+  d: 7168
+  heads: 128
+  vocab: 129280
+  type: moe
+  experts: 384
+  topk: 6
+  shared: 1
+  kv: 1
+  total: 1600
+  active: 49
+  source: https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro-Base/raw/main/config.json
+benchmarks:
+  - name: MMMLU
+    score: 90.3
+    reported_by: vendor
+    source: https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro/blob/0366e4e064385807ea86b088a5c6c878ff23343b/README.md
+    model_snapshot: DeepSeek-V4-Pro-Base
+    evaluation:
+      benchmark_version: MMMLU（5-shot，EM）
+  - name: HumanEval
+    score: 76.8
+    reported_by: vendor
+    source: https://arxiv.org/html/2606.19348v1
+    evaluation:
+      benchmark_version: HumanEval（Base，0-shot，Pass@1）
+      harness: V4 技术报告表 1，V4-Pro-Base 列
+    model_snapshot: DeepSeek-V4-Pro-Base
+  - name: MMLU
+    score: 90.1
+    reported_by: vendor
+    source: https://arxiv.org/html/2606.19348v1
+    evaluation:
+      benchmark_version: MMLU（Base，5-shot，EM）
+      harness: V4 技术报告表 1，V4-Pro-Base 列
+    model_snapshot: DeepSeek-V4-Pro-Base
+  - name: MMLU-Pro
+    score: 73.5
+    reported_by: vendor
+    source: https://arxiv.org/html/2606.19348v1
+    evaluation:
+      benchmark_version: MMLU-Pro（Base，5-shot，EM）
+      harness: V4 技术报告表 1，V4-Pro-Base 列
+    model_snapshot: DeepSeek-V4-Pro-Base
+highlights:
+  - 首轮预览时已单独开放的 1.6T 预训练权重，采用混合压缩注意力，每个 token 激活 49B 参数
+  - 此处仅记录可下载的基础权重，未沿用对话 API 的价格、输出限制或退役日期
+sources:
+  - https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro/blob/0366e4e064385807ea86b088a5c6c878ff23343b/README.md
+  - https://api-docs.deepseek.com/news/news260424/
+  - https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro-Base
+  - https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro-Base/raw/main/config.json
+  - https://arxiv.org/html/2606.19348v1
+verified_at: 2026-12-29

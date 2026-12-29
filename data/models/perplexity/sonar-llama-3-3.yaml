@@ -1,0 +1,41 @@
+id: sonar-llama-3-3
+name: Sonar (Llama 3.3 70B)
+vendor: perplexity
+family: sonar
+tier: mid
+generation: Llama 3.3
+predecessor: null
+open_weights: false
+dates:
+  announced: 2025-02-11
+  ga: 2025-02-11
+  deprecated: null
+  retired: null
+specs:
+  context_window: null
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 70
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks:
+  - name: MMLU
+    score: 87.1
+    reported_by: vendor
+    source: https://www.perplexity.ai/en-GB/hub/blog/meet-new-sonar
+    evaluation:
+      harness: 0-shot，Perplexity Labs 发布图 4
+highlights:
+  - 基于 Llama 3.3 70B Instruct 继续训练，侧重回答的准确性和可读性
+  - Perplexity Pro 用户可将它设为默认问答模型，另有 Sonar API
+  - 2026 年 9 月 27 日起旧接口停止支持，流式与同步请求分批转到 Agent API，异步请求停止服务
+sources:
+  - https://www.perplexity.ai/en-GB/hub/blog/meet-new-sonar
+  - https://www.perplexity.ai/en-GB/hub/blog/category/news?page=13
+  - https://docs.perplexity.ai/docs/agent-api/migrate-from-sonar/overview
+verified_at: 2026-12-29

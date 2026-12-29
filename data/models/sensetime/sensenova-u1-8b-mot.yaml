@@ -1,0 +1,37 @@
+id: sensenova-u1-8b-mot
+name: SenseNova-U1-8B-MoT
+vendor: sensetime
+family: sensenova-u
+tier: small
+generation: U1
+predecessor: null
+open_weights: true
+dates:
+  announced: 2026-04-27
+  ga: 2026-04-27
+  deprecated: null
+  retired: null
+specs:
+  context_window: 262144
+  max_output: null
+  modalities_in:
+    - text
+    - image
+  modalities_out:
+    - text
+    - image
+  knowledge_cutoff: null
+  params_b: 8
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+  - 通过 NEO-unify 架构在一个模型内处理图文理解、跨模态推理、图像生成和编辑。
+  - 语言主干配置的最大序列长度为 262144。
+sources:
+  - https://huggingface.co/sensenova/SenseNova-U1-8B-MoT
+  - https://huggingface.co/sensenova/SenseNova-U1-8B-MoT/blob/main/config.json
+  - https://github.com/OpenSenseNova/SenseNova-U1/blob/main/docs/u1_model.md
+  - https://github.com/OpenSenseNova/SenseNova-U1/blob/main/README.md
+verified_at: 2026-12-29

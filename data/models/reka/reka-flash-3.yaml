@@ -1,0 +1,72 @@
+id: reka-flash-3
+name: Reka Flash 3
+vendor: reka
+family: reka
+tier: mid
+generation: "3"
+predecessor: reka-flash
+open_weights: true
+reasoning: true
+dates:
+  announced: 2025-03-10
+  ga: null
+  deprecated: null
+  retired: null
+specs:
+  context_window: 32768
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 21
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+price_history:
+  - observed_at: 2026-12-29
+    input_per_mtok: 0.1
+    output_per_mtok: 0.2
+    source: https://developer.reka.ai/models/reka-flash-3
+    note: Reka Gateway 标准文本输入和输出费率，未计缓存折扣。
+arch:
+  type: dense
+  total: 21
+  layers: 44
+  heads: 64
+  kv: 8
+  d: 6144
+  vocab: 100352
+  source: https://huggingface.co/RekaAI/reka-flash-3/blob/main/config.json
+benchmarks:
+  - name: HumanEval
+    score: 96.3
+    reported_by: vendor
+    source: https://huggingface.co/RekaAI/reka-flash-3
+  - name: MMLU-Pro
+    score: 65
+    reported_by: vendor
+    source: https://huggingface.co/RekaAI/reka-flash-3
+  - name: AIME 2024
+    score: 70
+    reported_by: vendor
+    source: https://huggingface.co/RekaAI/reka-flash-3
+    evaluation:
+      harness: cons@64，按 64 次生成结果进行一致性投票
+  - name: AIME 2025
+    score: 50
+    reported_by: vendor
+    source: https://huggingface.co/RekaAI/reka-flash-3
+    evaluation:
+      harness: cons@64，按 64 次生成结果进行一致性投票
+highlights:
+  - 以研究预览形式开放权重，支持通用对话、代码生成、指令跟随和函数调用
+  - 通过结束推理标签控制思考长度，开放权重版的上下文为 32K
+  - Reka Gateway 的同名文本 API 标注为 64K 上下文
+sources:
+  - https://reka.ai/news/introducing-reka-flash
+  - https://huggingface.co/RekaAI/reka-flash-3
+  - https://huggingface.co/RekaAI/reka-flash-3/blob/main/config.json
+  - https://developer.reka.ai/models/reka-flash-3
+verified_at: 2026-12-29

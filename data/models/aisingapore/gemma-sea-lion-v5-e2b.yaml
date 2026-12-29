@@ -1,0 +1,46 @@
+id: gemma-sea-lion-v5-e2b
+name: Gemma-SEA-LION-v5-E2B
+vendor: aisingapore
+family: sea-lion
+tier: small
+generation: "5"
+predecessor: gemma-sea-lion-v4-5-e2b-it
+open_weights: true
+reasoning: true
+dates:
+  announced: 2026-11-18
+  ga: 2026-11-18
+  deprecated: null
+  retired: null
+specs:
+  context_window: 131072
+  max_output: null
+  modalities_in:
+    - text
+    - image
+    - audio
+    - video
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 5.1
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/aisingapore/Gemma-SEA-LION-v5-E2B/blob/main/config.json
+  layers: 35
+  d: 1536
+  heads: 8
+  kv: 1
+  vocab: 262144
+benchmarks: []
+highlights:
+  - 支持图像、音频和视频帧输入，可做语音识别、跨语言转写和图表理解
+  - 计入嵌入层后约 5.1B 参数，有效参数约 2.3B，默认开启思考
+sources:
+  - https://sea-lion.ai/blog/announcing-sea-lion-v5-our-largest-model-frontier-level-performance-and-open/
+  - https://huggingface.co/aisingapore/Gemma-SEA-LION-v5-E2B
+  - https://huggingface.co/aisingapore/Gemma-SEA-LION-v5-E2B/blob/main/config.json
+verified_at: 2026-12-29

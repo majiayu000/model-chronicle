@@ -1,0 +1,43 @@
+id: tinyswallow-1-5b-instruct
+name: TinySwallow-1.5B-Instruct
+vendor: sakanaai
+family: tinyswallow
+tier: small
+generation: 1.5B
+predecessor: null
+open_weights: true
+dates:
+  announced: 2025-01-30
+  ga: 2025-01-30
+  deprecated: null
+  retired: null
+specs:
+  context_window: 32768
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 1.5
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/SakanaAI/TinySwallow-1.5B-Instruct/blob/main/config.json
+  layers: 28
+  d: 1536
+  heads: 12
+  kv: 2
+  attn: GQA
+  vocab: 151936
+benchmarks: []
+highlights:
+  - 用 TAID 方法将 Qwen2.5 32B 指令模型的知识蒸馏至 1.5B
+  - 与 Swallow 团队合作开发，支持在手机或电脑上离线进行日语对话
+sources:
+  - https://sakana.ai/taid-jp/
+  - https://huggingface.co/SakanaAI/TinySwallow-1.5B-Instruct
+  - https://huggingface.co/SakanaAI/TinySwallow-1.5B-Instruct/blob/main/config.json
+verified_at: 2026-12-29

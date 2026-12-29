@@ -1,0 +1,39 @@
+id: plamo-2-1b
+name: PLaMo 2 1B
+vendor: preferrednetworks
+family: plamo
+tier: small
+generation: "2"
+predecessor: plamo-1-0-lite
+open_weights: true
+dates:
+  announced: 2025-01-14
+  ga: null
+  deprecated: null
+  retired: null
+specs:
+  context_window: null
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 1
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks:
+  - name: MMLU
+    score: 29
+    reported_by: vendor
+    source: https://www.preferred.jp/ja/blog/tech/plamo-2
+    evaluation:
+      harness: lm-evaluation-harness，default，5-shot，准确率
+highlights:
+  - 在同一模型中结合 Mamba 状态空间层与滑窗注意力
+  - 分两阶段使用 4 万亿个词元预训练，按 Apache 2.0 许可开放权重
+sources:
+  - https://www.preferred.jp/ja/blog/tech/plamo-2
+  - https://huggingface.co/pfnet/plamo-2-1b
+verified_at: 2026-12-29

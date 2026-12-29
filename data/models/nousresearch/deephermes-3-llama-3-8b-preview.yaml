@@ -1,0 +1,46 @@
+id: deephermes-3-llama-3-8b-preview
+name: DeepHermes 3 Llama 3 8B Preview
+vendor: nousresearch
+family: deephermes
+tier: mid
+generation: 3 Preview
+predecessor: null
+open_weights: true
+reasoning: true
+dates:
+  announced: 2025-02-14
+  ga: null
+  deprecated: null
+  retired: null
+specs:
+  context_window: 131072
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 8
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  total: 8
+  d: 4096
+  layers: 32
+  heads: 32
+  kv: 8
+  attn: GQA
+  vocab: 128256
+  source: https://huggingface.co/NousResearch/DeepHermes-3-Llama-3-8B-Preview/blob/main/config.json
+benchmarks: []
+highlights:
+  - 基于 Llama 3.1 8B，通过 R1 蒸馏加入长推理能力
+  - 可用系统提示在普通对话和深度推理之间切换，并保留工具调用能力
+sources:
+  - https://huggingface.co/NousResearch/DeepHermes-3-Llama-3-8B-Preview
+  - https://nousresearch.com/releases
+  - https://huggingface.co/collections/NousResearch/deephermes
+  - https://huggingface.co/NousResearch/DeepHermes-3-Llama-3-8B-Preview/blob/main/config.json
+verified_at: 2026-12-29

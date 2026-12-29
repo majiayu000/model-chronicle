@@ -1,0 +1,60 @@
+id: alice-ai-t5-35b-a0-6b-base
+name: AliceAI-T5-35B-A0.6B-Base
+vendor: yandex
+family: alice-ai
+tier: mid
+generation: T5
+predecessor: null
+open_weights: true
+dates:
+  announced: 2026-09-11
+  ga: 2026-09-11
+  deprecated: null
+  retired: null
+specs:
+  context_window: 131072
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 34.35
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  source: https://huggingface.co/yandex/AliceAI-T5-35B-A0.6B
+  d: 1536
+  experts: 512
+  topk: 8
+  vocab: 135040
+benchmarks:
+  - name: MMLU
+    score: 78.5
+    reported_by: vendor
+    source: https://huggingface.co/yandex/AliceAI-T5-35B-A0.6B
+    evaluation:
+      harness: 5-shot
+  - name: MMLU-Pro
+    score: 56.3
+    reported_by: vendor
+    source: https://huggingface.co/yandex/AliceAI-T5-35B-A0.6B
+    evaluation:
+      harness: 5-shot，CoT
+  - name: HumanEval
+    score: 69.3
+    reported_by: vendor
+    source: https://huggingface.co/yandex/AliceAI-T5-35B-A0.6B
+    evaluation:
+      harness: 5-shot
+highlights:
+  - 从头训练的通用预训练模型，用于开发 Alice 搜索问答系统，开放的是基础权重
+  - 由 16 层编码器和 12 层解码器组成，词嵌入共享，去重后约 34.35B 参数，支持 128K 上下文
+sources:
+  - https://habr.com/ru/companies/yandex/articles/1080654/
+  - https://huggingface.co/yandex/AliceAI-T5-35B-A0.6B
+  - https://huggingface.co/organizations/yandex/activity/models
+  - https://huggingface.co/yandex/AliceAI-T5-35B-A0.6B/blob/main/config.json
+verified_at: 2026-12-29

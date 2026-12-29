@@ -1,0 +1,41 @@
+id: internlm-xcomposer-7b
+name: InternLM-XComposer-7B
+vendor: internlm
+family: internlm-xcomposer
+tier: small
+generation: '1'
+predecessor: null
+open_weights: true
+dates:
+  announced: '2023-09-27'
+  ga: '2023-09-27'
+  deprecated: null
+  retired: null
+specs:
+  context_window: 2048
+  max_output: null
+  modalities_in:
+  - text
+  - image
+  modalities_out:
+  - text
+  knowledge_cutoff: null
+  params_b: 7
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+- 可根据指令撰写文章，生成配图说明并从候选图片中选择插图
+sources:
+- https://github.com/InternLM/InternLM-XComposer
+- https://huggingface.co/internlm/internlm-xcomposer-7b
+- https://huggingface.co/internlm/internlm-xcomposer-7b/blob/main/config.json
+verified_at: '2026-12-29'
+arch:
+  type: dense
+  source: https://huggingface.co/internlm/internlm-xcomposer-7b/blob/main/config.json
+  layers: 32
+  d: 4096
+  heads: 32
+  vocab: 103168

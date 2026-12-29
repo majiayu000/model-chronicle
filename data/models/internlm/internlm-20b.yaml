@@ -1,0 +1,54 @@
+id: internlm-20b
+name: InternLM-20B
+vendor: internlm
+family: internlm
+tier: mid
+generation: 1 Base
+predecessor: null
+open_weights: true
+dates:
+  announced: '2023-09-20'
+  ga: '2023-09-20'
+  deprecated: null
+  retired: null
+specs:
+  context_window: 4096
+  max_output: null
+  modalities_in:
+  - text
+  modalities_out:
+  - text
+  knowledge_cutoff: null
+  params_b: 20
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks:
+- name: MMLU
+  score: 62.05
+  reported_by: vendor
+  source: https://huggingface.co/internlm/internlm-20b
+  evaluation:
+    harness: OpenCompass
+- name: HumanEval
+  score: 25.61
+  reported_by: vendor
+  source: https://huggingface.co/internlm/internlm-20b
+  evaluation:
+    harness: OpenCompass
+highlights:
+- 首代扩展到 200 亿参数，公开基座权重
+- 默认配置为 4K，推理时可外推到 16K
+sources:
+- https://github.com/InternLM/InternLM
+- https://huggingface.co/internlm/internlm-20b
+- https://huggingface.co/internlm/internlm-20b/blob/main/config.json
+verified_at: '2026-12-29'
+arch:
+  type: dense
+  source: https://huggingface.co/internlm/internlm-20b/blob/main/config.json
+  layers: 60
+  d: 5120
+  heads: 40
+  kv: 40
+  vocab: 103168

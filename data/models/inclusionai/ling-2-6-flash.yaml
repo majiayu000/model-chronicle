@@ -1,0 +1,39 @@
+id: ling-2-6-flash
+name: Ling-2.6-flash
+vendor: inclusionai
+family: ling
+tier: mid
+generation: 2.6 Flash
+predecessor: ling-flash-2-0
+open_weights: true
+dates:
+  announced: 2026-04
+  ga: 2026-04
+  deprecated: null
+  retired: null
+specs:
+  context_window: 262144
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 104
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  active: 7.4
+  total: 104
+  source: https://huggingface.co/inclusionAI/Ling-2.6-flash
+benchmarks: []
+highlights:
+  - 把原有的分组查询注意力替换为混合线性注意力，控制指令回答长度。
+  - 官方部署指南使用 YaRN 将窗口从 128K 扩至 256K。
+sources:
+  - https://huggingface.co/inclusionAI/Ling-2.6-flash
+  - https://huggingface.co/inclusionAI/Ling-2.6-flash/commits/main
+  - https://huggingface.co/inclusionAI/Ling-2.6-flash/blob/main/config.json
+verified_at: 2026-12-29

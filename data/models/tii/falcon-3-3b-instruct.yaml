@@ -12,20 +12,86 @@ dates:
   deprecated: null
   retired: null
 specs:
-  context_window: null
+  context_window: 32768
   max_output: null
   modalities_in:
-  - text
+    - text
   modalities_out:
-  - text
+    - text
   knowledge_cutoff: null
   params_b: 3
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
+benchmarks:
+  - name: MMLU
+    score: 56.9
+    reported_by: vendor
+    source: https://huggingface.co/tiiuae/Falcon3-3B-Instruct
+    evaluation:
+      harness: lm-evaluation-harness，5-shot，对话模板及多轮示例，原始分数
+  - name: MMLU-Pro
+    score: 29.7
+    reported_by: vendor
+    source: https://huggingface.co/tiiuae/Falcon3-3B-Instruct
+    evaluation:
+      harness: lm-evaluation-harness，5-shot，对话模板及多轮示例，原始分数
+  - name: MMLU-Pro
+    score: 30.05
+    reported_by: third_party
+    source: https://huggingface.co/datasets/open-llm-leaderboard/results/raw/aa81ecc38fdc5708254b833923368970efdf5ef5/tiiuae/Falcon3-3B-Instruct/results_2024-12-16T10-39-46.958454.json
+    model_snapshot: tiiuae/Falcon3-3B-Instruct
+    evaluation:
+      benchmark_version: TIGER-Lab/MMLU-Pro · test 12,032 题 · HF 任务 v0.1
+      tools: false
+      reasoning_effort: 5-shot（validation 前 5 例），单次比较选项字母的对数似然，不生成推理文本
+      harness: HF Open LLM Leaderboard v2 · lm-eval a791d293 / Transformers 4.47.0 · BF16 · batch 16 · 模板 ac7498a3 · acc · ba2a83d9
+    comparison_group: HF v2 · MMLU-Pro · Falcon3 Instruct
+  - name: GPQA Diamond
+    score: 32.32
+    reported_by: third_party
+    source: https://huggingface.co/datasets/open-llm-leaderboard/results/raw/aa81ecc38fdc5708254b833923368970efdf5ef5/tiiuae/Falcon3-3B-Instruct/results_2024-12-16T10-39-46.958454.json
+    model_snapshot: tiiuae/Falcon3-3B-Instruct
+    evaluation:
+      benchmark_version: Idavidrein/gpqa · gpqa_diamond 全 198 题 · HF 任务 v1.0
+      tools: false
+      reasoning_effort: 0-shot，单次比较选项标签的对数似然，不生成推理文本
+      harness: HF Open LLM Leaderboard v2 · lm-eval a791d293 / Transformers 4.47.0 · BF16 · batch 16 · 模板 ac7498a3 · acc_norm · 182dd1d2
+    comparison_group: HF v2 · GPQA Diamond · Falcon3 Instruct
+  - name: IFEval
+    score: 65.43
+    reported_by: third_party
+    source: https://huggingface.co/datasets/open-llm-leaderboard/results/raw/aa81ecc38fdc5708254b833923368970efdf5ef5/tiiuae/Falcon3-3B-Instruct/results_2024-12-16T10-39-46.958454.json
+    model_snapshot: tiiuae/Falcon3-3B-Instruct
+    evaluation:
+      benchmark_version: wis-k/instruction-following-eval · train 541 题 · HF 任务 v2.0
+      tools: false
+      reasoning_effort: 0-shot，单次贪心生成，温度 0，最多 1,280 token
+      harness: HF Open LLM Leaderboard v2 · lm-eval a791d293 / Transformers 4.47.0 · BF16 · batch 16 · 模板 ac7498a3 · prompt-level strict · b8ce74a0
+    comparison_group: HF v2 · IFEval · Falcon3 Instruct
+  - name: IFEval
+    score: 68.3
+    reported_by: vendor
+    source: https://huggingface.co/tiiuae/Falcon3-3B-Instruct
+    evaluation:
+      harness: TII 内部 lm-evaluation-harness，使用对话模板，原始分数，未注明严格或宽松标准及汇总方式
 highlights:
-- 开放权重指令模型，覆盖英语、法语、西班牙语和葡萄牙语
+  - 由 Falcon3-7B-Base 剪枝并蒸馏而来，保留 22 层解码器和 32K 上下文
+  - 支持英语、法语、西班牙语和葡萄牙语对话
+  - 后训练使用 120 万条样本，涵盖对话、编程和函数调用
 sources:
-- https://www.tii.ae/news/falcon-3-uaes-technology-innovation-institute-launches-worlds-most-powerful-small-ai-models
-verified_at: '2026-09-30'
+  - https://www.tii.ae/news/falcon-3-uaes-technology-innovation-institute-launches-worlds-most-powerful-small-ai-models
+  - https://huggingface.co/blog/falcon3
+  - https://huggingface.co/tiiuae/Falcon3-3B-Instruct
+  - https://huggingface.co/tiiuae/Falcon3-3B-Instruct/blob/main/config.json
+  - https://huggingface.co/datasets/open-llm-leaderboard/results/raw/aa81ecc38fdc5708254b833923368970efdf5ef5/tiiuae/Falcon3-3B-Instruct/results_2024-12-16T10-39-46.958454.json
+verified_at: '2026-12-29'
+arch:
+  type: dense
+  source: https://huggingface.co/tiiuae/Falcon3-3B-Instruct/blob/main/config.json
+  layers: 22
+  d: 3072
+  heads: 12
+  kv: 4
+  attn: GQA
+  vocab: 131072

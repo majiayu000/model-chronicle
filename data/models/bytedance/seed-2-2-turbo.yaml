@@ -1,0 +1,39 @@
+id: seed-2-2-turbo
+name: Doubao Seed 2.2 Turbo
+vendor: bytedance
+family: seed
+tier: small
+generation: "2.2"
+predecessor: seed-2-1-turbo
+open_weights: false
+reasoning: true
+dates:
+  announced: 2026-12-16
+  ga: 2026-12
+  deprecated: null
+  retired: null
+specs:
+  context_window: 1048576
+  max_output: 262144
+  modalities_in:
+    - text
+    - image
+    - audio
+    - video
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+  - 12 月 16 日在火山引擎 FORCE 大会发布，较上代 Turbo 增加音频输入
+  - 支持长流程工具调用，可结合多模态材料处理游戏开发、三维建模与办公任务
+sources:
+  - https://docs.volcengine.com/docs/force/02-efficiency-growth-agent-foundation?lang=zh
+  - https://console.volcengine.com/ark/region%3Acn-beijing/docs/model-release-announcement
+  - https://console.volcengine.com/ark/region%3Acn-beijing/model/detail?Id=doubao-seed-2-2-turbo
+  - https://docs.volcengine.com/docs/ark/coze-seed-2-2-turbo?lang=zh
+verified_at: 2026-12-29

@@ -6,22 +6,13 @@ tier: small
 generation: "3.1"
 predecessor: llama-3-8b
 open_weights: true
-arch:
-  type: dense
-  layers: 32
-  d: 4096
-  heads: 32
-  kv: 8
-  attn: GQA
-  vocab: 128256
-  source: https://github.com/meta-llama/llama-models/blob/main/models/llama3_1/MODEL_CARD.md
 dates:
   announced: 2024-07-23
   ga: 2024-07-23
   deprecated: null
   retired: null
 specs:
-  context_window: 128000
+  context_window: 131072
   max_output: null
   modalities_in:
     - text
@@ -32,23 +23,40 @@ specs:
   pricing:
     input_per_mtok: null
     output_per_mtok: null
+arch:
+  type: dense
+  layers: 32
+  d: 4096
+  heads: 32
+  kv: 8
+  attn: GQA
+  vocab: 128256
+  source: https://github.com/meta-llama/llama-models/blob/main/models/sku_list.py
 benchmarks:
   - name: MMLU
     score: 69.4
     reported_by: vendor
     source: https://github.com/meta-llama/llama-models/blob/main/models/llama3_1/MODEL_CARD.md
+    evaluation:
+      harness: 指令微调版，5-shot，宏平均准确率
   - name: MMLU-Pro
     score: 48.3
     reported_by: vendor
     source: https://github.com/meta-llama/llama-models/blob/main/models/llama3_1/MODEL_CARD.md
+    evaluation:
+      harness: 指令微调版，5-shot CoT，宏平均准确率
   - name: HumanEval
     score: 72.6
     reported_by: vendor
     source: https://github.com/meta-llama/llama-models/blob/main/models/llama3_1/MODEL_CARD.md
+    evaluation:
+      harness: 指令微调版，0-shot，pass@1
   - name: GPQA Diamond
     score: 31.8
     reported_by: vendor
     source: https://github.com/meta-llama/llama-models/blob/main/models/llama3_3/MODEL_CARD.md
+    evaluation:
+      harness: 指令微调版，0-shot CoT，Llama 3.3 模型卡对照列
 highlights:
   - 上下文从 8K 扩展到 128K
   - 支持 8 种语言与工具调用
@@ -56,4 +64,7 @@ sources:
   - https://ai.meta.com/blog/meta-llama-3-1/
   - https://github.com/meta-llama/llama-models/blob/main/models/llama3_1/MODEL_CARD.md
   - https://github.com/meta-llama/llama-models/blob/main/models/llama3_3/MODEL_CARD.md
-verified_at: 2026-09-25
+  - https://github.com/meta-llama/llama-models/blob/main/models/sku_list.py
+  - https://github.com/meta-llama/llama-models/blob/main/models/sku_types.py
+  - https://arxiv.org/pdf/2407.21783
+verified_at: 2026-12-29

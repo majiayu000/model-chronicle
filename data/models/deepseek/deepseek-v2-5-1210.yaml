@@ -1,0 +1,46 @@
+id: deepseek-v2-5-1210
+name: DeepSeek-V2.5-1210
+vendor: deepseek
+family: deepseek-v
+tier: flagship
+generation: 2.5-1210
+predecessor: deepseek-v2-5
+open_weights: true
+dates:
+  announced: 2024-12-10
+  ga: 2024-12-10
+  deprecated: null
+  retired: null
+specs:
+  context_window: null
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 236
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  layers: 60
+  d: 5120
+  heads: 128
+  vocab: 102400
+  experts: 160
+  topk: 6
+  shared: 2
+  source: https://huggingface.co/deepseek-ai/DeepSeek-V2.5-1210/raw/main/config.json
+  total: 236
+benchmarks: []
+highlights:
+  - V2.5 系列最终版，独立发布权重并升级 deepseek-chat
+  - 改进数学、编程、写作及文件上传后的内容处理
+sources:
+  - https://api-docs.deepseek.com/news/news1210/
+  - https://huggingface.co/deepseek-ai/DeepSeek-V2.5-1210
+  - https://api-docs.deepseek.com/updates/
+  - https://huggingface.co/deepseek-ai/DeepSeek-V2.5-1210/raw/main/config.json
+verified_at: 2026-12-29

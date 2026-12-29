@@ -1,0 +1,43 @@
+id: llama-3-elyza-jp-8b
+name: Llama-3-ELYZA-JP-8B
+vendor: elyza
+family: elyza-jp
+tier: mid
+generation: Llama 3
+predecessor: elyza-japanese-llama-2-7b-instruct
+open_weights: true
+dates:
+  announced: 2024-06-26
+  ga: 2024-06-26
+  deprecated: null
+  retired: null
+specs:
+  context_window: 8192
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 8
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/elyza/Llama-3-ELYZA-JP-8B/blob/main/config.json
+  layers: 32
+  d: 4096
+  heads: 32
+  kv: 8
+  attn: GQA
+  vocab: 128256
+benchmarks: []
+highlights:
+  - 以 Llama 3 8B Instruct 为基础，补充日语预训练和指令微调
+  - 与 70B 同期发布，8B 版开放可商用权重
+sources:
+  - https://note.com/elyza/n/n360b6084fdbd
+  - https://huggingface.co/elyza/Llama-3-ELYZA-JP-8B
+  - https://huggingface.co/elyza/Llama-3-ELYZA-JP-8B/blob/main/config.json
+verified_at: 2026-12-29

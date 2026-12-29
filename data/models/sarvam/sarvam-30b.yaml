@@ -1,0 +1,88 @@
+id: sarvam-30b
+name: Sarvam 30B
+vendor: sarvam
+family: sarvam
+tier: mid
+generation: 30B
+predecessor: sarvam-m
+open_weights: true
+reasoning: true
+dates:
+  announced: 2026-02-18
+  ga: 2026-03-06
+  deprecated: 2026-08-18
+  retired: 2026-08-18
+specs:
+  context_window: 131072
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 30
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  source: https://huggingface.co/sarvamai/sarvam-30b/blob/main/config.json
+  layers: 19
+  d: 4096
+  heads: 64
+  kv: 4
+  vocab: 262144
+  attn: GQA
+  experts: 128
+  topk: 6
+  shared: 1
+  active: 2.4
+benchmarks:
+  - name: MMLU
+    score: 85.1
+    reported_by: vendor
+    source: https://huggingface.co/sarvamai/sarvam-30b
+    evaluation:
+      harness: temperature=1.0，top_p=1.0，最多生成 65,536 token
+  - name: MMLU-Pro
+    score: 80
+    reported_by: vendor
+    source: https://huggingface.co/sarvamai/sarvam-30b
+    evaluation:
+      harness: temperature=1.0，top_p=1.0，最多生成 65,536 token
+  - name: GPQA Diamond
+    score: 66.5
+    reported_by: vendor
+    source: https://huggingface.co/sarvamai/sarvam-30b
+    evaluation:
+      harness: temperature=1.0，top_p=1.0，最多生成 65,536 token
+  - name: AIME 2025
+    score: 88.3
+    reported_by: vendor
+    source: https://huggingface.co/sarvamai/sarvam-30b
+    evaluation:
+      harness: temperature=1.0，top_p=1.0，最多生成 65,536 token
+      tools: false
+  - name: HumanEval
+    score: 92.1
+    reported_by: vendor
+    source: https://huggingface.co/sarvamai/sarvam-30b
+    evaluation:
+      harness: temperature=1.0，top_p=1.0，最多生成 65,536 token
+  - name: SWE-bench Verified
+    score: 34
+    reported_by: vendor
+    source: https://huggingface.co/sarvamai/sarvam-30b
+    evaluation:
+      harness: temperature=0.5，top_p=1.0，最多生成 32,768 token
+highlights:
+  - 面向实时对话，采用分组查询注意力，每个 token 路由至 6 个专家，激活参数约 2.4B（不含嵌入层）
+  - 开放权重配置为 128K 上下文，原厂聊天 API 的 64K 版本已停用，官方建议迁移至 Sarvam 105B
+sources:
+  - https://www.sarvam.ai/blogs/sarvam-30b-105b
+  - https://huggingface.co/sarvamai/sarvam-30b
+  - https://huggingface.co/sarvamai/sarvam-30b/blob/main/config.json
+  - https://www.moneycontrol.com/news/business/startup/sarvam-ai-launches-30b-and-105b-models-says-105b-outperforms-deepseek-r1-and-gemini-flash-on-key-benchmarks-13834399.html
+  - https://docs.sarvam.ai/changelog/2026/8/18
+  - https://docs.sarvam.ai/api/getting-started/models/sarvam-30b
+verified_at: 2026-12-29

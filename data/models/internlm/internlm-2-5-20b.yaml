@@ -1,0 +1,47 @@
+id: internlm-2-5-20b
+name: InternLM2.5-20B
+vendor: internlm
+family: internlm
+tier: mid
+generation: 2.5 Base
+predecessor: internlm-2-20b
+open_weights: true
+dates:
+  announced: '2024-08-01'
+  ga: '2024-08-01'
+  deprecated: null
+  retired: null
+specs:
+  context_window: 262144
+  max_output: null
+  modalities_in:
+  - text
+  modalities_out:
+  - text
+  knowledge_cutoff: null
+  params_b: 20
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks:
+- name: MMLU
+  score: 74.25
+  reported_by: vendor
+  source: https://huggingface.co/internlm/internlm2_5-20b
+  evaluation:
+    harness: OpenCompass
+highlights:
+- 权重配置提供 256K 位置窗口，模型卡另报告 1M 长文本检索表现
+sources:
+- https://github.com/InternLM/InternLM
+- https://huggingface.co/internlm/internlm2_5-20b
+- https://huggingface.co/internlm/internlm2_5-20b/blob/main/config.json
+verified_at: '2026-12-29'
+arch:
+  type: dense
+  source: https://huggingface.co/internlm/internlm2_5-20b/blob/main/config.json
+  layers: 48
+  d: 6144
+  heads: 48
+  kv: 8
+  vocab: 92544

@@ -10,7 +10,7 @@ reasoning: true
 dates:
   announced: 2025-04-17
   ga: 2025-06-17
-  deprecated: null
+  deprecated: 2026-11-02
   retired: null
 specs:
   context_window: 1048576
@@ -20,6 +20,7 @@ specs:
     - image
     - video
     - audio
+    - pdf
   modalities_out:
     - text
   knowledge_cutoff: 2025-01
@@ -33,11 +34,53 @@ price_history:
     output_per_mtok: 2.5
     source: https://developers.googleblog.com/gemini-2-5-thinking-model-updates/
     note: 稳定版标准文本 API 价格；不回填早期预览版的分档发布价
-benchmarks: []
-highlights: []
+  - observed_at: 2026-03-03
+    input_per_mtok: 0.3
+    output_per_mtok: 2.5
+    source: https://deepmind.google/models/model-cards/gemini-3-1-flash-lite/
+    note: Gemini 3.1 Flash-Lite 模型卡中 2.5 Flash 的标准文本对照价，未使用缓存
+arch:
+  type: moe
+  source: https://arxiv.org/html/2507.06261v2
+benchmarks:
+  - name: SWE-bench Verified
+    score: 48.9
+    reported_by: vendor
+    source: https://arxiv.org/html/2507.06261v2
+    evaluation:
+      tools: true
+      harness: gemini-2.5-flash，Google 内部智能体，单次尝试，pass@1
+  - name: GPQA Diamond
+    score: 82.8
+    reported_by: vendor
+    source: https://arxiv.org/html/2507.06261v2
+    evaluation:
+      harness: gemini-2.5-flash，AI Studio 默认采样，单次尝试，pass@1
+  - name: AIME 2025
+    score: 72
+    reported_by: third_party
+    source: https://arxiv.org/html/2507.06261v2
+    evaluation:
+      harness: gemini-2.5-flash，MathArena 结果，由 Gemini 2.5 技术报告转引
+  - name: MMMU
+    score: 79.7
+    reported_by: vendor
+    source: https://arxiv.org/html/2507.06261v2
+    evaluation:
+      harness: gemini-2.5-flash，AI Studio 默认采样，单次尝试，pass@1
+highlights:
+  - 支持动态思考预算，稳定版合并思考与非思考两档输出价格
+  - Google AI Studio 于 2026 年 11 月 2 日移除该选项，12 月 1 日起 Gemini API 旧端点转到 Gemini 3.5 Flash-Lite，按目标型号计费
 sources:
   - https://blog.google/products-and-platforms/products/gemini/gemini-2-5-flash-preview/
   - https://blog.google/products-and-platforms/products/gemini/gemini-2-5-model-family-expands/
   - https://ai.google.dev/gemini-api/docs/models/gemini-2.5-flash
   - https://developers.googleblog.com/gemini-2-5-thinking-model-updates/
-verified_at: 2026-09-25
+  - https://aistudio.google.com/docs/changelog
+  - https://aistudio.google.com/docs/deprecations
+  - https://storage.googleapis.com/gweb-developer-goog-blog-assets/images/gemini_2-5_family_1-1__dark_dev.original.png
+  - https://aistudio.google.com/docs/models/gemini-2.5-flash
+  - https://arxiv.org/html/2507.06261v2
+  - https://docs.cloud.google.com/gemini/platform/models/gemini/2-5-flash
+  - https://deepmind.google/models/model-cards/gemini-3-1-flash-lite/
+verified_at: 2026-12-29

@@ -23,11 +23,45 @@ specs:
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
+benchmarks:
+- name: MMLU
+  score: 52.93
+  reported_by: vendor
+  source: https://github.com/baichuan-inc/Baichuan2/blob/b22c6a58639b62152a2ede8d2cd5d5c25236ade3/README.md
+  evaluation:
+    harness: 5-shot，官方量化效果表中的未量化对话版
+- name: MMLU
+  score: 50.1
+  reported_by: third_party
+  source: https://arxiv.org/html/2403.17297v1
+  evaluation:
+    harness: 5-shot，InternLM2 技术报告表 6
+- name: HumanEval
+  score: 17.7
+  reported_by: third_party
+  source: https://arxiv.org/html/2403.17297v1
+  evaluation:
+    harness: 4-shot，InternLM2 技术报告表 13
 highlights:
-- 开源中英双语对话模型
+- 基于百川二代基座对齐的中英双语对话模型，基座用 2.6 万亿个词元训练。
+- 语言主干使用旋转位置编码（RoPE），训练窗口为 4096 个词元。
 sources:
 - https://github.com/baichuan-inc/Baichuan-7B
 - https://github.com/baichuan-inc/Baichuan2
 - https://huggingface.co/baichuan-inc/Baichuan2-7B-Chat/blob/main/config.json
-verified_at: '2026-09-30'
+- https://huggingface.co/baichuan-inc/Baichuan2-7B-Chat
+- https://huggingface.co/baichuan-inc/Baichuan2-7B-Chat/blob/main/modeling_baichuan.py
+- https://arxiv.org/html/2309.10305v1
+- https://github.com/baichuan-inc/Baichuan2/blob/b22c6a58639b62152a2ede8d2cd5d5c25236ade3/README.md
+- https://arxiv.org/html/2403.17297v1
+verified_at: '2026-12-29'
+arch:
+  type: dense
+  source: https://huggingface.co/baichuan-inc/Baichuan2-7B-Chat/blob/main/config.json
+  layers: 32
+  d: 4096
+  heads: 32
+  vocab: 125696
+  kv: 32
+  attn: MHA
+  ctxTrain: 4096

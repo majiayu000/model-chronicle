@@ -27,10 +27,17 @@
     MMLU: 80,
     "MMLU-Pro": 70,
     "SWE-bench Verified": 50,
+    "SWE-bench Pro": 50,
     "AIME 2024": 70,
     "AIME 2025": 80,
     MMMU: 60,
     HumanEval: 85,
+    IFEval: 70,
+    "FrontierCode 2.0 Main": 50,
+    "Multilingual MMLU": 70,
+    MMMLU: 80,
+    "Terminal-Bench 4.0": 50,
+    "ARC-AGI-2": 50,
   };
   const blend = (m) => {
     const p = m.specs.pricing;
@@ -69,11 +76,11 @@
         n: models.filter((m) => MC.bench(m, b) != null).length,
         pick: () => set({ bench: b }),
       }));
-    const groupTabs = () =>
+    const groupTabs = (selected) =>
       MC.comparisonGroups(models, s.bench).map(([name, members]) => ({
         name,
         count: members.length,
-        on: name === MC.comparable(models, s.bench, s.groups?.[s.bench]).name,
+        on: name === selected,
         pick: () => set({ groups: { ...(s.groups || {}), [s.bench]: name } }),
       }));
     const out = {
@@ -85,7 +92,7 @@
     if (out.isCatchup) {
       const comparable = MC.comparable(models, s.bench, s.groups?.[s.bench]);
       const pts = comparable.models
-        .map((m) => ({ m, t: m.t, v: MC.bench(m, s.bench) }))
+        .map((m) => ({ m, t: m.t, v: MC.bench(m, s.bench, comparable.name) }))
         .sort((a, b) => a.t - b.t || b.v - a.v);
       const openPts = pts.filter((p) => p.m.open_weights),
         fr = [];
@@ -134,7 +141,7 @@
       const bestOpen = Math.max(-1, ...openPts.map((p) => p.v));
       out.cu = {
         tabs: tabs(),
-        groups: groupTabs(),
+        groups: groupTabs(comparable.name),
         bench: s.bench,
         rows,
         xTicks,
@@ -171,7 +178,12 @@
       const scored = comparable.models;
       const pts = scored
         .filter((m) => blend(m) != null)
-        .map((m) => ({ m, t: m.t, v: MC.bench(m, s.bench), p: blend(m) }))
+        .map((m) => ({
+          m,
+          t: m.t,
+          v: MC.bench(m, s.bench, comparable.name),
+          p: blend(m),
+        }))
         .sort((a, b) => a.t - b.t || a.p - b.p);
       const q = pts.filter((x) => x.v >= thr),
         fr = [];
@@ -197,7 +209,7 @@
         drop = first && last ? first.p / last.p : null;
       out.co = {
         tabs: tabs(),
-        groups: groupTabs(),
+        groups: groupTabs(comparable.name),
         bench: s.bench,
         thr,
         min: 20,
@@ -271,6 +283,22 @@
     }
 
     if (out.isLife) {
+      // Reserve room for scheduled retirements beyond the current calendar year.
+      const lastYear = Math.max(
+        endYear,
+        ...models.map((m) => Number(m.dates.retired?.slice(0, 4) || 0)),
+      );
+      const horizon = Date.UTC(lastYear + 1, 0, 1);
+      const pct = (t) =>
+        Math.max(0, Math.min(100, ((t - T0) / (horizon - T0)) * 100));
+      const todayPct = pct(TODAY);
+      const xTicks = Array.from(
+        { length: lastYear - startYear + 1 },
+        (_, i) => ({
+          y: startYear + i,
+          left: pct(Date.UTC(startYear + i, 0, 1)),
+        }),
+      ).filter((tick) => Math.abs(tick.left - todayPct) > 5);
       const T = (d) => (d ? MC.toTime(d) : null);
       const exact = (d) => d?.length === 10;
       // Month-only source dates confirm the event only once the month ends.
@@ -304,12 +332,12 @@
         )
         .map((m) => days(m.t, T(m.dates.retired)));
       const rows = [];
-      let lastV = null;
-      MC.VENDORS.forEach((v) =>
-        models
-          .filter((m) => m.vendor === v && (mode === "all" || st(m) === mode))
+      const visible = models.filter((m) => mode === "all" || st(m) === mode);
+      MC.VENDORS.forEach((v) => {
+        const vendorModels = visible.filter((m) => m.vendor === v);
+        vendorModels
           .sort((a, b) => a.t - b.t)
-          .forEach((m) => {
+          .forEach((m, index) => {
             const k = st(m),
               r = T(m.dates.retired),
               d = T(m.dates.deprecated),
@@ -317,16 +345,22 @@
             const depStart = reached(m.dates.deprecated) ? d : null,
               liveEnd = depStart ?? end;
             rows.push({
-              group: v !== lastV,
+              group: index === 0,
+              href: "#/detail/" + m.id,
               vendorLabel: MC.V[v].label,
-              vendorCount: models.filter((x) => x.vendor === v).length,
+              vendorCount: vendorModels.length,
               color: m.color,
               name: m.name,
               stLabel: ST[k][0],
               stColor: ST[k][1],
               left: pct(m.t),
               liveW: Math.max(0.3, pct(liveEnd) - pct(m.t)),
-              liveBg: k === "unknown" || k === "retired" ? "#858892" : m.color,
+              liveBg:
+                k === "unknown"
+                  ? "#858892"
+                  : k === "retired"
+                    ? "#44474f"
+                    : m.color,
               hasDep: depStart != null,
               depLeft: pct(depStart || 0),
               depW: pct(end) - pct(depStart || 0),
@@ -338,9 +372,8 @@
               schedAt: pct(r || 0),
               go: open(m.id),
             });
-            lastV = v;
-          }),
-      );
+          });
+      });
       const upcoming = models
         .filter((m) => m.dates.retired && !reached(m.dates.retired))
         .sort((a, b) => a.dates.retired.localeCompare(b.dates.retired))
@@ -352,10 +385,9 @@
           left: exact(m.dates.retired)
             ? days(TODAY, T(m.dates.retired)) + " 天"
             : "仅知月份",
-          hasNext: !!m.next,
-          noNext: !m.next,
-          nextName: m.next ? m.next.name : "",
-          goNext: m.next ? open(m.next.id) : null,
+          href: "#/detail/" + m.id,
+          notes: m.highlights,
+          sources: m.sources,
           go: open(m.id),
         }));
       out.li = {
@@ -375,7 +407,7 @@
         modes: [
           ["all", "全部"],
           ["unknown", "未核实"],
-          ["deprecated", "弃用中"],
+          ["deprecated", "已弃用"],
           ["retired", "已下线"],
         ].map(([k, label]) => ({
           label,

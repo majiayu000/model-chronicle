@@ -1,0 +1,42 @@
+id: llama-sea-lion-v3-8b-it
+name: Llama-SEA-LION-v3-8B-IT
+vendor: aisingapore
+family: sea-lion
+tier: small
+generation: "3"
+predecessor: sea-lion-v1-3b
+open_weights: true
+dates:
+  announced: 2024-12-19
+  ga: 2024-12-19
+  deprecated: null
+  retired: null
+specs:
+  context_window: 131072
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 8
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/aisingapore/Llama-SEA-LION-v3-8B-IT/blob/main/config.json
+  layers: 32
+  d: 4096
+  heads: 32
+  kv: 8
+  vocab: 128256
+  attn: GQA
+benchmarks: []
+highlights:
+  - 基于 Llama 3.1 8B，将上下文扩展到 128K，指令数据覆盖爪哇语和巽他语等东南亚语言
+sources:
+  - https://sea-lion.ai/blog/sea-lion-v3/
+  - https://huggingface.co/aisingapore/Llama-SEA-LION-v3-8B-IT
+  - https://huggingface.co/aisingapore/Llama-SEA-LION-v3-8B-IT/blob/main/config.json
+verified_at: 2026-12-29

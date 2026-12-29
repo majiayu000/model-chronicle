@@ -1,0 +1,43 @@
+id: command-light
+name: Command Light
+vendor: cohere
+family: command
+tier: small
+generation: Light
+predecessor: null
+open_weights: false
+dates:
+  announced: 2023-01-17
+  ga: 2023-04-26
+  deprecated: 2025-09-15
+  retired: null
+specs:
+  context_window: 4000
+  max_output: 4000
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+price_history:
+  - observed_at: 2026-12-29
+    input_per_mtok: 0.3
+    output_per_mtok: 0.6
+    source: https://cohere.com/pricing
+    note: Cohere 价格页仍列出的历史型号单价，原 API 已弃用。
+benchmarks: []
+highlights:
+  - 早期以 Command 的 medium 档提供，适合需要快速响应的对话应用
+  - 2023 年 4 月 26 日起，command-medium 的 API 和 SDK 名称改为 command-light
+  - 原厂已弃用此接口，建议迁往 2024 年 8 月版 Command R、R+ 或 Command A
+sources:
+  - https://docs.cohere.com/v2/changelog/command-model-nightly-available
+  - https://docs.cohere.com/changelog/model-names-are-changing
+  - https://docs.cohere.com/v2/docs/models
+  - https://docs.cohere.com/v2/docs/deprecations
+  - https://cohere.com/pricing
+verified_at: 2026-12-29

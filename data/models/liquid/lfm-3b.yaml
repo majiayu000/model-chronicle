@@ -1,0 +1,47 @@
+id: lfm-3b
+name: LFM-3B
+vendor: liquid
+family: lfm
+tier: mid
+generation: "1"
+predecessor: null
+open_weights: false
+dates:
+  announced: 2024-09-30
+  ga: null
+  deprecated: null
+  retired: null
+specs:
+  context_window: 32000
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 3.1
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://www.liquid.ai/blog/liquid-foundation-models-our-first-series-of-generative-ai-models
+benchmarks:
+  - name: MMLU
+    score: 66.16
+    reported_by: vendor
+    source: https://www.liquid.ai/blog/liquid-foundation-models-our-first-series-of-generative-ai-models
+    evaluation:
+      harness: 5-shot，预览版
+  - name: MMLU-Pro
+    score: 38.41
+    reported_by: vendor
+    source: https://www.liquid.ai/blog/liquid-foundation-models-our-first-series-of-generative-ai-models
+    evaluation:
+      harness: 5-shot，预览版
+highlights:
+  - 首批 Liquid Foundation Models 中面向端侧的 3.1B 稠密模型
+  - 在 Liquid Playground 开放预览，官方已标记该代弃用，未给出具体日期
+sources:
+  - https://www.liquid.ai/blog/liquid-foundation-models-our-first-series-of-generative-ai-models
+verified_at: 2026-12-29

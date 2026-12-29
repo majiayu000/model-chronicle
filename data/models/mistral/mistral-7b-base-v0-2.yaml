@@ -1,0 +1,33 @@
+id: mistral-7b-base-v0-2
+name: Mistral 7B Base v0.2
+vendor: mistral
+family: mistral-7b
+tier: small
+generation: v0.2
+predecessor: mistral-7b
+open_weights: true
+dates:
+  announced: 2024-03-23
+  ga: 2024-03-23
+  deprecated: null
+  retired: null
+specs:
+  context_window: 32000
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 7
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+  - 预训练基础版权重在 2024 年 3 月的黑客松公开，晚于同版本指令模型
+  - 公开日取自活动报道，并对照原厂模型页所链权重包的修改日期
+sources:
+  - https://docs.mistral.ai/models/mistral-7b-0-2
+  - https://www.kdnuggets.com/mistral-7b-v02-fine-tuning-mistral-new-open-source-llm-with-hugging-face
+verified_at: 2026-12-29

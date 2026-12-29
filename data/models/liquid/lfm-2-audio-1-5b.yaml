@@ -1,0 +1,45 @@
+id: lfm-2-audio-1-5b
+name: LFM2-Audio-1.5B
+vendor: liquid
+family: lfm-audio
+tier: small
+generation: "2"
+predecessor: null
+open_weights: true
+dates:
+  announced: 2025-10-01
+  ga: 2025-10-01
+  deprecated: null
+  retired: null
+specs:
+  context_window: 32768
+  max_output: null
+  modalities_in:
+    - text
+    - audio
+  modalities_out:
+    - text
+    - audio
+  knowledge_cutoff: null
+  params_b: 1.5
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/LiquidAI/LFM2-Audio-1.5B/blob/main/config.json
+  layers: 16
+  d: 2048
+  heads: 32
+  kv: 8
+  vocab: 65536
+benchmarks: []
+highlights:
+  - 支持在同一段对话中交替用语音和文字提问，模型可流式输出文本和语音
+  - Liquid 已停止维护，权重仍可下载，官方建议使用 LFM3-Audio-2B
+sources:
+  - https://www.liquid.ai/blog/lfm2-audio-an-end-to-end-audio-foundation-model
+  - https://huggingface.co/LiquidAI/LFM2-Audio-1.5B
+  - https://huggingface.co/LiquidAI/LFM2-Audio-1.5B/blob/main/config.json
+  - https://docs.liquid.ai/lfm/help/deprecations
+verified_at: 2026-12-29

@@ -1,0 +1,72 @@
+id: openpangu-embedded-7b
+name: openPangu-Embedded-7B
+vendor: huawei
+family: openpangu-embedded
+tier: mid
+generation: 7B
+predecessor: null
+open_weights: true
+reasoning: true
+dates:
+  announced: 2025-06-30
+  ga: 2025-08
+  deprecated: null
+  retired: null
+specs:
+  context_window: 32768
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 7
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  layers: 34
+  attn: GQA
+  heads: 32
+  kv: 8
+  total: 7
+  source: https://gitcode.com/openpangu/openpangu-embedded-7b-model
+benchmarks:
+  - name: MMLU-Pro
+    score: 76.32
+    reported_by: vendor
+    source: https://gitcode.com/openpangu/openpangu-embedded-7b-model
+    evaluation:
+      reasoning_effort: 慢思考
+      harness: Exact Match
+  - name: GPQA Diamond
+    score: 70.54
+    reported_by: vendor
+    source: https://gitcode.com/openpangu/openpangu-embedded-7b-model
+    evaluation:
+      reasoning_effort: 慢思考
+      harness: Avg@4
+  - name: AIME 2024
+    score: 71.57
+    reported_by: vendor
+    source: https://gitcode.com/openpangu/openpangu-embedded-7b-model
+    evaluation:
+      reasoning_effort: 慢思考
+      harness: Avg@16
+  - name: AIME 2025
+    score: 58.24
+    reported_by: vendor
+    source: https://gitcode.com/openpangu/openpangu-embedded-7b-model
+    evaluation:
+      reasoning_effort: 慢思考
+      harness: Avg@16
+highlights:
+  - 6 月宣布开放计划，官方仓库在 8 月上传权重。70 亿参数不含词嵌入层。
+  - 采用 34 层稠密网络，支持快慢思考。
+sources:
+  - https://gitcode.com/openpangu/openpangu-embedded-7b-model
+  - https://www.huawei.com/cn/news/2025/7/pangu-opensource
+  - https://gitcode.com/openpangu/openpangu-embedded-7b-model/commits/main
+  - https://huggingface.co/openpangu/openPangu-Embedded-7B-model/blob/main/config.json
+verified_at: 2026-12-29

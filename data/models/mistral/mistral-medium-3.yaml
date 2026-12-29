@@ -3,30 +3,66 @@ name: Mistral Medium 3
 vendor: mistral
 family: mistral-medium
 tier: mid
-generation: '3'
-predecessor: null
+generation: "3"
+predecessor: mistral-medium-1
 open_weights: false
 dates:
-  announced: '2025-05-07'
-  ga: '2025-05-07'
-  deprecated: null
-  retired: null
+  announced: 2025-05-07
+  ga: 2025-05-07
+  deprecated: 2026-05-22
+  retired: 2026-08-31
 specs:
-  context_window: null
+  context_window: 128000
   max_output: null
   modalities_in:
-  - text
-  - image
+    - text
+    - image
+    - pdf
   modalities_out:
-  - text
+    - text
   knowledge_cutoff: null
   params_b: null
   pricing:
-    input_per_mtok: null
-    output_per_mtok: null
-benchmarks: []
+    input_per_mtok: 0.4
+    output_per_mtok: 2
+price_history:
+  - observed_at: 2025-07-10
+    input_per_mtok: 0.4
+    output_per_mtok: 2
+    source: https://mistral.ai/news/devstral-2507/
+    note: Devstral Medium 公告明确同时列出 Medium 3 的标准价
+benchmarks:
+  - name: HumanEval
+    score: 92.1
+    reported_by: vendor
+    source: https://mistral.ai/news/mistral-medium-3/
+    evaluation:
+      harness: Mistral 内部评测，0-shot
+  - name: GPQA Diamond
+    score: 57.1
+    reported_by: vendor
+    source: https://mistral.ai/news/mistral-medium-3/
+    evaluation:
+      harness: Mistral 内部评测，5-shot CoT
+  - name: MMLU-Pro
+    score: 77.2
+    reported_by: vendor
+    source: https://mistral.ai/news/mistral-medium-3/
+    evaluation:
+      harness: Mistral 内部评测，5-shot CoT
+  - name: MMMU
+    score: 66.1
+    reported_by: vendor
+    source: https://mistral.ai/news/mistral-medium-3/
+    evaluation:
+      harness: Mistral 内部评测，0-shot
 highlights:
-- 面向企业代码与多模态任务的均衡档
+  - 支持 128K 图文上下文，面向编程和企业文档理解
+  - 支持云上和企业内网部署，也可按业务需求继续训练
 sources:
-- https://mistral.ai/news/mistral-medium-3/
-verified_at: '2026-09-26'
+  - https://mistral.ai/news/mistral-medium-3/
+  - https://docs.mistral.ai/resources/release-notes/2025-05-07-mistral-medium-3-release
+  - https://docs.mistral.ai/models/mistral-medium-3-25-05
+  - https://mistral.ai/news/devstral-2507/
+  - https://docs.mistral.ai/studio/document-processing/document-qna
+verified_at: 2026-12-29

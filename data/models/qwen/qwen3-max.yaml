@@ -8,29 +8,47 @@ predecessor: qwen3-235b-a22b
 open_weights: false
 reasoning: false
 dates:
-  announced: 2025-09-23
+  announced: 2025-09-05
   ga: 2025-09-23
-  deprecated: null
-  retired: null
+  deprecated: 2026-06-08
+  retired: 2026-10-10
 specs:
   context_window: null
   max_output: null
-  modalities_in:
-    - text
-  modalities_out:
-    - text
+  modalities_in: [text]
+  modalities_out: [text]
   knowledge_cutoff: null
   params_b: null
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
+arch:
+  type: moe
+  source: https://www.alibabacloud.com/blog/qwen3-max-just-scale-it_602621
+benchmarks:
+  - name: SWE-bench Verified
+    score: 69.6
+    reported_by: vendor
+    source: https://www.alibabacloud.com/blog/qwen3-max-just-scale-it_602621
+    evaluation:
+      reasoning_effort: Instruct 非思考模式
+  - name: AIME 2025
+    score: 81.6
+    reported_by: vendor
+    source: https://www.alibabacloud.com/blog/qwen3-max-just-scale-it_602621
+    evaluation:
+      reasoning_effort: Instruct 非思考模式
 highlights:
-  - 云栖大会发布，官方称参数超过 1 万亿，是阿里最大的语言模型
-  - 发布时公开 Instruct 非思考版，可通过 Qwen Chat 和阿里云 API 使用
-  - 百炼北京地区 2025-09-23 正式发布，国际及全球地区与 Qwen 发布文为 2025-09-24
+  - 9 月 5 日上线预览版，9 月 23 日在百炼北京正式发布，国际及全球部署于次日开放
+  - 首个正式版为非思考的 Instruct 模型，采用混合专家架构，参数超过 1 万亿，预训练使用 36 万亿 token
+  - 百炼 2026 年 6 月 8 日宣布停用 qwen3-max，后将停服日延至 10 月 10 日
 sources:
   - https://www.alibabacloud.com/blog/602560
   - https://help.aliyun.com/zh/model-studio/newly-released-models
   - https://qwen.ai/blog?from=research.latest-advancements-list&id=241398b9cd6353de490b0f82806c7848c5d2777d
-verified_at: 2026-10-27
+  - https://help.aliyun.com/zh/model-studio/model-depreciation
+  - https://www.alibabacloud.com/help/en/model-studio/model-depreciation
+  - https://www.alibabacloud.com/blog/qwen3-max-just-scale-it_602621
+  - https://www.aliyun.com/notice/118344
+  - https://www.aliyun.com/notice/118420
+verified_at: 2026-12-29

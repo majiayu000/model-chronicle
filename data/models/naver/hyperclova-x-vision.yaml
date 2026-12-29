@@ -1,0 +1,33 @@
+id: hyperclova-x-vision
+name: HyperCLOVA X Vision
+vendor: naver
+family: hyperclova-x
+tier: mid
+generation: Vision
+predecessor: null
+open_weights: false
+dates:
+  announced: 2024-08-22
+  ga: null
+  deprecated: null
+  retired: null
+specs:
+  context_window: null
+  max_output: null
+  modalities_in:
+    - text
+    - image
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+  - 在对话中结合图像和文字理解用户请求，可分析照片中的内容
+sources:
+  - https://www.navercorp.com/media/pressReleasesDetail?seq=31982
+  - https://www.navercorp.com/en/media/pressReleasesDetail?seq=32319
+verified_at: 2026-12-29

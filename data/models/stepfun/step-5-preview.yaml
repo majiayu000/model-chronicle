@@ -1,42 +1,66 @@
 id: step-5-preview
-name: Step 5 Preview
+name: Step 5
 vendor: stepfun
 family: step
 tier: flagship
-generation: '5'
+generation: "5"
 predecessor: step-3
 open_weights: false
+reasoning: true
 dates:
-  announced: '2026-09-20'
-  ga: null
+  announced: 2026-09-20
+  ga: 2026-12-01
   deprecated: null
   retired: null
 specs:
   context_window: 1000000
   max_output: 64000
   modalities_in:
-  - text
-  - image
-  - video
+    - text
+    - image
+    - video
   modalities_out:
-  - text
+    - text
   knowledge_cutoff: null
   params_b: 600
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
-highlights:
-- 预览模型，支持百万 token 上下文和图像、视频输入
-- 截至核查日尚未公开权重；日期采用 Vercel 分发平台记录
-sources:
-- https://www.stepfun.com/step-5-preview
-- https://vercel.com/ai-gateway/models/step-5-preview
-- https://platform.stepfun.ai/docs/en/guides/models/step-5-preview
-verified_at: '2026-09-30'
-reasoning: true
+price_history:
+  - observed_at: 2026-12-29
+    input_per_mtok: 1
+    output_per_mtok: 2.7
+    source: https://platform.stepfun.ai/docs/en/guides/pricing/details
+    note: 国际站 step-5 标准按量价，非缓存输入含写入，输出含推理过程
 arch:
   type: moe
   total: 600
   active: 27
-  source: https://www.stepfun.com/step-5-preview
+  source: https://huggingface.co/stepfun-ai/Step-5-Preview
+benchmarks:
+  - name: Terminal-Bench 4.0
+    score: 31.818
+    reported_by: third_party
+    source: https://www.vals.ai/benchmarks/terminal-bench-4
+    model_snapshot: stepfun/step-5-preview
+    evaluation:
+      benchmark_version: Terminal-Bench 4.0 · 全部 66 题 · 4.0 验证器
+      tools: true
+      harness: Vals AI · mini-swe-agent · 仅 Bash · Harbor / Daytona · 每题 8 小时，无步数或费用上限，全部测试通过才计分 · 3 轮 pass@1 取平均（avg@3） · temperature、top_p 未列数值
+highlights:
+  - 9 月 20 日发布 Preview，12 月 1 日正式版以 step-5 开放调用
+  - 沿用预览版的稀疏 MoE 架构，正式版提供五档推理强度
+  - 公开权重对应 Step 5 Preview，权重卡标注最高 1M 输出，正式版 API 的输出上限为 64K
+  - 12 月 18 日仅 Step Plan 停用预览 ID，按量付费的预览 API 不受影响
+sources:
+  - https://www.stepfun.com/step-5-preview
+  - https://vercel.com/ai-gateway/models/step-5-preview
+  - https://platform.stepfun.ai/docs/en/guides/models/step-5-preview
+  - https://www.stepfun.com/news/step-5-preview
+  - https://www.stepfun.com/news/step-5
+  - https://platform.stepfun.ai/docs/en/guides/models/step-5
+  - https://platform.stepfun.ai/docs/en/announcements/step-5-preview-retirement
+  - https://huggingface.co/stepfun-ai/Step-5-Preview
+  - https://platform.stepfun.ai/docs/en/guides/pricing/details
+  - https://www.vals.ai/benchmarks/terminal-bench-4
+verified_at: 2026-12-29

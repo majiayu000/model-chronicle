@@ -1,0 +1,43 @@
+id: gemma-sea-lion-v4-27b-it
+name: Gemma-SEA-LION-v4-27B-IT
+vendor: aisingapore
+family: sea-lion
+tier: flagship
+generation: "4"
+predecessor: llama-sea-lion-v3-5-70b-r
+open_weights: true
+dates:
+  announced: 2025-08-25
+  ga: 2025-08-25
+  deprecated: null
+  retired: null
+specs:
+  context_window: 131072
+  max_output: null
+  modalities_in:
+    - text
+    - image
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 27
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/aisingapore/Gemma-SEA-LION-v4-27B-IT/blob/main/config.json
+  layers: 62
+  d: 5376
+  heads: 32
+  kv: 16
+  attn: GQA
+benchmarks: []
+highlights:
+  - SEA-LION 首次支持图文输入，可对区域文档和图像进行问答
+  - 基于 Gemma 3 27B，支持函数调用和 128K 上下文
+sources:
+  - https://sea-lion.ai/blog/sea-lion-v4-multimodal/
+  - https://huggingface.co/aisingapore/Gemma-SEA-LION-v4-27B-IT
+  - https://huggingface.co/aisingapore/Gemma-SEA-LION-v4-27B-IT/blob/main/config.json
+verified_at: 2026-12-29

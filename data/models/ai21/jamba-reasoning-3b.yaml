@@ -1,0 +1,49 @@
+id: jamba-reasoning-3b
+name: Jamba Reasoning 3B
+vendor: ai21
+family: jamba
+tier: small
+generation: Reasoning 3B
+predecessor: null
+open_weights: true
+reasoning: true
+dates:
+  announced: 2025-10-08
+  ga: 2025-10-08
+  deprecated: null
+  retired: null
+specs:
+  context_window: 256000
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 3
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  total: 3
+  layers: 28
+  d: 2560
+  heads: 20
+  kv: 1
+  vocab: 65536
+  source: https://huggingface.co/ai21labs/AI21-Jamba-Reasoning-3B/blob/main/config.json
+benchmarks:
+  - name: MMLU-Pro
+    score: 61
+    reported_by: vendor
+    source: https://huggingface.co/ai21labs/AI21-Jamba-Reasoning-3B
+highlights:
+  - 由 26 层 Mamba 和 2 层注意力组成，支持本地长文档推理
+  - 以 Apache 2.0 许可开放，正式规格与模型卡标注 256K 窗口
+sources:
+  - https://www.ai21.com/blog/introducing-jamba-reasoning-3b/
+  - https://huggingface.co/ai21labs/AI21-Jamba-Reasoning-3B
+  - https://docs.ai21.com/changelog
+  - https://huggingface.co/ai21labs/AI21-Jamba-Reasoning-3B/blob/main/config.json
+verified_at: 2026-12-29

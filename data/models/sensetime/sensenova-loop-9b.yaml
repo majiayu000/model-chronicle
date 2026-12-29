@@ -1,0 +1,44 @@
+id: sensenova-loop-9b
+name: SenseNova-Loop-9B
+vendor: sensetime
+family: sensenova-loop
+tier: small
+generation: Loop
+predecessor: null
+open_weights: true
+reasoning: true
+dates:
+  announced: 2026-10-31
+  ga: 2026-11-17
+  deprecated: null
+  retired: null
+specs:
+  context_window: 524288
+  max_output: null
+  modalities_in:
+    - text
+    - image
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 9
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  layers: 32
+  d: 4096
+  heads: 16
+  kv: 4
+  total: 9
+  source: https://huggingface.co/sensenova/SenseNova-Loop-9B
+benchmarks: []
+highlights:
+  - 32 层解码器重复执行其中 24 层，每次前向传播共执行 56 层。实际权重约 90 亿参数。
+  - 同时采用线性注意力与全注意力，支持 512K 图文上下文和可切换的思考模式。
+sources:
+  - https://huggingface.co/sensenova/SenseNova-Loop-9B
+  - https://huggingface.co/sensenova/SenseNova-Loop-9B/blob/main/config.json
+  - https://github.com/OpenSenseNova/SenseNova-Loop/blob/main/README.md
+verified_at: 2026-12-29

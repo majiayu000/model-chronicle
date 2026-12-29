@@ -1,0 +1,62 @@
+id: rnj-1-instruct
+name: Rnj-1 Instruct
+vendor: essentialai
+family: rnj
+tier: flagship
+generation: "1"
+predecessor: null
+open_weights: true
+dates:
+  announced: 2025-12-05
+  ga: 2025-12-08
+  deprecated: null
+  retired: null
+specs:
+  context_window: 32768
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 8.3
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  total: 8.3
+  layers: 32
+  d: 4096
+  heads: 32
+  kv: 8
+  vocab: 128256
+  tokens: 8.4
+  source: https://huggingface.co/EssentialAI/rnj-1-instruct
+benchmarks:
+  - name: GPQA Diamond
+    score: 38.9
+    reported_by: vendor
+    source: https://huggingface.co/EssentialAI/rnj-1-instruct
+  - name: AIME 2024
+    score: 53.3
+    reported_by: vendor
+    source: https://huggingface.co/EssentialAI/rnj-1-instruct
+  - name: AIME 2025
+    score: 43.3
+    reported_by: vendor
+    source: https://huggingface.co/EssentialAI/rnj-1-instruct
+  - name: SWE-bench Verified
+    score: 20.8
+    reported_by: vendor
+    source: https://huggingface.co/EssentialAI/rnj-1-instruct
+    evaluation:
+      harness: mini-swe-agent，bash-only
+highlights:
+  - 在 Rnj-1 基座上用 1,500 亿个 token 进行监督微调，支持交互式数据分析、工具调用和代码补全
+  - 模型卡区分标准 32K 上下文与另外配置的 128K 外推实验
+sources:
+  - https://www.essential.ai/research/rnj-1
+  - https://huggingface.co/EssentialAI/rnj-1-instruct
+  - https://huggingface.co/EssentialAI/rnj-1-instruct/blob/main/config.json
+verified_at: 2026-12-29

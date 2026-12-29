@@ -18,17 +18,105 @@ specs:
   modalities_in:
     - text
     - image
+    - pdf
   modalities_out:
     - text
   knowledge_cutoff: 2024-06
   params_b: null
   pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+price_history:
+  - observed_at: 2026-12-29
     input_per_mtok: 1.1
     output_per_mtok: 4.4
-benchmarks: []
-highlights: []
+    source: https://developers.openai.com/api/docs/models/o4-mini
+    note: 原厂归档页在复核时列示的标准文本价，接口此前已下线，首发当天价格未核实
+benchmarks:
+  - name: SWE-bench Verified
+    score: 68.1
+    reported_by: vendor
+    source: https://openai.com/index/introducing-o3-and-o4-mini/
+    evaluation:
+      benchmark_version: SWE-bench Verified（477 题）
+      tools: true
+      reasoning_effort: high
+      harness: OpenAI 内部工具框架，pass@1，评测上下文上限为 256K
+  - name: GPQA Diamond
+    score: 81.4
+    reported_by: vendor
+    source: https://openai.com/index/introducing-o3-and-o4-mini/
+    evaluation:
+      benchmark_version: GPQA Diamond
+      tools: false
+      reasoning_effort: high
+  - name: AIME 2024
+    score: 93.4
+    reported_by: vendor
+    source: https://openai.com/index/introducing-o3-and-o4-mini/
+    evaluation:
+      benchmark_version: AIME 2024
+      tools: false
+      reasoning_effort: high
+  - name: AIME 2025
+    score: 92.7
+    reported_by: vendor
+    source: https://openai.com/index/introducing-o3-and-o4-mini/
+    evaluation:
+      benchmark_version: AIME 2025
+      tools: false
+      reasoning_effort: high
+  - name: MMMU
+    score: 81.6
+    reported_by: vendor
+    source: https://openai.com/index/introducing-o3-and-o4-mini/
+    evaluation:
+      benchmark_version: MMMU
+      reasoning_effort: high
+  - name: MMLU
+    score: 90.3
+    reported_by: vendor
+    source: https://github.com/openai/simple-evals/blob/245dba1f578c15e7ef1e7a040e99a4068436d3bb/README.md#benchmark-results
+    model_snapshot: o4-mini-high
+    evaluation:
+      benchmark_version: OpenAI simple-evals · mmlu.csv 英文全量（EN-US）
+      tools: false
+      reasoning_effort: 0-shot，提示逐步推理，high
+      harness: OpenAI simple-evals 245dba1f · Responses API，无系统提示 · 每题 1 次，正则提取选项后取准确率
+    comparison_group: OpenAI simple-evals · MMLU · o 系列 high
+  - name: HumanEval
+    score: 99.3
+    reported_by: vendor
+    source: https://github.com/openai/simple-evals/blob/245dba1f578c15e7ef1e7a040e99a4068436d3bb/README.md#benchmark-results
+    model_snapshot: o4-mini-high
+    evaluation:
+      benchmark_version: OpenAI HumanEval · human_eval.data.read_problems() 全量
+      tools: false
+      reasoning_effort: 0-shot，仅输出函数代码，high
+      harness: OpenAI simple-evals 245dba1f · Responses API，无系统提示 · 每题 5 次独立补全，以执行测试的平均通过率计分
+    comparison_group: OpenAI simple-evals · HumanEval · o 系列 high
+  - name: GPQA Diamond
+    score: 81.3
+    reported_by: vendor
+    source: https://github.com/openai/simple-evals/blob/245dba1f578c15e7ef1e7a040e99a4068436d3bb/README.md#benchmark-results
+    model_snapshot: o4-mini-high
+    evaluation:
+      benchmark_version: OpenAI simple-evals · gpqa_diamond.csv 全量
+      tools: false
+      reasoning_effort: 0-shot，提示逐步推理，high
+      harness: OpenAI simple-evals 245dba1f · Responses API，无系统提示 · 随机种子 0，每题 10 次打乱选项，正则提取答案后取准确率
+    comparison_group: OpenAI simple-evals · GPQA Diamond · o 系列 high
+highlights:
+  - 面向高频推理任务，可在思考过程中结合图像和工具
+  - API 停用时，官方建议改用 GPT-5.6 Terra
 sources:
   - https://openai.com/index/introducing-o3-and-o4-mini/
   - https://developers.openai.com/api/docs/models/o4-mini
   - https://developers.openai.com/api/docs/deprecations
+  - https://developers.openai.com/api/docs/guides/file-inputs
+  - https://arxiv.org/pdf/2508.10925
+  - https://github.com/openai/simple-evals
+  - https://github.com/openai/simple-evals/blob/245dba1f578c15e7ef1e7a040e99a4068436d3bb/README.md#benchmark-results
+  - https://community.openai.com/t/this-weeks-launches-o3-o4-mini-gpt-4-1-and-codex-cli/1230312
+  - https://developers.openai.com/api/docs/changelog
 verified_at: 2026-09-25

@@ -12,20 +12,37 @@ dates:
   deprecated: null
   retired: null
 specs:
-  context_window: null
+  context_window: 65536
   max_output: null
   modalities_in:
   - text
   modalities_out:
   - text
-  knowledge_cutoff: null
+  knowledge_cutoff: '2024-12'
   params_b: 7
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
+benchmarks:
+  - name: HumanEval
+    score: 49
+    reported_by: vendor
+    source: https://huggingface.co/allenai/Olmo-Hybrid-7B
+    model_snapshot: Olmo Hybrid 7B（基础版）
+    evaluation:
+      harness: 官方 Core model results 表的 HumanEval 单项，非 Olmo 3-Eval Code 汇总
+  - name: MMLU-Pro
+    score: 41.7
+    reported_by: vendor
+    source: https://huggingface.co/allenai/Olmo-Hybrid-7B
+    evaluation:
+      harness: Olmo Hybrid 基座，多项选择准确率
+    model_snapshot: Olmo Hybrid 7B（基础版）
 highlights:
-- 开放的混合循环网络与注意力基座模型
+- 32 层中每 3 层 Gated DeltaNet 后接 1 层全注意力，支持 64K 上下文
+- 公开预训练数据、训练代码和 7B 基座权重
 sources:
 - https://allenai.org/blog/olmohybrid
-verified_at: '2026-09-30'
+- https://huggingface.co/allenai/Olmo-Hybrid-7B
+- https://huggingface.co/allenai/Olmo-Hybrid-7B/blob/main/config.json
+verified_at: '2026-12-29'

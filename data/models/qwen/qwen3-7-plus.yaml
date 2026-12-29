@@ -1,0 +1,49 @@
+id: qwen3-7-plus
+name: Qwen3.7-Plus
+vendor: qwen
+family: qwen
+tier: mid
+generation: "3.7"
+predecessor: null
+open_weights: false
+reasoning: true
+dates:
+  announced: 2026-06-01
+  ga: 2026-06-01
+  deprecated: null
+  retired: null
+specs:
+  context_window: 1000000
+  max_output: 131072
+  modalities_in: [text, image, video]
+  modalities_out: [text]
+  knowledge_cutoff: null
+  params_b: 397
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+price_history:
+  - observed_at: 2026-12-29
+    input_per_mtok: 0.4
+    output_per_mtok: 1.6
+    source: https://www.alibabacloud.com/help/en/model-studio/qwen3-7-plus
+    note: 百炼新加坡国际部署，qwen3.7-plus 标准非缓存文本价，单次输入不超过 256K
+arch:
+  type: moe
+  total: 397
+  active: 17
+  source: https://huggingface.co/Qwen/Qwen3.8-Flash-Next
+benchmarks:
+  - name: GPQA Diamond
+    score: 90.3
+    reported_by: vendor
+    source: https://huggingface.co/Qwen/Qwen3.8-Flash-Next
+highlights:
+  - 支持读取屏幕、根据视觉参考生成代码并操作应用界面
+  - Qwen 官方评测表列出 397B 总参数，每步激活 17B
+sources:
+  - https://help.aliyun.com/zh/model-studio/newly-released-models
+  - https://huggingface.co/Qwen/Qwen3.8-Flash-Next
+  - https://www.alibabacloud.com/help/en/model-studio/qwen3-7-plus
+  - https://github.com/QwenLM/Qwen4/blob/main/tech_report.pdf
+verified_at: 2026-12-29

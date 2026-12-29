@@ -1,0 +1,42 @@
+id: muse-spark
+name: Muse Spark
+vendor: meta
+family: muse-spark
+tier: flagship
+generation: "1.0"
+predecessor: null
+open_weights: false
+reasoning: true
+dates:
+  announced: 2026-04-08
+  ga: 2026-04-08
+  deprecated: null
+  retired: null
+specs:
+  context_window: null
+  max_output: null
+  modalities_in:
+    - text
+    - image
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks:
+  - name: GPQA Diamond
+    score: 89.5
+    reported_by: vendor
+    source: https://ai.meta.com/blog/introducing-muse-spark-msl/
+    evaluation:
+      reasoning_effort: Thinking
+      harness: Meta 评测，4 轮平均
+highlights:
+  - Muse 系列首款模型，在 Meta AI 网站和应用上线，API 当时仅面向受邀用户预览
+  - 可结合视觉信息调用工具，Contemplating 模式让多个智能体并行推理
+sources:
+  - https://ai.meta.com/blog/introducing-muse-spark-msl/
+  - https://ai.meta.com/static-resource/muse-spark-eval-methodology
+verified_at: 2026-12-29

@@ -1,0 +1,51 @@
+id: mpt-30b-instruct
+name: MPT-30B-Instruct
+vendor: databricks
+family: mpt
+tier: flagship
+generation: 30B Instruct
+predecessor: null
+open_weights: true
+dates:
+  announced: 2023-06-22
+  ga: 2023-06-22
+  deprecated: null
+  retired: 2025-12-19
+specs:
+  context_window: 8192
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 30
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  layers: 48
+  d: 7168
+  heads: 56
+  vocab: 50368
+  tokens: 1.05
+  source: https://github.com/mosaicml/llm-foundry/blob/main/scripts/train/yamls/pretrain/mpt-30b.yaml
+benchmarks:
+  - name: HumanEval
+    score: 26.2
+    reported_by: vendor
+    source: https://www.databricks.com/blog/mpt-30b
+    evaluation:
+      harness: 表 2，0-shot，序列长度 1,024，pass@1
+highlights:
+  - MosaicML 在指令微调数据中加入数学、摘要和长文问答任务
+  - MosaicML Inference 在发布时列出的标价为每千 token 0.005 美元
+  - Databricks 的按量服务于 2024 年 8 月 30 日停用，预留吞吐服务于 2025 年 12 月 19 日停用
+sources:
+  - https://www.databricks.com/blog/mpt-30b
+  - https://github.com/mosaicml/llm-foundry
+  - https://www.databricks.com/company/newsroom/press-releases/databricks-completes-acquisition-mosaicml
+  - https://docs.databricks.com/aws/en/machine-learning/retired-models-policy
+  - https://github.com/mosaicml/llm-foundry/blob/main/scripts/train/yamls/pretrain/mpt-30b.yaml
+verified_at: 2026-12-29

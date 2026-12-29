@@ -1,0 +1,38 @@
+id: coze-2-2-turbo
+name: Coze 2.2 Turbo
+vendor: bytedance
+family: coze
+tier: flagship
+generation: "2.2"
+predecessor: null
+open_weights: false
+reasoning: true
+dates:
+  announced: null
+  ga: 2026-12
+  deprecated: null
+  retired: null
+specs:
+  context_window: 1048576
+  max_output: 262144
+  modalities_in:
+    - text
+    - image
+    - audio
+    - video
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+  - 面向企业生产环境，侧重编程、办公与多步工具调用，支持图文、音频和视频输入
+  - 方舟将 coze-2-2-turbo-261215 与 Doubao Seed 2.2 Turbo 分列为两个新型号
+sources:
+  - https://console.volcengine.com/ark/region%3Acn-beijing/docs/model-release-announcement
+  - https://console.volcengine.com/ark/region%3Acn-beijing/model/detail?Id=coze-2-2-turbo
+  - https://docs.volcengine.com/docs/ark/coze-seed-2-2-turbo?lang=zh
+verified_at: 2026-12-29

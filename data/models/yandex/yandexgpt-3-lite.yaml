@@ -1,0 +1,32 @@
+id: yandexgpt-3-lite
+name: YandexGPT 3 Lite
+vendor: yandex
+family: yandexgpt
+tier: small
+generation: "3"
+predecessor: null
+open_weights: false
+dates:
+  announced: 2024-05-28
+  ga: 2024-06-24
+  deprecated: 2024-12-02
+  retired: 2025-05-15
+specs:
+  context_window: null
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+  - 第三代轻量版，面向需要快速响应的场景，6 月 24 日成为云端 Lite 默认版本
+sources:
+  - https://yandex.ru/company/news/01-28-05-2024
+  - https://yandex.cloud/en/docs/ai-studio/release-notes/
+verified_at: 2026-12-29

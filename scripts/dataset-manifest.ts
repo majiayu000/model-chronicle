@@ -3,6 +3,11 @@ import { createHash } from "node:crypto";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
+export function catalogPath() {
+  const manifest = JSON.parse(readFileSync(new URL("../public/dataset/manifest.json", import.meta.url), "utf8"));
+  return `dataset/models.json?v=${manifest.sha256["models.json"].slice(0, 16)}`;
+}
+
 export function datasetDate(value = process.env.DATASET_AS_OF): string {
   if (value === undefined) return new Date().toISOString().slice(0, 10);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(value) || !Number.isFinite(Date.parse(value))

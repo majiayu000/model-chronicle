@@ -1,0 +1,36 @@
+id: solar-pro-2
+name: Solar Pro 2
+vendor: upstage
+family: solar-pro
+tier: flagship
+generation: "2"
+predecessor: solar-pro
+open_weights: false
+reasoning: true
+dates:
+  announced: 2025-05-20
+  ga: 2025-07-10
+  deprecated: null
+  retired: 2026-10-30
+specs:
+  context_window: 65536
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: 2025-03
+  params_b: 31
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+  - 从 22B 扩大到 31B，将上下文翻倍至 65,536 个 token
+  - 支持聊天与推理两种模式，可调用函数并返回结构化内容
+  - Upstage API 于 2026 年 10 月 30 日停止支持该代所有版本
+sources:
+  - https://www.upstage.ai/blog/en/solar-pro-2-launch
+  - https://console.upstage.ai/docs/models/history
+  - https://console.upstage.ai/docs/resources/changelog
+verified_at: 2026-12-29

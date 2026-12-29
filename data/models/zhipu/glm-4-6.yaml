@@ -3,30 +3,83 @@ name: GLM-4.6
 vendor: zhipu
 family: glm
 tier: flagship
-generation: '4.6'
+generation: "4.6"
 predecessor: glm-4-5
 open_weights: true
 reasoning: true
 dates:
-  announced: '2025-09-30'
-  ga: '2025-09-30'
+  announced: 2025-09-30
+  ga: 2025-09-30
   deprecated: null
   retired: null
 specs:
   context_window: 200000
-  max_output: null
+  max_output: 128000
   modalities_in:
-  - text
+    - text
   modalities_out:
-  - text
+    - text
   knowledge_cutoff: null
-  params_b: null
+  params_b: 355
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
+price_history:
+  - observed_at: 2026-12-29
+    input_per_mtok: 0.6
+    output_per_mtok: 2.2
+    source: https://docs.z.ai/guides/overview/pricing
+    note: Z.ai 国际站标准文本 API 非缓存价
+arch:
+  type: moe
+  layers: 92
+  d: 5120
+  heads: 96
+  kv: 8
+  vocab: 151552
+  experts: 160
+  topk: 8
+  shared: 1
+  total: 355
+  active: 32
+  source: https://huggingface.co/zai-org/GLM-4.6/raw/main/config.json
+  mtp: true
+benchmarks:
+  - name: MMLU-Pro
+    score: 83.2
+    reported_by: vendor
+    source: https://huggingface.co/zai-org/GLM-4.7
+    evaluation:
+      benchmark_version: MMLU-Pro
+  - name: GPQA Diamond
+    score: 81
+    reported_by: vendor
+    source: https://huggingface.co/zai-org/GLM-4.7
+    evaluation:
+      benchmark_version: GPQA Diamond
+  - name: AIME 2025
+    score: 93.9
+    reported_by: vendor
+    source: https://huggingface.co/zai-org/GLM-4.7
+    evaluation:
+      benchmark_version: AIME 2025
+  - name: SWE-bench Verified
+    score: 68
+    reported_by: vendor
+    source: https://huggingface.co/zai-org/GLM-4.7
+    evaluation:
+      benchmark_version: SWE-bench Verified
 highlights:
-- 上下文从 128K 扩展到 200K
+  - 上下文从 128K 扩展至 200K
+  - 思考模式下支持调用工具，提升多步编程与网页检索能力
 sources:
-- https://z.ai/blog/glm-4.6
-verified_at: '2026-09-26'
+  - https://z.ai/blog/glm-4.6
+  - https://huggingface.co/zai-org/GLM-4.6
+  - https://github.com/zai-org/GLM-4.5
+  - https://docs.z.ai/guides/llm/glm-4.6
+  - https://huggingface.co/zai-org/GLM-4.6/raw/main/config.json
+  - https://docs.z.ai/guides/overview/pricing
+  - https://huggingface.co/zai-org/GLM-4.7
+  - https://docs.bigmodel.cn/cn/update/new-releases
+  - https://docs.z.ai/release-notes/new-released
+verified_at: 2026-12-29

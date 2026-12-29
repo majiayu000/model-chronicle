@@ -1,0 +1,58 @@
+id: ernie-4-5-vl-28b-a3b
+name: ERNIE-4.5-VL-28B-A3B
+vendor: baidu
+family: ernie-open-vl
+tier: mid
+generation: "4.5"
+predecessor: null
+open_weights: true
+reasoning: true
+dates:
+  announced: 2025-06-30
+  ga: 2025-06-30
+  deprecated: null
+  retired: null
+specs:
+  context_window: 131072
+  max_output: 12288
+  modalities_in:
+    - text
+    - image
+    - video
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 28
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  total: 28
+  active: 3
+  topk: 6
+  shared: 2
+  layers: 28
+  d: 2560
+  heads: 20
+  kv: 4
+  vocab: 103424
+  source: https://huggingface.co/baidu/ERNIE-4.5-VL-28B-A3B-PT/blob/main/config.json
+benchmarks:
+  - name: MMMU
+    score: 61.8
+    reported_by: vendor
+    source: https://ernie.baidu.com/blog/publication/ERNIE_Technical_Report.pdf
+    evaluation:
+      reasoning_effort: 思考模式
+      harness: 0-shot
+highlights:
+  - 将文本和视觉专家分开路由，支持图表问答与视频理解
+  - 可切换思考与非思考模式，MMMU 采用开启思考时的成绩
+sources:
+  - https://ernie.baidu.com/zh/research/posts/ernie4.5/
+  - https://huggingface.co/baidu/ERNIE-4.5-VL-28B-A3B-PT
+  - https://huggingface.co/baidu/ERNIE-4.5-VL-28B-A3B-PT/blob/main/config.json
+  - https://ernie.baidu.com/blog/publication/ERNIE_Technical_Report.pdf
+  - https://ai.baidu.com/ai-doc/AISTUDIO/rm344erns
+verified_at: 2026-12-29

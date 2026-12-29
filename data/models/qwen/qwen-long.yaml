@@ -1,0 +1,34 @@
+id: qwen-long
+name: Qwen-Long
+vendor: qwen
+family: qwen
+tier: mid
+generation: "Long"
+predecessor: null
+open_weights: false
+dates:
+  announced: 2024-05-20
+  ga: 2024-05-20
+  deprecated: 2026-11-30
+  retired: null
+specs:
+  context_window: 10000000
+  max_output: 8192
+  modalities_in: [ text, pdf ]
+  modalities_out: [ text ]
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+  - 通过百炼文档服务上传 PDF 或扫描件并解析为文本，文件方式支持千万 token 对话
+  - HTTP 直接提交内容限 100 万 token，更长的资料需上传文件
+  - 百炼计划下线表将 qwen-long 列在 2027 年 3 月 1 日批次，具体时间和适用部署以实际变更为准
+sources:
+  - https://help.aliyun.com/zh/model-studio/newly-released-models
+  - https://www.alibabacloud.com/help/en/model-studio/qwen-long
+  - https://help.aliyun.com/zh/model-studio/model-depreciation
+  - https://www.aliyun.com/notice/118917
+verified_at: 2026-12-29

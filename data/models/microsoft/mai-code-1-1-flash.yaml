@@ -1,0 +1,44 @@
+id: mai-code-1-1-flash
+name: MAI Code 1.1 Flash
+vendor: microsoft
+family: mai-code
+tier: small
+generation: "1.1"
+predecessor: mai-code-1-flash
+open_weights: false
+dates:
+  announced: 2026-08-11
+  ga: 2026-08-11
+  deprecated: null
+  retired: null
+specs:
+  context_window: 256000
+  max_output: null
+  modalities_in:
+    - text
+    - image
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 137.9
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  total: 137.9
+  active: 5
+  source: https://devblogs.microsoft.com/foundry-on-windows/coding-ai-on-windows-pcs-quality-efficiency/
+benchmarks: []
+highlights:
+  - 支持图像输入与 256K 上下文，着重改进命令行与 .NET 编程
+  - Copilot 云端版本于 12 月 18 日停用，推荐迁至新版 MAI Code Flash
+  - 微软还提供适配 Windows 设备的本地 3 位量化版本
+sources:
+  - https://microsoft.ai/news/mai-code-1-1-flash-br-better-faster-at-a-quarter-of-the-cost/
+  - https://github.com/microsoft/MAI-Code
+  - https://devblogs.microsoft.com/foundry-on-windows/coding-ai-on-windows-pcs-quality-efficiency/
+  - https://microsoft.ai/pdf/MAI-Code-2-And-MAI-Code-2-Flash-Model-Card.pdf?v=3
+  - https://docs.github.com/en/copilot/reference/ai-models/supported-models
+  - https://blog.github.com/changelog/2026-11-16-upcoming-deprecation-of-mai-code-1-1-flash-in-december/
+verified_at: 2026-12-29

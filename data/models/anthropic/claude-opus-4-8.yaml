@@ -13,19 +13,80 @@ dates:
   deprecated: null
   retired: null
 specs:
-  context_window: null
-  max_output: null
+  context_window: 1000000
+  max_output: 128000
   modalities_in:
     - text
+    - image
+    - pdf
   modalities_out:
     - text
-  knowledge_cutoff: null
+  knowledge_cutoff: 2026-01
   params_b: null
   pricing:
     input_per_mtok: 5
     output_per_mtok: 25
-benchmarks: []
-highlights: []
+price_history:
+  - observed_at: 2026-05-28
+    input_per_mtok: 5
+    output_per_mtok: 25
+    source: https://www.anthropic.com/news/claude-opus-4-8
+    note: Claude API 标准文本发布价
+  - observed_at: 2026-12-29
+    input_per_mtok: 5
+    output_per_mtok: 25
+    source: https://platform.claude.com/docs/en/about-claude/pricing
+    note: Claude API 标准非缓存文本价
+benchmarks:
+  - name: SWE-bench Verified
+    score: 88.6
+    reported_by: vendor
+    source: https://www.anthropic.com/claude-opus-4-8-system-card
+    evaluation:
+      benchmark_version: SWE-bench Verified full 500 problems
+      reasoning_effort: 自适应思考，max
+      harness: 默认采样，5 次取均值
+  - name: GPQA Diamond
+    score: 93.6
+    reported_by: vendor
+    source: https://www.anthropic.com/claude-opus-4-8-system-card
+    evaluation:
+      benchmark_version: GPQA Diamond，198 题
+      reasoning_effort: 自适应思考，max
+      harness: 默认采样，25 次取均值
+  - name: Terminal-Bench 4.0
+    score: 23.232
+    reported_by: third_party
+    source: https://www.vals.ai/benchmarks/terminal-bench-4
+    model_snapshot: anthropic/claude-opus-4-8
+    evaluation:
+      benchmark_version: Terminal-Bench 4.0 · 全部 66 题 · 4.0 验证器
+      tools: true
+      harness: Vals AI · mini-swe-agent · 仅 Bash · Harbor / Daytona · 每题 8 小时，无步数或费用上限，全部测试通过才计分 · 3 轮 pass@1 取平均（avg@3） · top_p 未列数值
+      reasoning_effort: compute_effort=max，max_output_tokens=128000，temperature=1
+    comparison_group: Vals AI · Terminal-Bench 4.0 · Claude · T=1 · max
+  - name: FrontierCode 2.0 Main
+    score: 11.1
+    reported_by: third_party
+    source: https://cognition.com/frontiercode
+    evaluation:
+      benchmark_version: FrontierCode 2.0 · Main 132 题 · 2026-11-11 重评后口径
+      tools: true
+      reasoning_effort: high
+      harness: Cognition · Claude Code · 允许查询文档和报错，违规获取解答记零分 · 采用加权 Score，未核实逐型号重复次数
+highlights:
+  - 对话中可插入新的系统消息，调整后续任务指令
+  - 沿用 Opus 4.7 的标准定价，另提供更快的付费模式
 sources:
   - https://www.anthropic.com/news/claude-opus-4-8
-verified_at: 2026-09-25
+  - https://platform.claude.com/docs/en/models/opus-4-8/overview
+  - https://platform.claude.com/docs/en/models/overview
+  - https://platform.claude.com/docs/en/release-notes/overview
+  - https://platform.claude.com/docs/en/about-claude/model-deprecations
+  - https://platform.claude.com/docs/en/build-with-claude/pdf-support
+  - https://platform.claude.com/docs/en/about-claude/pricing
+  - https://www.anthropic.com/claude-opus-4-8-system-card
+  - https://www.vals.ai/benchmarks/terminal-bench-4
+  - https://cognition.com/frontiercode
+  - https://cognition.com/blog/frontier-code-2.0
+verified_at: 2026-12-29

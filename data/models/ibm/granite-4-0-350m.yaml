@@ -1,0 +1,59 @@
+id: granite-4-0-350m
+name: Granite 4.0-350M
+vendor: ibm
+family: granite
+tier: small
+generation: "4.0"
+predecessor: null
+open_weights: true
+dates:
+  announced: 2025-10-28
+  ga: 2025-10-28
+  deprecated: null
+  retired: null
+specs:
+  context_window: 32768
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 0.35
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/ibm-granite/granite-4.0-350m/blob/main/config.json
+  layers: 28
+  d: 1024
+  heads: 16
+  kv: 4
+  vocab: 100352
+benchmarks:
+  - name: MMLU
+    score: 35.01
+    reported_by: vendor
+    source: https://huggingface.co/ibm-granite/granite-4.0-350m
+    evaluation:
+      harness: 5-shot
+  - name: MMLU-Pro
+    score: 12.13
+    reported_by: vendor
+    source: https://huggingface.co/ibm-granite/granite-4.0-350m
+    evaluation:
+      harness: 5-shot，CoT
+  - name: HumanEval
+    score: 39
+    reported_by: vendor
+    source: https://huggingface.co/ibm-granite/granite-4.0-350m
+    evaluation:
+      harness: pass@1
+highlights:
+  - 采用 Transformer 的稠密指令模型，官方架构表列出 350M 参数
+  - 支持 32K 上下文，可用于文本生成与工具调用
+sources:
+  - https://huggingface.co/ibm-granite/granite-4.0-350m
+  - https://huggingface.co/ibm-granite/granite-4.0-350m/blob/main/config.json
+verified_at: 2026-12-29

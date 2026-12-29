@@ -14,24 +14,77 @@ dates:
   retired: 2026-08-05
 specs:
   context_window: 200000
-  max_output: null
+  max_output: 32000
   modalities_in:
     - text
     - image
   modalities_out:
     - text
-  knowledge_cutoff: null
+  knowledge_cutoff: 2025-01
   params_b: null
   pricing:
     input_per_mtok: 15
     output_per_mtok: 75
+price_history:
+  - observed_at: 2025-08-05
+    input_per_mtok: 15
+    output_per_mtok: 75
+    source: https://www.anthropic.com/news/claude-opus-4-1
+    note: 发布公告明确沿用 Opus 4 的标准定价
+  - observed_at: 2026-05-27
+    input_per_mtok: 15
+    output_per_mtok: 75
+    source: https://www-cdn.anthropic.com/files/4zrzovbb/website/3684c2faafb97418665782cea0001f439f74b1d2.pdf
+    note: Claude API 全球标准价，取非缓存输入和普通输出，上下文不超过 200K
 benchmarks:
   - name: SWE-bench Verified
     score: 74.5
     reported_by: vendor
     source: https://www.anthropic.com/news/claude-opus-4-1
-highlights: []
+    evaluation:
+      benchmark_version: SWE-bench Verified full 500 problems
+      tools: true
+      reasoning_effort: no extended thinking
+      harness: Anthropic Claude 4 bash and string-replacement file-edit scaffold
+    comparison_group: "Claude 4 · SWE-bench Verified 500题（无扩展思考）"
+  - name: GPQA Diamond
+    score: 80.9
+    reported_by: vendor
+    source: https://www.anthropic.com/news/claude-opus-4-1
+    evaluation:
+      benchmark_version: GPQA Diamond
+      reasoning_effort: 扩展思考，上限 64K token
+  - name: MMMU
+    score: 77.1
+    reported_by: vendor
+    source: https://www.anthropic.com/news/claude-opus-4-1
+    evaluation:
+      benchmark_version: MMMU validation
+      reasoning_effort: 扩展思考，上限 64K token
+  - name: AIME 2025
+    score: 78
+    reported_by: vendor
+    source: https://www.anthropic.com/news/claude-opus-4-1
+    evaluation:
+      benchmark_version: AIME 2025
+      reasoning_effort: 扩展思考，上限 64K token
+      harness: top_p 为 0.95
+  - name: MMMLU
+    score: 89.5
+    reported_by: vendor
+    source: https://www.anthropic.com/news/claude-opus-4-1
+    evaluation:
+      benchmark_version: MMMLU（14 种非英语，与 Okapi 多语言 MMLU 分列）
+      reasoning_effort: 扩展思考，上限 64K token
+      harness: 图表脚注 3，取 14 种非英语的平均分
+highlights:
+  - 改进多文件代码修改和数据分析，沿用 Opus 4 的定价
+  - Claude API 于 2026 年 8 月 5 日退役，第三方云平台另有安排
 sources:
   - https://www.anthropic.com/news/claude-opus-4-1
   - https://platform.claude.com/docs/en/about-claude/model-deprecations
-verified_at: 2026-09-25
+  - https://platform.claude.com/docs/en/models/overview
+  - https://www.anthropic.com/news/claude-4
+  - https://www-cdn.anthropic.com/files/4zrzovbb/website/3684c2faafb97418665782cea0001f439f74b1d2.pdf
+  - https://platform.claude.com/docs/en/release-notes/system-prompts/claude-opus-4-1
+verified_at: 2026-12-29

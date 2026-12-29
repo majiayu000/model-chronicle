@@ -1,0 +1,34 @@
+id: doubao-pro
+name: Doubao Pro
+vendor: bytedance
+family: seed
+tier: flagship
+generation: 初代
+predecessor: null
+open_weights: false
+dates:
+  announced: null
+  ga: 2024-05-15
+  deprecated: 2025-09-15
+  retired: 2025-11-27
+specs:
+  context_window: 262144
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+  - 方舟首批提供 4K、32K 和 128K 上下文，支持摘要、创作及分类等文本任务
+  - 2024 年 12 月公告列出 256K 版本，改进长文要点提取和多轮问答
+  - 方舟于 2025 年 8 月将 256K 端点迁至 Doubao 1.5 Pro，11 月 27 日将余下的通用 32K 端点迁至 Seed 1.6
+sources:
+  - https://docs.volcengine.com/docs/ark/model-release-announcement-2024?lang=zh
+  - https://docs.volcengine.com/docs/ark/model-deprecation-announcement-2025?lang=zh
+verified_at: 2026-12-29

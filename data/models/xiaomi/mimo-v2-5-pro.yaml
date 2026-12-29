@@ -1,0 +1,71 @@
+id: mimo-v2-5-pro
+name: MiMo-V2.5-Pro
+vendor: xiaomi
+family: mimo
+tier: flagship
+generation: V2.5 Pro
+predecessor: mimo-v2-pro
+open_weights: true
+reasoning: true
+dates:
+  announced: 2026-04-23
+  ga: 2026-04-27
+  deprecated: null
+  retired: 2026-10-21
+specs:
+  context_window: 1048576
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 1020
+  pricing:
+    input_per_mtok: 1
+    output_per_mtok: 3
+price_history:
+  - observed_at: 2026-05-27
+    input_per_mtok: 0.435
+    output_per_mtok: 0.87
+    source: https://mimo.mi.com/docs/en-US/news/latest/v2.5-price-update
+    note: 2026 年 5 月 27 日起海外 API 取消长度分档，表中列出非缓存输入及输出。
+arch:
+  type: moe
+  active: 42
+  layers: 70
+  d: 6144
+  heads: 128
+  kv: 8
+  attn: GQA
+  experts: 384
+  topk: 8
+  mtp: true
+  total: 1020
+  source: https://huggingface.co/XiaomiMiMo/MiMo-V2.5-Pro
+benchmarks:
+  - name: Terminal-Bench 4.0
+    score: 0.505
+    reported_by: third_party
+    source: https://www.vals.ai/benchmarks/terminal-bench-4
+    model_snapshot: xiaomi/mimo-v2.5-pro
+    evaluation:
+      benchmark_version: Terminal-Bench 4.0 · 全部 66 题 · 4.0 验证器
+      tools: true
+      harness: Vals AI · mini-swe-agent · 仅 Bash · Harbor / Daytona · 每题 8 小时，无步数或费用上限，全部测试通过才计分 · 3 轮 pass@1 取平均（avg@3） · temperature、top_p 未列数值
+highlights:
+  - 4 月 23 日公测，4 月 27 日全量开放 API 和权重。
+  - 面向长程软件工程任务，采用 70 层混合注意力和 3 层多词元预测，原厂 API 仅接受文本。
+  - 首发价取不超过 256K 的档位，长上下文档每百万词元输入 2 美元、输出 6 美元。
+  - 小米 API 自 2026 年 10 月 14 日起转发至 MiMo-V2.6-Pro，10 月 21 日旧名称失效。
+sources:
+  - https://huggingface.co/XiaomiMiMo/MiMo-V2.5-Pro
+  - https://mimo.xiaomi.com/mimo-v2-5-pro
+  - https://mimo.mi.com/docs/zh-CN/updates/model
+  - https://mimo.mi.com/docs/zh-CN/news/latest/v2.5-open-sourced
+  - https://mimo.mi.com/docs/zh-CN/updates/deprecate
+  - https://huggingface.co/XiaomiMiMo/MiMo-V2.5-Pro/blob/main/config.json
+  - https://mimo.mi.com/docs/en-US/news/latest/v2.5-price-update
+  - https://huggingface.co/XiaomiMiMo/MiMo-V2.5-Pro/blob/main/tokenizer_config.json
+  - https://www.vals.ai/benchmarks/terminal-bench-4
+verified_at: 2026-12-29

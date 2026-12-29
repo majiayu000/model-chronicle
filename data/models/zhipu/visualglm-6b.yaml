@@ -1,0 +1,34 @@
+id: visualglm-6b
+name: VisualGLM-6B
+vendor: zhipu
+family: glm-v
+tier: small
+generation: "1"
+predecessor: null
+open_weights: true
+dates:
+  announced: 2023-05-17
+  ga: 2023-05-17
+  deprecated: null
+  retired: null
+specs:
+  context_window: null
+  max_output: null
+  modalities_in:
+    - text
+    - image
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 7.8
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+  - 面向中英双语图文对话，语言部分采用 ChatGLM-6B
+  - 以 BLIP2-QFormer 连接视觉和语言模型，全模型共 78 亿参数
+sources:
+  - https://github.com/zai-org/ChatGLM-6B
+  - https://github.com/zai-org/VisualGLM-6B
+verified_at: 2026-12-29

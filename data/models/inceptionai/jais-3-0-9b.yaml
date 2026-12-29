@@ -1,0 +1,43 @@
+id: jais-3-0-9b
+name: Jais-3-0.9B
+vendor: inceptionai
+family: jais
+tier: small
+generation: "3"
+predecessor: null
+open_weights: true
+reasoning: true
+dates:
+  announced: 2026-10-15
+  ga: 2026-10-15
+  deprecated: null
+  retired: null
+specs:
+  context_window: 131072
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 0.9
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/inception42/Jais-3-0.9B/blob/main/config.json
+  layers: 28
+  d: 1536
+  heads: 32
+  kv: 8
+  vocab: 64256
+benchmarks: []
+highlights:
+  - 紧凑型稠密模型，采用 28 层解码器和 128K 上下文
+  - 基于 K2 Horizon，支持阿拉伯语与英语的思考模式
+sources:
+  - https://mbzuai.ac.ae/news-events/news/mbzuais-institute-foundation-models-inception42-launch-jais-3-arabic-native-ai/
+  - https://huggingface.co/inception42/Jais-3-0.9B
+  - https://huggingface.co/inception42/Jais-3-0.9B/blob/main/config.json
+verified_at: 2026-12-29

@@ -1,0 +1,54 @@
+id: magistral-medium-1-2
+name: Magistral Medium 1.2
+vendor: mistral
+family: magistral
+tier: mid
+generation: "1.2"
+predecessor: magistral-medium-1-1
+open_weights: false
+reasoning: true
+dates:
+  announced: 2025-09-17
+  ga: 2025-09-18
+  deprecated: 2026-05-22
+  retired: 2026-07-31
+specs:
+  context_window: 128000
+  max_output: null
+  modalities_in:
+    - text
+    - image
+    - pdf
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks:
+  - name: AIME 2024
+    score: 91.82
+    reported_by: vendor
+    source: https://huggingface.co/mistralai/Magistral-Small-2509
+    evaluation:
+      harness: pass@1
+  - name: AIME 2025
+    score: 83.48
+    reported_by: vendor
+    source: https://huggingface.co/mistralai/Magistral-Small-2509
+    evaluation:
+      harness: pass@1
+  - name: GPQA Diamond
+    score: 76.26
+    reported_by: vendor
+    source: https://huggingface.co/mistralai/Magistral-Small-2509
+highlights:
+  - 加入图像输入，可结合图表和技术文档进行多步推理，上下文扩展到 128K
+  - 9 月 17 日发布公告，原厂模型卡将 9 月 18 日列为发布日
+sources:
+  - https://docs.mistral.ai/resources/release-notes/2025-09-17-magistral-1-2-multimodal-reasoning-release
+  - https://docs.mistral.ai/models/magistral-medium-1-2-25-09
+  - https://huggingface.co/mistralai/Magistral-Small-2509
+  - https://docs.mistral.ai/studio/document-processing/document-qna
+verified_at: 2026-12-29

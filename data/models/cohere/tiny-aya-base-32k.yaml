@@ -1,0 +1,33 @@
+id: tiny-aya-base-32k
+name: Tiny Aya Base 32K
+vendor: cohere
+family: tiny-aya
+tier: small
+generation: Base 32K
+predecessor: tiny-aya-base
+open_weights: true
+dates:
+  announced: 2026-10-06
+  ga: 2026-10-06
+  deprecated: null
+  retired: null
+specs:
+  context_window: 32000
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 3.35
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+  - 在 Tiny Aya Base 基础上将上下文扩至 32K，输入和输出共享此窗口
+  - Cohere 将其用于 Tiny Aya L2-Thinker 的多语言推理训练
+sources:
+  - https://cohere.com/blog/building-multilingual-bridges
+  - https://huggingface.co/CohereLabs/tiny-aya-base-32K
+verified_at: 2026-12-29

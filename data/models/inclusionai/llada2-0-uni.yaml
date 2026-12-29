@@ -1,0 +1,36 @@
+id: llada2-0-uni
+name: LLaDA2.0-Uni
+vendor: inclusionai
+family: llada
+tier: mid
+generation: 2.0 Uni
+predecessor: null
+open_weights: true
+dates:
+  announced: 2026-04-23
+  ga: 2026-04-23
+  deprecated: null
+  retired: null
+specs:
+  context_window: 8192
+  max_output: null
+  modalities_in:
+    - text
+    - image
+  modalities_out:
+    - text
+    - image
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+  - 用同一扩散模型完成图文问答、图像生成和编辑，可交错输出文字与图片。
+  - 语言主干约 160 亿参数，图像生成与编辑另用独立的扩散解码器。
+sources:
+  - https://huggingface.co/inclusionAI/LLaDA2.0-Uni
+  - https://huggingface.co/inclusionAI/LLaDA2.0-Uni/blob/main/config.json
+  - https://www.inclusion-ai.org/LLaDA-Research/models/llada-2-0-uni/
+verified_at: 2026-12-29

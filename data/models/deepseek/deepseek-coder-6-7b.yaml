@@ -1,0 +1,53 @@
+id: deepseek-coder-6-7b
+name: DeepSeek Coder 6.7B
+vendor: deepseek
+family: deepseek-coder
+tier: mid
+generation: "1"
+predecessor: null
+open_weights: true
+dates:
+  announced: 2023-11
+  ga: 2023-11
+  deprecated: null
+  retired: null
+specs:
+  context_window: 16384
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 6.7
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  layers: 32
+  d: 4096
+  heads: 32
+  kv: 32
+  vocab: 32256
+  total: 6.7
+  tokens: 2
+  attn: MHA
+  source: https://huggingface.co/deepseek-ai/deepseek-coder-6.7b-instruct/raw/main/config.json
+benchmarks:
+  - name: HumanEval
+    score: 78.6
+    reported_by: vendor
+    source: https://arxiv.org/html/2401.14196v1
+    evaluation:
+      benchmark_version: HumanEval（Python，Instruct，Pass@1）
+highlights:
+  - 按项目组织代码训练数据，支持跨文件代码补全和中间填空
+  - 预训练语料含 87% 代码及 13% 中英文自然语言，评测采用指令版
+sources:
+  - https://github.com/deepseek-ai/DeepSeek-Coder
+  - https://github.com/deepseek-ai/DeepSeek-Coder/blob/a4ba628dfdc2e56f1fd6cdd86df103ce4d3df73e/README.md
+  - https://arxiv.org/html/2401.14196v1
+  - https://huggingface.co/deepseek-ai/deepseek-coder-6.7b-instruct
+  - https://huggingface.co/deepseek-ai/deepseek-coder-6.7b-instruct/raw/main/config.json
+verified_at: 2026-12-29

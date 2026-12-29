@@ -6,27 +6,96 @@ tier: flagship
 generation: K3
 predecessor: kimi-k2-6
 open_weights: true
+reasoning: true
 dates:
-  announced: '2026-07-16'
-  ga: '2026-07-16'
+  announced: 2026-07-16
+  ga: 2026-07-16
   deprecated: null
   retired: null
 specs:
-  context_window: 1000000
-  max_output: null
+  context_window: 1048576
+  max_output: 1048576
   modalities_in:
-  - text
-  - image
+    - text
+    - image
+    - video
   modalities_out:
-  - text
+    - text
   knowledge_cutoff: null
-  params_b: 2800
+  params_b: 2780
   pricing:
-    input_per_mtok: null
-    output_per_mtok: null
-benchmarks: []
+    input_per_mtok: 3
+    output_per_mtok: 15
+price_history:
+  - observed_at: 2026-07-16
+    input_per_mtok: 3
+    output_per_mtok: 15
+    source: https://www.kimi.com/en/blog/kimi-k3
+    note: 首发按量 API 标准价，缓存未命中
+  - observed_at: 2026-12-29
+    input_per_mtok: 3
+    output_per_mtok: 15
+    source: https://platform.kimi.ai/docs/pricing/chat
+    note: 国际站按量 API 非缓存输入价，缓存写入另计
+arch:
+  type: moe
+  total: 2780
+  active: 104.2
+  layers: 93
+  d: 7168
+  heads: 96
+  experts: 896
+  topk: 16
+  shared: 2
+  vocab: 163840
+  vision: early
+  ctxTrain: 1048576
+  source: https://raw.githubusercontent.com/MoonshotAI/Kimi-K3/main/k3_tech_report.pdf
+benchmarks:
+  - name: GPQA Diamond
+    score: 93.5
+    reported_by: vendor
+    source: https://huggingface.co/moonshotai/Kimi-K3
+    evaluation:
+      reasoning_effort: max
+      harness: temperature 1.0，top_p 0.95
+  - name: Terminal-Bench 4.0
+    score: 17.172
+    reported_by: third_party
+    source: https://www.vals.ai/benchmarks/terminal-bench-4
+    model_snapshot: kimi/kimi-k3
+    evaluation:
+      benchmark_version: Terminal-Bench 4.0 · 全部 66 题 · 4.0 验证器
+      tools: true
+      harness: Vals AI · mini-swe-agent · 仅 Bash · Harbor / Daytona · 每题 8 小时，无步数或费用上限，全部测试通过才计分 · 3 轮 pass@1 取平均（avg@3）
+      reasoning_effort: reasoning_effort=max，max_output_tokens=262144，temperature=1，top_p=0.95
+    comparison_group: Vals AI · Terminal-Bench 4.0 · Kimi K3 · max
+  - name: FrontierCode 2.0 Main
+    score: 18.85
+    reported_by: third_party
+    source: https://cognition.com/frontiercode
+    evaluation:
+      benchmark_version: FrontierCode 2.0 · Main 132 题 · 2026-11-11 重评后口径
+      tools: true
+      reasoning_effort: high
+      harness: Cognition · Devin CLI · 允许查询文档和报错，违规获取解答记零分 · 采用加权 Score，未核实逐型号重复次数
 highlights:
-- 原生视觉与百万 token 上下文，模型权重于 7 月 27 日开放
+  - 主干包含 69 层 Kimi Delta Attention 和 24 层 MLA，文本、图像及视频共用主干
+  - 7 月 16 日开放产品和 API，7 月 27 日公开模型权重及技术报告
+  - API 默认输出上限为 131,072 token，最高可设为 1,048,576，实际可用长度需扣除输入
+  - 技术报告列出 2.78 万亿总参数、1,042 亿激活参数，模型卡取整为 2.8 万亿和 1,040 亿
 sources:
-- https://github.com/MoonshotAI/kimi-help-center/blob/master/en-US/agent/overview.md
-verified_at: '2026-09-26'
+  - https://www.kimi.com/en/blog/
+  - https://www.kimi.com/en/blog/kimi-k3
+  - https://www.kimi.com/news/kimi-k3-open-source
+  - https://huggingface.co/moonshotai/Kimi-K3
+  - https://huggingface.co/moonshotai/Kimi-K3/raw/main/config.json
+  - https://platform.kimi.com/docs/pricing/chat
+  - https://platform.kimi.com/docs/api/models-overview
+  - https://platform.kimi.ai/docs/api/chat
+  - https://raw.githubusercontent.com/MoonshotAI/Kimi-K3/main/k3_tech_report.pdf
+  - https://platform.kimi.ai/docs/pricing/chat
+  - https://www.vals.ai/benchmarks/terminal-bench-4
+  - https://cognition.com/frontiercode
+  - https://cognition.com/blog/frontier-code-2.0
+verified_at: 2026-12-29

@@ -1,0 +1,42 @@
+id: codestral-25-01
+name: Codestral 25.01
+vendor: mistral
+family: codestral
+tier: mid
+generation: "25.01"
+predecessor: codestral-22b
+open_weights: false
+dates:
+  announced: 2025-01-13
+  ga: 2025-01-13
+  deprecated: 2025-11-06
+  retired: 2025-11-30
+specs:
+  context_window: 128000
+  max_output: null
+  modalities_in:
+    - text
+    - pdf
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks:
+  - name: HumanEval
+    score: 86.6
+    reported_by: vendor
+    source: https://mistral.ai/news/codestral-2501/
+    evaluation:
+      harness: Python
+highlights:
+  - 更新架构和分词器，官方报告代码生成和补全速度约为初版的两倍
+  - 原厂 API 模型卡与发布日志列出 128K 上下文，发布文章的评测表列出 256K
+sources:
+  - https://mistral.ai/news/codestral-2501/
+  - https://docs.mistral.ai/resources/release-notes/2025-01-13-codestral-2501-release
+  - https://docs.mistral.ai/models/codestral-25-01
+  - https://docs.mistral.ai/studio/document-processing/document-qna
+verified_at: 2026-12-29

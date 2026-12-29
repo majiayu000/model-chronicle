@@ -1,0 +1,62 @@
+id: qwen3-vl-235b-a22b-thinking
+name: Qwen3-VL-235B-A22B-Thinking
+vendor: qwen
+family: qwen-vl
+tier: flagship
+generation: "3"
+predecessor: null
+open_weights: true
+reasoning: true
+dates:
+  announced: 2025-09-23
+  ga: 2025-09-23
+  deprecated: null
+  retired: 2026-10-10
+specs:
+  context_window: 262144
+  max_output: null
+  modalities_in: [text, image, video]
+  modalities_out: [text]
+  knowledge_cutoff: null
+  params_b: 235
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  total: 235
+  active: 22
+  source: https://arxiv.org/pdf/2511.21631
+benchmarks:
+  - name: MMMU
+    score: 80.6
+    reported_by: vendor
+    source: https://arxiv.org/pdf/2511.21631
+    evaluation:
+      reasoning_effort: Thinking
+  - name: MMLU-Pro
+    score: 83.8
+    reported_by: vendor
+    source: https://arxiv.org/pdf/2511.21631
+    evaluation:
+      reasoning_effort: Thinking
+      harness: 文本评测输出上限为 32,768 token
+  - name: AIME 2025
+    score: 89.7
+    reported_by: vendor
+    source: https://arxiv.org/pdf/2511.21631
+    evaluation:
+      reasoning_effort: Thinking
+      harness: 文本评测输出上限为 81,920 token
+highlights:
+  - 思考版使用独立权重，原生支持 256K 图文和视频上下文，百万级窗口需要额外配置
+  - 使用 DeepStack 融合多层视觉特征，并通过时间戳定位视频中的事件
+  - 百炼已停用 qwen3-vl-235b-a22b-thinking 接口，公开权重仍可下载
+sources:
+  - https://github.com/QwenLM/Qwen3-VL
+  - https://huggingface.co/Qwen/Qwen3-VL-235B-A22B-Thinking
+  - https://arxiv.org/pdf/2511.21631
+  - https://help.aliyun.com/zh/model-studio/newly-released-models
+  - https://help.aliyun.com/zh/model-studio/model-depreciation
+  - https://www.alibabacloud.com/help/en/model-studio/model-depreciation
+verified_at: 2026-12-29

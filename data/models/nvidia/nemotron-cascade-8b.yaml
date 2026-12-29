@@ -1,0 +1,79 @@
+id: nemotron-cascade-8b
+name: Nemotron-Cascade-8B
+vendor: nvidia
+family: nemotron-cascade
+tier: small
+generation: "1"
+predecessor: null
+open_weights: true
+reasoning: true
+dates:
+  announced: 2025-12-08
+  ga: 2025-12
+  deprecated: null
+  retired: null
+specs:
+  context_window: 32768
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 8
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/nvidia/Nemotron-Cascade-8B/blob/main/config.json
+  layers: 36
+  d: 4096
+  heads: 32
+  kv: 8
+  vocab: 151936
+benchmarks:
+  - name: MMLU
+    score: 83.7
+    reported_by: vendor
+    source: https://huggingface.co/nvidia/Nemotron-Cascade-8B
+    evaluation:
+      harness: Pass@1
+  - name: MMLU-Pro
+    score: 75.7
+    reported_by: vendor
+    source: https://huggingface.co/nvidia/Nemotron-Cascade-8B
+    evaluation:
+      harness: Pass@1
+  - name: GPQA Diamond
+    score: 66.5
+    reported_by: vendor
+    source: https://huggingface.co/nvidia/Nemotron-Cascade-8B
+    evaluation:
+      harness: Pass@1，温度 0.6，top-p 0.95，生成上限 64K
+  - name: AIME 2024
+    score: 89.5
+    reported_by: vendor
+    source: https://huggingface.co/nvidia/Nemotron-Cascade-8B
+    evaluation:
+      harness: Pass@1，温度 0.6，top-p 0.95，生成上限 64K
+  - name: AIME 2025
+    score: 80.1
+    reported_by: vendor
+    source: https://huggingface.co/nvidia/Nemotron-Cascade-8B
+    evaluation:
+      harness: Pass@1，温度 0.6，top-p 0.95，生成上限 64K
+  - name: SWE-bench Verified
+    score: 37.2
+    reported_by: vendor
+    source: https://huggingface.co/nvidia/Nemotron-Cascade-8B
+    evaluation:
+      harness: Agentless，Pass@1
+highlights:
+  - 从 Qwen3-8B-Base 训练，允许在多轮对话中切换思考与直接回答
+  - 与 8B-Thinking 分别发布权重和评测结果，原生上下文为 32K，可用 YaRN 扩展
+sources:
+  - https://huggingface.co/nvidia/Nemotron-Cascade-8B/commits/main
+  - https://huggingface.co/nvidia/Nemotron-Cascade-8B
+  - https://huggingface.co/nvidia/Nemotron-Cascade-8B/blob/main/config.json
+verified_at: 2026-12-29

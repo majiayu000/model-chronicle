@@ -1,0 +1,53 @@
+id: internlm-7b
+name: InternLM-7B
+vendor: internlm
+family: internlm
+tier: small
+generation: 1 Base
+predecessor: null
+open_weights: true
+dates:
+  announced: '2023-07-06'
+  ga: '2023-07-06'
+  deprecated: null
+  retired: null
+specs:
+  context_window: 2048
+  max_output: null
+  modalities_in:
+  - text
+  modalities_out:
+  - text
+  knowledge_cutoff: null
+  params_b: 7
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks:
+- name: MMLU
+  score: 51
+  reported_by: vendor
+  source: https://github.com/InternLM/InternLM/blob/ed04c7edb0d55027355dc5582cae3e65fee793d4/README.md
+  evaluation:
+    harness: OpenCompass 20230706
+- name: HumanEval
+  score: 10.4
+  reported_by: vendor
+  source: https://github.com/InternLM/InternLM/blob/ed04c7edb0d55027355dc5582cae3e65fee793d4/README.md
+  evaluation:
+    harness: OpenCompass 20230706
+highlights:
+- 书生·浦语首批开放的 7B 基座，可继续预训练或进行偏好对齐
+sources:
+- https://github.com/InternLM/InternLM/blob/ed04c7edb0d55027355dc5582cae3e65fee793d4/README.md
+- https://www.shlab.org.cn/news/5443438
+- https://huggingface.co/internlm/internlm-7b
+- https://huggingface.co/internlm/internlm-7b/blob/main/config.json
+verified_at: '2026-12-29'
+arch:
+  type: dense
+  source: https://huggingface.co/internlm/internlm-7b/blob/main/config.json
+  layers: 32
+  d: 4096
+  heads: 32
+  vocab: 103168

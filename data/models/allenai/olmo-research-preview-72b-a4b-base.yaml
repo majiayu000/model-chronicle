@@ -1,0 +1,44 @@
+id: olmo-research-preview-72b-a4b-base
+name: Olmo Research Preview 72B-A4B Base
+vendor: allenai
+family: olmoe
+tier: flagship
+generation: 72B-A4B Preview
+predecessor: null
+open_weights: false
+dates:
+  announced: 2026-12-10
+  ga: null
+  deprecated: null
+  retired: null
+specs:
+  context_window: 8192
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 72.6
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  total: 72.6
+  active: 4.1
+  experts: 256
+  topk: 8
+  shared: 1
+  layers: 40
+  d: 1536
+  tokens: 14
+  source: https://huggingface.co/allenai/Olmo-Research-Preview-72B-A4B-Base
+benchmarks: []
+highlights:
+  - Ai2 在 NeurIPS 期间披露的预训练基础模型。预览权重需申请，仅限经批准的非商业研究，尚未向公众开放
+  - 40 层中有 35 层使用 Kimi Delta Attention，其余 5 层使用全注意力。每个 token 激活约 4.1B 参数
+sources:
+  - https://allenai.org/blog/google-cloud-neurips
+  - https://huggingface.co/allenai/Olmo-Research-Preview-72B-A4B-Base
+verified_at: 2026-12-29

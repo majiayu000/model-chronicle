@@ -1,0 +1,48 @@
+id: jais-2-8b-chat
+name: Jais-2-8B-Chat
+vendor: inceptionai
+family: jais
+tier: small
+generation: "2"
+predecessor: jais-family-6-7b-chat
+open_weights: true
+dates:
+  announced: 2025-12-09
+  ga: 2025-12-09
+  deprecated: null
+  retired: null
+specs:
+  context_window: 8192
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 8
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://arxiv.org/pdf/2608.13580
+  layers: 32
+  heads: 26
+  d: 3328
+  vocab: 150272
+  attn: MHA
+benchmarks:
+  - name: MMLU
+    score: 62.95
+    reported_by: vendor
+    source: https://arxiv.org/pdf/2608.13580
+    evaluation:
+      benchmark_version: 英语原版
+      harness: 零样本
+highlights:
+  - 从头训练的阿英双语模型，词表扩至 150,272，覆盖现代标准阿拉伯语、地区方言和英阿混用
+sources:
+  - https://www.cerebras.ai/blog/jais2
+  - https://huggingface.co/inception42/Jais-2-8B-Chat
+  - https://arxiv.org/pdf/2608.13580
+verified_at: 2026-12-29

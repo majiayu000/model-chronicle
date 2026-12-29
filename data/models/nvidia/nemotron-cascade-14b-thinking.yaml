@@ -1,0 +1,79 @@
+id: nemotron-cascade-14b-thinking
+name: Nemotron-Cascade-14B-Thinking
+vendor: nvidia
+family: nemotron-cascade
+tier: mid
+generation: "1"
+predecessor: null
+open_weights: true
+reasoning: true
+dates:
+  announced: 2025-12-08
+  ga: 2025-12-08
+  deprecated: null
+  retired: null
+specs:
+  context_window: 32768
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 14
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/nvidia/Nemotron-Cascade-14B-Thinking/blob/main/config.json
+  layers: 40
+  d: 5120
+  heads: 40
+  kv: 8
+  vocab: 151936
+benchmarks:
+  - name: MMLU
+    score: 85.1
+    reported_by: vendor
+    source: https://huggingface.co/nvidia/Nemotron-Cascade-14B-Thinking
+    evaluation:
+      harness: Pass@1
+  - name: MMLU-Pro
+    score: 77
+    reported_by: vendor
+    source: https://huggingface.co/nvidia/Nemotron-Cascade-14B-Thinking
+    evaluation:
+      harness: Pass@1
+  - name: GPQA Diamond
+    score: 69.6
+    reported_by: vendor
+    source: https://huggingface.co/nvidia/Nemotron-Cascade-14B-Thinking
+    evaluation:
+      harness: Pass@1，温度 0.6，top-p 0.95，生成上限 64K
+  - name: AIME 2024
+    score: 89.7
+    reported_by: vendor
+    source: https://huggingface.co/nvidia/Nemotron-Cascade-14B-Thinking
+    evaluation:
+      harness: Pass@1，温度 0.6，top-p 0.95，生成上限 64K
+  - name: AIME 2025
+    score: 83.3
+    reported_by: vendor
+    source: https://huggingface.co/nvidia/Nemotron-Cascade-14B-Thinking
+    evaluation:
+      harness: Pass@1，温度 0.6，top-p 0.95，生成上限 64K
+  - name: SWE-bench Verified
+    score: 43.1
+    reported_by: vendor
+    source: https://huggingface.co/nvidia/Nemotron-Cascade-14B-Thinking
+    evaluation:
+      harness: Agentless，Pass@1
+highlights:
+  - 以 Qwen3-14B-Base 为基础，按领域依次进行强化学习，覆盖数学、编程和通用推理
+  - 原生配置为 32K 上下文，评测可通过 YaRN 扩展
+sources:
+  - https://research.nvidia.com/labs/nemotron/nemotron-cascade/
+  - https://huggingface.co/nvidia/Nemotron-Cascade-14B-Thinking
+  - https://huggingface.co/nvidia/Nemotron-Cascade-14B-Thinking/blob/main/config.json
+verified_at: 2026-12-29

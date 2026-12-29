@@ -1,0 +1,58 @@
+id: phi-tiny-moe-instruct
+name: Phi-tiny-MoE-instruct
+vendor: microsoft
+family: phi
+tier: small
+generation: tiny MoE
+predecessor: null
+open_weights: true
+dates:
+  announced: 2025-07
+  ga: null
+  deprecated: null
+  retired: null
+specs:
+  context_window: 4096
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: 2023-10
+  params_b: 3.8
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  source: https://huggingface.co/microsoft/Phi-tiny-MoE-instruct/blob/main/config.json
+  layers: 32
+  d: 4096
+  heads: 16
+  kv: 4
+  experts: 16
+  topk: 2
+  vocab: 32064
+  total: 3.8
+  active: 1.1
+benchmarks:
+  - name: MMLU
+    score: 60.83
+    reported_by: vendor
+    source: https://huggingface.co/microsoft/Phi-tiny-MoE-instruct
+  - name: MMLU-Pro
+    score: 36.34
+    reported_by: vendor
+    source: https://huggingface.co/microsoft/Phi-tiny-MoE-instruct
+  - name: HumanEval
+    score: 58.5
+    reported_by: vendor
+    source: https://huggingface.co/microsoft/Phi-tiny-MoE-instruct
+highlights:
+  - 采用 SlimMoE 对 Phi-3.5-MoE 进行结构化压缩和蒸馏，每个 token 激活 1.1B 参数
+  - 保留 16 个专家，支持 4K 上下文的通用文本对话
+sources:
+  - https://www.microsoft.com/en-us/research/publication/slimmoe-structured-compression-of-large-moe-models-via-expert-slimming-and-distillation/
+  - https://huggingface.co/microsoft/Phi-tiny-MoE-instruct
+  - https://huggingface.co/microsoft/Phi-tiny-MoE-instruct/blob/main/config.json
+verified_at: 2026-12-29

@@ -1,0 +1,33 @@
+id: solar-mini-chat-ja
+name: Solar Mini Chat ja
+vendor: upstage
+family: solar-mini
+tier: small
+generation: 1 ja
+predecessor: null
+open_weights: false
+dates:
+  announced: 2024-05-22
+  ga: 2024-05-22
+  deprecated: 2025-04-10
+  retired: null
+specs:
+  context_window: 32768
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: 2023-12
+  params_b: 10.7
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+  - 为日语多轮对话单独微调，后续版本增加函数调用
+  - Upstage 于 2025 年 4 月 10 日将两个日语专版标为弃用
+sources:
+  - https://www.upstage.ai/blog/en/solar-mini-chat-ja
+  - https://console.upstage.ai/docs/models/history
+verified_at: 2026-12-29

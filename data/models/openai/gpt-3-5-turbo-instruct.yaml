@@ -1,0 +1,37 @@
+id: gpt-3-5-turbo-instruct
+name: GPT-3.5 Turbo Instruct
+vendor: openai
+family: gpt-instruct
+tier: mid
+generation: 3.5 Turbo
+predecessor: text-davinci-003
+open_weights: false
+dates:
+  announced: 2023-07-06
+  ga: 2023-09-18
+  deprecated: 2025-09-26
+  retired: 2026-09-28
+specs:
+  context_window: 4096
+  max_output: 4096
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: 2021-09
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+  - 沿用 InstructGPT 的训练方式，通过旧版 Completions API 为 text-davinci-003 提供替代方案
+  - 2026 年 9 月 28 日停用，官方建议改用 GPT-5.6 Terra
+sources:
+  - https://openai.com/index/gpt-4-api-general-availability/
+  - https://developers.openai.com/api/docs/deprecations
+  - https://github.com/stanford-crfm/helm/blob/2b60598d667c5aed162326c2e1593043ac333c64/src/helm/config/model_metadata.yaml#L3221-L3227
+  - https://developers.openai.com/api/docs/guides/completions
+  - https://developers.openai.com/api/docs/models/gpt-3.5-turbo-instruct
+  - https://community.openai.com/t/gpt-4-api-general-availability-and-deprecation-of-older-models-in-the-completions-api/289518
+verified_at: 2026-12-29

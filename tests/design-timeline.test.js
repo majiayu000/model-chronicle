@@ -18,7 +18,7 @@ function load(records = catalog, initialStorage) {
   const context = createContext({ window, URL, URLSearchParams, document: { querySelector: selector => ({ focus(options) { focused.push({ selector, options }); } }) },
     React: { Component: class {}, createElement(tag, props, ...children) { return { tag, props, children }; } },
     DCLogic: class { setState(p, callback) { this.state = { ...this.state, ...p }; callback?.(); } } });
-  for (const name of ["chronicle.js", "catalog-tools.js", "chronicle-timeline.js", "chronicle-visibility.js", "chronicle-route.js", "chronicle-vm.js", "chronicle-ext.js", "chronicle-ext2.js"]) {
+  for (const name of ["chronicle.js", "catalog-tools.js", "chronicle-timeline.js", "chronicle-visibility.js", "chronicle-route.js", "chronicle-forecast.js", "chronicle-vm.js", "chronicle-inspect.js", "chronicle-ext.js", "chronicle-ext2.js"]) {
     runInContext(readFileSync(new URL(`../public/graph-v2/${name}`, import.meta.url), "utf8"), context);
     window.MC.today = "2026-09-30";
   }
@@ -34,6 +34,22 @@ function load(records = catalog, initialStorage) {
 }
 const liveIds = v => v.tl.rows.filter(r => r.isLine).flatMap(r => r.versions.flatMap(v => v.models.map(m => m.id)));
 
+it("charts documented spec totals including sub-billion models and keeps partial architectures in the table", () => {
+  const records = [
+    model("small", "2025-02-03", { specs: { ...base.specs, params_b: 0.128 }, arch: { type: "dense", attn: "GQA", heads: 8 } }),
+    model("sparse", "2025-06-01", { specs: { ...base.specs, params_b: 35 }, arch: { type: "moe" } }),
+    model("partial", "2025-07-01", { specs: { ...base.specs, params_b: null }, arch: { type: "moe", layers: 22 } }),
+    model("unknown", "2025-08-01", { arch: null }),
+  ];
+  const { view, mc } = load(records);
+  const { arch } = view({ view: "arch" });
+  expect(arch).toMatchObject({ denseCount: 1, moeCount: 2, closedCount: 1, plotted: 2, known: 3 });
+  expect(arch.table[0]).toMatchObject({ name: "partial", layers: 22 });
+  expect(arch.points.every(p => p.top >= 0 && p.top <= 100)).toBe(true);
+  expect(arch.points[1]).toMatchObject({ moe: true, hasActive: false, activeTop: null });
+  expect(mc.archDiagram(mc.byId.small).attnDetail).not.toContain("undefined");
+});
+
 describe("series and version timeline", () => {
   it("keeps all three Fable and Mythos generations visible under the vision filter", () => {
     const { mc, view } = load();
@@ -41,27 +57,27 @@ describe("series and version timeline", () => {
     const rows = view({ vendors: ["anthropic"], caps: ["vision"] }).tl.rows;
     for (const family of ["Fable", "Mythos"]) {
       const row = rows.find(entry => entry.family === family);
-      expect(row.versions.map(version => version.label)).toEqual(["5", "5.1", "5.2"]);
-      expect(row.links).toHaveLength(2);
+      expect(row.versions.map(version => version.label)).toEqual(family === "Mythos" ? ["Preview", "5", "5.1", "5.2"] : ["5", "5.1", "5.2"]);
+      expect(row.links).toHaveLength(family === "Mythos" ? 3 : 2);
     }
   });
 
   it("uses one GPT series with ordered version nodes and places Pro/mini/nano inside their version", () => {
     const { view } = load();
     const rows = view({ vendors: ["openai"] }).tl.rows.filter(r => r.isLine);
-    expect(rows.map(r => r.family)).toEqual(["GPT"]);
-    const gpt = rows[0];
+    expect(rows.filter(r => r.family === "GPT")).toHaveLength(1);
+    const gpt = rows.find(r => r.family === "GPT");
     expect(gpt.versions.map(v => v.label)).toEqual(["5.1", "5.2", "5.3", "5.4", "5.5", "5.6", "6", "6.1"]);
     expect(gpt.versions.find(v => v.label === "5.4").models.map(m => m.id).sort()).toEqual(["gpt-5-4", "gpt-5-4-mini", "gpt-5-4-nano", "gpt-5-4-pro"]);
     expect(gpt.versions.find(v => v.label === "6").models).toHaveLength(3);
-    expect(gpt.n).toBe(18);
+    expect(gpt.n).toBe(21);
     expect(gpt.links.length).toBeGreaterThan(0);
     expect(gpt).not.toHaveProperty("segs");
     expect(gpt).not.toHaveProperty("pending");
   });
   it("keeps GPT, o and gpt-oss separate and includes every catalog record exactly once", () => {
     const { mc, view } = load();
-    expect(mc.timeline.catalog.filter(r => r.vendor === "openai").map(r => r.family).sort()).toEqual(["GPT", "gpt-oss", "o 系列"].sort());
+    expect(mc.timeline.catalog.filter(r => r.vendor === "openai").map(r => r.family).sort()).toEqual(["Codex", "GPT", "GPT Instruct", "gpt-oss", "o 系列"].sort());
     const original = catalog.map(m => m.id).sort();
     expect(mc.timeline.catalog.flatMap(r => r.versions.flatMap(v => v.models.map(m => m.id))).sort()).toEqual(original);
     expect(liveIds(view({ window: "all" })).sort()).toEqual(original);
@@ -90,7 +106,8 @@ describe("series and version timeline", () => {
     const v = row.versions.find(v => v.label === "4");
     expect(v.models).toHaveLength(5);
     expect(v.dateRange).toBe("2026-04-02 — 2026-06-03");
-    expect(view({ vendors: ["google"], tiers: ["small"] }).tl.rows.find(r => r.family === "Gemma").versions[0].models).toHaveLength(3);
+    const small = view({ vendors: ["google"], tiers: ["small"] }).tl.rows.find(r => r.family === "Gemma").versions.find(v => v.label === "4");
+    expect(small.models.map(m => m.id).sort()).toEqual(["gemma-4-e2b", "gemma-4-e4b"]);
   });
   it("keeps every marker on one baseline and only alternates close labels", () => {
     const { view, window } = load(); window.innerWidth = 390;
@@ -108,6 +125,173 @@ describe("series and version timeline", () => {
   });
 });
 
+describe("forecast tracks on the homepage", () => {
+  it("adds separate forecast tracks while keeping real versions, counts and exports unchanged", () => {
+    const { view, mc } = load();
+    mc.today = "2026-10-12";
+    const result = view();
+    const predictions = result.tl.rows.filter(r => r.isLine).flatMap(r => r.forecasts);
+    expect(predictions.length).toBeGreaterThan(0);
+    expect(result.tl.forecastCount).toBe(predictions.length);
+    expect(predictions.every(f => mc.byId[f.id] && f.count >= 3 && !f.overdue)).toBe(true);
+    const expected = mc.models.filter(m => mc.timeline.inWindow(m, result.range));
+    expect(liveIds(result).sort()).toEqual(expected.map(m => m.id).sort());
+    expect(result.exportModels.map(m => m.id).sort()).toEqual(expected.map(m => m.id).sort());
+    expect(result.shown).toBe(expected.length);
+    expect(result.tl.years.some(y => y.y === 2027)).toBe(true);
+    expect(result.tl.futureWidth).toBeGreaterThan(0);
+    for (const f of predictions) {
+      expect(f.left).toBeGreaterThanOrEqual(result.tl.todayPx);
+      expect(f.left + f.rangeWidth).toBeLessThan(result.tl.width);
+      expect(f.left + f.labelLeft).toBeGreaterThanOrEqual(8);
+      expect(f.left + f.labelLeft + 260).toBeLessThanOrEqual(result.tl.width);
+    }
+  });
+
+  it("separates multiple GPT forecasts vertically and anchors dashed paths to actual source versions", () => {
+    const { render, mc } = load();
+    mc.today = "2026-10-12";
+    const row = render({ vendors: ["openai"] }).tl.rows.find(r => r.family === "GPT");
+    expect(row.forecasts.map(f => f.id).sort()).toEqual(["gpt-6-astra", "gpt-6-1-sol", "gpt-6-luna"].sort());
+    expect(new Set(row.forecasts.map(f => f.top)).size).toBe(3);
+    for (const f of row.forecasts) {
+      const source = row.versions.find(v => v.models.some(m => m.id === f.id));
+      expect(f.connector).toBe(`M${source.px},${source.top + 12} V${f.top} H${f.left}`);
+      expect(f.top).toBeGreaterThan(source.top);
+      expect(f.top + 50).toBeLessThan(row.height);
+    }
+    expect(row.linksEl.children.filter(c => c.props?.className === "prediction-connector")).toHaveLength(3);
+    expect(row.linksEl.children.filter(c => c.tag === "g")).toHaveLength(row.links.length);
+  });
+
+  it("hides a prediction with its source without moving surviving version nodes or losing historical samples", () => {
+    const { view, mc } = load();
+    mc.today = "2026-10-12";
+    const state = { vendors: ["openai"] };
+    const before = view(state), after = view({ ...state, hiddenModels: ["gpt-6-luna", "gpt-5-4"] });
+    const original = before.tl.rows.find(r => r.family === "GPT"), row = after.tl.rows.find(r => r.family === "GPT");
+    expect(after.tl.width).toBe(before.tl.width);
+    expect(row.forecasts.map(f => f.id)).not.toContain("gpt-6-luna");
+    for (const f of row.forecasts) expect(f.samples).toEqual(original.forecasts.find(p => p.id === f.id).samples);
+    expect(row.versions.find(v => v.label === "6").px).toBe(original.versions.find(v => v.label === "6").px);
+    expect(view({ ...state, hiddenModels: mc.models.map(m => m.id) }).tl.forecastCount).toBe(0);
+  });
+
+  it("previews the forecast on focus, dismisses it and opens its calculation view", () => {
+    const { view, changes, mc } = load();
+    mc.today = "2026-10-12";
+    const forecast = view().tl.rows.find(r => r.family === "Opus").forecasts[0];
+    forecast.enter({ currentTarget: { getBoundingClientRect: () => ({ left: 300, top: 200, bottom: 260 }) } });
+    expect(view(changes.at(-1)).hover).toMatchObject({ forecast: { id: "claude-opus-5-5", target: "2026-11-21" }, position: "top" });
+    expect(view(changes.at(-1)).hover.m).toBeUndefined();
+    forecast.leave(); expect(view(changes.at(-1)).hover).toBeNull();
+    forecast.go({ preventDefault() {} }); expect(changes.at(-1)).toEqual({ view: "forecast", id: forecast.id, hover: null });
+    expect(mc.route.parse(forecast.href)).toMatchObject({ view: "forecast", id: forecast.id });
+  });
+
+  it("opens the right forecast and keeps the filter on both ends of each observation", () => {
+    const { view, changes, mc } = load();
+    mc.today = "2026-10-12";
+    const tl = view({ vendors: ["openai"], cmp: ["gpt-4o", "gpt-4o-mini"] }).tl;
+    const link = tl.rows.flatMap(r => r.forecasts || [])[0];
+    const selected = mc.route.parse(link.href);
+    expect(selected).toMatchObject({ view: "forecast", id: link.id, vendors: ["openai"] });
+    const card = view(selected).fc.available.find(row => row.id === link.id);
+    const pair = card.samples.at(-1);
+    for (const [href, open, id] of [[card.href, card.open, card.id], [pair.href, pair.open, pair.toId], [pair.fromHref, pair.openFrom, pair.fromId]]) {
+      expect(mc.route.parse(href)).toMatchObject({view: "detail", id, vendors: ["openai"], cmp: ["gpt-4o", "gpt-4o-mini"]});
+      open({ preventDefault() {} });
+      expect(changes.at(-1)).toEqual({ view: "detail", id, hover: null });
+    }
+    expect(mc.route.parse(tl.forecastHref)).toMatchObject({ view: "forecast", id: null, vendors: ["openai"] });
+    expect(mc.route.parse("#/forecast/unknown-model")).toMatchObject({ view: "forecast", id: null });
+  });
+
+  it("keeps the parent forecast and reading position when following a historical sample", () => {
+    const { view, changes, mc, window } = load();
+    mc.today = "2026-10-12";
+    const card = view({ view: "forecast", vendors: ["openai"] }).fc.available[0];
+    const sample = card.samples[0];
+    window.history.replaceState = state => { window.history.state = state; };
+    const node = { id: "forecast-" + card.id, getBoundingClientRect: () => ({top:-155}), querySelector: () => ({open:true}) };
+    const currentTarget = { href:sample.fromHref, closest:() => node };
+    sample.openFrom({ currentTarget, ctrlKey:true });
+    expect(window.history.state).toBeUndefined();
+    sample.openFrom({ currentTarget, preventDefault() {} });
+    expect(window.history.state.forecast).toEqual({ id:node.id, top:-155, open:true });
+    expect(changes.at(-1)).toMatchObject({ view:"detail", id:sample.fromId });
+  });
+
+  it("explains expired cycles without drawing predictions in the past", () => {
+    const records = [model("first", "2026-01-01"), model("second", "2026-01-11", { predecessor: "first" }),
+      model("third", "2026-01-21", { predecessor: "second" }), model("fourth", "2026-01-31", { predecessor: "third" }),
+      model("separate", "2026-06-01")];
+    const { view } = load(records);
+    const result = view();
+    expect(result.tl).toMatchObject({ hasForecasts: false, forecastCount: 0, hasFutureForecasts: false });
+    const rows = result.tl.rows.filter(r => r.isLine);
+    expect(rows.flatMap(r => r.forecasts)).toEqual([]);
+    expect(rows.flatMap(r => r.forecastNotes)).toMatchObject([
+      { id: "fourth", overdue: true, reason: "历史周期已过，暂无法推测未来日期", target: "2026-02-10" },
+      { id: "separate", count: 0, reason: "仅有 0 个有效周期，至少需要 3 个" },
+    ]);
+    expect(liveIds(result)).toHaveLength(5);
+  });
+
+  it("shows why DeepSeek has no future estimate without combining Pro and Flash histories", () => {
+    const { view, mc } = load();
+    mc.today = "2026-10-12";
+    const result = view({ vendors: ["deepseek"] });
+    const row = result.tl.rows.find(r => r.key === "series-deepseek-deepseek-v");
+    expect(row.forecasts).toEqual([]);
+    expect(row.forecastNotes).toMatchObject([
+      { id: "deepseek-v4-pro", overdue: true, reason: "历史周期已过，暂无法推测未来日期" },
+      { id: "deepseek-v4-1-flash", count: 2, reason: "仅有 2 个有效周期，至少需要 3 个" },
+      { id: "deepseek-v4-flash-base", count: 0, samples: [] },
+      { id: "deepseek-v4-pro-base", count: 0, samples: [] },
+    ]);
+    expect(result.tl).toMatchObject({ forecastCount: 0, hasFutureForecasts: false });
+    expect(result.shown).toBe(8);
+    const hidden = view({ vendors: ["deepseek"], hiddenModels: ["deepseek-v4-pro", "deepseek-v4-1-flash", "deepseek-v4-flash-base", "deepseek-v4-pro-base"] });
+    expect(hidden.tl.rows.filter(r => r.isLine).flatMap(r => r.forecasts)).toEqual([]);
+    expect(hidden.tl.rows.filter(r => r.isLine).flatMap(r => r.forecastNotes)).toEqual([]);
+    const flagship = view({ vendors: ["deepseek"], tiers: ["flagship"] });
+    expect(flagship.tl.rows.filter(r => r.isLine).flatMap(r => r.forecastNotes).map(f => f.id)).toEqual(["deepseek-v4-pro", "deepseek-v4-pro-base"]);
+    const all = view({ vendors: ["deepseek"], window: "all" });
+    expect(all.tl.rows.find(r => r.key === "series-deepseek-deepseek-r").forecastNotes).toMatchObject([{ id: "deepseek-r1-0528", count: 1 }, { id: "deepseek-r1-lite-preview", count: 0 }]);
+  });
+
+  it("draws only the remaining window when the median date has passed", () => {
+    // Consecutive intervals of 30, 40 and 92 days give an exact 40-day median and 66-day Q3.
+    const { view, mc } = load([
+      model("first", "2026-03-01"),
+      model("second", "2026-03-31", { predecessor: "first" }),
+      model("third", "2026-05-10", { predecessor: "second" }),
+      model("fourth", "2026-08-10", { predecessor: "third" }),
+    ]);
+    mc.today = "2026-10-12";
+    const result = view();
+    const f = result.tl.rows.find(r => r.isLine).forecasts.find(f => f.id === "fourth");
+    expect(f).toMatchObject({ hasFutureTarget: false, target: "2026-09-19", displayWindow: "2026-10-12 — 2026-10-15", labelTag: "推测剩余窗口" });
+    expect(f.left).toBe(result.tl.todayPx);
+    expect(f.action).toContain("参考日已过，不给出单日推测");
+    expect(f.action).toContain("非厂商预告");
+  });
+
+  it("keeps the time scale but removes forecast labels when the last visible source is hidden", () => {
+    const { view, mc } = load();
+    mc.today = "2026-12-27";
+    const before = view();
+    const ids = before.tl.rows.filter(r => r.isLine).flatMap(r => r.forecasts.map(f => f.id));
+    expect(ids.length).toBeGreaterThan(0);
+    const after = view({ hiddenModels: ids });
+    expect(after.tl).toMatchObject({ width: before.tl.width, todayPx: before.tl.todayPx, forecastCount: 0, hasFutureForecasts: false });
+    expect(after.tl.years[1].px - after.tl.years[0].px).toBeGreaterThan(75);
+    expect(after.heatModels.map(m => m.id)).toEqual(mc.models.filter(m => !ids.includes(m.id) && m.date <= mc.today).map(m => m.id));
+    expect(after.statsModels).toEqual(after.exportModels);
+  });
+});
+
 describe("recorded successor connections", () => {
   it("keeps the entire Opus chain horizontal without staggering 4.8", () => {
     const { render } = load();
@@ -119,7 +303,7 @@ describe("recorded successor connections", () => {
   });
   it("restores the real GPT paths, including branches that skip a version", () => {
     const { view, mc } = load();
-    const row = view({ vendors: ["openai"] }).tl.rows[0];
+    const row = view({ vendors: ["openai"] }).tl.rows.find(r => r.family === "GPT");
     const pairs = row.links.flatMap(link => link.pairs);
     expect(pairs.map(pair => [pair.from, pair.to])).toEqual(expect.arrayContaining([
       ["gpt-5-1", "gpt-5-2"], ["gpt-5-2", "gpt-5-4"],
@@ -129,7 +313,10 @@ describe("recorded successor connections", () => {
     ]));
     for (const pair of pairs) expect(mc.byId[pair.to].predecessor).toBe(pair.from);
     const first = row.links.find(link => link.source.label === "5.1" && link.target.label === "5.2");
-    expect(first.gap).toBe("29 天");
+    expect(first.gap).toBeNull();
+    expect(first.pairs.map(pair=>[pair.from,pair.gap])).toEqual(expect.arrayContaining([
+      ["gpt-5-1", "29 天"], ["gpt-5-1-instant", "29 天"], ["gpt-5-1-pro", "22 天"],
+    ]));
     const last = row.links.find(link => link.source.label === "5.6" && link.target.label === "6");
     expect(last.pairs).toHaveLength(3);
     expect(last.title).toContain("GPT-5.6 Sol → GPT-6 Astra");
@@ -151,7 +338,7 @@ describe("recorded successor connections", () => {
 
   it("retains only supported model pairs when some specifications of a version are hidden", () => {
     const { view } = load();
-    const row = view({ vendors: ["openai"], hiddenModels: ["gpt-6-astra"] }).tl.rows[0];
+    const row = view({ vendors: ["openai"], hiddenModels: ["gpt-6-astra"] }).tl.rows.find(r => r.family === "GPT");
     const last = row.links.find(link => link.target.label === "6");
     expect(last.pairs).toHaveLength(2);
     expect(last.pairs.some(pair => pair.to === "gpt-6-astra")).toBe(false);
@@ -160,7 +347,7 @@ describe("recorded successor connections", () => {
 
   it("renders horizontal successor lines and uses arcs only for real skip-version branches", () => {
     const { render } = load();
-    const row = render({ vendors: ["openai"] }).tl.rows[0];
+    const row = render({ vendors: ["openai"] }).tl.rows.find(r => r.family === "GPT");
     expect(row.linksEl.tag).toBe("svg");
     const groups = row.linksEl.children.filter(child => child.tag === "g");
     expect(groups).toHaveLength(row.links.length);
@@ -199,16 +386,16 @@ describe("original model glyphs", () => {
     opus.toggle({ preventDefault() {} });
     expect(changes.at(-1)).toMatchObject({ view: "detail", id: "claude-opus-4-8" });
     expect(view({ vendors: ["anthropic"], variants: [opus.key] }).tl.rows.find(r => r.family === "Opus").versions.find(v => v.key === opus.key).expanded).toBe(false);
-    const gpt = view({ vendors: ["openai"] }).tl.rows[0].versions.find(v => v.label === "6");
+    const gpt = view({ vendors: ["openai"] }).tl.rows.find(r => r.family === "GPT").versions.find(v => v.label === "6");
     expect(gpt.multiple).toBe(true); gpt.toggle();
     expect(changes.at(-1)).toMatchObject({ variants: [gpt.key] });
   });
   it("expands version members as connected tree nodes inside the axis and collapses their space", () => {
     const { view, render } = load();
-    const before = view({ vendors: ["openai"] }).tl.rows[0];
+    const before = view({ vendors: ["openai"] }).tl.rows.find(r => r.family === "GPT");
     const version = before.versions.find(v => v.label === "6");
     const state = { vendors: ["openai"], variants: [version.key] };
-    const row = render(state).tl.rows[0];
+    const row = render(state).tl.rows.find(r => r.family === "GPT");
     const expanded = row.versions.find(v => v.key === version.key);
     expect(expanded.models.map(m => m.id).sort()).toEqual(["gpt-6-astra", "gpt-6-luna", "gpt-6-sol"]);
     expect(row.height).toBeGreaterThan(before.height);
@@ -216,10 +403,10 @@ describe("original model glyphs", () => {
     expect(new Set(expanded.models.map(m => m.treeTop)).size).toBe(3);
     expect(expanded.models.every(m => m.treeTop + 44 <= row.height)).toBe(true);
     expect(row.linksEl.children.flatMap(c => c.children || []).filter(c => c?.props?.className === "model-branch").map(c => c.props.d)).toEqual(expanded.models.map(m => m.branchPath));
-    const hidden = render({ ...state, hiddenModels: ["gpt-6-astra"] }).tl.rows[0];
+    const hidden = render({ ...state, hiddenModels: ["gpt-6-astra"] }).tl.rows.find(r => r.family === "GPT");
     expect(hidden.versions.find(v => v.key === version.key).models.map(m => m.id)).not.toContain("gpt-6-astra");
     expect(hidden.height).toBeLessThan(row.height);
-    expect(view({ ...state, variants: [] }).tl.rows[0].height).toBe(before.height);
+    expect(view({ ...state, variants: [] }).tl.rows.find(r => r.family === "GPT").height).toBe(before.height);
   });
   it("does not present a mixed-architecture version as a verified MoE or Dense model", () => {
     const { view } = load([
@@ -320,29 +507,31 @@ describe("window, archive and vendor controls", () => {
 describe("personal model visibility", () => {
   it("hides an individual model, preserves version position and supports undo", () => {
     const { view, changes, app } = load();
-    const before = view({ vendors: ["openai"] }), version = before.tl.rows[0].versions.find(v => v.label === "6");
+    const before = view({ vendors: ["openai"] }), version = before.tl.rows.find(r => r.family === "GPT").versions.find(v => v.label === "6");
     version.models.find(m => m.id === "gpt-6-astra").hide();
     const state = changes.at(-1), instance = app({ vendors: ["openai"], ...state }), after = instance.renderVals();
     expect(state.hiddenModels).toEqual(["gpt-6-astra"]);
-    expect(after.heroTotal).toBe(17); expect(after.visibility).toMatchObject({ count: 1, eligible: 18, inScope: 1 });
-    expect(after.tl.rows[0].versions.find(v => v.label === "6")).toMatchObject({ px: version.px, n: 2, eligible: 3 });
+    expect(after.heroTotal).toBe(before.shown - 1); expect(after.visibility).toMatchObject({ count: 1, eligible: before.shown, inScope: 1 });
+    expect(after.tl.rows.find(r => r.family === "GPT").versions.find(v => v.label === "6")).toMatchObject({ px: version.px, n: 2, eligible: 3 });
     after.visibility.undo(); expect(instance.state.hiddenModels).toEqual([]);
   });
   it("hides whole versions and undo restores only newly hidden IDs", () => {
     const { view, changes } = load();
     const state = { vendors: ["openai"], hiddenModels: ["gpt-6-luna"] };
-    view(state).tl.rows[0].versions.find(v => v.label === "6").hide();
+    view(state).tl.rows.find(r => r.family === "GPT").versions.find(v => v.label === "6").hide();
     const patch = changes.at(-1);
     expect(patch.hiddenModels).toEqual(["gpt-6-astra", "gpt-6-luna", "gpt-6-sol"]);
-    expect(view({ ...state, ...patch }).tl.rows[0].versions.some(v => v.label === "6")).toBe(false);
+    expect(view({ ...state, ...patch }).tl.rows.find(r => r.family === "GPT").versions.some(v => v.label === "6")).toBe(false);
     view({ ...state, ...patch }).visibility.undo(); expect(changes.at(-1).hiddenModels).toEqual(["gpt-6-luna"]);
   });
   it("hides an entire series including older filtered models and recovers from all-hidden state", () => {
     const { view, changes, mc } = load();
-    view({ vendors: ["openai"] }).tl.rows[0].hide();
+    view({ vendors: ["openai"] }).tl.rows.find(r => r.family === "GPT").hide();
     const patch = changes.at(-1), ids = mc.timeline.catalog.find(r => r.family === "GPT").models.map(m => m.id).sort();
     expect(patch.hiddenModels).toEqual(ids);
-    expect(view({ vendors: ["openai"], ...patch }).shown).toBe(0);
+    const remaining = view({ vendors: ["openai"], ...patch });
+    expect(remaining.tl.rows.filter(r => r.isLine).map(r => r.family)).toEqual(["Codex"]);
+    expect(liveIds(remaining).every(id => mc.byId[id].family === "codex")).toBe(true);
     const allHidden = { hiddenModels: catalog.map(m => m.id) };
     expect(view(allHidden).tl.rows).toEqual([]);
     view(allHidden).visibility.restoreAll(); expect(changes.at(-1).hiddenModels).toEqual([]);
@@ -480,7 +669,7 @@ describe("timeline hover previews", () => {
   it("previews only visible version members and gives each expanded model its own details", () => {
     const { view, changes } = load();
     const state = { vendors: ["openai"], hiddenModels: ["gpt-5-4-pro"] };
-    const version = view(state).tl.rows[0].versions.find(v => v.label === "5.4");
+    const version = view(state).tl.rows.find(r => r.family === "GPT").versions.find(v => v.label === "5.4");
     version.enter(target());
     const preview = view({ ...state, ...changes.at(-1) }).hover;
     expect(preview.group).toBe(true);
@@ -538,4 +727,72 @@ describe("history restores omitted route fields", () => {
     expect(instance.state.groups).toEqual({});
     expect(mc.route.serialize(instance.state)).not.toMatch(/(?:life|groups)=/);
   });
+});
+
+describe("release list and calendar", () => {
+  const records = [
+    model("old", "2026-08-31"),
+    model("first", "2026-09-01"),
+    model("only-month", "2026-09"),
+    model("preview", "2026-09-23", { dates: { ga: null, announced: "2026-09-23" } }),
+    model("today", "2026-09-30"),
+    model("future", "2026-10-01"),
+  ];
+
+  it("shows a closed 30-day window and never fabricates a day for an imprecise date", () => {
+    const { render } = load(records);
+    const rows = render().news.rows;
+    expect(rows.map(r => r.id)).toEqual(["today", "preview", "first"]);
+    expect(rows[1].kind).toEqual("宣布");
+    expect(render({ hiddenModels: ["preview"] }).news.count).toBe(2);
+    expect(render({ vendors: [] }).news.empty).toBe(true);
+    expect(render({ month: "2026-09" }).news.rows.at(-1)).toMatchObject({ id: "only-month", date: "仅知月份" });
+  });
+
+  it("restores selected months from links without changing the timeline window", () => {
+    const { app, mc } = load(records);
+    const instance = app();
+    const before = instance.renderVals();
+    before.pickMonth({ currentTarget: { dataset: { month: "2026-08" } } });
+    const after = instance.renderVals();
+    expect(after.news.rows.map(r => r.id)).toEqual(["old"]);
+    expect(after.tl.rangeLabel).toEqual(before.tl.rangeLabel);
+    expect(mc.route.parse(after.news.rows[0].href)).toMatchObject({ view: "detail", id: "old", month: "2026-08" });
+    expect(mc.route.parse("#/timeline?month=2026-10").month).toBeUndefined();
+    after.news.toggle();
+    expect(instance.renderVals().news.title).toBe("近 30 天发布");
+  });
+});
+
+it("uses the requested run when a vendor and an independent group report the same benchmark", () => {
+  const benchmark = "MMLU-Pro";
+  const evaluation = {benchmark_version:"test",tools:false,reasoning_effort:"off",harness:"one"};
+  const runs = (vendor,other) => [
+    {name:benchmark,score:vendor,reported_by:"vendor"},
+    {name:benchmark,score:other,reported_by:"third_party",comparison_group:"external",model_snapshot:"tested-"+other,source:"https://example.org/"+other,evaluation},
+  ];
+  const first = model("first", "2025-01-01", { benchmarks:runs(97,40),open_weights:false });
+  const second = model("second", "2025-02-01", { benchmarks:runs(12,80),predecessor:"first",open_weights:true });
+  const { mc, render } = load([first,second]);
+  const common = {bench:benchmark,groups:{[benchmark]:"external"}};
+  expect(mc.bench(mc.byId.first,benchmark,"external")).toEqual(40);
+  expect(mc.bench(mc.byId.first,benchmark,"unmatched")).toBeNull();
+  expect(render({...common,view:"trends"}).trend).toMatchObject({count:4,comparableCount:2,bestAll:80,bestClosed:40,leader:"second"});
+  const isolated = render({ ...common, view:"trends", groupOnly:true }).trend;
+  expect(isolated.points.map(p => p.score)).toEqual([40,80]);
+  expect(isolated.runs.map(p => p.score)).toEqual([80,40]);
+  expect(isolated.runs[0].report).toContain("test · external · 实测版本 tested-80");
+  expect(isolated.points[0].tip).toContain("tested-40");
+  expect(isolated.points.filter(p => p.label).map(p => p.name)).toEqual(["second"]);
+  expect(render({ ...common, view:"trends" }).trend.runs).toHaveLength(4);
+  const alone = render({ ...common, view:"trends", groupOnly:true, tiers:[], vendors:[] }).trend;
+  expect(alone.groupOnly).toBe(false);
+  expect(mc.route.parse(mc.route.serialize({...common,view:"trends",groupOnly:true})).groupOnly).toBe(true);
+  expect(render({...common,view:"catchup"}).cu.rows[0]).toMatchObject({score:40,openScore:80,lag:31});
+  const compared = render({...common,view:"compare",cmp:["first","second"]}).cp.bench[0];
+  expect(compared.cells[0]).toMatchObject({ snapshot: "tested-40", source: "https://example.org/40" });
+  expect(compared.cells.map(c=>[c.v,c.best])).toEqual([[40,false],[80,true]]);
+  const detail = render({...common,view:"detail",id:"second"}).d;
+  expect(detail.benchRows.map(r=>r.prevScore)).toEqual([null,40]);
+  expect(render({...common,view:"cost"}).co.points.map(r=>r.tip)).toEqual([expect.stringContaining(" · 40 · "),expect.stringContaining(" · 80 · ")]);
 });

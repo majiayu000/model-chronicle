@@ -1,0 +1,49 @@
+id: qwen-sea-lion-v5-397b-a17b-plus
+name: Qwen-SEA-LION-v5-397B-A17B-Plus
+vendor: aisingapore
+family: sea-lion
+tier: flagship
+generation: "5"
+predecessor: nemotron-sea-lion-v4-8-120b-a12b
+open_weights: true
+reasoning: true
+dates:
+  announced: 2026-11-18
+  ga: 2026-11-18
+  deprecated: null
+  retired: null
+specs:
+  context_window: 262144
+  max_output: null
+  modalities_in:
+    - text
+    - image
+    - video
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 569
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  source: https://huggingface.co/aisingapore/Qwen-SEA-LION-v5-397B-A17B-Plus/blob/main/config.json
+  layers: 60
+  d: 4096
+  heads: 32
+  kv: 2
+  vocab: 248320
+  experts: 512
+  topk: 10
+  active: 19
+benchmarks: []
+highlights:
+  - 基于 Qwen3.5-397B-A17B，引入稀疏注意力、门控残差和 n-gram 嵌入
+  - 型号沿用 397B-A17B，官方模型卡给出约 398B 有效参数，计入 n-gram 表约 569B，每个 token 激活约 19B
+  - 默认开启思考，支持图像、视频和文本输入
+sources:
+  - https://sea-lion.ai/blog/announcing-sea-lion-v5-our-largest-model-frontier-level-performance-and-open/
+  - https://huggingface.co/aisingapore/Qwen-SEA-LION-v5-397B-A17B-Plus
+  - https://huggingface.co/aisingapore/Qwen-SEA-LION-v5-397B-A17B-Plus/blob/main/config.json
+verified_at: 2026-12-29

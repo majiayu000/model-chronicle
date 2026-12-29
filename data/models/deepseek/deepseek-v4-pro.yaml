@@ -9,12 +9,12 @@ open_weights: true
 reasoning: true
 dates:
   announced: 2026-04-24
-  ga: 2026-04-24
+  ga: 2026-08-13
   deprecated: null
   retired: null
 specs:
   context_window: 1000000
-  max_output: null
+  max_output: 393216
   modalities_in:
     - text
   modalities_out:
@@ -24,13 +24,80 @@ specs:
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
-highlights: []
-sources:
-  - https://api-docs.deepseek.com/news/news260424/
-verified_at: 2026-09-25
+price_history:
+  - observed_at: 2026-04-24
+    input_per_mtok: 1.74
+    output_per_mtok: 3.48
+    source: https://api-docs.deepseek.com/img/v4-price-en.png
+    note: 4 月 24 日 V4-Pro 预览版发布公告中的原厂非缓存美元价，正式版另有峰谷定价
+  - observed_at: 2026-12-29
+    input_per_mtok: 1.32
+    output_per_mtok: 3.96
+    source: https://api-docs.deepseek.com/quick_start/pricing/
+    note: deepseek-v4-pro 高峰时段非缓存文本价，非高峰时段半价
 arch:
   type: moe
+  layers: 61
+  d: 7168
+  heads: 128
+  kv: 1
+  vocab: 129280
+  experts: 384
+  topk: 6
+  shared: 1
   total: 1600
   active: 49
-  source: https://api-docs.deepseek.com/news/news260424/
+  source: https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro-0813/raw/main/config.json
+  tokens: 33
+  mtp: true
+benchmarks:
+  - name: GPQA Diamond
+    score: 92.4
+    reported_by: vendor
+    source: https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/raw/main/README.md
+    evaluation:
+      benchmark_version: GPQA Diamond（Instruct，Pass@1）
+      reasoning_effort: Max
+      harness: V4.1 Flash 模型卡中的 DS-V4-Pro 对照列
+  - name: Terminal-Bench 4.0
+    score: 14.141
+    reported_by: third_party
+    source: https://www.vals.ai/benchmarks/terminal-bench-4
+    model_snapshot: deepseek/deepseek-v4-pro-0813
+    evaluation:
+      benchmark_version: Terminal-Bench 4.0 · 全部 66 题 · 4.0 验证器
+      tools: true
+      harness: Vals AI · mini-swe-agent · 仅 Bash · Harbor / Daytona · 每题 8 小时，无步数或费用上限，全部测试通过才计分 · 3 轮 pass@1 取平均（avg@3） · temperature、top_p 未列数值
+      reasoning_effort: reasoning_effort=max，max_output_tokens=384000
+  - name: ARC-AGI-2
+    score: 0.83
+    reported_by: third_party
+    source: https://arcprize.org/results/deepseek-v4-pro-0813
+    evaluation:
+      benchmark_version: ARC-AGI-2 · Semi-Private 120 题
+      tools: false
+      reasoning_effort: none
+      harness: ARC Prize · ARC-AGI Benchmarking · 直接预测输出网格，单轮评测，每题两次机会 · 逐型号输出上限未核实
+highlights:
+  - 4 月 24 日发布预览版，8 月 13 日正式版同步登陆 App、网页与 API
+  - 正式版加入 DSpark 推测解码模块，支持 low、high、max 三档推理强度
+  - 8 月 17 日零时起按北京时间执行峰谷定价，非高峰时段半价
+  - 9 月 10 日公告一度计划将 Pro 请求转至 Flash，后续更新确认 9 月 14 日后仍提供 Pro 服务
+sources:
+  - https://api-docs.deepseek.com/news/news260424/
+  - https://api-docs.deepseek.com/news/news260813/
+  - https://api-docs.deepseek.com/zh-cn/updates/
+  - https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro-0813
+  - https://api-docs.deepseek.com/quick_start/pricing/
+  - https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro-0813/raw/main/config.json
+  - https://api-docs.deepseek.com/news/news260910/
+  - https://arxiv.org/html/2606.19348v1
+  - https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/raw/main/README.md
+  - https://api-docs.deepseek.com/img/v4-spec-en.png
+  - https://api-docs.deepseek.com/img/v4_260813_price_en.png
+  - https://api-docs.deepseek.com/img/v4-price-en.png
+  - https://api-docs.deepseek.com/api/create-chat-completion/
+  - https://www.vals.ai/benchmarks/terminal-bench-4
+  - https://arcprize.org/results/deepseek-v4-pro-0813
+  - https://arcprize.org/policy
+verified_at: 2026-12-29

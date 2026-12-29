@@ -6,6 +6,7 @@ tier: flagship
 generation: "5.4"
 predecessor: gpt-5-2-pro
 open_weights: false
+reasoning: true
 dates:
   announced: 2026-03-05
   ga: 2026-03-05
@@ -17,17 +18,27 @@ specs:
   modalities_in:
     - text
     - image
+    - pdf
   modalities_out:
     - text
-  knowledge_cutoff: null
+  knowledge_cutoff: 2025-08
   params_b: null
   pricing:
     input_per_mtok: 30
     output_per_mtok: 180
-benchmarks: []
-highlights: []
+benchmarks:
+  - name: GPQA Diamond
+    score: 94.4
+    reported_by: vendor
+    source: https://openai.com/index/introducing-gpt-5-4/
+    evaluation:
+      benchmark_version: GPQA Diamond
+      reasoning_effort: xhigh
+highlights:
+  - 通过 Responses API 提供，支持 medium、high 和 xhigh 三档推理强度
+  - 所列标准价格适用于输入不超过 272,000 token 的请求
 sources:
   - https://openai.com/index/introducing-gpt-5-4/
   - https://developers.openai.com/api/docs/models/gpt-5.4-pro
-verified_at: 2026-09-25
-reasoning: true
+  - https://developers.openai.com/api/docs/guides/file-inputs
+verified_at: 2026-12-29

@@ -1,0 +1,83 @@
+id: hermes-4-14b
+name: Hermes 4 14B
+vendor: nousresearch
+family: hermes
+tier: small
+generation: "4"
+predecessor: hermes-3-llama-3-1-8b
+open_weights: true
+reasoning: true
+dates:
+  announced: 2025-08-26
+  ga: 2025-09
+  deprecated: null
+  retired: null
+specs:
+  context_window: 40960
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 14
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  total: 14
+  d: 5120
+  layers: 40
+  heads: 40
+  kv: 8
+  attn: GQA
+  vocab: 151936
+  source: https://huggingface.co/NousResearch/Hermes-4-14B/blob/main/config.json
+benchmarks:
+  - name: AIME 2024
+    score: 52.7
+    reported_by: vendor
+    source: https://nousresearch.com/assets/nous-web/releases/Hermes_4_Technical_Report.pdf
+    evaluation:
+      reasoning_effort: 开启推理
+      harness: lighteval，temperature 0.6，top_p 0.95，top_k 20，64 次采样估算 pass@1
+  - name: AIME 2025
+    score: 41.4
+    reported_by: vendor
+    source: https://nousresearch.com/assets/nous-web/releases/Hermes_4_Technical_Report.pdf
+    evaluation:
+      reasoning_effort: 开启推理
+      harness: lighteval，temperature 0.6，top_p 0.95，top_k 20，64 次采样估算 pass@1
+  - name: GPQA Diamond
+    score: 55.6
+    reported_by: vendor
+    source: https://nousresearch.com/assets/nous-web/releases/Hermes_4_Technical_Report.pdf
+    evaluation:
+      reasoning_effort: 开启推理
+      harness: lighteval，temperature 0.6，top_p 0.95，top_k 20，8 次采样估算 pass@1
+  - name: MMLU
+    score: 83.8
+    reported_by: vendor
+    source: https://nousresearch.com/assets/nous-web/releases/Hermes_4_Technical_Report.pdf
+    evaluation:
+      reasoning_effort: 开启推理
+      harness: lighteval，temperature 0.6，top_p 0.95，top_k 20
+  - name: MMLU-Pro
+    score: 73.3
+    reported_by: vendor
+    source: https://nousresearch.com/assets/nous-web/releases/Hermes_4_Technical_Report.pdf
+    evaluation:
+      reasoning_effort: 开启推理
+      harness: lighteval，temperature 0.6，top_p 0.95，top_k 20
+highlights:
+  - 小型版本改用 Qwen3 14B 基座和 ChatML 格式，支持切换推理模式
+  - 额外训练模型在推理接近长度上限时及时作答，减少答案被截断的情况
+sources:
+  - https://huggingface.co/NousResearch/Hermes-4-14B
+  - https://huggingface.co/NousResearch/Hermes-4-14B/commits/main
+  - https://huggingface.co/NousResearch/Hermes-4-14B/discussions/1
+  - https://nousresearch.com/releases
+  - https://huggingface.co/NousResearch/Hermes-4-14B/blob/main/config.json
+  - https://nousresearch.com/assets/nous-web/releases/Hermes_4_Technical_Report.pdf
+verified_at: 2026-12-29

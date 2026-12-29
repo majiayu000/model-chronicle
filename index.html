@@ -228,79 +228,1170 @@
           ::-webkit-scrollbar-track {
             background: transparent;
           }
-        </style>
-
-        <style>
-          .release-heatmap {
-            width: 380px;
-            max-width: 100%;
-            min-width: 0;
-            background: #141518;
-            border: 1px solid #26282d;
-            border-radius: 12px;
-            padding: 20px;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
+          .forecast {
+            margin-top: 28px;
           }
-          .heat-heading {
+          .forecast-heading {
             display: flex;
+            flex-wrap: wrap;
             align-items: baseline;
             justify-content: space-between;
             gap: 12px;
+          }
+          .forecast h2 {
+            font-size: 24px;
+            letter-spacing: -0.02em;
+            margin: 0;
+          }
+          .forecast-asof,
+          .forecast-caption {
+            color: #9a9ca3;
+            font-size: 12px;
+          }
+          .forecast-caption {
+            margin: 8px 0 22px;
+            line-height: 1.8;
+          }
+          .forecast-method,
+          .forecast-archive {
+            background: #141518;
+            border: 1px solid #26282d;
+            border-radius: 10px;
+            margin: 20px 0;
+          }
+          .forecast summary {
+            cursor: pointer;
+            padding: 14px 18px;
             font-size: 13px;
           }
-          .heat-heading > span {
+          .forecast a {
+            color: inherit;
+            text-underline-offset: 3px;
+          }
+          .forecast a:hover {
+            color: #d4f53c;
+          }
+          .forecast summary:focus-visible,
+          .forecast a:focus-visible {
+            outline: 2px solid #d4f53c;
+            outline-offset: 4px;
+          }
+          .forecast-method p {
+            margin: 0;
+            padding: 0 18px 16px;
             color: #9a9ca3;
-            font-family: "Geist Mono", monospace;
+            line-height: 1.9;
+            font-size: 13px;
+          }
+          .forecast-summary {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px 28px;
+            padding: 16px 0 22px;
+            color: #9a9ca3;
+            font-size: 12px;
+          }
+          .forecast-summary b {
+            font:
+              500 22px "Geist Mono",
+              monospace;
+            color: #ecebe6;
+            margin-right: 7px;
+          }
+          .forecast-legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            font-size: 11px;
+            color: #9a9ca3;
+            margin: 0 0 16px;
+          }
+          .forecast-legend span {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+          }
+          .forecast-legend i {
+            display: inline-block;
+            width: 16px;
+            height: 6px;
+            border: 1px dashed #d4f53c;
+            background: #d4f53122;
+          }
+          .forecast-legend .forecast-dot {
+            width: 6px;
+            height: 6px;
+            background: #d4f53c;
+            border: 0;
+            border-radius: 50%;
+          }
+          .forecast-legend .forecast-now {
+            width: 1px;
+            height: 12px;
+            background: #ecebe6;
+            border: 0;
+          }
+          .forecast-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 16px;
+          }
+          .forecast-card {
+            min-width: 0;
+            padding: 22px;
+            background: #141518;
+            border: 1px solid #303229;
+            border-radius: 12px;
+          }
+          [id^="forecast-"][tabindex="-1"] {
+            scroll-margin-top: 150px;
+          }
+          [id^="forecast-"][tabindex="-1"]:focus {
+            outline: 2px solid #b8a1fb;
+            outline-offset: 3px;
+          }
+          .forecast-card-head {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
             font-size: 11px;
           }
-          .heat-caption {
-            margin: 0;
+          .forecast-card h3 {
+            font-size: 16px;
+            font-weight: 500;
+            margin: 14px 0 6px;
+            overflow-wrap: anywhere;
+          }
+          .forecast-card h3 a {
+            text-decoration: none;
+          }
+          .forecast-last {
+            font-size: 11px;
+            color: #9a9ca3;
+            margin: 0 0 22px;
+          }
+          .forecast-date-label {
+            font-size: 11px;
+            color: #9a9ca3;
+          }
+          .forecast-date {
+            display: block;
+            font:
+              500 clamp(24px, 3vw, 32px) "Geist Mono",
+              monospace;
+            letter-spacing: -0.04em;
+            margin: 3px 0 8px;
+          }
+          .forecast-window {
+            font:
+              11px "Geist Mono",
+              "Noto Sans SC",
+              monospace;
+            color: #b5b7be;
+            line-height: 1.8;
+            overflow-wrap: anywhere;
+          }
+          .forecast-track {
+            position: relative;
+            height: 26px;
+            margin: 20px 4px 6px;
+          }
+          .forecast-track::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 12px;
+            height: 1px;
+            background: #33363c;
+          }
+          .forecast-range {
+            position: absolute;
+            top: 6px;
+            height: 12px;
+            min-width: 2px;
+            box-sizing: border-box;
+            border: 1px dashed #d4f53c;
+            background: #d4f53122;
+          }
+          .forecast-target {
+            position: absolute;
+            top: 9px;
+            width: 7px;
+            height: 7px;
+            transform: translateX(-50%);
+            border-radius: 50%;
+            background: #d4f53c;
+          }
+          .forecast-today {
+            position: absolute;
+            top: 2px;
+            width: 1px;
+            height: 21px;
+            background: #ecebe6;
+          }
+          .forecast-track-labels,
+          .forecast-stats {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 6px;
+            color: #9a9ca3;
+            font-size: 11px;
+          }
+          .forecast-stats {
+            justify-content: flex-start;
+            gap: 8px 18px;
+            margin: 18px 0 10px;
+          }
+          .forecast-note {
+            color: #b5b7be;
+            font-size: 12px;
+            line-height: 1.8;
+            min-height: 22px;
+            margin: 0 0 16px;
+          }
+          .forecast-evidence {
+            border-top: 1px solid #26282d;
+            font-size: 11px;
+            color: #9a9ca3;
+          }
+          .forecast-evidence summary {
+            padding: 12px 0 0;
+            font-size: 11px;
+          }
+          .forecast-evidence ol {
+            margin: 14px 0 0;
+            padding-left: 18px;
+          }
+          .forecast-evidence li {
+            margin-bottom: 12px;
+            overflow-wrap: anywhere;
+          }
+          .forecast-evidence time {
+            display: block;
             color: #858892;
-            font-size: 10px;
+            margin-top: 3px;
+          }
+          .forecast-empty {
+            padding: 32px 20px;
+            text-align: center;
+            color: #9a9ca3;
+            border: 1px dashed #33363c;
+            border-radius: 10px;
+            line-height: 1.9;
+            font-size: 13px;
+          }
+          .forecast-archive-content {
+            padding: 0 18px 18px;
+          }
+          .forecast-archive-content > p {
+            margin: 0 0 16px;
+            font-size: 12px;
+            color: #9a9ca3;
+            line-height: 1.8;
+          }
+          .forecast-archive .forecast-card {
+            border-color: #26282d;
+          }
+          .forecast-insufficient {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 6px 20px;
+            border-top: 1px solid #26282d;
+            padding: 12px 0;
+            font-size: 12px;
+          }
+          .forecast-insufficient small {
+            color: #9a9ca3;
+          }
+          @media (max-width: 760px) {
+            .forecast-grid {
+              grid-template-columns: minmax(0, 1fr);
+            }
+            .forecast-card {
+              padding: 18px;
+            }
+            .forecast-heading h2 {
+              font-size: 22px;
+            }
+            .forecast-archive-content {
+              padding: 0 12px 12px;
+            }
+          }
+        </style>
+
+        <style>
+          .site-header nav a {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 10px;
+            font-size: 13px;
+            text-decoration: none;
+            color: #b2b4bc;
+            border-radius: 6px;
+            white-space: nowrap;
+          }
+          .site-header nav a:hover,
+          .site-header nav a[aria-current="page"] {
+            color: #f4f3f0;
+            background: #26282d;
+          }
+          .site-header kbd {
+            font:
+              10px "Geist Mono",
+              monospace;
+            padding: 1px 4px;
+            line-height: 1.3;
+            border: 1px solid #414349;
+            border-radius: 3px;
+            color: #a9abb4;
+          }
+          .site-header [aria-current="page"] kbd {
+            color: #0e0f11;
+            background: #d4f53c;
+            border-color: #d4f53c;
+          }
+          .site-header .tool-link {
+            padding: 8px 0;
+          }
+          .site-header .tool-link:hover {
+            background: none;
+            color: #d4f53c;
+          }
+          .site-header button {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex: none;
+            border: 1px solid #33363c;
+            background: #141518;
+            padding: 7px 11px;
+            color: #d0d2d6;
+            border-radius: 8px;
+            font: inherit;
+            font-size: 13px;
+            cursor: pointer;
+          }
+          .site-header button:hover {
+            border-color: #757982;
+            color: white;
+          }
+          .lens {
+            width: 12px;
+            height: 12px;
+            border: 1.5px solid currentColor;
+            border-radius: 50%;
+            position: relative;
+            margin-right: 2px;
+          }
+          .lens:after {
+            content: "";
+            position: absolute;
+            width: 6px;
+            height: 1.5px;
+            background: currentColor;
+            transform: rotate(45deg);
+            right: -5px;
+            bottom: -2px;
+          }
+          .hero {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 34px 32px 28px;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(360px, 32%);
+            gap: clamp(32px, 5vw, 76px);
+            align-items: start;
+          }
+          .view-hint {
+            margin: 0;
+            color: #b5b8c0;
+            line-height: 1.7;
+            max-width: 840px;
+          }
+          .hero-intro {
+            min-width: 0;
+          }
+          .hero-kicker {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px 14px;
+            align-items: center;
+            color: #a6a9b3;
+            font:
+              12px "Geist Mono",
+              monospace;
+          }
+          .hero-kicker b {
+            font-weight: 500;
+            color: #ecebe6;
+          }
+          .hero-kicker > span:last-child {
+            color: #a6a9b3;
+          }
+          .hero-kicker:before {
+            content: "";
+            display: block;
+            width: 7px;
+            height: 7px;
+            background: #d4f53c;
+            border-radius: 2px;
+          }
+          .hero-title {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            margin: 14px 0 24px;
+          }
+          .hero h1,
+          .view-intro h1 {
+            margin: 0;
+            font-size: clamp(36px, 4vw, 54px);
+            font-weight: 700;
+            line-height: 1.15;
+            letter-spacing: -0.035em;
+          }
+          .hero-actions {
+            display: flex;
+            gap: 10px;
+          }
+          .hero-actions a {
+            font-size: 13px;
+            color: #e3e5e8;
+            background: #18191c;
+            border: 1px solid #33363c;
+            padding: 9px 14px;
+            text-decoration: none;
+            border-radius: 7px;
+          }
+          .hero-actions a:first-child {
+            background: #d4f53c;
+            color: #141518;
+            font-weight: 600;
+            border-color: #d4f53c;
+          }
+          .hero-actions a:hover {
+            border-color: #e6ff7a;
+          }
+          .hero-actions a:first-child:hover {
+            background: #e6ff7a;
+          }
+          .news-head {
+            display: flex;
+            gap: 12px;
+            align-items: baseline;
+            padding: 0 0 10px;
+            font-size: 12px;
+            color: #9ea0a9;
+            border-bottom: 1px solid #2b2d33;
+          }
+          .news-head h2 {
+            margin: 0 auto 0 0;
+            font-size: 14px;
+            color: #ecebe6;
+          }
+          .news-head h2 b {
+            margin-left: 5px;
+            font:
+              13px "Geist Mono",
+              monospace;
+            color: #d4f53c;
+          }
+          .news-head a,
+          .news-head button,
+          .filter-link {
+            color: #bfc1c9;
+            font: inherit;
+            padding: 0;
+            border: none;
+            background: transparent;
+            text-decoration: none;
+            cursor: pointer;
+          }
+          .news-head a:hover,
+          .news-head button:hover,
+          .filter-link:hover {
+            color: #d4f53c;
+          }
+          .news-list {
+            max-height: 248px;
+            overflow-y: auto;
+            scrollbar-width: thin;
+          }
+          .news-row {
+            display: grid;
+            gap: 16px;
+            align-items: center;
+            grid-template-columns:
+              46px 8px minmax(0, 1fr) minmax(74px, 18%)
+              62px 16px;
+            font-size: 13px;
+            text-decoration: none;
+            color: #aeb0b8;
+            min-height: 46px;
+            padding: 7px 0;
+            border-bottom: 1px solid #24262b;
+          }
+          .news-row:hover,
+          .news-row:focus-visible {
+            background: #17191b;
+            outline-offset: -2px !important;
+          }
+          .news-row time {
+            font:
+              12px "Geist Mono",
+              monospace;
+          }
+          .news-row i {
+            width: 8px;
+            height: 8px;
+            border-radius: 2px;
+          }
+          .news-row strong {
+            color: #f0f0ed;
+            font-size: 15px;
+            font-weight: 550;
+            overflow-wrap: anywhere;
+          }
+          .news-row:hover strong,
+          .news-row:focus-visible strong {
+            color: #d4f53c;
+          }
+          .news-row em {
+            text-align: right;
+            font-style: normal;
+            font-size: 12px;
+          }
+          .news-row:after {
+            content: "↗";
+            text-align: right;
+          }
+          .news-list p {
+            font-size: 13px;
+            color: #b0b2ba;
+          }
+          .view-intro {
+            max-width: 1440px;
+            padding: 32px 32px 20px;
+            margin: 0 auto;
+          }
+          .view-intro h1 {
+            font-size: 32px;
+            margin-bottom: 12px;
+          }
+          .filter-bar,
+          .quick-filters,
+          .vendor-list {
+            display: flex;
+            gap: 7px;
+            flex-wrap: wrap;
+            align-items: center;
+          }
+          .filter-bar {
+            font-size: 12px;
+            gap: 12px 20px;
+            padding: 0 0 2px;
+          }
+          .filter-bar summary {
+            cursor: pointer;
+            padding: 6px 10px;
+            border-radius: 6px;
+            border: 1px solid #33363c;
+            background: #141518;
+          }
+          .filter-bar button {
+            min-height: 30px;
+          }
+          .filter-bar button:hover {
+            border-color: #a6a9b3 !important;
+          }
+          .filter-bar .filter-link {
+            color: #d4f53c;
+            padding: 4px 6px;
+          }
+          .vendor-chooser[open] {
+            flex-basis: 100%;
+          }
+          .vendor-chooser summary {
+            width: fit-content;
+          }
+          .vendor-list {
+            padding: 12px 0 0;
+          }
+          .reset-filters {
+            margin-left: auto;
+          }
+          .compare-grid {
+            --key-width: 178px;
+            --value-width: 176px;
+            overflow-wrap: anywhere;
+            scroll-padding-left: var(--key-width);
+            scrollbar-color: #555962 #17181c;
+          }
+          .compare-grid:focus-visible,
+          .plot-area:focus-visible {
+            outline: 2px solid #d4f53c;
+            outline-offset: -2px;
+          }
+          .compare-line > :first-child {
+            position: sticky;
+            left: 0;
+            z-index: 2;
+            background: #17181b;
+            box-shadow: 2px 0 5px #0002;
+          }
+          .compare-line > * {
+            min-width: 0;
+          }
+          .compare-line button {
+            max-width: 100%;
+            white-space: normal;
+            line-height: 1.35;
+          }
+          .compare-name {
+            min-width: 0;
+            line-height: 1.4;
+          }
+          .comparison-tip {
+            display: none;
+            color: #acafb7;
+            font-size: 12px;
+            margin: -4px 0 12px;
+          }
+          .compare-note {
+            font-size: 11px;
+            color: #acafb8;
+          }
+          .arch-count {
+            margin: 0;
+            padding: 14px 16px 0;
+            color: #a8abb4;
             line-height: 1.6;
+            font-size: 12px;
+          }
+          .plot-tag {
+            pointer-events: none;
+          }
+          .plot-area {
+            overflow-x: auto;
+            scrollbar-width: thin;
+          }
+          .plot-area > div {
+            min-width: 510px;
+          }
+          .arch-list {
+            max-height: min(76vh, 880px);
+            scrollbar-width: thin;
+          }
+          .arch-list thead {
+            position: sticky;
+            top: 0;
+            z-index: 2;
+            background: #1c1d20;
+          }
+          .arch-list th:first-child,
+          .arch-list td:first-child {
+            position: sticky;
+            left: 0;
+            background: #17181b;
+            max-width: 250px;
+            white-space: normal;
+            overflow-wrap: anywhere;
+          }
+          .arch-list td:first-child {
+            min-width: 144px;
+          }
+          @media (max-width: 920px) {
+            .compare-grid {
+              --key-width: 132px;
+              --value-width: 155px;
+            }
+            .comparison-tip {
+              display: block;
+            }
+          }
+          @media (max-width: 640px) {
+            .compare-grid {
+              --key-width: clamp(82px, 24vw, 114px);
+              --value-width: clamp(102px, 33vw, 154px);
+            }
+            .compare-line > * {
+              padding-inline: 8px !important;
+            }
+            .compare-line > :first-child {
+              font-size: 11px !important;
+              line-height: 1.5;
+            }
+            .compare-line .compare-name {
+              font-size: 13px;
+            }
+            .compare-line button {
+              font-size: 10px;
+              text-align: left;
+            }
+            .arch-list td:first-child {
+              width: 136px;
+              min-width: 116px;
+              max-width: 136px;
+            }
+            .arch-list td:first-child a {
+              line-height: 1.45;
+            }
+            .plot-tag {
+              display: none;
+            }
+          }
+          .focus-group {
+            border: 1px solid #454750;
+            border-radius: 6px;
+            background: transparent;
+            color: #e9e9e9;
+            padding: 5px 9px;
+            cursor: pointer;
+          }
+          .focus-group[aria-pressed="true"] {
+            border-color: #d4f53c;
+            color: #d4f53c;
+          }
+          .trend-point:is(:focus-visible, :hover) {
+            opacity: 1 !important;
+            z-index: 5 !important;
+            outline: 2px solid #fff;
+            outline-offset: 3px;
+          }
+          .point-info {
+            position: absolute;
+            pointer-events: none;
+            display: none;
+            min-width: 142px;
+            width: max-content;
+            max-width: 202px;
+            padding: 6px 9px;
+            background: #ecebe6;
+            color: #0e0f11;
+            border-radius: 5px;
+            font-size: 12px;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+            box-shadow: 0 3px 12px #0004;
+          }
+          .trend-point:is(:focus-visible, :hover) .point-info {
+            display: block;
+          }
+          .trend-point[data-side="right"] .point-info {
+            left: 16px;
+          }
+          .trend-point[data-side="left"] .point-info {
+            right: 16px;
+          }
+          .trend-point[data-anchor="bottom"] .point-info {
+            top: -6px;
+          }
+          .trend-point[data-anchor="top"] .point-info {
+            bottom: -6px;
+          }
+          .trend-point .plot-tag {
+            display: none;
+            position: absolute;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 11px;
+            color: #eaf7ab;
+            background: #15171be8;
+            border-radius: 4px;
+            padding: 3px 6px;
+            width: max-content;
+            max-width: 175px;
+            overflow: hidden;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+          }
+          .trend-point[data-side="left"] .plot-tag {
+            left: auto;
+            right: -5px;
+            transform: none;
+          }
+          .trend-point[data-anchor="bottom"] .plot-tag {
+            top: 16px;
+            bottom: auto;
+          }
+          @media (min-width: 761px) {
+            .trend-point:not(:hover, :focus-visible) .plot-tag {
+              display: block;
+            }
+          }
+          .run-line small {
+            grid-column: 1/-1;
+            color: #a9abb2;
+            overflow-wrap: anywhere;
+            font-size: 11px;
+            line-height: 1.55;
+          }
+          .benchmark-runs[open] {
+            max-height: 65vh;
+            overflow: auto;
+          }
+          .benchmark-runs summary {
+            position: sticky;
+            top: 0;
+            background: #141518;
+          }
+          .benchmark-runs {
+            background: #141518;
+            border-radius: 10px;
+            border: 1px solid #303239;
+          }
+          .benchmark-runs summary {
+            cursor: pointer;
+            font-size: 13px;
+            padding: 12px 16px;
+            color: #d9dce2;
+          }
+          .benchmark-runs summary:hover,
+          .benchmark-runs[open] summary {
+            color: #d4f53c;
+          }
+          .run-line {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 110px 90px 64px 62px;
+            gap: 16px;
+            padding: 11px 16px;
+            align-items: center;
+            font-size: 13px;
+            color: #acafb8;
+            border-top: 1px solid #27292d;
+          }
+          .run-line a:first-child {
+            color: #ecebe6;
+            text-decoration: none;
+            overflow-wrap: anywhere;
+          }
+          .run-line a:first-child:hover {
+            color: #d4f53c;
+          }
+          .run-line strong {
+            font:
+              15px "Geist Mono",
+              monospace;
+            color: #ecebe6;
+          }
+          .bench-record {
+            grid-column: 1/-1;
+            color: #b7bac2;
+            overflow-wrap: anywhere;
+          }
+          .bench-record summary {
+            cursor: pointer;
+            font-size: 11px;
+          }
+          .bench-record p {
+            margin: 6px 0;
+            font-size: 12px;
+            line-height: 1.75;
+          }
+          @media (max-width: 760px) {
+            .run-line {
+              grid-template-columns: minmax(0, 1fr) auto auto;
+              gap: 6px 12px;
+              font-size: 12px;
+            }
+            .run-line time {
+              grid-column: 1;
+              grid-row: 2;
+            }
+            .run-line span {
+              grid-column: 2 / -1;
+              grid-row: 2;
+            }
+            .benchmark-line {
+              grid-template-columns: minmax(0, 1fr) 52px 46px 42px !important;
+              gap: 6px !important;
+            }
+            .benchmark-line > div {
+              display: none;
+            }
+          }
+          .timeline-scroll,
+          .life-plot {
+            max-height: clamp(360px, 74vh, 900px);
+            overflow: auto;
+            scroll-padding-block-start: 60px;
+          }
+          .timeline-axis,
+          .life-axis {
+            position: sticky;
+            top: 0;
+            z-index: 6;
+            background: #141518;
+            border-bottom: 1px solid #26282d;
+          }
+          .life-plot {
+            --life-label-width: 260px;
+            scroll-padding-block-start: 36px;
+          }
+          .life-track {
+            display: grid;
+            grid-template-columns: var(--life-label-width) minmax(0, 1fr);
+          }
+          .life-track > :first-child {
+            position: sticky;
+            left: 0;
+            z-index: 1;
+            background: #141518;
+          }
+          .life-track:hover > a,
+          .life-track > a:focus-visible {
+            background: #26282d;
+          }
+          .life-modes {
+            flex-wrap: wrap;
+          }
+          @media (max-width: 720px) {
+            .life-summary {
+              grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+              gap: 8px !important;
+            }
+            .life-summary > div {
+              padding: 12px !important;
+            }
+            .life-summary > div > span:nth-child(2) {
+              font-size: 26px !important;
+            }
+            .life-plot {
+              --life-label-width: 156px;
+            }
+            .life-track > a {
+              flex-wrap: wrap;
+              align-content: center;
+              padding-inline: 10px !important;
+              gap: 0 !important;
+            }
+            .life-track > a > span {
+              width: 100%;
+              line-height: 14px;
+            }
+          }
+          .life-heading {
+            padding: 16px;
+            display: flex;
+            gap: 9px 18px;
+            align-items: baseline;
+            flex-wrap: wrap;
+            font-size: 12px;
+            color: #b6b8bf;
+          }
+          .life-heading h2 {
+            font-size: 16px;
+            margin: 0;
+            color: #ecebe6;
+          }
+          .life-heading h2 > span {
+            color: #f1c385;
+            font:
+              14px "Geist Mono",
+              monospace;
+          }
+          .life-row {
+            display: grid;
+            align-items: start;
+            gap: 12px;
+            grid-template-columns: minmax(148px, 1.3fr) 110px 110px 90px minmax(
+                130px,
+                1.5fr
+              );
+            padding: 13px 16px;
+            border-top: 1px solid #2b2d33;
+            font-size: 13px;
+          }
+          .life-row > span {
+            font-family: "Geist Mono", monospace;
+            font-size: 12px;
+          }
+          .life-head {
+            background: #191b1e;
+            color: #afb2bb;
+            padding-block: 8px;
+          }
+          .life-name {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #ecebe6;
+            text-decoration: none;
+            min-width: 0;
+            overflow-wrap: anywhere;
+          }
+          .life-name i {
+            width: 8px;
+            height: 8px;
+            border-radius: 2px;
+            flex: none;
+          }
+          .life-name:hover,
+          .life-row summary:hover {
+            color: #d4f53c;
+          }
+          .life-countdown {
+            color: #ff9c83;
+          }
+          .life-row summary {
+            cursor: pointer;
+            color: #c6c9d2;
+          }
+          .life-notes {
+            display: grid;
+            gap: 8px;
+            padding: 12px 0 4px;
+            overflow-wrap: anywhere;
+          }
+          .life-notes p {
+            margin: 0;
+          }
+          .life-notes a {
+            font-size: 12px;
+          }
+          @media (max-width: 760px) {
+            .filter-bar {
+              gap: 9px;
+            }
+            .quick-filters {
+              gap: 5px;
+            }
+            .filter-bar button {
+              min-height: 32px;
+              padding-inline: 9px !important;
+            }
+            .filter-bar summary {
+              padding-inline: 8px;
+            }
+            .life-row {
+              grid-template-columns: auto auto 1fr;
+              gap: 9px;
+              padding: 12px;
+            }
+            .life-head {
+              display: none;
+            }
+            .life-name,
+            .life-row details {
+              grid-column: 1/-1;
+              min-width: 0;
+            }
+            .life-row > span {
+              font-size: 11px;
+            }
+            .life-row > span:before {
+              content: attr(data-label);
+              display: block;
+              color: #a3a7b0;
+              font-size: 10px;
+              margin-bottom: 3px;
+            }
+            .life-row summary {
+              padding-block: 5px;
+            }
+            .news-head button,
+            .news-head a {
+              padding-block: 4px;
+            }
+          }
+          @media (max-width: 380px) {
+            .site-header > a:first-child > span:nth-child(2) {
+              font-size: 11px !important;
+            }
+            .site-header {
+              gap: 8px !important;
+            }
+            .site-header .tool-link {
+              font-size: 12px;
+            }
+            .hero-kicker {
+              font-size: 10px !important;
+            }
+          }
+          .release-heatmap {
+            min-width: 0;
+            background: #141518;
+            border: 1px solid #2b2d33;
+            border-radius: 12px;
+            padding: 17px 20px;
+          }
+          .heat-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            font-size: 13px;
+          }
+          .heat-heading span {
+            color: #a6a9b3;
+            font-size: 11px;
+          }
+          .heat-toggle {
+            display: none;
+          }
+          .heat-body {
+            display: grid;
+            row-gap: 6px;
           }
           .heat-grid {
             display: grid;
-            grid-template-columns: 32px repeat(12, minmax(0, 1fr));
-            gap: 3px;
+            grid-template-columns: 34px repeat(12, minmax(0, 1fr));
+            gap: 4px;
             align-items: center;
-            font-family: "Geist Mono", monospace;
+            font:
+              11px "Geist Mono",
+              monospace;
+            color: #b4b6bf;
           }
           .heat-months {
-            margin-top: 12px;
-            color: #858892;
+            margin-top: 14px;
             text-align: center;
-            font-size: 9px;
+            font-size: 10px;
           }
           .heat-months > span:first-child {
             text-align: left;
-          }
-          .heat-year {
-            font-size: 10px;
-            color: #9a9ca3;
           }
           .heat-cell {
             display: flex;
             align-items: center;
             justify-content: center;
-            aspect-ratio: 1;
-            border-radius: 3px;
-            font-size: 9px;
+            aspect-ratio: 1.12;
+            min-width: 0;
+            font: inherit;
+            font-size: 10px;
+            border: 0;
+            border-radius: 4px;
+            padding: 0;
+            outline-offset: 1px;
+          }
+          button.heat-cell {
+            cursor: pointer;
+          }
+          button.heat-cell:is(:hover, :focus-visible, [aria-pressed="true"]) {
+            outline: 2px solid #ffffff !important;
             outline-offset: 1px;
           }
           .heat-footer {
             display: flex;
-            flex-wrap: wrap;
             align-items: center;
             justify-content: space-between;
-            gap: 8px;
-            margin-top: 12px;
-            padding-top: 12px;
-            border-top: 1px solid #26282d;
-            color: #9a9ca3;
-            font-size: 9px;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin-top: 6px;
+            padding-top: 10px;
+            border-top: 1px solid #2b2d33;
+            color: #acafb8;
+            font-size: 10px;
           }
           .heat-footer > span {
             display: inline-flex;
@@ -309,24 +1400,34 @@
           }
           .heat-scale {
             display: inline-block;
-            width: 50px;
+            width: 42px;
             height: 7px;
             border-radius: 2px;
-            background: linear-gradient(to right, #1c1d21, #d4f53c);
+            background: linear-gradient(to right, #25272c, #d4f53c);
           }
-          @media (max-width: 760px) {
-            .release-heatmap {
-              width: 100%;
-              padding: 16px;
+          @media (max-width: 1230px) {
+            .site-header nav kbd {
+              display: none;
+            }
+            .site-header {
+              gap: 14px !important;
+            }
+            .news-row {
+              gap: 11px;
+            }
+            .hero-title {
+              margin-bottom: 18px;
+            }
+            .hero-actions a {
+              padding: 8px 11px;
             }
           }
-          @media (max-width: 760px) {
+          @media (max-width: 1000px) {
             .site-header {
               height: auto !important;
-              min-height: 56px;
               flex-wrap: wrap;
-              gap: 10px !important;
-              padding: 10px 16px !important;
+              gap: 9px 16px !important;
+              padding-block: 10px !important;
             }
             .site-header nav {
               order: 3;
@@ -334,19 +1435,130 @@
               flex: 1 0 100% !important;
               margin: 0 !important;
             }
-            .site-header > button {
+            .site-header nav a {
+              flex: 1;
+            }
+            .site-header .tool-link {
               margin-left: auto;
             }
             .hero {
-              grid-template-columns: minmax(0, 1fr) !important;
-              gap: 28px !important;
-              padding: 36px 16px 28px !important;
+              gap: 24px;
+              grid-template-columns: minmax(0, 1fr) minmax(316px, 42%);
             }
-            .hero > div {
-              min-width: 0;
+            .news-row {
+              grid-template-columns: 46px 8px minmax(0, 1fr) 54px 12px;
+              gap: 9px;
             }
-            .hero-stats {
-              gap: 24px !important;
+            .news-row .news-vendor {
+              display: none;
+            }
+          }
+          @media (max-width: 760px) {
+            header:has(.site-header) {
+              position: relative !important;
+            }
+            .site-header {
+              padding: 8px 16px !important;
+            }
+            .site-header nav {
+              display: grid !important;
+              grid-template-columns: repeat(4, 1fr);
+            }
+            .site-header nav a {
+              padding: 5px 0;
+              font-size: 12px;
+            }
+            .site-header button {
+              padding: 6px 9px;
+              gap: 7px;
+            }
+            .site-header button kbd {
+              display: none;
+            }
+            .hero {
+              padding: 23px 16px 16px;
+              grid-template-columns: minmax(0, 1fr);
+              gap: 16px;
+            }
+            .hero-title {
+              margin: 12px 0 18px;
+            }
+            .hero-actions a {
+              font-size: 12px;
+              padding: 8px 12px;
+            }
+            .hero-kicker {
+              gap: 6px 10px;
+              font-size: 11px;
+            }
+            .hero h1 {
+              font-size: 34px;
+            }
+            .news-row strong {
+              font-size: 14px;
+            }
+            .news-row {
+              min-height: 43px;
+            }
+            .news-head {
+              padding-bottom: 8px;
+            }
+            .release-heatmap {
+              padding: 12px 14px;
+              border-radius: 8px;
+            }
+            .heat-heading {
+              display: none;
+            }
+            .heat-toggle {
+              display: flex;
+              align-items: center;
+              justify-content: space-between;
+              width: 100%;
+              text-align: left;
+              border: 0;
+              padding: 0;
+              cursor: pointer;
+              background: none;
+              color: #d0d2da;
+              font: inherit;
+              font-size: 13px;
+            }
+            .heat-toggle[aria-expanded="false"] + .heat-body {
+              display: none;
+            }
+            .heat-toggle:after {
+              content: "展开 ▾";
+              color: #a6a9b3;
+              font-size: 12px;
+            }
+            .heat-toggle[aria-expanded="true"]:after {
+              content: "收起 ▴";
+            }
+            .heat-grid {
+              gap: 3px;
+              font-size: 10px;
+              grid-template-columns: 28px repeat(12, minmax(0, 1fr));
+            }
+            .heat-cell {
+              aspect-ratio: 0.88;
+              font-size: 9px;
+            }
+            .view-intro {
+              padding: 22px 16px 16px;
+            }
+            .view-intro h1 {
+              font-size: 27px;
+            }
+            .timeline-window {
+              padding: 0 16px 14px !important;
+              gap: 8px !important;
+            }
+            .timeline-window .window-dates {
+              font-size: 10px;
+            }
+            .timeline-window .window-switch button {
+              padding: 7px;
             }
             .site-main {
               padding: 0 16px 72px !important;
@@ -496,7 +1708,7 @@
           @media (max-width: 760px) {
             .vendor-focus {
               margin-left: 0;
-              flex-basis: 100%;
+              flex: 1 1 180px;
             }
             .vendor-select {
               flex: 1;
@@ -687,6 +1899,158 @@
               10px "Geist Mono",
               monospace;
             fill: #9a9ca3;
+          }
+          .timeline-future {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            pointer-events: none;
+            background: repeating-linear-gradient(
+              135deg,
+              #b9a2fb05 0 8px,
+              #b9a2fb0b 8px 9px
+            );
+            border-left: 1px dashed #b9a2fb33;
+          }
+          .timeline-forecast-caption {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px 18px;
+            padding: 12px 16px;
+            border-bottom: 1px solid #26282d;
+            color: #9a9ca3;
+            font-size: 11px;
+            line-height: 1.7;
+          }
+          .timeline-forecast-caption strong,
+          .prediction-key {
+            color: #c5adff;
+            font-weight: 500;
+          }
+          .timeline-forecast-caption a {
+            color: #c5adff;
+            text-underline-offset: 3px;
+          }
+          .timeline-forecast-caption button {
+            font: inherit;
+            color: #c5adff;
+            background: #b9a2fb0d;
+            border: 1px dashed #b9a2fb66;
+            padding: 3px 9px;
+            border-radius: 5px;
+            cursor: pointer;
+          }
+          .prediction-region-label {
+            position: absolute;
+            top: 31px;
+            color: #c5adff;
+            white-space: nowrap;
+            font-size: 10px;
+            letter-spacing: 0.04em;
+          }
+          .prediction-connector {
+            stroke: #b9a2fb;
+            stroke-width: 1.2;
+            stroke-dasharray: 4 5;
+            opacity: 0.55;
+            pointer-events: none;
+          }
+          .timeline-prediction {
+            position: absolute;
+            z-index: 2;
+            height: 62px;
+            color: #c5adff;
+            text-decoration: none;
+          }
+          .prediction-band {
+            position: absolute;
+            top: 4px;
+            height: 16px;
+            border: 1px dashed #b9a2fb99;
+            background: #b9a2fb14;
+            border-radius: 3px;
+            box-sizing: border-box;
+          }
+          .prediction-marker {
+            position: absolute;
+            top: 6px;
+            width: 12px;
+            height: 12px;
+            box-sizing: border-box;
+            transform: translateX(-50%) rotate(45deg);
+            border: 1.5px dashed #d6c6ff;
+            background: #1d1927;
+          }
+          .prediction-label {
+            position: absolute;
+            top: 26px;
+            display: flex;
+            flex-direction: column;
+            font-size: 11px;
+            line-height: 1.6;
+            text-align: center;
+          }
+          .prediction-label strong {
+            font-weight: 500;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+          }
+          .prediction-label small {
+            color: #a398bc;
+            font:
+              10px/1.8 "Geist Mono",
+              monospace;
+          }
+          @media (max-width: 469px) {
+            .prediction-label strong {
+              white-space: normal;
+              text-wrap: balance;
+              font-size: 10px;
+              line-height: 1.4;
+            }
+            .prediction-label small {
+              line-height: 1.5;
+              text-wrap: balance;
+            }
+          }
+          .timeline-forecast-notes {
+            position: sticky;
+            left: 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px 20px;
+            padding: 10px 16px;
+            border-bottom: 1px solid #26282d;
+            font-size: 11px;
+            line-height: 1.8;
+          }
+          .timeline-forecast-notes a {
+            color: #a3a5ad;
+            text-underline-offset: 3px;
+            overflow-wrap: anywhere;
+          }
+          .timeline-forecast-notes a:hover {
+            color: #ecebe6;
+          }
+          .timeline-forecast-notes .forecast-note-overdue {
+            color: #edb96d;
+          }
+          .timeline-forecast-notes a:focus-visible {
+            outline: 2px solid #c5adff;
+            outline-offset: 3px;
+          }
+          .timeline-prediction:hover .prediction-band,
+          .timeline-prediction:focus-visible .prediction-band {
+            background: #b9a2fb30;
+            border-color: #dccdff;
+          }
+          .timeline-prediction:focus-visible,
+          .timeline-forecast-caption button:focus-visible,
+          .timeline-forecast-caption a:focus-visible {
+            outline: 2px solid #c5adff;
+            outline-offset: 3px;
           }
           .version-open {
             position: absolute;
@@ -1089,6 +2453,12 @@
             outline: 2px solid #d4f53c !important;
             outline-offset: 3px;
           }
+          .coverage-action:before {
+            content: "展开 ▾";
+          }
+          .coverage details[open] .coverage-action:before {
+            content: "收起 ▴";
+          }
           .coverage details[open] summary {
             border-bottom: 1px solid #26282d;
             margin-bottom: 12px;
@@ -1179,379 +2549,195 @@
               "
               >model-chronicle</span
             >
-            <span
-              style="
-                font-family: &quot;Geist Mono&quot;, monospace;
-                font-size: 12px;
-                color: #858892;
-              "
-              >@main</span
-            >
           </a>
           <nav
+            aria-label="主要视图"
             style="
               margin-left: auto;
               display: flex;
               gap: 2px;
               padding: 3px;
               min-width: 0;
-              flex: 0 1 auto;
-              overflow-x: auto;
-              scrollbar-width: none;
               background: #141518;
               border: 1px solid #26282d;
               border-radius: 9px;
             "
           >
-            <sc-for list="{{ nav }}" as="n" hint-placeholder-count="3">
+            <sc-for list="{{ nav }}" as="n">
               <sc-if value="{{ n.on }}"
-                ><a
-                  href="#"
-                  onClick="{{ n.go }}"
-                  style="
-                    text-decoration: none;
-                    background: #26282d;
-                    color: #ecebe6;
-                    padding: 4px 10px 4px 12px;
-                    border-radius: 6px;
-                    font-size: 13px;
-                    font-weight: 500;
-                    display: flex;
-                    gap: 10px;
-                    align-items: center;
-                    white-space: nowrap;
-                    flex: none;
-                  "
-                  >{{ n.label }}<span
-                    style="
-                      font-family: &quot;Geist Mono&quot;, monospace;
-                      font-size: 10px;
-                      color: #0e0f11;
-                      background: #d4f53c;
-                      border-radius: 3px;
-                      padding: 0 4px;
-                      line-height: 15px;
-                    "
-                    >{{ n.key }}</span
-                  ></a
+                ><a href="{{ n.href }}" onClick="{{ n.go }}" aria-current="page"
+                  >{{ n.label }}<kbd>{{ n.key }}</kbd></a
                 ></sc-if
               >
               <sc-if value="{{ n.off }}"
-                ><a
-                  href="#"
-                  onClick="{{ n.go }}"
-                  style="
-                    text-decoration: none;
-                    color: #9a9ca3;
-                    padding: 4px 10px 4px 12px;
-                    border-radius: 6px;
-                    font-size: 13px;
-                    display: flex;
-                    gap: 10px;
-                    align-items: center;
-                    white-space: nowrap;
-                    flex: none;
-                  "
-                  style-hover="color:#ecebe6;background:#1b1c20"
-                  >{{ n.label }}<span
-                    style="
-                      font-family: &quot;Geist Mono&quot;, monospace;
-                      font-size: 10px;
-                      color: #9a9ca3;
-                      border: 1px solid #33363c;
-                      border-radius: 3px;
-                      padding: 0 4px;
-                      line-height: 13px;
-                    "
-                    >{{ n.key }}</span
-                  ></a
+                ><a href="{{ n.href }}" onClick="{{ n.go }}"
+                  >{{ n.label }}<kbd>{{ n.key }}</kbd></a
                 ></sc-if
               >
             </sc-for>
-            <a href="./model/explore.html" class="tool-link">资料与工具</a>
           </nav>
+          <a href="./model/explore.html" class="tool-link">资料与工具</a>
           <button
             aria-label="搜索模型"
+            title="搜索模型（/ 或 ⌘ K）"
             onClick="{{ pal.openPal }}"
-            style="
-              font: inherit;
-              font-size: 13px;
-              display: flex;
-              align-items: center;
-              gap: 10px;
-              background: #141518;
-              color: #9a9ca3;
-              border: 1px solid #26282d;
-              border-radius: 9px;
-              padding: 6px 8px;
-              cursor: pointer;
-              white-space: nowrap;
-              flex: none;
-            "
-            style-hover="color:#ecebe6;border-color:#33363c"
-            title="搜索模型"
           >
-            <span
-              style="
-                font-family: &quot;Geist Mono&quot;, monospace;
-                font-size: 10px;
-                border: 1px solid #33363c;
-                border-radius: 3px;
-                padding: 0 4px;
-                line-height: 15px;
-              "
-              >⌘K</span
-            >
+            <i class="lens" aria-hidden="true"></i>搜索<kbd>⌘ K</kbd>
           </button>
         </div>
       </header>
 
-      <sc-if value="{{ hero }}" hint-placeholder-val="{{ true }}">
-        <section
-          class="hero"
-          style="
-            max-width: 1440px;
-            margin: 0 auto;
-            padding: 72px 32px 48px;
-            display: grid;
-            grid-template-columns: minmax(0, 1fr) minmax(0, auto);
-            gap: 64px;
-            align-items: end;
-          "
-        >
-          <div
-            style="
-              display: flex;
-              flex-direction: column;
-              gap: 20px;
-              min-width: 0;
-            "
-          >
-            <span
-              style="
-                font-family: &quot;Geist Mono&quot;, monospace;
-                font-size: 12px;
-                color: #858892;
-              "
-              >~/model-chronicle <span style="color: #33363c">·</span> {{ span
-              }}</span
-            >
-            <h1
-              style="
-                margin: 0;
-                font-weight: 700;
-                font-size: clamp(40px, 5vw, 60px);
-                line-height: 1.08;
-                letter-spacing: -0.02em;
-              "
-            >
-              大模型编年史
-            </h1>
-            <sc-if value="{{ isTimeline }}" hint-placeholder-val="{{ true }}"
-              ><p
-                style="
-                  margin: 0;
-                  max-width: 560px;
-                  color: #9a9ca3;
-                  font-size: 15px;
-                  line-height: 1.75;
-                  text-wrap: pretty;
-                "
-              >
-                聚焦最近一年的新发布，随时展开更早的历史。每个系列占一行，按版本展开具体型号。可隐藏暂时不想看的型号，随时恢复。日期优先使用正式可用时间，缺失时标出宣布日期。
+      <sc-if value="{{ hero }}">
+        <sc-if value="{{ !isTimeline }}">
+          <section class="view-intro">
+            <h1>{{ pageTitle }}</h1>
+            <sc-if value="{{ isTrends }}"
+              ><p class="view-hint">
+                按发布时间查看各项基准的原始分数。只有评测条件一致的型号才用于计算领先成绩。
               </p></sc-if
             >
-            <sc-if value="{{ isTrends }}"
-              ><p
-                style="
-                  margin: 0;
-                  max-width: 560px;
-                  color: #9a9ca3;
-                  font-size: 15px;
-                  line-height: 1.75;
-                  text-wrap: pretty;
-                "
-              >
-                各基准的来源分数按发布时间展示；仅核实同条件后计算前沿。
+            <sc-if value="{{ isForecast }}"
+              ><p class="view-hint">
+                根据同系列、同档位型号的历史宣布间隔，推测下一代可能的宣布时间。推测不代表厂商预告。展开卡片可查看计算依据。
               </p></sc-if
             >
             <sc-if value="{{ isArch }}"
-              ><p
-                style="
-                  margin: 0;
-                  max-width: 560px;
-                  color: #9a9ca3;
-                  font-size: 15px;
-                  line-height: 1.75;
-                  text-wrap: pretty;
-                "
-              >
+              ><p class="view-hint">
                 已公开模型的参数规模、稠密与混合专家结构、注意力机制。
               </p></sc-if
             >
             <sc-if value="{{ isCatchup }}"
-              ><p
-                style="
-                  margin: 0;
-                  max-width: 560px;
-                  color: #9a9ca3;
-                  font-size: 15px;
-                  line-height: 1.75;
-                  text-wrap: pretty;
-                "
-              >
+              ><p class="view-hint">
                 仅在基准版本、工具、推理强度和评测框架一致且已核实的对照组内计算追赶用时。
               </p></sc-if
             >
             <sc-if value="{{ isCost }}"
-              ><p
-                style="
-                  margin: 0;
-                  max-width: 560px;
-                  color: #9a9ca3;
-                  font-size: 15px;
-                  line-height: 1.75;
-                  text-wrap: pretty;
-                "
-              >
+              ><p class="view-hint">
                 达到同一分数线的模型，其发布时 API 定价所形成的历史最低记录。
               </p></sc-if
             >
             <sc-if value="{{ isCompare }}"
-              ><p
-                style="
-                  margin: 0;
-                  max-width: 560px;
-                  color: #9a9ca3;
-                  font-size: 15px;
-                  line-height: 1.75;
-                  text-wrap: pretty;
-                "
-              >
+              ><p class="view-hint">
                 任选最多 4
-                个模型并排查看规格、发布价与基准分数；基准仅在已核实的同条件对照组内高亮。
+                个模型并排查看规格、发布价与基准分数，只高亮同一评测条件下的较优成绩。
               </p></sc-if
             >
             <sc-if value="{{ isLife }}"
-              ><p
-                style="
-                  margin: 0;
-                  max-width: 560px;
-                  color: #9a9ca3;
-                  font-size: 15px;
-                  line-height: 1.75;
-                  text-wrap: pretty;
-                "
-              >
-                展示有依据的正式可用、API
-                弃用和下线日期；缺少状态依据时标为未核实。
+              ><p class="view-hint">
+                查看原厂 API
+                的弃用和下线时间。缺少公告的型号标为未核实，开放权重仍可单独部署。
               </p></sc-if
             >
-            <div
-              class="hero-stats"
-              style="
-                display: flex;
-                gap: 40px;
-                margin-top: 12px;
-                flex-wrap: wrap;
-              "
-            >
-              <div style="display: flex; flex-direction: column; gap: 2px">
-                <span
-                  style="
-                    font-family: &quot;Geist Mono&quot;, monospace;
-                    font-size: 40px;
-                    font-weight: 500;
-                    line-height: 1;
-                    letter-spacing: -0.03em;
-                  "
-                  >{{ heroTotal }}</span
-                ><span style="font-size: 12px; color: #858892"
-                  >{{ statLabel }}</span
+          </section>
+        </sc-if>
+        <sc-if value="{{ isTimeline }}">
+          <section class="hero">
+            <div class="hero-intro">
+              <div class="hero-kicker">
+                <span>全库 <b>{{ catalogTotal }}</b> 个型号</span
+                ><span><b>{{ brandCount }}</b> 家厂商</span
+                ><span>最近复核 {{ lastReview }}</span>
+              </div>
+              <div class="hero-title">
+                <h1>大模型编年史</h1>
+                <div class="hero-actions">
+                  <a href="./model/finder.html">按需求找模型 ↗</a
+                  ><a href="./model/calculator.html">费用试算</a>
+                </div>
+              </div>
+              <div class="news-head">
+                <h2 aria-live="polite">
+                  {{ news.title }} <b>{{ news.count }}</b>
+                </h2>
+                <sc-if value="{{ news.hasToggle }}"
+                  ><button onClick="{{ news.toggle }}">
+                    {{ news.toggleLabel }}
+                  </button></sc-if
+                >
+                <a href="./model/recent.html">发布与订阅 ↗</a>
+              </div>
+              <div class="news-list">
+                <sc-for list="{{ news.rows }}" as="r"
+                  ><a
+                    class="news-row"
+                    href="{{ r.href }}"
+                    onClick="{{ r.open }}"
+                  >
+                    <time datetime="{{ r.fullDate }}">{{ r.date }}</time>
+                    <i style="background:{{ r.color }}"></i>
+                    <strong>{{ r.name }}</strong
+                    ><span class="news-vendor">{{ r.vendor }}</span
+                    ><em>{{ r.kind }}</em>
+                  </a></sc-for
+                >
+                <sc-if value="{{ news.empty }}"
+                  ><p>
+                    所选范围内暂无发布记录。点选热图中的月份，或调整下方筛选。
+                  </p></sc-if
                 >
               </div>
-              <div style="display: flex; flex-direction: column; gap: 2px">
-                <span
-                  style="
-                    font-family: &quot;Geist Mono&quot;, monospace;
-                    font-size: 40px;
-                    font-weight: 500;
-                    line-height: 1;
-                    letter-spacing: -0.03em;
-                  "
-                  >{{ vendorCount }}</span
-                ><span style="font-size: 12px; color: #858892">厂商</span>
-              </div>
-              <div style="display: flex; flex-direction: column; gap: 2px">
-                <span
-                  style="
-                    font-family: &quot;Geist Mono&quot;, monospace;
-                    font-size: 40px;
-                    font-weight: 500;
-                    line-height: 1;
-                    letter-spacing: -0.03em;
-                    color: #d4f53c;
-                  "
-                  >{{ priceCount }}</span
-                ><span style="font-size: 12px; color: #858892">有发布价</span>
-              </div>
-              <div style="display: flex; flex-direction: column; gap: 2px">
-                <span
-                  style="
-                    font-family: &quot;Geist Mono&quot;, monospace;
-                    font-size: 40px;
-                    font-weight: 500;
-                    line-height: 1;
-                    letter-spacing: -0.03em;
-                  "
-                  >{{ benchmarkCount }}</span
-                ><span style="font-size: 12px; color: #858892">有基准分数</span>
-              </div>
             </div>
-          </div>
-          <div class="release-heatmap" aria-label="模型发布频率">
-            <div class="heat-heading">
-              <strong>模型发布频率</strong>
-              <span>{{ heatTotal }} 个型号</span>
-            </div>
-            <p
-              class="heat-caption"
-              title="统计已收录型号；优先使用正式可用日期，缺失时使用宣布日期"
-            >
-              全部已收录年份 · 每格为当月发布型号数
-            </p>
-            <div class="heat-grid heat-months" aria-hidden="true">
-              <span>月</span><span>1</span><span>2</span><span>3</span
-              ><span>4</span><span>5</span><span>6</span><span>7</span
-              ><span>8</span><span>9</span><span>10</span><span>11</span
-              ><span>12</span>
-            </div>
-            <sc-for list="{{ heat }}" as="y">
-              <div class="heat-grid">
-                <span class="heat-year">{{ y.y }}</span>
-                <sc-for list="{{ y.cells }}" as="c">
-                  <span
-                    class="heat-cell"
-                    title="{{ c.label }}"
-                    aria-label="{{ c.label }}"
-                    style="background:{{ c.bg }};color:{{ c.color }};outline:{{ c.ol }}"
-                    >{{ c.count }}</span
-                  >
-                </sc-for>
+            <div class="release-heatmap" aria-label="模型发布频率">
+              <div class="heat-heading">
+                <strong>每月发布</strong
+                ><span>点选月份查看型号 · 共 {{ heatTotal }} 个</span>
               </div>
-            </sc-for>
-            <div class="heat-footer">
-              <span title="颜色按全库月度峰值计算，筛选时保持同一色尺"
-                >0 <span class="heat-scale" aria-hidden="true"></span> {{
-                heatMax }} 个/月</span
+              <button
+                class="heat-toggle"
+                aria-expanded="{{ heatOpen }}"
+                onClick="{{ toggleHeat }}"
+                aria-controls="heat-body"
               >
-              <span>白框为本月 · 虚线为未来</span>
+                <span>每月发布 · {{ heatTotal }} 个型号</span>
+              </button>
+              <div class="heat-body" id="heat-body">
+                <div class="heat-grid heat-months" aria-hidden="true">
+                  <span>月</span><span>1</span><span>2</span><span>3</span
+                  ><span>4</span><span>5</span><span>6</span><span>7</span
+                  ><span>8</span><span>9</span><span>10</span><span>11</span
+                  ><span>12</span>
+                </div>
+                <sc-for list="{{ heat }}" as="y">
+                  <div class="heat-grid">
+                    <span class="heat-year">{{ y.y }}</span>
+                    <sc-for list="{{ y.cells }}" as="c">
+                      <sc-if value="{{ c.canPick }}"
+                        ><button
+                          class="heat-cell"
+                          data-month="{{ c.month }}"
+                          title="{{ c.label }}"
+                          aria-label="{{ c.label }}"
+                          aria-pressed="{{ c.selected }}"
+                          onClick="{{ pickMonth }}"
+                          style="background:{{ c.bg }};color:{{ c.color }};outline:{{ c.ol }}"
+                        >
+                          {{ c.count }}
+                        </button></sc-if
+                      >
+                      <sc-if value="{{ !c.canPick }}"
+                        ><span
+                          class="heat-cell"
+                          title="{{ c.label }}"
+                          aria-label="{{ c.label }}"
+                          style="background:{{ c.bg }};color:{{ c.color }};outline:{{ c.ol }}"
+                          >{{ c.count }}</span
+                        ></sc-if
+                      >
+                    </sc-for>
+                  </div>
+                </sc-for>
+                <div class="heat-footer">
+                  <span title="按全库月度峰值计算，筛选时保持同一色尺"
+                    >0 <span class="heat-scale" aria-hidden="true"></span> {{
+                    heatMax }} 个/月</span
+                  >
+                  <span>截至 {{ heatAsOf }} · 虚线为未来</span>
+                </div>
+              </div>
             </div>
-            <p class="heat-caption">本月截至 {{ heatAsOf }}，尚未结束</p>
-          </div>
-        </section>
+          </section>
+        </sc-if>
       </sc-if>
-
       <sc-if value="{{ isTimeline }}">
         <section class="timeline-window" aria-label="时间窗口">
           <div class="window-switch" role="group" aria-label="时间范围">
@@ -1602,8 +2788,8 @@
             tl.rowCount }} 个系列 · 范围内隐藏 {{ visibility.inScope }} 个</span
           >
           <p>
-            统计按时间轴范围，热图展示全部年份；均跟随筛选与隐藏。全库 {{
-            catalogTotal }} 个模型均可搜索、查看和下载。
+            优先取正式可用日，缺失时用宣布日。近 30
+            天只计精确到日的发布，月历也含仅知月份的型号。两者跟随筛选与隐藏，覆盖全部年份。淡紫色虚线表示历史间隔推测。
           </p>
           <sc-if value="{{ visibility.managerOpen }}"
             ><div
@@ -1648,7 +2834,7 @@
               </div>
             </div></sc-if
           >
-          <sc-if value="{{ visibility.hasNotice && !visibility.managerOpen }}"
+          <sc-if value="{{ visibility.hasNotice }}"
             ><div class="hide-notice" role="status">
               <span>{{ visibility.notice }}</span
               ><button
@@ -1703,10 +2889,13 @@
             ><strong>数据覆盖</strong>
             <span style="color: #9a9ca3"
               >正式可用 {{ coverage.ga }}/{{ coverageTotal }} · 发布价 {{
-              coverage.pricing }}/{{ coverageTotal }} · 同条件基准 {{
+              coverage.pricing }}/{{ coverageTotal }} · 有评测对照组 {{
               coverage.comparable }}/{{ coverageTotal }}</span
             >
-            <span style="margin-left: auto; color: #9a9ca3">展开 ▾</span>
+            <span
+              style="margin-left: auto; color: #9a9ca3"
+              class="coverage-action"
+            ></span>
           </summary>
           <div
             style="
@@ -1743,7 +2932,8 @@
             "
           >
             缺失字段表示尚无足够依据，不代表数值为零。
-            <a href="./model/">模型索引</a
+            <a href="./model/coverage.html">按厂商查看覆盖</a
+            ><a href="./model/">模型索引</a
             ><a href="./model/finder.html">按需求找模型</a
             ><a href="./model/recent.html">近期发布 / RSS</a
             ><button onClick="{{ exportFiltered }}">导出当前选择</button
@@ -1763,71 +2953,57 @@
         style="max-width: 1440px; margin: 0 auto; padding: 0 32px 120px"
       >
         <sc-if value="{{ showFilters }}" hint-placeholder-val="{{ true }}">
-          <div
-            style="display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;padding:14px 0;border-top:1px solid #26282d;border-bottom:1px solid #26282d;margin-top:{{ filterGap }}px"
-          >
-            <div
-              style="
-                display: flex;
-                flex-wrap: wrap;
-                gap: 6px;
-                align-items: center;
-              "
-            >
-              <sc-for
-                list="{{ vendorChips }}"
-                as="c"
-                hint-placeholder-count="6"
-              >
-                <button
-                  onClick="{{ c.toggle }}"
-                  aria-pressed="{{ c.on }}"
-                  style="font:inherit;font-size:12px;background:{{ c.bg }};color:{{ c.fg }};border:1px solid {{ c.bd }};border-radius:6px;padding:3px 9px;cursor:pointer;display:inline-flex;align-items:center;gap:7px"
-                >
-                  <span
-                    style="width:8px;height:8px;border-radius:2px;background:{{ c.color }};opacity:{{ c.dotOp }}"
-                  ></span
-                  >{{ c.label }}<span
-                    style="
-                      font-family: &quot;Geist Mono&quot;, monospace;
-                      font-size: 10px;
-                      color: #858892;
-                    "
-                    >{{ c.n }}</span
-                  >
+          <div class="filter-bar">
+            <details class="vendor-chooser">
+              <summary>多选厂商 · {{ vendorSummary }}</summary>
+              <div class="vendor-list">
+                <button class="filter-link" onClick="{{ vendorFocus.reset }}">
+                  全选
                 </button>
-              </sc-for>
-            </div>
-            <span style="width: 1px; height: 20px; background: #26282d"></span>
-            <div
-              style="
-                display: flex;
-                flex-wrap: wrap;
-                gap: 6px;
-                align-items: center;
-              "
-            >
+                <button class="filter-link" onClick="{{ clearVendors }}">
+                  清空
+                </button>
+                <sc-for
+                  list="{{ vendorChips }}"
+                  as="c"
+                  hint-placeholder-count="6"
+                >
+                  <button
+                    onClick="{{ c.toggle }}"
+                    aria-pressed="{{ c.on }}"
+                    style="font:inherit;font-size:12px;background:{{ c.bg }};color:{{ c.fg }};border:1px solid {{ c.bd }};border-radius:6px;padding:3px 9px;cursor:pointer;display:inline-flex;align-items:center;gap:7px"
+                  >
+                    <span
+                      style="width:8px;height:8px;border-radius:2px;background:{{ c.color }};opacity:{{ c.dotOp }}"
+                    ></span
+                    >{{ c.label }}<span
+                      style="
+                        font-family: &quot;Geist Mono&quot;, monospace;
+                        font-size: 10px;
+                        color: #858892;
+                      "
+                      >{{ c.n }}</span
+                    >
+                  </button>
+                </sc-for>
+              </div>
+            </details>
+            <div class="quick-filters" aria-label="档位" role="group">
               <sc-for list="{{ tierChips }}" as="c" hint-placeholder-count="3">
                 <button
                   onClick="{{ c.toggle }}"
+                  aria-pressed="{{ c.on }}"
                   style="font:inherit;font-size:12px;background:{{ c.bg }};color:{{ c.fg }};border:1px solid {{ c.bd }};border-radius:6px;padding:3px 10px;cursor:pointer"
                 >
                   {{ c.label }}
                 </button>
               </sc-for>
             </div>
-            <span style="width: 1px; height: 20px; background: #26282d"></span>
-            <div
-              style="
-                display: flex;
-                flex-wrap: wrap;
-                gap: 6px;
-                align-items: center;
-              "
-            >
+            <div class="quick-filters" aria-label="能力" role="group">
               <sc-for list="{{ capChips }}" as="c" hint-placeholder-count="5">
                 <button
                   onClick="{{ c.toggle }}"
+                  aria-pressed="{{ c.on }}"
                   title="{{ c.description }}"
                   style="font:inherit;font-size:12px;background:{{ c.bg }};color:{{ c.fg }};border:1px solid {{ c.bd }};border-radius:6px;padding:3px 10px;cursor:pointer"
                 >
@@ -1835,6 +3011,14 @@
                 </button>
               </sc-for>
             </div>
+            <sc-if value="{{ anyFilters }}"
+              ><button
+                class="filter-link reset-filters"
+                onClick="{{ resetFilters }}"
+              >
+                重置筛选
+              </button></sc-if
+            >
           </div>
         </sc-if>
 
@@ -1938,8 +3122,31 @@
                 </button>
               </div>
             </div>
-            <div class="timeline-scroll" style="overflow-x: auto">
+            <div class="timeline-forecast-caption">
+              <strong>◇ 推测子轨</strong>
+              <sc-if value="{{ tl.hasForecasts }}"
+                ><span
+                  >{{ tl.forecastCount }} 个观察窗口 · 按首次宣布日推算 ·
+                  非厂商预告</span
+                ><button type="button" onClick="{{ tl.panForecast }}">
+                  跳到推测区 →
+                </button></sc-if
+              >
+              <sc-if value="{{ tl.noForecasts }}"
+                ><span>当前可见型号暂无推测窗口</span></sc-if
+              >
+              <a href="{{ tl.forecastHref }}" onClick="{{ tl.seeForecast }}"
+                >全部推测与计算依据 ↗</a
+              >
+            </div>
+            <div
+              class="timeline-scroll"
+              role="region"
+              aria-label="按厂商查看发布时间轴"
+              tabindex="0"
+            >
               <div
+                class="timeline-axis"
                 style="
                   display: flex;
                   min-width: max-content;
@@ -1958,8 +3165,19 @@
                   "
                 ></div>
                 <div
-                  style="position:relative;flex:none;margin-right:48px;height:38px;width:{{ tl.width }}px"
+                  style="position:relative;flex:none;margin-right:48px;height:58px;width:{{ tl.width }}px"
                 >
+                  <sc-if value="{{ tl.hasFutureForecasts }}"
+                    ><span
+                      class="timeline-future"
+                      style="left:{{ tl.todayPx }}px;width:{{ tl.futureWidth }}px"
+                    ></span
+                    ><span
+                      class="prediction-region-label"
+                      style="left:{{ tl.futureLabelLeft }}px"
+                      >未来 · 历史推测</span
+                    ></sc-if
+                  >
                   <sc-for
                     list="{{ tl.years }}"
                     as="y"
@@ -1976,7 +3194,7 @@
                     ></sc-for
                   >
                   <span
-                    style="position:absolute;top:9px;transform:translateX(-50%);font-family:'Geist Mono',monospace;font-size:10px;font-weight:600;color:#0e0f11;background:#d4f53c;border-radius:4px;padding:0 6px;line-height:18px;white-space:nowrap;left:{{ tl.todayPx }}px"
+                    style="position:absolute;top:30px;transform:translateX(-50%);font-family:'Geist Mono',monospace;font-size:10px;font-weight:600;color:#0e0f11;background:#d4f53c;border-radius:4px;padding:0 6px;line-height:18px;white-space:nowrap;left:{{ tl.todayPx }}px"
                     >now</span
                   >
                 </div>
@@ -2063,6 +3281,10 @@
                       <div class="series-meta">
                         <span>{{ r.family }}</span
                         ><small>{{ r.n }} 个型号</small
+                        ><sc-if value="{{ r.hasForecasts }}"
+                          ><small class="prediction-key"
+                            >◇ {{ r.forecasts.length }} 条推测</small
+                          ></sc-if
                         ><sc-if value="{{ r.hasHistory }}"
                           ><button
                             class="line-history-toggle"
@@ -2080,6 +3302,12 @@
                       class="series-axis"
                       style="height:{{ r.height }}px;width:{{ tl.width }}px"
                     >
+                      <sc-if value="{{ tl.hasFutureForecasts }}"
+                        ><span
+                          class="timeline-future"
+                          style="left:{{ tl.todayPx }}px;width:{{ tl.futureWidth }}px"
+                        ></span
+                      ></sc-if>
                       <sc-for list="{{ tl.years }}" as="y"
                         ><span
                           class="series-grid"
@@ -2227,8 +3455,56 @@
                           </button>
                         </div></sc-for
                       >
+                      <sc-for list="{{ r.forecasts }}" as="f"
+                        ><a
+                          class="timeline-prediction"
+                          href="{{ f.href }}"
+                          style="left:{{ f.left }}px;top:{{ f.hitTop }}px;width:{{ f.width }}px"
+                          aria-label="{{ f.action }}"
+                          onClick="{{ f.go }}"
+                          onMouseEnter="{{ f.enter }}"
+                          onMouseLeave="{{ f.leave }}"
+                          onFocus="{{ f.enter }}"
+                          onBlur="{{ f.leave }}"
+                        >
+                          <span
+                            class="prediction-band"
+                            style="width:{{ f.rangeWidth }}px"
+                            aria-hidden="true"
+                          ></span>
+                          <sc-if value="{{ f.hasFutureTarget }}"
+                            ><span
+                              class="prediction-marker"
+                              style="left:{{ f.markerLeft }}px"
+                              aria-hidden="true"
+                            ></span
+                          ></sc-if>
+                          <span
+                            class="prediction-label"
+                            style="left:{{ f.labelLeft }}px;width:{{ f.labelWidth }}px"
+                            ><strong
+                              >{{ f.labelTag }} · {{ f.name }} → 下一代</strong
+                            ><small>{{ f.displayWindow }}</small></span
+                          >
+                        </a></sc-for
+                      >
                     </div>
                   </div>
+                  <sc-if value="{{ r.forecastNotes.length }}"
+                    ><div
+                      class="timeline-forecast-notes"
+                      aria-label="{{ r.family }} 暂无未来推测的原因"
+                    >
+                      <sc-for list="{{ r.forecastNotes }}" as="f"
+                        ><a
+                          class="{{ f.className }}"
+                          href="{{ f.href }}"
+                          onClick="{{ f.go }}"
+                          >{{ f.text }}</a
+                        ></sc-for
+                      >
+                    </div></sc-if
+                  >
                   <sc-if value="{{ r.historyOpen }}"
                     ><div
                       class="timeline-history"
@@ -2406,6 +3682,36 @@
               >
                 {{ hover.title }}
               </div>
+              <sc-if value="{{ hover.forecast }}"
+                ><div
+                  style="
+                    padding: 0 14px 14px;
+                    font-size: 12px;
+                    line-height: 1.9;
+                    color: #55575e;
+                  "
+                >
+                  <strong style="color: #685090"
+                    >历史周期推测 · 非厂商预告</strong
+                  >
+                  <div>剩余窗口 {{ hover.forecast.remainingWindow }}</div>
+                  <div>状态 {{ hover.forecast.status }}</div>
+                  <sc-if value="{{ hover.forecast.hasFutureTarget }}"
+                    ><div>中位数参考 {{ hover.forecast.target }}</div></sc-if
+                  >
+                  <div>
+                    依据 {{ hover.forecast.count }} 个周期 · 间隔中位数 {{
+                    hover.forecast.median }} 天
+                  </div>
+                  <sc-if value="{{ !hover.forecast.hasFutureTarget }}"
+                    ><div>参考日已过，仅显示剩余窗口。</div></sc-if
+                  >
+                  <div style="margin-top: 6px; font-size: 11px">
+                    按首次宣布日计算。窗口源于历史间隔的第 25 至 75
+                    百分位，不能据此判断发布概率。点击查看计算依据。
+                  </div>
+                </div></sc-if
+              >
               <sc-if value="{{ hover.line }}">
                 <div
                   style="padding: 0 14px 12px; font-size: 12px; color: #55575e"
@@ -2529,7 +3835,12 @@
                 >
                   <sc-for list="{{ hover.bench }}" as="b"
                     ><div style="display: flex; gap: 8px; font-size: 12px">
-                      <span style="color: #55575e">{{ b.name }}</span
+                      <span style="color: #a9acb4; overflow-wrap: anywhere"
+                        >{{ b.name }}<sc-if value="{{ b.model_snapshot }}"
+                          ><small style="display: block"
+                            >{{ b.model_snapshot }}</small
+                          ></sc-if
+                        ></span
                       ><span style="margin-left: auto; font-weight: 600"
                         >{{ b.score }}</span
                       >
@@ -2695,6 +4006,15 @@
                   >观测 n={{ trend.count }} · 可比 n={{ trend.comparableCount }}
                   · {{ trend.comparisonGroup }}</span
                 >
+                <sc-if value="{{ trend.hasGroups }}"
+                  ><button
+                    class="focus-group"
+                    aria-pressed="{{ trend.groupOnly }}"
+                    onClick="{{ trend.toggleGroup }}"
+                  >
+                    只看本组
+                  </button></sc-if
+                >
                 <span
                   style="
                     display: flex;
@@ -2736,7 +4056,13 @@
                   >开源权重</span
                 >
               </div>
-              <div style="padding: 24px 36px 44px 60px">
+              <div
+                class="plot-area"
+                tabindex="0"
+                role="region"
+                aria-label="基准分数图，可横向滚动"
+                style="padding: 24px 36px 44px 60px"
+              >
                 <div style="position: relative; height: 460px">
                   <sc-for list="{{ trend.yTicks }}" as="y"
                     ><div
@@ -2796,25 +4122,23 @@
                   ></sc-for>
                   <sc-for list="{{ trend.points }}" as="p">
                     <a
-                      href="#"
+                      class="trend-point"
+                      data-side="{{ p.side }}"
+                      data-anchor="{{ p.anchor }}"
+                      href="{{ p.href }}"
                       onClick="{{ p.go }}"
-                      title="{{ p.tip }}"
-                      style="position:absolute;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:50%;z-index:2;left:{{ p.left }}%;top:{{ p.top }}%;background:{{ p.fill }};border:2px solid {{ p.color }}"
-                      style-hover="transform:scale(1.5)"
-                    ></a>
-                    <sc-if value="{{ p.label }}"
-                      ><span
-                        style="position:absolute;transform:translate(9px,-19px);font-size:11px;white-space:nowrap;z-index:1;left:{{ p.left }}%;top:{{ p.top }}%"
-                        >{{ p.name }}
-                        <span
-                          style="
-                            font-family: &quot;Geist Mono&quot;, monospace;
-                            color: #9a9ca3;
-                          "
-                          >{{ p.score }}</span
-                        ></span
-                      ></sc-if
+                      aria-label="{{ p.tip }}"
+                      style="opacity:{{ p.emphasis }};position:absolute;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:50%;z-index:{{ p.layer }};left:{{ p.left }}%;top:{{ p.top }}%;background:{{ p.fill }};border:2px solid {{ p.color }}"
                     >
+                      <sc-if value="{{ p.label }}"
+                        ><span class="plot-tag"
+                          >{{ p.name }} · {{ p.score }}</span
+                        ></sc-if
+                      >
+                      <span class="point-info" aria-hidden="true"
+                        >{{ p.tip }}</span
+                      >
+                    </a>
                   </sc-for>
                 </div>
               </div>
@@ -2838,8 +4162,32 @@
                   padding: 0 5px;
                 "
                 >note</span
-              >散点展示原始来源分数；前沿和分差仅使用已核实的同条件对照组。不同评测设置不可直接横比。
+              >横轴为型号发布日期。每个点代表一条观测，点击可查型号。淡色点来自其他条件，领先成绩和分差只用所选组计算。
             </div>
+            <sc-if value="{{ trend.hasRuns }}">
+              <details class="benchmark-runs">
+                <summary>
+                  {{ trend.resultsTitle }} · {{ trend.shown }} 条
+                </summary>
+                <sc-for list="{{ trend.runs }}" as="result">
+                  <div class="run-line">
+                    <a href="{{ result.href }}" onClick="{{ result.go }}"
+                      >{{ result.name }}</a
+                    >
+                    <time>{{ result.date }}</time
+                    ><span>{{ result.access }}</span>
+                    <strong>{{ result.score }}</strong
+                    ><a
+                      href="{{ result.source }}"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >来源 ↗</a
+                    >
+                    <small>{{ result.report }}</small>
+                  </div>
+                </sc-for>
+              </details>
+            </sc-if>
           </section>
         </sc-if>
 
@@ -2998,7 +4346,17 @@
                   >MoE 激活参数</span
                 >
               </div>
-              <div style="padding: 24px 36px 44px 64px">
+              <p class="arch-count">
+                已收录 {{ arch.known }} 款架构，图中展示总参数已知的 {{
+                arch.plotted }} 款。点击数据点查看型号和来源。
+              </p>
+              <div
+                class="plot-area"
+                tabindex="0"
+                role="region"
+                aria-label="模型参数量图，可横向滚动"
+                style="padding: 24px 36px 44px 64px"
+              >
                 <div style="position: relative; height: 460px">
                   <sc-for list="{{ arch.yTicks }}" as="y"
                     ><div
@@ -3037,14 +4395,15 @@
                     </div></sc-for
                   >
                   <sc-for list="{{ arch.points }}" as="p">
-                    <sc-if value="{{ p.moe }}">
+                    <sc-if value="{{ p.hasActive }}">
                       <span
                         style="position:absolute;width:0;border-left:1px dashed;opacity:.6;left:{{ p.left }}%;top:{{ p.top }}%;height:{{ p.barH }}%;border-color:{{ p.color }}"
                       ></span>
                       <span
                         style="position:absolute;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:#141518;border:1.5px solid {{ p.color }};left:{{ p.left }}%;top:{{ p.activeTop }}%"
-                      ></span>
-                      <a
+                      ></span> </sc-if
+                    ><sc-if value="{{ p.moe }}"
+                      ><a
                         href="#"
                         onClick="{{ p.go }}"
                         title="{{ p.tip }}"
@@ -3061,6 +4420,7 @@
                     ></sc-if>
                     <sc-if value="{{ p.label }}"
                       ><span
+                        class="plot-tag"
                         style="position:absolute;transform:translate(10px,-8px);font-size:11px;white-space:nowrap;left:{{ p.left }}%;top:{{ p.top }}%"
                         >{{ p.name }}</span
                       ></sc-if
@@ -3126,6 +4486,10 @@
               </div>
             </div>
             <div
+              class="arch-list"
+              tabindex="0"
+              role="region"
+              aria-label="模型架构明细，可滚动查阅"
               style="
                 background: #141518;
                 border: 1px solid #26282d;
@@ -3800,7 +5164,7 @@
                   step="1"
                   value="{{ co.thr }}"
                   onChange="{{ co.onThr }}"
-                  style="width: 200px"
+                  style="width: min(200px, 48vw)"
                 /><span
                   style="
                     font-family: &quot;Geist Mono&quot;, monospace;
@@ -3964,7 +5328,13 @@
                   >未达标</span
                 >
               </div>
-              <div style="padding: 24px 36px 44px 64px">
+              <div
+                class="plot-area"
+                tabindex="0"
+                role="region"
+                aria-label="能力成本图，可横向滚动"
+                style="padding: 24px 36px 44px 64px"
+              >
                 <div style="position: relative; height: 420px">
                   <sc-for list="{{ co.yTicks }}" as="y"
                     ><div
@@ -4025,6 +5395,7 @@
                     ></a>
                     <sc-if value="{{ p.label }}"
                       ><span
+                        class="plot-tag"
                         style="position:absolute;transform:translate(10px,4px);font-size:11px;white-space:nowrap;z-index:3;left:{{ p.left }}%;top:{{ p.top }}%"
                         >{{ p.name }}
                         <span
@@ -4253,6 +5624,7 @@
             "
           >
             <div
+              class="life-summary"
               style="
                 display: grid;
                 grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -4278,7 +5650,7 @@
                     font-weight: 500;
                     line-height: 1.05;
                     letter-spacing: -0.03em;
-                    color: #7ee081;
+                    color: #c0c2c9;
                   "
                   >{{ li.unknown }}</span
                 >
@@ -4294,8 +5666,7 @@
                   gap: 6px;
                 "
               >
-                <span style="font-size: 12px; color: #9a9ca3"
-                  >已弃用，仍可调用</span
+                <span style="font-size: 12px; color: #9a9ca3">已公告弃用</span
                 ><span
                   style="
                     font-family: &quot;Geist Mono&quot;, monospace;
@@ -4343,7 +5714,8 @@
                   gap: 6px;
                 "
               >
-                <span style="font-size: 12px; color: #9a9ca3">中位服役时长</span
+                <span style="font-size: 12px; color: #9a9ca3"
+                  >发布至下线中位时长</span
                 ><span
                   style="
                     font-family: &quot;Geist Mono&quot;, monospace;
@@ -4366,115 +5738,49 @@
                 overflow: hidden;
               "
             >
-              <div
-                style="
-                  font-size: 13px;
-                  font-weight: 600;
-                  padding: 12px 16px;
-                  border-bottom: 1px solid #26282d;
-                  display: flex;
-                  gap: 10px;
-                "
-              >
-                即将下线<span
-                  style="
-                    font-weight: 400;
-                    color: #858892;
-                    font-size: 12px;
-                    margin-left: auto;
-                  "
-                  >建议迁移至同档后继</span
+              <div class="life-heading">
+                <h2>计划下线 <span>{{ li.upcoming.length }}</span></h2>
+                <span
+                  >原厂 API
+                  的停用计划与迁移说明以厂商公告为准。历史后继只表示版本关系。</span
                 >
               </div>
               <sc-if value="{{ li.hasUpcoming }}">
-                <div
-                  style="
-                    display: grid;
-                    grid-template-columns:
-                      minmax(0, 1.4fr)
-                      110px 110px 90px minmax(0, 1.4fr);
-                    gap: 12px;
-                    padding: 9px 16px;
-                    font-size: 11px;
-                    color: #858892;
-                  "
-                >
-                  <span>模型</span><span>弃用</span><span>下线</span
-                  ><span>剩余</span><span>迁移至</span>
+                <div class="life-row life-head">
+                  <span>型号</span><span>弃用公告</span><span>计划下线</span
+                  ><span>剩余时间</span><span>厂商说明与来源</span>
                 </div>
-                <sc-for
-                  list="{{ li.upcoming }}"
-                  as="u"
-                  hint-placeholder-count="4"
-                >
-                  <div
-                    style="
-                      display: grid;
-                      grid-template-columns:
-                        minmax(0, 1.4fr)
-                        110px 110px 90px minmax(0, 1.4fr);
-                      gap: 12px;
-                      align-items: center;
-                      padding: 10px 16px;
-                      border-top: 1px solid #1f2125;
-                      font-size: 12px;
-                    "
-                    style-hover="background:#18191d"
-                  >
+                <sc-for list="{{ li.upcoming }}" as="u">
+                  <div class="life-row">
                     <a
-                      href="#"
+                      class="life-name"
+                      href="{{ u.href }}"
                       onClick="{{ u.go }}"
-                      style="
-                        display: flex;
-                        align-items: center;
-                        gap: 8px;
-                        color: #ecebe6;
-                        text-decoration: none;
-                        font-weight: 600;
-                        font-size: 13px;
-                        min-width: 0;
-                      "
-                      style-hover="color:#d4f53c"
-                      ><span
-                        style="width:8px;height:8px;border-radius:2px;flex:none;background:{{ u.color }}"
-                      ></span
-                      >{{ u.name }}</a
                     >
-                    <span
-                      style="
-                        font-family: &quot;Geist Mono&quot;, monospace;
-                        color: #9a9ca3;
-                      "
-                      >{{ u.dep }}</span
-                    >
-                    <span style="font-family: &quot;Geist Mono&quot;, monospace"
-                      >{{ u.ret }}</span
-                    >
-                    <span
-                      style="
-                        font-family: &quot;Geist Mono&quot;, monospace;
-                        color: #ff6b5b;
-                      "
+                      <i style="background:{{ u.color }}"></i
+                      ><strong>{{ u.name }}</strong>
+                    </a>
+                    <span data-label="弃用公告">{{ u.dep }}</span>
+                    <span data-label="计划下线">{{ u.ret }}</span>
+                    <span data-label="剩余时间" class="life-countdown"
                       >{{ u.left }}</span
                     >
-                    <sc-if value="{{ u.hasNext }}"
-                      ><a
-                        href="#"
-                        onClick="{{ u.goNext }}"
-                        style="
-                          display: flex;
-                          gap: 8px;
-                          color: #ecebe6;
-                          text-decoration: none;
-                        "
-                        style-hover="color:#d4f53c"
-                        ><span style="color: #858892">→</span>{{ u.nextName
-                        }}</a
-                      ></sc-if
-                    >
-                    <sc-if value="{{ u.noNext }}"
-                      ><span style="color: #858892">暂无同档后继</span></sc-if
-                    >
+                    <details>
+                      <summary>说明与来源</summary>
+                      <div class="life-notes">
+                        <sc-for list="{{ u.notes }}" as="note"
+                          ><p>{{ note }}</p></sc-for
+                        >
+                        <sc-for list="{{ u.sources }}" as="source"
+                          ><a
+                            href="{{ source }}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            >{{ source }}</a
+                          ></sc-for
+                        >
+                      </div>
+                    </details>
                   </div>
                 </sc-for>
               </sc-if>
@@ -4505,6 +5811,7 @@
                 "
               >
                 <div
+                  class="life-modes"
                   style="
                     display: flex;
                     gap: 2px;
@@ -4519,6 +5826,7 @@
                     as="t"
                     hint-placeholder-count="4"
                     ><button
+                      aria-pressed="{{ t.on }}"
                       onClick="{{ t.pick }}"
                       style="font:inherit;font-size:12px;border:0;border-radius:5px;padding:3px 10px;cursor:pointer;display:flex;gap:6px;align-items:baseline;background:{{ t.bg }};color:{{ t.fg }}"
                     >
@@ -4555,17 +5863,6 @@
                     style="
                       width: 18px;
                       height: 6px;
-                      border-radius: 3px;
-                      background: #5ad1c8;
-                    "
-                  ></span
-                  >开源 · 可自托管</span
-                >
-                <span style="display: flex; align-items: center; gap: 6px"
-                  ><span
-                    style="
-                      width: 18px;
-                      height: 6px;
                       background: repeating-linear-gradient(
                         135deg,
                         #ff6b5b 0 2px,
@@ -4593,14 +5890,14 @@
                   >已下线</span
                 >
               </div>
-              <div style="overflow-x: auto">
+              <div
+                class="life-plot"
+                role="region"
+                aria-label="各型号的原厂服务周期"
+                tabindex="0"
+              >
                 <div style="min-width: 900px">
-                  <div
-                    style="
-                      display: grid;
-                      grid-template-columns: 240px minmax(0, 1fr);
-                    "
-                  >
+                  <div class="life-track life-axis">
                     <div style="border-right: 1px solid #26282d"></div>
                     <div
                       style="
@@ -4628,11 +5925,8 @@
                   >
                     <sc-if value="{{ r.group }}">
                       <div
-                        style="
-                          display: grid;
-                          grid-template-columns: 240px minmax(0, 1fr);
-                          border-top: 1px solid #26282d;
-                        "
+                        class="life-track"
+                        style="border-top: 1px solid #26282d"
                       >
                         <div
                           style="
@@ -4660,15 +5954,10 @@
                         <div></div>
                       </div>
                     </sc-if>
-                    <div
-                      style="
-                        display: grid;
-                        grid-template-columns: 240px minmax(0, 1fr);
-                      "
-                      style-hover="background:#18191d"
-                    >
+                    <div class="life-track" style-hover="background:#18191d">
                       <a
-                        href="#"
+                        href="{{ r.href }}"
+                        title="{{ r.name }} · {{ r.stLabel }}"
                         onClick="{{ r.go }}"
                         style="
                           padding: 0 16px 0 32px;
@@ -4768,7 +6057,7 @@
                   padding: 0 5px;
                 "
                 >note</span
-              >未列出官方弃用或下线日期的模型，其在役状态尚未核实。开源权重模型下线后仍可自托管。
+              >日期指原厂 API，第三方服务与开放权重的可用性需另行核对。
             </div>
           </section>
         </sc-if>
@@ -4842,6 +6131,8 @@
               >
                 只看差异</button
               ><button onClick="{{ cp.exportCsv }}">导出对比 CSV</button
+              ><sc-if value="{{ cp.priceHref }}"
+                ><a href="{{ cp.priceHref }}">对比费用</a></sc-if
               ><a href="./model/comparisons.html">精选代际对比</a
               ><span>默认示例来自已核实的同条件评测组。</span>
             </p>
@@ -4879,7 +6170,16 @@
               </div>
             </sc-if>
             <sc-if value="{{ cp.n }}">
+              <sc-if value="{{ cp.scrollHint }}"
+                ><p class="comparison-tip">
+                  左右滑动查看其余型号，首列固定显示指标。
+                </p></sc-if
+              >
               <div
+                class="compare-grid"
+                tabindex="0"
+                role="region"
+                aria-label="型号对比表，可横向滚动"
                 style="
                   background: #141518;
                   border: 1px solid #26282d;
@@ -4887,8 +6187,9 @@
                   overflow-x: auto;
                 "
               >
-                <div style="min-width: 720px">
+                <div style="min-width:{{ cp.minWidth }}">
                   <div
+                    class="compare-line"
                     style="display:grid;grid-template-columns:{{ cp.cols }};border-bottom:1px solid #26282d;position:sticky;top:0;background:#141518"
                   >
                     <div
@@ -4922,7 +6223,7 @@
                         style-hover="background:#18191d"
                       >
                         <a
-                          href="#"
+                          href="{{ h.href }}"
                           onClick="{{ h.go }}"
                           style="
                             display: flex;
@@ -4936,54 +6237,56 @@
                             style="width:8px;height:8px;border-radius:2px;flex:none;background:{{ h.color }}"
                           ></span
                           ><span
-                            style="
-                              font-weight: 600;
-                              font-size: 14px;
-                              white-space: nowrap;
-                              overflow: hidden;
-                              text-overflow: ellipsis;
-                            "
+                            class="compare-name"
+                            style="font-weight: 600; font-size: 14px"
                             >{{ h.name }}</span
                           ></a
                         >
                         <span style="font-size: 11px; color: #9a9ca3"
                           >{{ h.sub }}</span
                         >
-                        <span
+                        <div
                           style="
-                            font-family: &quot;Geist Mono&quot;, monospace;
-                            font-size: 28px;
-                            font-weight: 500;
-                            letter-spacing: -0.03em;
-                            line-height: 1.1;
-                            margin-top: 6px;
-                          "
-                          >{{ h.wins }}</span
-                        >
-                        <button
-                          onClick="{{ h.remove }}"
-                          aria-label="移除 {{ h.name }}"
-                          title="移除"
-                          style="
-                            position: absolute;
-                            top: 8px;
-                            right: 8px;
-                            width: 28px;
-                            height: 28px;
-                            border-radius: 5px;
                             display: flex;
                             align-items: center;
-                            justify-content: center;
-                            color: #858892;
-                            background: #141518;
-                            border: 0;
-                            font-size: 16px;
-                            cursor: pointer;
+                            justify-content: space-between;
+                            gap: 6px;
+                            margin-top: auto;
+                            padding-top: 6px;
                           "
-                          style-hover="background:#26282d;color:#ecebe6"
                         >
-                          ×
-                        </button>
+                          <span
+                            style="
+                              font-family: &quot;Geist Mono&quot;, monospace;
+                              font-size: 28px;
+                              font-weight: 500;
+                              letter-spacing: -0.03em;
+                              line-height: 1.1;
+                            "
+                            >{{ h.wins }}</span
+                          >
+                          <button
+                            onClick="{{ h.remove }}"
+                            aria-label="移除 {{ h.name }}"
+                            title="移除"
+                            style="
+                              width: 28px;
+                              height: 28px;
+                              border-radius: 5px;
+                              display: flex;
+                              align-items: center;
+                              justify-content: center;
+                              color: #858892;
+                              background: #141518;
+                              border: 0;
+                              font-size: 16px;
+                              cursor: pointer;
+                            "
+                            style-hover="background:#26282d;color:#ecebe6"
+                          >
+                            ×
+                          </button>
+                        </div>
                       </div>
                     </sc-for>
                   </div>
@@ -5003,6 +6306,7 @@
                     hint-placeholder-count="10"
                   >
                     <div
+                      class="compare-line"
                       style="display:grid;grid-template-columns:{{ cp.cols }};border-top:1px solid #1f2125;font-size:13px"
                       style-hover="background:#18191d"
                     >
@@ -5041,6 +6345,7 @@
                       hint-placeholder-count="5"
                     >
                       <div
+                        class="compare-line"
                         style="display:grid;grid-template-columns:{{ cp.cols }};border-top:1px solid #1f2125"
                         style-hover="background:#18191d"
                       >
@@ -5056,7 +6361,7 @@
                               onClick="{{ g.pick }}"
                               aria-pressed="{{ g.on }}"
                               title="{{ g.name }}"
-                              style="font:inherit;font-size:10px;display:block;margin-top:4px;padding:2px 4px;background:{{ g.bg }};color:{{ g.fg }};border:1px solid #33363c;border-radius:4px;cursor:pointer;max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+                              style="font:inherit;font-size:10px;display:block;margin-top:4px;padding:2px 4px;background:{{ g.bg }};color:{{ g.fg }};border:1px solid #33363c;border-radius:4px;cursor:pointer;max-width:100%;overflow-wrap:anywhere;white-space:normal"
                             >
                               {{ g.name }}
                             </button></sc-for
@@ -5086,8 +6391,24 @@
                                 "
                                 ><span
                                   style="display:block;height:100%;width:{{ c.w }}%;background:{{ c.bar }}"
-                                ></span></span
-                            ></sc-if>
+                                ></span></span></sc-if
+                            ><sc-if value="{{ c.snapshot }}"
+                              ><small class="compare-note"
+                                >实测 {{ c.snapshot }}</small
+                              ></sc-if
+                            ><sc-if value="{{ c.source }}"
+                              ><a
+                                class="compare-note"
+                                href="{{ c.source }}"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                >原始成绩 ↗</a
+                              ></sc-if
+                            ><sc-if value="{{ c.ungrouped }}"
+                              ><small class="compare-note"
+                                >本组以外的观测</small
+                              ></sc-if
+                            >
                           </span>
                         </sc-for>
                       </div>
@@ -5129,6 +6450,267 @@
                 >note</span
               >规格高亮表示所选模型中的最高值或最低发布价。基准高亮与领先项只统计已核实的同条件对照组，其他分数仅作展示。
             </div>
+          </section>
+        </sc-if>
+
+        <sc-if value="{{ isForecast }}">
+          <section class="forecast" aria-label="模型发布推测">
+            <div class="forecast-heading">
+              <h2>下一代可能何时宣布？</h2>
+              <span class="forecast-asof"
+                >计算日 {{ fc.today }} · 仅据库内记录</span
+              >
+            </div>
+            <p class="forecast-caption">
+              按继任链计数，每条分支单独统计。仅推测首次宣布日，非厂商预告。收录可能滞后。
+            </p>
+            <details class="forecast-method">
+              <summary>怎么算的？</summary>
+              <p>
+                沿人工标注的同厂商、同系列、同档位继任关系，取最近最多 5
+                个有效间隔，至少需要 3
+                个。相邻两次首次宣布必须精确到天，且间隔大于
+                0。跳过缺失、仅知月份和非正间隔，不跨记录拼接，也不用正式可用日补缺。
+              </p>
+              <p>
+                从最新型号的宣布日往后推，按间隔中位数取参考日（四舍五入到整天），按第
+                25 和第 75
+                百分位取窗口边界（线性插值，向外取整）。四分位窗口只描述历史样本，不能解读为未来的命中概率或置信区间。
+              </p>
+              <p>
+                窗口含结束当天。参考日已过时只显示剩余窗口，整个窗口已过则保留历史依据，不往后顺延。厂商、档位和能力筛选只看每条链的最新型号。未收录后继型号不能证明厂商尚未发布。
+              </p>
+            </details>
+            <div class="forecast-summary" aria-label="当前筛选的推测统计">
+              <span><b>{{ fc.available.length }}</b>窗口未结束</span>
+              <span><b>{{ fc.overdue.length }}</b>窗口已过</span>
+              <span><b>{{ fc.insufficient.length }}</b>依据不足</span>
+            </div>
+            <sc-if value="{{ fc.available.length }}">
+              <div class="forecast-legend" aria-label="时间线图例">
+                <span><i></i>剩余推测窗口</span
+                ><span><i class="forecast-dot"></i>中位数参考日</span
+                ><span><i class="forecast-now"></i>今日</span>
+              </div>
+            </sc-if>
+            <sc-if value="{{ fc.noAvailable }}"
+              ><div class="forecast-empty">
+                当前筛选下暂无可显示的推测窗口。
+                <sc-if value="{{ fc.count }}"
+                  ><br />窗口已过或依据不足的原因见下方记录。</sc-if
+                >
+              </div></sc-if
+            >
+            <div class="forecast-grid">
+              <sc-for list="{{ fc.available }}" as="f">
+                <article
+                  class="forecast-card"
+                  id="forecast-{{ f.id }}"
+                  tabindex="-1"
+                >
+                  <div class="forecast-card-head">
+                    <span style="color:{{ f.color }}"
+                      >{{ f.vendor }} · {{ f.tier }}</span
+                    ><span style="color:{{ f.statusColor }}"
+                      >{{ f.status }}</span
+                    >
+                  </div>
+                  <h3>
+                    <a href="{{ f.href }}" onClick="{{ f.open }}"
+                      >{{ f.name }}</a
+                    >
+                    → 下一代
+                  </h3>
+                  <p class="forecast-last">
+                    首次宣布 {{ f.date }} · 记录复核 {{ f.verified }}
+                  </p>
+                  <sc-if value="{{ f.hasFutureTarget }}"
+                    ><span class="forecast-date-label"
+                      >推测参考日（中位数）</span
+                    >
+                    <time class="forecast-date">{{ f.target }}</time></sc-if
+                  >
+                  <sc-if value="{{ !f.hasFutureTarget }}"
+                    ><span class="forecast-date-label"
+                      >参考日已过 · 观察剩余窗口</span
+                    ></sc-if
+                  >
+                  <div class="forecast-window">
+                    剩余窗口 {{ f.remainingWindow }}
+                  </div>
+                  <div class="forecast-track" aria-hidden="true">
+                    <span
+                      class="forecast-range"
+                      style="left:{{ f.rangeLeft }}%;width:{{ f.rangeWidth }}%"
+                    ></span>
+                    <sc-if value="{{ f.hasFutureTarget }}"
+                      ><span
+                        class="forecast-target"
+                        style="left:{{ f.targetLeft }}%"
+                      ></span
+                    ></sc-if>
+                    <span
+                      class="forecast-today"
+                      style="left:{{ f.todayLeft }}%"
+                    ></span>
+                  </div>
+                  <div class="forecast-track-labels" aria-hidden="true">
+                    <span>上次宣布</span><span>推测窗口 →</span>
+                  </div>
+                  <div class="forecast-stats">
+                    <span>间隔中位数 {{ f.median }} 天</span
+                    ><span>已过 {{ f.elapsed }} 天</span
+                    ><span>{{ f.count }} 个历史周期</span>
+                  </div>
+                  <p class="forecast-note">{{ f.note }}</p>
+                  <details class="forecast-evidence">
+                    <summary>查看 {{ f.count }} 个周期的依据</summary>
+                    <p>原窗口 {{ f.window }} · 原参考日 {{ f.target }}</p>
+                    <ol>
+                      <sc-for list="{{ f.samples }}" as="p"
+                        ><li>
+                          <a href="{{ p.fromHref }}" onClick="{{ p.openFrom }}"
+                            >{{ p.from }}</a
+                          >
+                          →
+                          <a href="{{ p.href }}" onClick="{{ p.open }}"
+                            >{{ p.to }}</a
+                          ><time
+                            >{{ p.start }} → {{ p.end }} · {{ p.days }} 天</time
+                          >
+                        </li></sc-for
+                      >
+                    </ol>
+                    <sc-if value="{{ f.earlier }}"
+                      ><p>
+                        另有 {{ f.earlier }} 个更早的有效间隔，未纳入最近 5
+                        个样本。
+                      </p></sc-if
+                    >
+                    <sc-if value="{{ f.excluded }}"
+                      ><p>
+                        跳过 {{ f.excluded }} 个日期不完整或非正的间隔。
+                      </p></sc-if
+                    >
+                    <p>点击型号查看来源。</p>
+                  </details>
+                </article>
+              </sc-for>
+            </div>
+            <sc-if value="{{ fc.hasOverdue }}">
+              <details class="forecast-archive">
+                <summary>
+                  窗口已过，暂无未来日期 · {{ fc.overdue.length }} 条继任链
+                </summary>
+                <div class="forecast-archive-content">
+                  <p>
+                    以下日期仅作历史依据。发布节奏可能已变，库内记录也可能尚未更新。
+                  </p>
+                  <div class="forecast-grid">
+                    <sc-for list="{{ fc.overdue }}" as="f">
+                      <article
+                        class="forecast-card"
+                        id="forecast-{{ f.id }}"
+                        tabindex="-1"
+                      >
+                        <div class="forecast-card-head">
+                          <span style="color:{{ f.color }}"
+                            >{{ f.vendor }} · {{ f.tier }}</span
+                          ><span style="color:{{ f.statusColor }}"
+                            >{{ f.status }}</span
+                          >
+                        </div>
+                        <h3>
+                          <a href="{{ f.href }}" onClick="{{ f.open }}"
+                            >{{ f.name }}</a
+                          >
+                          · 历史周期参考
+                        </h3>
+                        <p class="forecast-last">
+                          首次宣布 {{ f.date }} · 记录复核 {{ f.verified }}
+                        </p>
+                        <div class="forecast-window">
+                          原参考日 {{ f.target }}
+                        </div>
+                        <div class="forecast-window">
+                          原推测窗口 {{ f.window }}
+                        </div>
+                        <div class="forecast-stats">
+                          <span>间隔中位数 {{ f.median }} 天</span
+                          ><span>已过 {{ f.elapsed }} 天</span
+                          ><span>{{ f.count }} 个历史周期</span>
+                        </div>
+                        <p class="forecast-note">{{ f.note }}</p>
+                        <details class="forecast-evidence">
+                          <summary>查看 {{ f.count }} 个周期的依据</summary>
+                          <ol>
+                            <sc-for list="{{ f.samples }}" as="p"
+                              ><li>
+                                <a
+                                  href="{{ p.fromHref }}"
+                                  onClick="{{ p.openFrom }}"
+                                  >{{ p.from }}</a
+                                >
+                                →
+                                <a href="{{ p.href }}" onClick="{{ p.open }}"
+                                  >{{ p.to }}</a
+                                ><time
+                                  >{{ p.start }} → {{ p.end }} · {{ p.days }}
+                                  天</time
+                                >
+                              </li></sc-for
+                            >
+                          </ol>
+                          <sc-if value="{{ f.earlier }}"
+                            ><p>
+                              另有 {{ f.earlier }} 个更早的有效间隔，未纳入最近
+                              5 个样本。
+                            </p></sc-if
+                          >
+                          <sc-if value="{{ f.excluded }}"
+                            ><p>
+                              跳过 {{ f.excluded }} 个日期不完整或非正的间隔。
+                            </p></sc-if
+                          >
+                          <p>点击型号查看来源。</p>
+                        </details>
+                      </article>
+                    </sc-for>
+                  </div>
+                </div>
+              </details>
+            </sc-if>
+            <sc-if value="{{ fc.hasInsufficient }}">
+              <details class="forecast-archive">
+                <summary>
+                  依据不足 · {{ fc.insufficient.length }} 条继任链
+                </summary>
+                <div class="forecast-archive-content">
+                  <p>
+                    最新型号缺少确切宣布日，或同一继任链不足 3
+                    个有效间隔，暂不给出日期。
+                  </p>
+                  <sc-for list="{{ fc.insufficient }}" as="f"
+                    ><div
+                      class="forecast-insufficient"
+                      id="forecast-{{ f.id }}"
+                      tabindex="-1"
+                    >
+                      <a href="{{ f.href }}" onClick="{{ f.open }}"
+                        >{{ f.name }}
+                        <small>{{ f.vendor }} · {{ f.tier }}</small></a
+                      ><small>{{ f.reason }}</small>
+                    </div></sc-for
+                  >
+                </div>
+              </details>
+            </sc-if>
+            <sc-if value="{{ fc.hasEnded }}"
+              ><p class="forecast-caption">
+                另有 {{ fc.ended }}
+                条继任链的最新型号已弃用或下线，未计入以上统计。
+              </p></sc-if
+            >
           </section>
         </sc-if>
 
@@ -5725,6 +7307,7 @@
                     >
                       <sc-for list="{{ d.benchRows }}" as="b">
                         <div
+                          class="benchmark-line"
                           style="
                             display: grid;
                             grid-template-columns:
@@ -5771,6 +7354,18 @@
                           <span style="text-align: right; color: #858892"
                             >{{ b.by }}</span
                           >
+                          <details class="bench-record">
+                            <summary>
+                              评测条件与原始来源 <span>{{ b.protocol }}</span>
+                            </summary>
+                            <p>{{ b.evaluation }}</p>
+                            <a
+                              href="{{ b.source }}"
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              >查看原始评测 ↗</a
+                            >
+                          </details>
                         </div>
                       </sc-for>
                       <span
@@ -5785,7 +7380,7 @@
                         ><span
                           style="width: 2px; height: 12px; background: #ecebe6"
                         ></span
-                        >仅同条件对照组显示前代分数；悬停基准名可查看评测条件</span
+                        >仅同条件组显示前代分数。展开各项可查看评测设置和来源。</span
                       >
                     </div>
                   </sc-if>
@@ -6383,7 +7978,7 @@
             gap: 6px;
             border-left: 1px solid #26282d;
           "
-          >1–7 切换视图 · ⌘K 搜索 · esc 返回</span
+          >1–8 切换视图 · ⌘K 搜索 · esc 返回</span
         >
         <span
           style="

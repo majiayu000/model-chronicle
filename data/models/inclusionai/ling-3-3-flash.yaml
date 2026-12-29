@@ -1,0 +1,49 @@
+id: ling-3-3-flash
+name: Ling-3.3-flash
+vendor: inclusionai
+family: ling
+tier: mid
+generation: 3.3 Flash
+predecessor: ling-3-2-flash
+open_weights: true
+reasoning: true
+dates:
+  announced: 2026-12-26
+  ga: 2026-12-26
+  deprecated: null
+  retired: null
+specs:
+  context_window: 1048576
+  max_output: null
+  modalities_in:
+    - text
+    - image
+    - video
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 560
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  active: 25
+  layers: 72
+  d: 4096
+  heads: 64
+  experts: 512
+  topk: 8
+  shared: 1
+  vocab: 157184
+  total: 560
+  source: https://huggingface.co/inclusionAI/Ling-3.3-flash
+benchmarks: []
+highlights:
+  - 保持 5600 亿总参数、250 亿激活参数，提供原生 1M 上下文。
+  - 强化复杂工作流和专业文档理解，支持视频、图片与文本输入，默认开启思考。
+sources:
+  - https://huggingface.co/inclusionAI/Ling-3.3-flash
+  - https://www.antgroup.com/en/news-media/press-releases/1798263000000
+  - https://huggingface.co/inclusionAI/Ling-3.3-flash/blob/main/config.json
+verified_at: 2026-12-29

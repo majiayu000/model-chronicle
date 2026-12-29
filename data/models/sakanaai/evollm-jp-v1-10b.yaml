@@ -1,0 +1,44 @@
+id: evollm-jp-v1-10b
+name: EvoLLM-JP-v1-10B
+vendor: sakanaai
+family: evollm-jp
+tier: flagship
+generation: v1
+predecessor: null
+open_weights: true
+dates:
+  announced: 2024-03-21
+  ga: 2024-03-21
+  deprecated: null
+  retired: null
+specs:
+  context_window: 32768
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 10
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/SakanaAI/EvoLLM-JP-v1-10B/blob/main/config.json
+  layers: 44
+  d: 4096
+  heads: 32
+  kv: 8
+  attn: GQA
+  vocab: 32000
+benchmarks: []
+highlights:
+  - 将 7B 版本与 Shisa Gamma 进一步合并，语言模型扩展到 44 层
+  - 通过进化搜索选择模型合并方案，权重按研究许可开放
+sources:
+  - https://sakana.ai/evolutionary-model-merge/
+  - https://github.com/SakanaAI/evolutionary-model-merge
+  - https://huggingface.co/SakanaAI/EvoLLM-JP-v1-10B
+  - https://huggingface.co/SakanaAI/EvoLLM-JP-v1-10B/blob/main/config.json
+verified_at: 2026-12-29

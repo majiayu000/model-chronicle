@@ -1,0 +1,48 @@
+id: falcon-7b
+name: Falcon-7B
+vendor: tii
+family: falcon
+tier: small
+generation: '1'
+predecessor: null
+open_weights: true
+dates:
+  announced: '2023-05'
+  ga: '2023-05'
+  deprecated: null
+  retired: null
+specs:
+  context_window: 2048
+  max_output: null
+  modalities_in:
+  - text
+  modalities_out:
+  - text
+  knowledge_cutoff: null
+  params_b: 7
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks:
+- name: MMLU
+  score: 28
+  reported_by: vendor
+  source: https://arxiv.org/html/2311.16867v2
+  evaluation:
+    harness: 技术报告表 21
+highlights:
+- 以 RefinedWeb 为主要语料，在 1.5 万亿个 token 上预训练
+sources:
+- https://www.tii.ae/news/uaes-technology-innovation-institute-launches-open-source-falcon-40b-large-language-model
+- https://huggingface.co/blog/falcon
+- https://huggingface.co/tiiuae/falcon-7b
+- https://huggingface.co/tiiuae/falcon-7b/blob/main/config.json
+- https://arxiv.org/html/2311.16867v2
+verified_at: '2026-12-29'
+arch:
+  type: dense
+  source: https://huggingface.co/tiiuae/falcon-7b/blob/main/config.json
+  layers: 32
+  d: 4544
+  heads: 71
+  vocab: 65024

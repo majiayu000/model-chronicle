@@ -13,7 +13,7 @@ dates:
   deprecated: null
   retired: null
 specs:
-  context_window: 131072
+  context_window: 128000
   max_output: null
   modalities_in:
     - text
@@ -26,10 +26,39 @@ specs:
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
+price_history:
+  - observed_at: 2026-12-29
+    input_per_mtok: 0.1
+    output_per_mtok: 0.5
+    source: https://www.liquid.ai/pricing
+    note: Liquid API 标准文本输入及输出，未计缓存、图像和音频费用
+arch:
+  type: dense
+  source: https://huggingface.co/LiquidAI/LFM3-VL-2B/blob/main/config.json
+  layers: 24
+  d: 2048
+  heads: 16
+  kv: 4
+  vocab: 128000
+  attn: GQA
+  vision: early
+benchmarks:
+  - name: MMMU
+    score: 55.7
+    reported_by: vendor
+    source: https://huggingface.co/LiquidAI/LFM3-VL-2B
+    evaluation:
+      harness: vLLM 0.27.1，MMMU 验证集
+      reasoning_effort: 开启思考
 highlights:
-  - 新一代设备端视觉语言模型，新增原生视频理解，支持图表、界面和视觉问答
+  - 公开权重支持视频、图表和界面问答，输入输出共享 128,000 个词元
+  - 默认先思考再回答，可在对话模板中关闭思考。Liquid API 的输入清单仅列出文字和图片
 sources:
   - https://www.liquid.ai/blog/lfm3
   - https://huggingface.co/LiquidAI/LFM3-VL-2B
-verified_at: 2026-11-24
+  - https://www.liquid.ai/pricing
+  - https://huggingface.co/LiquidAI/LFM3-VL-2B/blob/main/config.json
+  - https://docs.liquid.ai/api/models
+  - https://docs.liquid.ai/lfm/key-concepts/thinking
+  - https://huggingface.co/LiquidAI/LFM3-VL-2B/raw/main/modeling_lfm3_vl.py
+verified_at: 2026-12-29

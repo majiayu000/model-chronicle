@@ -1,0 +1,68 @@
+id: nemotron-3-5-lightning-30b
+name: Nemotron 3.5 Lightning 30B-A3B
+vendor: nvidia
+family: nemotron
+tier: small
+generation: "3.5"
+predecessor: nemotron-3-nano
+open_weights: true
+reasoning: true
+dates:
+  announced: 2026-08-11
+  ga: 2026-08-11
+  deprecated: null
+  retired: null
+specs:
+  context_window: 1000000
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: 2025-09
+  params_b: 30
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  source: https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16/blob/main/config.json
+  layers: 52
+  d: 2688
+  heads: 32
+  kv: 2
+  experts: 128
+  topk: 6
+  shared: 1
+  vocab: 131072
+  total: 30
+  active: 3
+  mtp: true
+benchmarks:
+  - name: MMLU-Pro
+    score: 81.94
+    reported_by: vendor
+    source: https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16
+    evaluation:
+      harness: BF16，NeMo Gym / NeMo Evaluator SDK
+  - name: GPQA Diamond
+    score: 75.44
+    reported_by: vendor
+    source: https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16
+    evaluation:
+      harness: BF16，NeMo Gym / NeMo Evaluator SDK
+      tools: false
+  - name: SWE-bench Verified
+    score: 51.56
+    reported_by: vendor
+    source: https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16
+    evaluation:
+      harness: BF16，NeMo Evaluator
+highlights:
+  - 混合 Mamba-2、注意力和专家层，支持多 token 预测及切换思考模式
+  - 最长支持 100 万 token，单张 H100 的 BF16 部署示例使用 256K 窗口
+sources:
+  - https://research.nvidia.com/labs/nemotron/Nemotron-3.5-Super-and-Lightning/
+  - https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16
+  - https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16/blob/main/config.json
+verified_at: 2026-12-29

@@ -1,0 +1,44 @@
+id: nous-hermes-llama-2-13b
+name: Nous Hermes Llama 2 13B
+vendor: nousresearch
+family: hermes
+tier: mid
+generation: 1 Llama 2
+predecessor: nous-hermes-13b
+open_weights: true
+dates:
+  announced: 2023-07-21
+  ga: 2023-07-21
+  deprecated: null
+  retired: null
+specs:
+  context_window: 4096
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 13
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  total: 13
+  d: 5120
+  layers: 40
+  heads: 40
+  kv: 40
+  attn: MHA
+  vocab: 32032
+  source: https://huggingface.co/NousResearch/Nous-Hermes-Llama2-13b/blob/main/config.json
+benchmarks: []
+highlights:
+  - 从早期 13B 模型迁至 Llama 2 13B，配置上下文扩大到 4,096 个 token
+  - 沿用首代的指令数据和 Alpaca 提示格式，以 4,096 个 token 的序列进行微调
+sources:
+  - https://huggingface.co/NousResearch/Nous-Hermes-Llama2-13b
+  - https://nousresearch.com/releases
+  - https://huggingface.co/NousResearch/Nous-Hermes-Llama2-13b/blob/main/config.json
+verified_at: 2026-12-29

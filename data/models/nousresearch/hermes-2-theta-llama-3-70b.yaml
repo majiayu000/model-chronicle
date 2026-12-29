@@ -1,0 +1,44 @@
+id: hermes-2-theta-llama-3-70b
+name: Hermes 2 Theta Llama 3 70B
+vendor: nousresearch
+family: hermes
+tier: mid
+generation: 2 Theta
+predecessor: null
+open_weights: true
+dates:
+  announced: 2024-06-20
+  ga: 2024-06-20
+  deprecated: null
+  retired: null
+specs:
+  context_window: 8192
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 70
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  total: 70
+  d: 8192
+  layers: 80
+  heads: 64
+  kv: 8
+  attn: GQA
+  vocab: 128256
+  source: https://huggingface.co/NousResearch/Hermes-2-Theta-Llama-3-70B/blob/main/config.json
+benchmarks: []
+highlights:
+  - 在 70B 规模上继续测试模型合并与人类反馈强化学习，结合 Hermes 2 Pro 和 Llama 3 Instruct
+  - 支持函数调用、JSON 结构化输出和从检索文档中提取信息
+sources:
+  - https://huggingface.co/NousResearch/Hermes-2-Theta-Llama-3-70B
+  - https://nousresearch.com/releases
+  - https://huggingface.co/NousResearch/Hermes-2-Theta-Llama-3-70B/blob/main/config.json
+verified_at: 2026-12-29

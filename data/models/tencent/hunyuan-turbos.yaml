@@ -1,0 +1,37 @@
+id: hunyuan-turbos
+name: Hunyuan-Turbo S
+vendor: tencent
+family: hunyuan
+tier: flagship
+generation: Turbo S
+predecessor: hunyuan-turbo
+open_weights: false
+dates:
+  announced: 2025-02-27
+  ga: 2025-02-27
+  deprecated: 2026-05-22
+  retired: 2026-06-22
+specs:
+  context_window: null
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  source: https://developer.cloud.tencent.com/article/2500817
+benchmarks: []
+highlights:
+  - 融合 Mamba 与 Transformer，使用长短思维链数据提升快速回答时的推理质量
+  - 发布时标准价为每百万 token 输入 0.8 元、输出 2 元
+  - 腾讯云于 2026 年 6 月 22 日停止原型号服务，建议迁移至 Hy3 preview
+sources:
+  - https://developer.cloud.tencent.com/article/2500817
+  - https://cloud.tencent.com/announce/detail/2301
+verified_at: 2026-12-29

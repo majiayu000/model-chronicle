@@ -1,0 +1,32 @@
+id: yandexgpt-3-pro
+name: YandexGPT 3 Pro
+vendor: yandex
+family: yandexgpt
+tier: flagship
+generation: "3"
+predecessor: yandexgpt-2
+open_weights: false
+dates:
+  announced: 2024-03-25
+  ga: 2024-03-25
+  deprecated: 2024-12-02
+  retired: 2025-05-15
+specs:
+  context_window: null
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+  - 第三代首款云端模型，改进多条件指令和指定格式输出，面向客服、销售等场景
+sources:
+  - https://yandex.cloud/en/docs/ai-studio/release-notes/
+  - https://yandex.ru/company/news/02-28-03-2024
+verified_at: 2026-12-29

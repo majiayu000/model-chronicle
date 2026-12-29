@@ -18,16 +18,57 @@ specs:
   modalities_in:
     - text
     - image
+    - pdf
   modalities_out:
     - text
-  knowledge_cutoff: null
+  knowledge_cutoff: 2026-05
   params_b: null
   pricing:
     input_per_mtok: 0.1
     output_per_mtok: 0.5
-benchmarks: []
-highlights: []
+benchmarks:
+  - name: Terminal-Bench 4.0
+    score: 13.636
+    reported_by: third_party
+    source: https://www.vals.ai/benchmarks/terminal-bench-4
+    model_snapshot: openai/gpt-6-luna
+    evaluation:
+      benchmark_version: Terminal-Bench 4.0 · 全部 66 题 · 4.0 验证器
+      tools: true
+      harness: Vals AI · mini-swe-agent · 仅 Bash · Harbor / Daytona · 每题 8 小时，无步数或费用上限，全部测试通过才计分 · 3 轮 pass@1 取平均（avg@3） · temperature、top_p 未列数值
+      reasoning_effort: reasoning_effort=max，max_output_tokens=128000
+    comparison_group: Vals AI · Terminal-Bench 4.0 · GPT-5.6 至 GPT-6.2 · max
+  - name: FrontierCode 2.0 Main
+    score: 16.5
+    reported_by: third_party
+    source: https://cognition.com/frontiercode
+    evaluation:
+      benchmark_version: FrontierCode 2.0 · Main 132 题 · 2026-11-11 重评后口径
+      tools: true
+      reasoning_effort: high
+      harness: Cognition · Codex · 允许查询文档和报错，违规获取解答记零分 · 采用加权 Score，未核实逐型号重复次数
+  - name: ARC-AGI-2
+    score: 0
+    reported_by: third_party
+    source: https://arcprize.org/results/openai-gpt-6-luna
+    evaluation:
+      benchmark_version: ARC-AGI-2 · Semi-Private 120 题
+      tools: false
+      reasoning_effort: none
+      harness: ARC Prize · ARC-AGI Benchmarking · 直接预测输出网格，单轮评测，每题两次机会 · 逐型号输出上限未核实
+highlights:
+  - 针对高频任务降低单价，标准文本输入每百万 token 为 0.10 美元，输出为 0.50 美元
+  - 可按任务在 none、low、medium、high、xhigh 和 max 间调整推理强度
+  - 输入超过 272,000 token 时，整次请求的输入和输出单价分别为标准价的 2 倍和 1.5 倍
+  - 9 月 22 日在 ChatGPT Work、Codex 和 API 首发，普通聊天入口当日尚未开放
 sources:
   - https://openai.com/index/introducing-gpt-6-sol-and-luna/
   - https://developers.openai.com/api/docs/models/gpt-6-luna
-verified_at: 2026-09-25
+  - https://developers.openai.com/api/docs/guides/file-inputs
+  - https://developers.openai.com/api/docs/changelog
+  - https://www.vals.ai/benchmarks/terminal-bench-4
+  - https://cognition.com/frontiercode
+  - https://cognition.com/blog/frontier-code-2.0
+  - https://arcprize.org/results/openai-gpt-6-luna
+  - https://arcprize.org/policy
+verified_at: 2026-12-29

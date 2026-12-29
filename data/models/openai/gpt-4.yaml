@@ -19,15 +19,42 @@ specs:
     - image
   modalities_out:
     - text
-  knowledge_cutoff: null
+  knowledge_cutoff: 2021-09
   params_b: null
   pricing:
     input_per_mtok: 30
     output_per_mtok: 60
-benchmarks: []
-highlights: []
+price_history:
+  - observed_at: 2023-03-14
+    input_per_mtok: 30
+    output_per_mtok: 60
+    source: https://openai.com/index/gpt-4-research/
+    note: 首发 8K 版每千 token 输入 0.03 美元、输出 0.06 美元，32K 版另计
+benchmarks:
+  - name: MMLU
+    score: 86.4
+    reported_by: vendor
+    source: https://cdn.openai.com/papers/gpt-4.pdf
+    evaluation:
+      benchmark_version: MMLU
+      harness: 5-shot
+  - name: HumanEval
+    score: 67
+    reported_by: vendor
+    source: https://cdn.openai.com/papers/gpt-4.pdf
+    evaluation:
+      benchmark_version: HumanEval
+      harness: 0-shot
+highlights:
+  - 3 月 14 日向 ChatGPT Plus 用户开放，API 当时采用候补制，7 月 6 日向已有付费记录的开发者开放
+  - 图文输入和 2021 年 9 月知识截止取自首发报告，图像输入当时仅限合作方测试
+  - API 规格取自文本快照 gpt-4-0613，模型页另列知识截止为 2023 年 12 月
+  - API 停用时，官方建议改用 GPT-5.6 Sol
 sources:
   - https://openai.com/index/gpt-4-research/
   - https://developers.openai.com/api/docs/models/gpt-4
   - https://developers.openai.com/api/docs/deprecations
-verified_at: 2026-09-25
+  - https://cdn.openai.com/papers/gpt-4.pdf
+  - https://openai.com/index/gpt-4-api-general-availability/
+  - https://community.openai.com/t/gpt-4-api-general-availability-and-deprecation-of-older-models-in-the-completions-api/289518
+verified_at: 2026-12-29

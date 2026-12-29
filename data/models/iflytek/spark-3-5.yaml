@@ -3,17 +3,17 @@ name: 讯飞星火 V3.5
 vendor: iflytek
 family: spark
 tier: flagship
-generation: '3.5'
+generation: "3.5"
 predecessor: spark-3-0
 open_weights: false
 dates:
-  announced: '2024-01-30'
-  ga: '2024-01-30'
+  announced: 2024-01-30
+  ga: 2024-01-30
   deprecated: null
   retired: null
 specs:
   context_window: null
-  max_output: null
+  max_output: 8192
   modalities_in:
   - text
   modalities_out:
@@ -25,7 +25,12 @@ specs:
     output_per_mtok: null
 benchmarks: []
 highlights:
-- 星火通用认知大模型的独立发布版本
+- 在国产算力平台上训练，4 月更新增加了长文本、长图文和长语音支持
+- 开放平台的 generalv3.5 对应标准 Max，单次最多输出 8,192 个 token
+- 讯飞公告将 Max 套餐下线日定为 2026 年 3 月 10 日，后端和授权用量转入 Ultra
 sources:
 - https://edu.iflytek.com/about-us/news/company-news/673.html
-verified_at: '2026-09-30'
+- https://static.cninfo.com.cn/finalpage/2025-04-22/1223191180.PDF
+- https://www.xfyun.cn/doc/spark/HTTP%E8%B0%83%E7%94%A8%E6%96%87%E6%A1%A3.html
+- https://www.xfyun.cn/doc/spark/Web.html
+verified_at: 2026-12-29

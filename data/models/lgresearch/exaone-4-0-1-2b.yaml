@@ -1,0 +1,62 @@
+id: exaone-4-0-1-2b
+name: EXAONE 4.0 1.2B
+vendor: lgresearch
+family: exaone
+tier: small
+generation: "4.0"
+predecessor: exaone-3-5-2-4b-instruct
+open_weights: true
+reasoning: true
+dates:
+  announced: 2025-07-15
+  ga: 2025-07-15
+  deprecated: null
+  retired: null
+specs:
+  context_window: 65536
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 1.2
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/LGAI-EXAONE/EXAONE-4.0-1.2B/blob/main/config.json
+  layers: 30
+  d: 2048
+  heads: 32
+  kv: 8
+  attn: GQA
+  vocab: 102400
+benchmarks:
+  - name: MMLU-Pro
+    score: 59.3
+    reported_by: vendor
+    source: https://huggingface.co/LGAI-EXAONE/EXAONE-4.0-1.2B
+    evaluation:
+      reasoning_effort: 推理模式
+  - name: GPQA Diamond
+    score: 52
+    reported_by: vendor
+    source: https://huggingface.co/LGAI-EXAONE/EXAONE-4.0-1.2B
+    evaluation:
+      reasoning_effort: 推理模式
+  - name: AIME 2025
+    score: 45.2
+    reported_by: vendor
+    source: https://huggingface.co/LGAI-EXAONE/EXAONE-4.0-1.2B
+    evaluation:
+      reasoning_effort: 推理模式
+highlights:
+  - 同一模型可切换直接回答和推理模式，支持工具调用
+  - 面向端侧设备，在韩语、英语之外加入西班牙语
+sources:
+  - https://www.lg.co.kr/media/release/29154
+  - https://huggingface.co/LGAI-EXAONE/EXAONE-4.0-1.2B
+  - https://huggingface.co/LGAI-EXAONE/EXAONE-4.0-1.2B/blob/main/config.json
+verified_at: 2026-12-29

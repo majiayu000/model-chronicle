@@ -1,0 +1,81 @@
+id: sarvam-105b
+name: Sarvam 105B
+vendor: sarvam
+family: sarvam
+tier: flagship
+generation: 105B
+predecessor: null
+open_weights: true
+reasoning: true
+dates:
+  announced: 2026-02-18
+  ga: 2026-03-06
+  deprecated: null
+  retired: null
+specs:
+  context_window: 131072
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 105
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  source: https://huggingface.co/sarvamai/sarvam-105b/blob/main/config.json
+  layers: 32
+  d: 4096
+  heads: 64
+  vocab: 262144
+  attn: MLA
+  experts: 128
+  topk: 8
+  shared: 1
+  active: 10.3
+benchmarks:
+  - name: MMLU
+    score: 90.6
+    reported_by: vendor
+    source: https://huggingface.co/sarvamai/sarvam-105b
+    evaluation:
+      harness: temperature=1.0，top_p=1.0，最多生成 65,536 token
+  - name: MMLU-Pro
+    score: 81.7
+    reported_by: vendor
+    source: https://huggingface.co/sarvamai/sarvam-105b
+    evaluation:
+      harness: temperature=1.0，top_p=1.0，最多生成 65,536 token
+  - name: GPQA Diamond
+    score: 78.7
+    reported_by: vendor
+    source: https://huggingface.co/sarvamai/sarvam-105b
+    evaluation:
+      harness: temperature=1.0，top_p=1.0，最多生成 65,536 token
+  - name: AIME 2025
+    score: 88.3
+    reported_by: vendor
+    source: https://huggingface.co/sarvamai/sarvam-105b
+    evaluation:
+      harness: temperature=1.0，top_p=1.0，最多生成 65,536 token
+      tools: false
+  - name: SWE-bench Verified
+    score: 45
+    reported_by: vendor
+    source: https://huggingface.co/sarvamai/sarvam-105b
+    evaluation:
+      harness: SWE-Agent，temperature=0.5，top_p=1.0，最多生成 32,768 token
+highlights:
+  - 采用多头潜在注意力，从 128 个路由专家中每次选取 8 个，另设 1 个共享专家
+  - 为 Indus 提供推理和工具调用能力，支持 22 种印度语言
+  - 2026 年 11 月 22 日起，同名 API 切换到 1711 权重，本条评测对应首发权重
+sources:
+  - https://www.sarvam.ai/blogs/sarvam-30b-105b
+  - https://huggingface.co/sarvamai/sarvam-105b
+  - https://huggingface.co/sarvamai/sarvam-105b/blob/main/config.json
+  - https://www.moneycontrol.com/news/business/startup/sarvam-ai-launches-30b-and-105b-models-says-105b-outperforms-deepseek-r1-and-gemini-flash-on-key-benchmarks-13834399.html
+  - https://docs.sarvam.ai/changelog/2026/11/22
+verified_at: 2026-12-29

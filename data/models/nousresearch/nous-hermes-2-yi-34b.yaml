@@ -1,0 +1,44 @@
+id: nous-hermes-2-yi-34b
+name: Nous Hermes 2 Yi 34B
+vendor: nousresearch
+family: hermes
+tier: flagship
+generation: "2"
+predecessor: null
+open_weights: true
+dates:
+  announced: 2023-12-25
+  ga: 2023-12-25
+  deprecated: null
+  retired: null
+specs:
+  context_window: 4096
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 34
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  total: 34
+  d: 7168
+  layers: 60
+  heads: 56
+  kv: 8
+  attn: GQA
+  vocab: 64000
+  source: https://huggingface.co/NousResearch/Nous-Hermes-2-Yi-34B/blob/main/config.json
+benchmarks: []
+highlights:
+  - 在 Yi 34B 上训练约 100 万条样本，结合 GPT-4 合成内容和公开数据
+  - 采用 ChatML 格式，将系统、用户与助手消息分开，方便多轮对话
+sources:
+  - https://huggingface.co/NousResearch/Nous-Hermes-2-Yi-34B
+  - https://nousresearch.com/releases
+  - https://huggingface.co/NousResearch/Nous-Hermes-2-Yi-34B/blob/main/config.json
+verified_at: 2026-12-29

@@ -1,0 +1,49 @@
+id: mixtral-8x22b-base
+name: Mixtral 8x22B Base
+vendor: mistral
+family: mixtral
+tier: mid
+generation: 8x22B
+predecessor: mixtral-8x7b
+open_weights: true
+dates:
+  announced: 2024-04-17
+  ga: 2024-04-17
+  deprecated: null
+  retired: null
+specs:
+  context_window: 64000
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 141
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  total: 141
+  active: 39
+  layers: 56
+  d: 6144
+  heads: 48
+  kv: 8
+  vocab: 32000
+  experts: 8
+  topk: 2
+  source: https://huggingface.co/mistralai/Mixtral-8x22B-v0.1/raw/main/config.json
+benchmarks: []
+highlights:
+  - 141B 总参数的预训练基础版，单次前向计算激活约 39B
+  - 每层由八个专家中选两个参与计算，上下文扩展至 64K
+sources:
+  - https://mistral.ai/news/mixtral-8x22b
+  - https://docs.mistral.ai/resources/release-notes/2024-04-17-mixtral-8x22b-release
+  - https://docs.mistral.ai/models/mixtral-8x22b-0-1-0-3
+  - https://huggingface.co/mistralai/Mixtral-8x22B-v0.1
+  - https://huggingface.co/mistralai/Mixtral-8x22B-v0.1/commits/main
+  - https://huggingface.co/mistralai/Mixtral-8x22B-v0.1/raw/main/config.json
+verified_at: 2026-12-29

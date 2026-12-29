@@ -1,0 +1,35 @@
+id: solar-mini
+name: Solar Mini
+vendor: upstage
+family: solar-mini
+tier: small
+generation: "1"
+predecessor: null
+open_weights: false
+dates:
+  announced: 2024-03-21
+  ga: 2024-03-21
+  deprecated: null
+  retired: 2026-10-30
+specs:
+  context_window: 32768
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: 2023-12
+  params_b: 10.7
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+benchmarks: []
+highlights:
+  - AWS 版面向韩语和英语，支持摘要、翻译与内容生成
+  - 早期 32K 聊天版本的数据截至 2023 年 12 月，后续版本增加日语和函数调用
+  - Upstage API 于 2026 年 10 月 30 日停止支持 solar-mini 及其全部版本
+sources:
+  - https://www.upstage.ai/news/solarmini-aws
+  - https://console.upstage.ai/docs/models/history
+  - https://console.upstage.ai/docs/resources/changelog
+verified_at: 2026-12-29

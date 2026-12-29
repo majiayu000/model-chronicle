@@ -1,0 +1,40 @@
+id: devstral-medium-1
+name: Devstral Medium 1.0
+vendor: mistral
+family: devstral
+tier: mid
+generation: "1.0"
+predecessor: null
+open_weights: false
+dates:
+  announced: 2025-07-10
+  ga: 2025-07-10
+  deprecated: 2026-02-27
+  retired: 2026-05-31
+specs:
+  context_window: 128000
+  max_output: null
+  modalities_in:
+    - text
+    - pdf
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: null
+  pricing:
+    input_per_mtok: 0.4
+    output_per_mtok: 2
+benchmarks:
+  - name: SWE-bench Verified
+    score: 61.6
+    reported_by: vendor
+    source: https://mistral.ai/news/devstral-2507/
+highlights:
+  - 面向企业的软件工程模型，支持跨文件修改和工具调用
+  - 可通过原厂 API 使用，也可由企业在私有基础设施上部署和微调
+sources:
+  - https://mistral.ai/news/devstral-2507/
+  - https://docs.mistral.ai/resources/release-notes/2025-07-10-devstral-small-1-1-and-devstral-medium-release
+  - https://docs.mistral.ai/models/devstral-medium-1-0-25-07
+  - https://docs.mistral.ai/studio/document-processing/document-qna
+verified_at: 2026-12-29

@@ -1,0 +1,57 @@
+id: granite-3-2-2b-instruct
+name: Granite 3.2 2B Instruct
+vendor: ibm
+family: granite
+tier: small
+generation: "3.2"
+predecessor: granite-3-1-2b-instruct
+open_weights: true
+reasoning: true
+dates:
+  announced: 2025-02-26
+  ga: 2025-02-26
+  deprecated: null
+  retired: null
+specs:
+  context_window: 131072
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 2
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  source: https://huggingface.co/ibm-granite/granite-3.2-2b-instruct/blob/main/config.json
+  layers: 40
+  d: 2048
+  heads: 32
+  kv: 8
+  vocab: 49155
+  attn: GQA
+benchmarks:
+  - name: MMLU
+    score: 57.18
+    reported_by: vendor
+    source: https://huggingface.co/ibm-granite/granite-3.2-2b-instruct
+  - name: HumanEval
+    score: 80.13
+    reported_by: vendor
+    source: https://huggingface.co/ibm-granite/granite-3.2-2b-instruct
+  - name: AIME 2024
+    score: 0.89
+    reported_by: vendor
+    source: https://huggingface.co/ibm-granite/granite-3.3-2b-instruct
+    evaluation:
+      harness: IBM Granite 3.3 数学评测表，同尺寸的 3.2 行
+highlights:
+  - 基于 Granite 3.1 2B Instruct 继续微调，新增可选的思考模式，能直接作答或逐步推理
+sources:
+  - https://huggingface.co/ibm-granite/granite-3.2-2b-instruct
+  - https://huggingface.co/ibm-granite/granite-3.2-2b-instruct/blob/main/config.json
+  - https://huggingface.co/ibm-granite/granite-3.3-2b-instruct
+verified_at: 2026-12-29

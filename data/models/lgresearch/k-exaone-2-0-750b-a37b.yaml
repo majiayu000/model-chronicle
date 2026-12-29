@@ -1,0 +1,62 @@
+id: k-exaone-2-0-750b-a37b
+name: K-EXAONE 2.0 750B A37B
+vendor: lgresearch
+family: k-exaone
+tier: flagship
+generation: "2.0"
+predecessor: k-exaone-236b-a23b
+open_weights: true
+reasoning: true
+dates:
+  announced: 2026-07-31
+  ga: 2026-07-31
+  deprecated: null
+  retired: null
+specs:
+  context_window: 262144
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 750
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  source: https://huggingface.co/LGAI-EXAONE/K-EXAONE-2.0-750B-A37B
+  total: 750
+  active: 37
+  experts: 256
+  topk: 8
+  shared: 1
+  layers: 78
+  d: 6144
+  heads: 64
+  kv: 8
+  attn: GQA
+  vocab: 153600
+  mtp: true
+benchmarks:
+  - name: MMLU-Pro
+    score: 83.5
+    reported_by: vendor
+    source: https://huggingface.co/LGAI-EXAONE/K-EXAONE-2.0-750B-A37B
+    evaluation:
+      harness: BF16 权重
+  - name: GPQA Diamond
+    score: 82.2
+    reported_by: vendor
+    source: https://huggingface.co/LGAI-EXAONE/K-EXAONE-2.0-750B-A37B
+    evaluation:
+      harness: BF16 权重
+highlights:
+  - 扩展上一代模型的深度和宽度，每个词元激活约 370 亿参数
+  - 支持语言由六种扩至十种，采用 Apache 2.0 许可
+  - 可在多轮工具调用间保留推理内容
+sources:
+  - https://www.lg.co.kr/media/release/30411
+  - https://huggingface.co/LGAI-EXAONE/K-EXAONE-2.0-750B-A37B
+verified_at: 2026-12-29

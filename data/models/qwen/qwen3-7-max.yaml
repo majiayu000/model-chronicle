@@ -4,36 +4,52 @@ vendor: qwen
 family: qwen
 tier: flagship
 generation: "3.7"
-predecessor: qwen3-6-plus
+predecessor: qwen3-6-max-preview
 open_weights: false
 reasoning: true
 dates:
   announced: 2026-05-20
-  ga: 2026-05-20
+  ga: 2026-05-21
   deprecated: null
   retired: null
 specs:
   context_window: 1000000
-  max_output: 65536
-  modalities_in:
-    - text
-  modalities_out:
-    - text
+  max_output: 131072
+  modalities_in: [text]
+  modalities_out: [text]
   knowledge_cutoff: null
   params_b: null
   pricing:
     input_per_mtok: null
     output_per_mtok: null
+price_history:
+  - observed_at: 2026-12-29
+    input_per_mtok: 2.5
+    output_per_mtok: 7.5
+    source: https://www.alibabacloud.com/help/en/model-studio/qwen3-7-max
+    note: 百炼新加坡国际部署，qwen3.7-max 标准非缓存文本价
 benchmarks:
   - name: SWE-bench Verified
     score: 80.4
     reported_by: vendor
-    source: https://qwen.ai/blog?id=qwen3.7
+    source: https://www.alibabacloud.com/blog/qwen3-7-the-agent-frontier_603154
+    evaluation:
+      tools: true
+      harness: Qwen 内部智能体，使用 Bash 和文件编辑工具，200K 上下文，temperature=1.0，top_p=0.95
   - name: GPQA Diamond
     score: 92.4
     reported_by: vendor
+    source: https://www.alibabacloud.com/blog/qwen3-7-the-agent-frontier_603154
+  - name: MMLU-Pro
+    score: 89.6
+    reported_by: vendor
     source: https://qwen.ai/blog?id=qwen3.7
-highlights: []
+highlights:
+  - 百炼北京 5 月 20 日预览，21 日正式上架。默认 API 提供纯文本输入
+  - 另有 6 月 9 日上架的 qwen3.7-max-2026-06-08 快照，增加视觉理解
 sources:
   - https://qwen.ai/blog?id=qwen3.7
-verified_at: 2026-09-25
+  - https://help.aliyun.com/zh/model-studio/newly-released-models
+  - https://www.alibabacloud.com/help/en/model-studio/qwen3-7-max
+  - https://www.alibabacloud.com/blog/qwen3-7-the-agent-frontier_603154
+verified_at: 2026-12-29

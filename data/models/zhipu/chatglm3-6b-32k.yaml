@@ -1,0 +1,42 @@
+id: chatglm3-6b-32k
+name: ChatGLM3-6B-32K
+vendor: zhipu
+family: glm
+tier: small
+generation: "3"
+predecessor: null
+open_weights: true
+dates:
+  announced: 2023-10-27
+  ga: 2023-10-27
+  deprecated: null
+  retired: null
+specs:
+  context_window: 32768
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 6
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  layers: 28
+  d: 4096
+  heads: 32
+  kv: 2
+  source: https://huggingface.co/zai-org/chatglm3-6b-32k/raw/main/config.json
+benchmarks: []
+highlights:
+  - 与标准对话版同时发布的长文本版本，单独开放 32K 权重
+  - 官方在长文问答、摘要和多文档处理等场景单独评估了此版本
+sources:
+  - https://github.com/zai-org/ChatGLM3/blob/bd5bfb247316f4cff396a4c079217da40c6c772d/README.md
+  - https://github.com/zai-org/ChatGLM3
+  - https://huggingface.co/zai-org/chatglm3-6b-32k
+  - https://huggingface.co/zai-org/chatglm3-6b-32k/raw/main/config.json
+verified_at: 2026-12-29

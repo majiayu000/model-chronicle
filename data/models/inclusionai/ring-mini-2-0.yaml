@@ -1,0 +1,41 @@
+id: ring-mini-2-0
+name: Ring-mini-2.0
+vendor: inclusionai
+family: ring
+tier: small
+generation: 2.0 Mini
+predecessor: ring-lite
+open_weights: true
+reasoning: true
+dates:
+  announced: 2025-09
+  ga: 2025-09
+  deprecated: null
+  retired: null
+specs:
+  context_window: 131072
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 16
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  active: 1.4
+  mtp: true
+  total: 16
+  source: https://huggingface.co/inclusionAI/Ring-mini-2.0
+benchmarks: []
+highlights:
+  - 基于 Ling 2.0 小型基座训练，结合长思维链监督微调、可验证奖励与人工反馈强化学习。
+  - 官方简介按 160 亿参数标示，下载表另列 168 亿，激活规模均为 14 亿。
+sources:
+  - https://huggingface.co/inclusionAI/Ring-mini-2.0
+  - https://huggingface.co/inclusionAI/Ring-mini-2.0/commits/main
+  - https://github.com/inclusionAI/Ring-V2/blob/main/README.md
+verified_at: 2026-12-29

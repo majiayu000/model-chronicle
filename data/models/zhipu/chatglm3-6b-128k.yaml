@@ -1,0 +1,42 @@
+id: chatglm3-6b-128k
+name: ChatGLM3-6B-128K
+vendor: zhipu
+family: glm
+tier: small
+generation: "3"
+predecessor: null
+open_weights: true
+dates:
+  announced: 2024-01-30
+  ga: 2024-01-30
+  deprecated: null
+  retired: null
+specs:
+  context_window: 131072
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 6
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: dense
+  layers: 28
+  d: 4096
+  heads: 32
+  kv: 2
+  source: https://huggingface.co/zai-org/chatglm3-6b-128k/raw/main/config.json
+benchmarks: []
+highlights:
+  - LongAlign 团队在 1 月 30 日公开 128K 权重，更新位置编码和长文本训练方法
+  - 在 ChatGLM3-6B 基础上继续训练，区别于 2023 年 10 月开放的 32K 版本
+sources:
+  - https://github.com/THUDM/LongAlign/blob/21d6e8451ba265b3f66a920d6d66c45ca6f0cf3f/README.md
+  - https://github.com/zai-org/ChatGLM3
+  - https://huggingface.co/zai-org/chatglm3-6b-128k
+  - https://huggingface.co/zai-org/chatglm3-6b-128k/raw/main/config.json
+verified_at: 2026-12-29

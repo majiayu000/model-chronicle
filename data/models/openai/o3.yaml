@@ -8,26 +8,124 @@ predecessor: o1
 open_weights: false
 reasoning: true
 dates:
-  announced: 2025-04-16
+  announced: 2024-12-20
   ga: 2025-04-16
-  deprecated: null
-  retired: null
+  deprecated: 2026-06-11
+  retired: 2026-12-11
 specs:
   context_window: 200000
   max_output: 100000
   modalities_in:
     - text
     - image
+    - pdf
   modalities_out:
     - text
   knowledge_cutoff: 2024-06
   params_b: null
   pricing:
-    input_per_mtok: null
-    output_per_mtok: null
-benchmarks: []
-highlights: []
+    input_per_mtok: 10
+    output_per_mtok: 40
+price_history:
+  - observed_at: 2025-04
+    input_per_mtok: 10
+    output_per_mtok: 40
+    source: https://community.openai.com/t/o3-is-80-cheaper-and-introducing-o3-pro/1284925
+    note: 官方降价图回列的 2025 年 4 月标准文本价
+  - observed_at: 2025-06-10
+    input_per_mtok: 2
+    output_per_mtok: 8
+    source: https://community.openai.com/t/o3-is-80-cheaper-and-introducing-o3-pro/1284925
+    note: 标准文本价下调 80%
+benchmarks:
+  - name: SWE-bench Verified
+    score: 69.1
+    reported_by: vendor
+    source: https://openai.com/index/introducing-o3-and-o4-mini/
+    evaluation:
+      benchmark_version: SWE-bench Verified（477 题）
+      tools: true
+      reasoning_effort: high
+      harness: OpenAI 内部工具框架，pass@1，评测上下文上限为 256K
+  - name: GPQA Diamond
+    score: 83.3
+    reported_by: vendor
+    source: https://openai.com/index/introducing-o3-and-o4-mini/
+    evaluation:
+      benchmark_version: GPQA Diamond
+      tools: false
+      reasoning_effort: high
+  - name: AIME 2024
+    score: 91.6
+    reported_by: vendor
+    source: https://openai.com/index/introducing-o3-and-o4-mini/
+    evaluation:
+      benchmark_version: AIME 2024
+      tools: false
+      reasoning_effort: high
+  - name: AIME 2025
+    score: 88.9
+    reported_by: vendor
+    source: https://openai.com/index/introducing-o3-and-o4-mini/
+    evaluation:
+      benchmark_version: AIME 2025
+      tools: false
+      reasoning_effort: high
+  - name: MMMU
+    score: 82.9
+    reported_by: vendor
+    source: https://openai.com/index/introducing-o3-and-o4-mini/
+    evaluation:
+      benchmark_version: MMMU
+      reasoning_effort: high
+  - name: MMLU
+    score: 93.3
+    reported_by: vendor
+    source: https://github.com/openai/simple-evals/blob/245dba1f578c15e7ef1e7a040e99a4068436d3bb/README.md#benchmark-results
+    model_snapshot: o3-high
+    evaluation:
+      benchmark_version: OpenAI simple-evals · mmlu.csv 英文全量（EN-US）
+      tools: false
+      reasoning_effort: 0-shot，提示逐步推理，high
+      harness: OpenAI simple-evals 245dba1f · Responses API，无系统提示 · 每题 1 次，正则提取选项后取准确率
+    comparison_group: OpenAI simple-evals · MMLU · o 系列 high
+  - name: HumanEval
+    score: 88.4
+    reported_by: vendor
+    source: https://github.com/openai/simple-evals/blob/245dba1f578c15e7ef1e7a040e99a4068436d3bb/README.md#benchmark-results
+    model_snapshot: o3-high
+    evaluation:
+      benchmark_version: OpenAI HumanEval · human_eval.data.read_problems() 全量
+      tools: false
+      reasoning_effort: 0-shot，仅输出函数代码，high
+      harness: OpenAI simple-evals 245dba1f · Responses API，无系统提示 · 每题 5 次独立补全，以执行测试的平均通过率计分
+    comparison_group: OpenAI simple-evals · HumanEval · o 系列 high
+  - name: GPQA Diamond
+    score: 83.4
+    reported_by: vendor
+    source: https://github.com/openai/simple-evals/blob/245dba1f578c15e7ef1e7a040e99a4068436d3bb/README.md#benchmark-results
+    model_snapshot: o3-high
+    evaluation:
+      benchmark_version: OpenAI simple-evals · gpqa_diamond.csv 全量
+      tools: false
+      reasoning_effort: 0-shot，提示逐步推理，high
+      harness: OpenAI simple-evals 245dba1f · Responses API，无系统提示 · 随机种子 0，每题 10 次打乱选项，正则提取答案后取准确率
+    comparison_group: OpenAI simple-evals · GPQA Diamond · o 系列 high
+highlights:
+  - 在 12 Days of OpenAI 的最后一天预告，2025 年 4 月 16 日开放 ChatGPT 和 API
+  - 可在推理中调用工具，对上传图片进行旋转、放大等操作
+  - API 已停用，官方建议改用 GPT-6.2 Sol
 sources:
   - https://openai.com/index/introducing-o3-and-o4-mini/
   - https://developers.openai.com/api/docs/models/o3
-verified_at: 2026-09-25
+  - https://developers.openai.com/api/docs/guides/file-inputs
+  - https://developers.openai.com/api/docs/deprecations
+  - https://openai.com/12-days/
+  - https://openai.com/index/early-access-for-safety-testing/
+  - https://arxiv.org/pdf/2508.10925
+  - https://github.com/openai/simple-evals
+  - https://community.openai.com/t/o3-is-80-cheaper-and-introducing-o3-pro/1284925
+  - https://github.com/openai/simple-evals/blob/245dba1f578c15e7ef1e7a040e99a4068436d3bb/README.md#benchmark-results
+  - https://community.openai.com/t/this-weeks-launches-o3-o4-mini-gpt-4-1-and-codex-cli/1230312
+  - https://developers.openai.com/api/docs/changelog
+verified_at: 2026-12-29

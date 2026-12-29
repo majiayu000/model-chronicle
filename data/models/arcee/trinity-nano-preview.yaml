@@ -1,0 +1,49 @@
+id: trinity-nano-preview
+name: Trinity Nano Preview
+vendor: arcee
+family: trinity
+tier: small
+generation: Nano
+predecessor: null
+open_weights: true
+reasoning: false
+dates:
+  announced: 2025-12-01
+  ga: null
+  deprecated: null
+  retired: null
+specs:
+  context_window: 131072
+  max_output: null
+  modalities_in:
+    - text
+  modalities_out:
+    - text
+  knowledge_cutoff: null
+  params_b: 6
+  pricing:
+    input_per_mtok: null
+    output_per_mtok: null
+arch:
+  type: moe
+  source: https://huggingface.co/arcee-ai/Trinity-Nano-Preview/blob/main/config.json
+  layers: 56
+  d: 1024
+  heads: 8
+  kv: 2
+  vocab: 200192
+  experts: 128
+  topk: 8
+  shared: 1
+  total: 6
+  active: 1
+benchmarks: []
+highlights:
+  - Trinity 系列的小型对话预览版，开放权重下载，不使用独立思考模式
+  - 每个 token 激活约 1B 参数，模型采用局部与全局注意力交替的 56 层架构
+sources:
+  - https://www.arcee.ai/blog/the-trinity-manifesto
+  - https://www.arcee.ai/trinity
+  - https://huggingface.co/arcee-ai/Trinity-Nano-Preview
+  - https://huggingface.co/arcee-ai/Trinity-Nano-Preview/blob/main/config.json
+verified_at: 2026-12-29

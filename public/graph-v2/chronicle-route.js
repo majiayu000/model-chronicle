@@ -10,6 +10,7 @@
     "cost",
     "life",
     "compare",
+    "forecast",
     "detail",
   ]);
   const keep = (value, allowed) => [
@@ -18,9 +19,6 @@
 
   // Route restoration starts with fresh defaults for every serialized field.
   function initState() {
-    const bench =
-      MC.BENCH.find((b) => MC.comparable(MC.models, b).models.length >= 2) ||
-      "GPQA Diamond";
     return {
       view: "timeline",
       id: null,
@@ -30,14 +28,17 @@
       px: 840,
       autoScale: true,
       window: "recent",
+      month: null,
+      expandNews: false,
       history: [],
       variants: [],
       archives: [],
-      bench,
+      bench: MC.defaultBenchmark,
       hover: null,
       archMode: "total",
       thr: {},
       diffOnly: false,
+      groupOnly: false,
       cmp: null,
       groups: {},
       lifeMode: "all",
@@ -51,10 +52,16 @@
     );
     const parts = url.pathname.split("/").filter(Boolean);
     const view = VIEWS.has(parts[0]) ? parts[0] : "timeline";
-    const id = view === "detail" && MC.byId[parts[1]] ? parts[1] : null;
+    const id =
+      (view === "detail" || view === "forecast") && MC.byId[parts[1]]
+        ? parts[1]
+        : null;
     const state = { view: view === "detail" && !id ? "timeline" : view, id };
     const q = url.searchParams;
     state.window = q.get("window") === "all" ? "all" : "recent";
+    const month = q.get("month");
+    if (month && MC.models.some((m) => m.month === month && m.date <= MC.today))
+      state.month = month;
     state.autoScale = true;
     const requestedHistory = (q.get("history") || "").split(",");
     state.variants =
@@ -75,6 +82,7 @@
     if (q.has("bench") && MC.BENCH.includes(q.get("bench")))
       state.bench = q.get("bench");
     state.diffOnly = q.get("diff") === "1";
+    state.groupOnly = q.get("groupOnly") === "1";
     if (q.has("threshold")) {
       const value = Number(q.get("threshold"));
       if (
@@ -120,8 +128,11 @@
   function serialize(s) {
     const view = VIEWS.has(s.view) ? s.view : "timeline";
     const path =
-      view === "detail" && MC.byId[s.id] ? `/detail/${s.id}` : `/${view}`;
+      (view === "detail" || view === "forecast") && MC.byId[s.id]
+        ? `/${view}/${s.id}`
+        : `/${view}`;
     const q = new URLSearchParams();
+    if (s.month) q.set("month", s.month);
     if (s.window === "all") q.set("window", "all");
     if (s.variants?.length) q.set("variants", s.variants.join(","));
     if (s.history?.length) q.set("history", s.history.join(","));
@@ -134,6 +145,7 @@
     if (s.cmp !== null && s.cmp !== undefined) q.set("cmp", s.cmp.join(","));
     if (s.bench) q.set("bench", s.bench);
     if (s.diffOnly) q.set("diff", "1");
+    if (s.groupOnly) q.set("groupOnly", "1");
     if (s.thr?.[s.bench] !== undefined)
       q.set("threshold", String(s.thr[s.bench]));
     if (s.groups && Object.keys(s.groups).length)
