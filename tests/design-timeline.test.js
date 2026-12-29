@@ -185,7 +185,26 @@ describe("forecast tracks on the homepage", () => {
     expect(view(changes.at(-1)).hover).toMatchObject({ forecast: { id: "claude-opus-5-5", target: "2026-11-21" }, position: "top" });
     expect(view(changes.at(-1)).hover.m).toBeUndefined();
     forecast.leave(); expect(view(changes.at(-1)).hover).toBeNull();
-    forecast.go({ preventDefault() {} }); expect(changes.at(-1)).toEqual({ view: "forecast", id: null, hover: null });
+    forecast.go({ preventDefault() {} }); expect(changes.at(-1)).toEqual({ view: "forecast", id: forecast.id, hover: null });
+    expect(mc.route.parse(forecast.href)).toMatchObject({ view: "forecast", id: forecast.id });
+  });
+
+  it("opens the right forecast and keeps the filter on both ends of each observation", () => {
+    const { view, changes, mc } = load();
+    mc.today = "2026-10-12";
+    const tl = view({ vendors: ["openai"], cmp: ["gpt-4o", "gpt-4o-mini"] }).tl;
+    const link = tl.rows.flatMap(r => r.forecasts || [])[0];
+    const selected = mc.route.parse(link.href);
+    expect(selected).toMatchObject({ view: "forecast", id: link.id, vendors: ["openai"] });
+    const card = view(selected).fc.available.find(row => row.id === link.id);
+    const pair = card.samples.at(-1);
+    for (const [href, open, id] of [[card.href, card.open, card.id], [pair.href, pair.open, pair.toId], [pair.fromHref, pair.openFrom, pair.fromId]]) {
+      expect(mc.route.parse(href)).toMatchObject({view: "detail", id, vendors: ["openai"], cmp: ["gpt-4o", "gpt-4o-mini"]});
+      open({ preventDefault() {} });
+      expect(changes.at(-1)).toEqual({ view: "detail", id, hover: null });
+    }
+    expect(mc.route.parse(tl.forecastHref)).toMatchObject({ view: "forecast", id: null, vendors: ["openai"] });
+    expect(mc.route.parse("#/forecast/unknown-model")).toMatchObject({ view: "forecast", id: null });
   });
 
   it("explains expired cycles without drawing predictions in the past", () => {
@@ -733,7 +752,7 @@ it("uses the requested run when a vendor and an independent group report the sam
   const evaluation = {benchmark_version:"test",tools:false,reasoning_effort:"off",harness:"one"};
   const runs = (vendor,other) => [
     {name:benchmark,score:vendor,reported_by:"vendor"},
-    {name:benchmark,score:other,reported_by:"third_party",comparison_group:"external",evaluation},
+    {name:benchmark,score:other,reported_by:"third_party",comparison_group:"external",model_snapshot:"tested-"+other,source:"https://example.org/"+other,evaluation},
   ];
   const first = model("first", "2025-01-01", { benchmarks:runs(97,40),open_weights:false });
   const second = model("second", "2025-02-01", { benchmarks:runs(12,80),predecessor:"first",open_weights:true });
@@ -745,6 +764,8 @@ it("uses the requested run when a vendor and an independent group report the sam
   const isolated = render({ ...common, view:"trends", groupOnly:true }).trend;
   expect(isolated.points.map(p => p.score)).toEqual([40,80]);
   expect(isolated.runs.map(p => p.score)).toEqual([80,40]);
+  expect(isolated.runs[0].report).toContain("test · external · 实测版本 tested-80");
+  expect(isolated.points[0].tip).toContain("tested-40");
   expect(isolated.points.filter(p => p.label).map(p => p.name)).toEqual(["second"]);
   expect(render({ ...common, view:"trends" }).trend.runs).toHaveLength(4);
   const alone = render({ ...common, view:"trends", groupOnly:true, tiers:[], vendors:[] }).trend;
@@ -752,6 +773,7 @@ it("uses the requested run when a vendor and an independent group report the sam
   expect(mc.route.parse(mc.route.serialize({...common,view:"trends",groupOnly:true})).groupOnly).toBe(true);
   expect(render({...common,view:"catchup"}).cu.rows[0]).toMatchObject({score:40,openScore:80,lag:31});
   const compared = render({...common,view:"compare",cmp:["first","second"]}).cp.bench[0];
+  expect(compared.cells[0]).toMatchObject({ snapshot: "tested-40", source: "https://example.org/40" });
   expect(compared.cells.map(c=>[c.v,c.best])).toEqual([[40,false],[80,true]]);
   const detail = render({...common,view:"detail",id:"second"}).d;
   expect(detail.benchRows.map(r=>r.prevScore)).toEqual([null,40]);

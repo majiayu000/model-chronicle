@@ -52,7 +52,10 @@
     );
     const parts = url.pathname.split("/").filter(Boolean);
     const view = VIEWS.has(parts[0]) ? parts[0] : "timeline";
-    const id = view === "detail" && MC.byId[parts[1]] ? parts[1] : null;
+    const id =
+      (view === "detail" || view === "forecast") && MC.byId[parts[1]]
+        ? parts[1]
+        : null;
     const state = { view: view === "detail" && !id ? "timeline" : view, id };
     const q = url.searchParams;
     state.window = q.get("window") === "all" ? "all" : "recent";
@@ -125,7 +128,9 @@
   function serialize(s) {
     const view = VIEWS.has(s.view) ? s.view : "timeline";
     const path =
-      view === "detail" && MC.byId[s.id] ? `/detail/${s.id}` : `/${view}`;
+      (view === "detail" || view === "forecast") && MC.byId[s.id]
+        ? `/${view}/${s.id}`
+        : `/${view}`;
     const q = new URLSearchParams();
     if (s.month) q.set("month", s.month);
     if (s.window === "all") q.set("window", "all");

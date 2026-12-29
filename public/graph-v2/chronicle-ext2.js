@@ -9,6 +9,11 @@
     const MC = window.MC,
       ids = cmpIds(s);
     const open = (id) => (e) => {
+      if (
+        e?.currentTarget?.href &&
+        (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey)
+      )
+        return;
       if (e && e.preventDefault) e.preventDefault();
       set({ view: "detail", id, hover: null, pal: false });
       window.scrollTo(0, 0);
@@ -150,9 +155,10 @@
       ).map((b) => {
         const group = MC.comparable(ms, b, s.groups?.[b]),
           eligible = new Set(group.models.map((m) => m.id));
-        const vals = ms.map((m) =>
-          MC.bench(m, b, eligible.has(m.id) ? group.name : null),
+        const records = ms.map((m) =>
+          MC.benchRecord(m, b, eligible.has(m.id) ? group.name : null),
         );
+        const vals = records.map((r) => r?.score ?? null);
         const c = cell(vals, null),
           ranked = cell(
             ms.map((m, i) => (eligible.has(m.id) ? vals[i] : null)),
@@ -177,6 +183,8 @@
             ...x,
             w: vals[i] == null ? 0 : vals[i],
             has: vals[i] != null,
+            snapshot: records[i]?.model_snapshot,
+            source: records[i]?.source,
             ungrouped:
               vals[i] != null && !!group.name && !eligible.has(ms[i].id),
             bar: x.best ? "#d4f53c" : "#33363c",
@@ -194,6 +202,7 @@
         scrollHint: n > 2,
         heads: ms.map((m, i) => ({
           name: m.name,
+          href: MC.route.serialize({ ...s, view: "detail", id: m.id }),
           color: m.color,
           sub: MC.V[m.vendor].label + " · " + m.date,
           wins: wins[i],

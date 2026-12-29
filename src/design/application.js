@@ -194,6 +194,24 @@ class Component extends DCLogic {
       }
     }
     const key = `${this.state.view}/${this.state.window}/${this.state.lifeMode}/${this.state.vendors}/${this.state.tiers}/${this.state.caps}`;
+    const forecastId = this.state.view === "forecast" && this.state.id;
+    if (forecastId && this._forecastId !== forecastId) {
+      const card = document.getElementById(`forecast-${forecastId}`);
+      if (card) {
+        const archive = card.closest(".forecast-archive");
+        if (archive) archive.open = true;
+        const evidence = card.querySelector(".forecast-evidence");
+        if (evidence) evidence.open = true;
+        // 浏览器在 popstate 后恢复滚动位置，等这一帧完成再对齐目标。
+        requestAnimationFrame(() => {
+          if (card.isConnected && this._forecastId === forecastId) {
+            card.focus({ preventScroll: true });
+            card.scrollIntoView({ block: "start" });
+          }
+        });
+      }
+    }
+    this._forecastId = forecastId;
     if (key !== this._timelineViewportKey) {
       this._timelineViewportKey = key;
       const scroller = document.querySelector(".timeline-scroll, .life-plot");
@@ -419,8 +437,6 @@ class Component extends DCLogic {
       muted: "#858892",
     });
     Object.assign(v, base, MC.ext(this.state, set), MC.ext2(this.state, set));
-    v.isForecast = this.state.view === "forecast";
-    if (v.isForecast) v.fc = MC.forecast(this.state);
     if (v.tl)
       for (const row of v.tl.rows) {
         if (row.isLine) row.linksEl = this.linksEl(row, v.tl.width);

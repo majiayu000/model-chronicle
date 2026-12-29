@@ -68,6 +68,11 @@
       storageFailed: s.hiddenPersistent === false,
     };
     const go = (view, id) => (e) => {
+      if (
+        e?.currentTarget?.href &&
+        (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey)
+      )
+        return;
       if (e && e.preventDefault) e.preventDefault();
       set({ view, id: id || null, hover: null });
       window.scrollTo(0, 0);
@@ -164,12 +169,33 @@
       isTrends: s.view === "trends",
       isArch: s.view === "arch",
       isDetail: s.view === "detail",
+      isForecast: s.view === "forecast",
       showFilters: s.view !== "detail",
       empty: models.length === 0,
     };
 
+    if (out.isForecast) {
+      const fc = MC.forecast(s);
+      const href = (id) => MC.route.serialize({ ...s, view: "detail", id });
+      for (const f of [...fc.available, ...fc.overdue, ...fc.insufficient]) {
+        f.href = href(f.id);
+        f.open = open(f.id);
+        for (const p of f.samples) {
+          p.fromHref = href(p.fromId);
+          p.href = href(p.toId);
+          p.openFrom = open(p.fromId);
+          p.open = open(p.toId);
+        }
+      }
+      out.fc = fc;
+    }
+
     // —— 时间轴（横向泳道）
     if (s.view === "timeline") {
+      const forecastLink = (id) => ({
+        href: MC.route.serialize({ ...s, view: "forecast", id }),
+        go: go("forecast", id),
+      });
       // The heatmap and release list share filters across all years. Do not infer days for month-only records.
       const cutoff = new Date(Date.parse(MC.today) - 29 * 864e5)
         .toISOString()
@@ -540,7 +566,7 @@
                 connector: `M${source.px},${source.top + 12} V${top} H${left}`,
                 action: `${f.name} 的下一代，${f.status}，剩余窗口 ${f.remainingWindow}，${f.hasFutureTarget ? `参考日期 ${f.target}` : "参考日已过，不给出单日推测"}。历史推测，非厂商预告。查看计算依据`,
                 ...preview([], `${f.name} → 下一代`, { forecast: f }),
-                go: go("forecast"),
+                ...forecastLink(f.id),
               };
             });
           const earlier =
@@ -567,7 +593,7 @@
                 ...f,
                 className: f.overdue ? "forecast-note-overdue" : "",
                 text: `${f.name} · ${f.overdue ? f.reason : `依据不足：${f.reason}`}`,
-                go: go("forecast"),
+                ...forecastLink(f.id),
               })),
             height:
               treeBottom +
@@ -647,6 +673,7 @@
         noForecasts: forecasts.length === 0,
         forecastCount: forecasts.length,
         seeForecast: go("forecast"),
+        forecastHref: MC.route.serialize({ ...s, view: "forecast", id: null }),
         panForecast: (e) =>
           e.currentTarget
             .closest("section")

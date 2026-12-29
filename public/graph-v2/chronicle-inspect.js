@@ -119,9 +119,13 @@
             !comparable.name || p.b.comparison_group === comparable.name
               ? 1
               : 0.33,
-          protocol:
+          protocol: [
+            p.b.model_snapshot,
             p.b.comparison_group ||
-            (p.b.reported_by === "vendor" ? "厂商自报" : "第三方"),
+              (p.b.reported_by === "vendor" ? "厂商自报" : "第三方"),
+          ]
+            .filter(Boolean)
+            .join(" · "),
           date: p.m.date,
           frontier: fset.has(p),
           openFrontier: oset.has(p) && !fset.has(p),
@@ -146,8 +150,9 @@
             name: m.name,
             report: [
               b.reported_by === "vendor" ? "厂商" : "第三方",
+              b.evaluation?.benchmark_version,
               b.comparison_group || b.evaluation?.harness,
-              b.model_snapshot,
+              b.model_snapshot && "实测版本 " + b.model_snapshot,
             ]
               .filter(Boolean)
               .join(" · "),

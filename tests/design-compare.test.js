@@ -7,8 +7,8 @@ function load(extra = []) {
   const records = ["anthropic/claude-opus-4", "anthropic/claude-sonnet-4", "openai/gpt-5-mini", "openai/gpt-5-nano", "openai/gpt-4o", ...extra]
     .map(id => parse(readFileSync(new URL("../data/models/" + id + ".yaml", import.meta.url), "utf8")));
   const window = { __CHRONICLE_MODELS__: records, scrollTo() {} };
-  const context = createContext({ window });
-  for (const name of ["catalog-tools.js", "chronicle.js", "chronicle-ext2.js"]) {
+  const context = createContext({ window, URL, URLSearchParams });
+  for (const name of ["catalog-tools.js", "chronicle.js", "chronicle-route.js", "chronicle-ext2.js"]) {
     runInContext(readFileSync(new URL("../public/graph-v2/" + name, import.meta.url), "utf8"), context);
   }
   return window.MC;
@@ -21,7 +21,8 @@ describe("design model comparison", () => {
     const mc = load(["amazon/amazon-nova-2-lite", "openai/gpt-4-1", "baidu/ernie-5-5-flash-preview", "google/gemini-4-argon"]);
     const cmp = ["amazon-nova-2-lite", "gpt-4-1", "ernie-5-5-flash-preview", "gemini-4-argon"];
     for (const diffOnly of [true, false]) {
-      const { specs } = mc.ext2({ view: "compare", cmp, diffOnly }, () => {}).cp;
+      const { specs, heads } = mc.ext2({ view: "compare", cmp, diffOnly }, () => {}).cp;
+      expect(mc.route.parse(heads[1].href)).toMatchObject({ view: "detail", id: cmp[1], diffOnly, cmp });
       const context = specs.find(row => row.label === "上下文窗口");
       expect(context?.cells.map(c => c.v)).toEqual(["1,000,000", "1,047,576", "1,048,576", "1,048,576"]);
       expect(context.cells.map(c => c.best)).toEqual([false, false, true, true]);

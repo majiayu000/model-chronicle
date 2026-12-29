@@ -343,6 +343,13 @@
             border: 1px solid #303229;
             border-radius: 12px;
           }
+          [id^="forecast-"][tabindex="-1"] {
+            scroll-margin-top: 150px;
+          }
+          [id^="forecast-"][tabindex="-1"]:focus {
+            outline: 2px solid #b8a1fb;
+            outline-offset: 3px;
+          }
           .forecast-card-head {
             display: flex;
             flex-wrap: wrap;
@@ -850,7 +857,7 @@
             line-height: 1.35;
           }
           .compare-name {
-            margin-right: 18px;
+            min-width: 0;
             line-height: 1.4;
           }
           .comparison-tip {
@@ -3128,7 +3135,7 @@
               <sc-if value="{{ tl.noForecasts }}"
                 ><span>当前可见型号暂无推测窗口</span></sc-if
               >
-              <a href="#/forecast" onClick="{{ tl.seeForecast }}"
+              <a href="{{ tl.forecastHref }}" onClick="{{ tl.seeForecast }}"
                 >全部推测与计算依据 ↗</a
               >
             </div>
@@ -3451,7 +3458,7 @@
                       <sc-for list="{{ r.forecasts }}" as="f"
                         ><a
                           class="timeline-prediction"
-                          href="#/forecast"
+                          href="{{ f.href }}"
                           style="left:{{ f.left }}px;top:{{ f.hitTop }}px;width:{{ f.width }}px"
                           aria-label="{{ f.action }}"
                           onClick="{{ f.go }}"
@@ -3491,7 +3498,7 @@
                       <sc-for list="{{ r.forecastNotes }}" as="f"
                         ><a
                           class="{{ f.className }}"
-                          href="#/forecast"
+                          href="{{ f.href }}"
                           onClick="{{ f.go }}"
                           >{{ f.text }}</a
                         ></sc-for
@@ -3828,7 +3835,12 @@
                 >
                   <sc-for list="{{ hover.bench }}" as="b"
                     ><div style="display: flex; gap: 8px; font-size: 12px">
-                      <span style="color: #55575e">{{ b.name }}</span
+                      <span style="color: #a9acb4; overflow-wrap: anywhere"
+                        >{{ b.name }}<sc-if value="{{ b.model_snapshot }}"
+                          ><small style="display: block"
+                            >{{ b.model_snapshot }}</small
+                          ></sc-if
+                        ></span
                       ><span style="margin-left: auto; font-weight: 600"
                         >{{ b.score }}</span
                       >
@@ -6211,7 +6223,7 @@
                         style-hover="background:#18191d"
                       >
                         <a
-                          href="#"
+                          href="{{ h.href }}"
                           onClick="{{ h.go }}"
                           style="
                             display: flex;
@@ -6233,41 +6245,48 @@
                         <span style="font-size: 11px; color: #9a9ca3"
                           >{{ h.sub }}</span
                         >
-                        <span
+                        <div
                           style="
-                            font-family: &quot;Geist Mono&quot;, monospace;
-                            font-size: 28px;
-                            font-weight: 500;
-                            letter-spacing: -0.03em;
-                            line-height: 1.1;
-                            margin-top: 6px;
-                          "
-                          >{{ h.wins }}</span
-                        >
-                        <button
-                          onClick="{{ h.remove }}"
-                          aria-label="移除 {{ h.name }}"
-                          title="移除"
-                          style="
-                            position: absolute;
-                            top: 8px;
-                            right: 8px;
-                            width: 28px;
-                            height: 28px;
-                            border-radius: 5px;
                             display: flex;
                             align-items: center;
-                            justify-content: center;
-                            color: #858892;
-                            background: #141518;
-                            border: 0;
-                            font-size: 16px;
-                            cursor: pointer;
+                            justify-content: space-between;
+                            gap: 6px;
+                            margin-top: auto;
+                            padding-top: 6px;
                           "
-                          style-hover="background:#26282d;color:#ecebe6"
                         >
-                          ×
-                        </button>
+                          <span
+                            style="
+                              font-family: &quot;Geist Mono&quot;, monospace;
+                              font-size: 28px;
+                              font-weight: 500;
+                              letter-spacing: -0.03em;
+                              line-height: 1.1;
+                            "
+                            >{{ h.wins }}</span
+                          >
+                          <button
+                            onClick="{{ h.remove }}"
+                            aria-label="移除 {{ h.name }}"
+                            title="移除"
+                            style="
+                              width: 28px;
+                              height: 28px;
+                              border-radius: 5px;
+                              display: flex;
+                              align-items: center;
+                              justify-content: center;
+                              color: #858892;
+                              background: #141518;
+                              border: 0;
+                              font-size: 16px;
+                              cursor: pointer;
+                            "
+                            style-hover="background:#26282d;color:#ecebe6"
+                          >
+                            ×
+                          </button>
+                        </div>
                       </div>
                     </sc-for>
                   </div>
@@ -6373,6 +6392,18 @@
                                 ><span
                                   style="display:block;height:100%;width:{{ c.w }}%;background:{{ c.bar }}"
                                 ></span></span></sc-if
+                            ><sc-if value="{{ c.snapshot }}"
+                              ><small class="compare-note"
+                                >实测 {{ c.snapshot }}</small
+                              ></sc-if
+                            ><sc-if value="{{ c.source }}"
+                              ><a
+                                class="compare-note"
+                                href="{{ c.source }}"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                >原始成绩 ↗</a
+                              ></sc-if
                             ><sc-if value="{{ c.ungrouped }}"
                               ><small class="compare-note"
                                 >本组以外的观测</small
@@ -6472,7 +6503,11 @@
             >
             <div class="forecast-grid">
               <sc-for list="{{ fc.available }}" as="f">
-                <article class="forecast-card">
+                <article
+                  class="forecast-card"
+                  id="forecast-{{ f.id }}"
+                  tabindex="-1"
+                >
                   <div class="forecast-card-head">
                     <span style="color:{{ f.color }}"
                       >{{ f.vendor }} · {{ f.tier }}</span
@@ -6480,7 +6515,12 @@
                       >{{ f.status }}</span
                     >
                   </div>
-                  <h3><a href="{{ f.href }}">{{ f.name }}</a> → 下一代</h3>
+                  <h3>
+                    <a href="{{ f.href }}" onClick="{{ f.open }}"
+                      >{{ f.name }}</a
+                    >
+                    → 下一代
+                  </h3>
                   <p class="forecast-last">
                     首次宣布 {{ f.date }} · 记录复核 {{ f.verified }}
                   </p>
@@ -6529,8 +6569,12 @@
                     <ol>
                       <sc-for list="{{ f.samples }}" as="p"
                         ><li>
-                          <a href="{{ p.fromHref }}">{{ p.from }}</a> →
-                          <a href="{{ p.href }}">{{ p.to }}</a
+                          <a href="{{ p.fromHref }}" onClick="{{ p.openFrom }}"
+                            >{{ p.from }}</a
+                          >
+                          →
+                          <a href="{{ p.href }}" onClick="{{ p.open }}"
+                            >{{ p.to }}</a
                           ><time
                             >{{ p.start }} → {{ p.end }} · {{ p.days }} 天</time
                           >
@@ -6564,7 +6608,11 @@
                   </p>
                   <div class="forecast-grid">
                     <sc-for list="{{ fc.overdue }}" as="f">
-                      <article class="forecast-card">
+                      <article
+                        class="forecast-card"
+                        id="forecast-{{ f.id }}"
+                        tabindex="-1"
+                      >
                         <div class="forecast-card-head">
                           <span style="color:{{ f.color }}"
                             >{{ f.vendor }} · {{ f.tier }}</span
@@ -6573,7 +6621,10 @@
                           >
                         </div>
                         <h3>
-                          <a href="{{ f.href }}">{{ f.name }}</a> · 历史周期参考
+                          <a href="{{ f.href }}" onClick="{{ f.open }}"
+                            >{{ f.name }}</a
+                          >
+                          · 历史周期参考
                         </h3>
                         <p class="forecast-last">
                           首次宣布 {{ f.date }} · 记录复核 {{ f.verified }}
@@ -6595,8 +6646,14 @@
                           <ol>
                             <sc-for list="{{ f.samples }}" as="p"
                               ><li>
-                                <a href="{{ p.fromHref }}">{{ p.from }}</a> →
-                                <a href="{{ p.href }}">{{ p.to }}</a
+                                <a
+                                  href="{{ p.fromHref }}"
+                                  onClick="{{ p.openFrom }}"
+                                  >{{ p.from }}</a
+                                >
+                                →
+                                <a href="{{ p.href }}" onClick="{{ p.open }}"
+                                  >{{ p.to }}</a
                                 ><time
                                   >{{ p.start }} → {{ p.end }} · {{ p.days }}
                                   天</time
@@ -6634,8 +6691,12 @@
                     个有效间隔，暂不给出日期。
                   </p>
                   <sc-for list="{{ fc.insufficient }}" as="f"
-                    ><div class="forecast-insufficient">
-                      <a href="{{ f.href }}"
+                    ><div
+                      class="forecast-insufficient"
+                      id="forecast-{{ f.id }}"
+                      tabindex="-1"
+                    >
+                      <a href="{{ f.href }}" onClick="{{ f.open }}"
                         >{{ f.name }}
                         <small>{{ f.vendor }} · {{ f.tier }}</small></a
                       ><small>{{ f.reason }}</small>

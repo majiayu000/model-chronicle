@@ -42,7 +42,7 @@ describe("release forecasts", () => {
     // Sorted gaps give Q1 = 18.25, median = 26.5, Q3 = 35.25.
     const row = view().available[0];
     expect(row).toMatchObject({ median: 26.5, target: day(135), start: day(126), end: day(144) });
-    expect(row.samples[0]).toMatchObject({ fromHref: "#/detail/m-0", href: "#/detail/m-1" });
+    expect(row.samples[0]).toMatchObject({ fromId: "m-0", toId: "m-1" });
   });
 
   it("requires three usable intervals and never substitutes GA for missing announcement dates", () => {
