@@ -32,13 +32,14 @@ benchmarks:
   evaluation:
     benchmark_version: MMMU test
 highlights:
-- 通过视觉编码器和投影层接入图像，支持中英文图文对话
+- 在 Yi-6B-Chat 上接入视觉编码器和两层投影网络，支持中英文图文对话。
+- 视觉编码器的训练分辨率从 224 × 224 提高到 448 × 448。
 sources:
 - https://github.com/01-ai/Yi
 - https://arxiv.org/html/2403.04652v1
 - https://huggingface.co/01-ai/Yi-VL-6B
 - https://huggingface.co/01-ai/Yi-VL-6B/blob/main/config.json
-verified_at: '2026-09-30'
+verified_at: '2026-12-29'
 arch:
   type: dense
   source: https://huggingface.co/01-ai/Yi-VL-6B/blob/main/config.json
@@ -47,3 +48,5 @@ arch:
   heads: 32
   kv: 4
   vocab: 64000
+  attn: GQA
+  vision: adapter

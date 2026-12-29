@@ -32,11 +32,29 @@ arch:
   heads: 32
   kv: 8
   vocab: 65536
-benchmarks: []
+  attn: GQA
+  vision: early
+benchmarks:
+  - name: MMMU
+    score: 45.33
+    reported_by: vendor
+    source: https://www.liquid.ai/blog/lfm2-vl-3b-a-new-efficient-vision-language-for-the-edge
+    evaluation:
+      benchmark_version: 验证集
+      harness: VLMEvalKit
+  - name: MMLU
+    score: 63
+    reported_by: vendor
+    source: https://www.liquid.ai/blog/lfm2-vl-3b-a-new-efficient-vision-language-for-the-edge
+    evaluation:
+      benchmark_version: 纯文本，公告以整数报告
 highlights:
   - 基于 LFM2-2.6B 的视觉语言模型，可将高分辨率图片分块处理并保留全图缩略图
+  - 官方已停止维护，权重仍可下载，新项目建议使用 LFM2.5-VL-3B
 sources:
   - https://www.liquid.ai/blog/lfm2-vl-3b-a-new-efficient-vision-language-for-the-edge
   - https://huggingface.co/LiquidAI/LFM2-VL-3B
   - https://huggingface.co/LiquidAI/LFM2-VL-3B/blob/main/config.json
-verified_at: 2026-09-30
+  - https://raw.githubusercontent.com/huggingface/transformers/main/src/transformers/models/lfm2_vl/modeling_lfm2_vl.py
+  - https://docs.liquid.ai/lfm/help/deprecations
+verified_at: 2026-12-29

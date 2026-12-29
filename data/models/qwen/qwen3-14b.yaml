@@ -8,9 +8,9 @@ predecessor: qwen2-5-14b
 open_weights: true
 reasoning: true
 dates:
-  announced: 2025-04-29
-  ga: 2025-04-29
-  deprecated: null
+  announced: 2025-04-28
+  ga: 2025-04-28
+  deprecated: 2026-06-08
   retired: 2026-10-10
 specs:
   context_window: 32768
@@ -29,9 +29,46 @@ arch:
   heads: 40
   kv: 8
   attn: GQA
+  d: 5120
+  vocab: 151669
+  ctxTrain: 32768
   source: https://huggingface.co/Qwen/Qwen3-14B
-benchmarks: []
+benchmarks:
+  - name: MMLU
+    score: 81.05
+    reported_by: vendor
+    source: https://arxiv.org/pdf/2505.09388
+    evaluation:
+      harness: 基础模型，5-shot，技术报告表 5
+  - name: MMLU-Pro
+    score: 61.03
+    reported_by: vendor
+    source: https://arxiv.org/pdf/2505.09388
+    evaluation:
+      harness: 基础模型，5-shot，思维链提示，技术报告表 5
+  - name: GPQA Diamond
+    score: 64
+    reported_by: vendor
+    source: https://arxiv.org/pdf/2505.09388
+    evaluation:
+      reasoning_effort: 思考模式
+      harness: 每题采样 10 次取平均准确率，技术报告表 15
+  - name: AIME 2024
+    score: 79.3
+    reported_by: vendor
+    source: https://arxiv.org/pdf/2505.09388
+    evaluation:
+      reasoning_effort: 思考模式
+      harness: 两卷共 30 题，每题采样 64 次取平均准确率，技术报告表 15
+  - name: AIME 2025
+    score: 70.4
+    reported_by: vendor
+    source: https://arxiv.org/pdf/2505.09388
+    evaluation:
+      reasoning_effort: 思考模式
+      harness: 两卷共 30 题，每题采样 64 次取平均准确率，技术报告表 15
 highlights:
+  - 百炼北京于 4 月 28 日上架，Qwen 团队次日发布开源权重，国际部署于 5 月 12 日开放
   - 支持思考与非思考模式的稠密模型
   - 原生窗口为 32,768 token，启用 YaRN 后可扩展至 131,072 token
   - 百炼已停用 qwen3-14b 接口，公开权重仍可下载
@@ -40,4 +77,9 @@ sources:
   - https://huggingface.co/Qwen/Qwen3-14B
   - https://help.aliyun.com/zh/model-studio/model-depreciation
   - https://www.alibabacloud.com/help/en/model-studio/model-depreciation
-verified_at: 2026-09-30
+  - https://huggingface.co/Qwen/Qwen3-14B/blob/main/config.json
+  - https://arxiv.org/pdf/2505.09388
+  - https://www.aliyun.com/notice/118345
+  - https://www.aliyun.com/notice/118420
+  - https://help.aliyun.com/zh/model-studio/newly-released-models
+verified_at: 2026-12-29

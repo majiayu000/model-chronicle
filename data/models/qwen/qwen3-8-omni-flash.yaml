@@ -22,10 +22,20 @@ specs:
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
+price_history:
+  - observed_at: 2026-12-29
+    input_per_mtok: 0.15
+    output_per_mtok: 0.47
+    source: https://www.alibabacloud.com/help/en/model-studio/model-pricing#ea2cc071fdn3e
+    note: 百炼新加坡国际部署，qwen3.8-omni-flash 标准非缓存文本价
+benchmarks:
+  - name: GPQA Diamond
+    score: 91
+    reported_by: vendor
+    source: https://qwen.ai/blog?id=qwen3.8-omni-flash
 highlights:
   - 支持文本、图像、音频和视频输入，输出文本
-  - 支持工具调用，默认开启可调强度的思考模式
+  - 支持工具调用，可选 low、medium、xhigh 三档推理强度，默认使用 xhigh
   - 百万 token 上下文，可用于音视频分析与多步任务
   - 百炼 9 月 17 日上架，Qwen Cloud 更新日志记载的上线日为 9 月 18 日
 sources:
@@ -35,4 +45,6 @@ sources:
   - https://www.alibabacloud.com/help/en/model-studio/qwen3-8-omni-flash
   - https://help.aliyun.com/zh/model-studio/newly-released-models
   - https://docs.qwencloud.com/changelog/models
-verified_at: 2026-09-30
+  - https://www.alibabacloud.com/help/en/model-studio/model-pricing#ea2cc071fdn3e
+  - https://docs.qwencloud.com/developer-guides/getting-started/model-prices
+verified_at: 2026-12-29

@@ -13,7 +13,7 @@ dates:
   deprecated: null
   retired: null
 specs:
-  context_window: 1000000
+  context_window: 1048576
   max_output: null
   modalities_in:
     - text
@@ -79,6 +79,7 @@ benchmarks:
 highlights:
   - 开放权重的多模态 MoE，每个 token 从 256 个专家中选择 8 个，激活约 42B 参数
   - 针对独立部署追加安全后训练，支持文字、图像、视频和音频输入
+  - 62 层解码器中，46 层只关注最近 2,048 个 token，另外 16 层关注整个上下文
 sources:
   - https://research.meta.ai/blog/muse-spark-open
   - https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B
@@ -87,4 +88,7 @@ sources:
   - https://cognition.com/blog/frontier-code-2.0
   - https://arcprize.org/results/meta-muse-spark-open
   - https://arcprize.org/policy
-verified_at: 2026-11-24
+  - https://dev.meta.ai/docs/muse-spark-open
+  - https://dev.meta.ai/docs/muse-spark-open/settings
+  - https://dev.meta.ai/docs/models
+verified_at: 2026-12-29

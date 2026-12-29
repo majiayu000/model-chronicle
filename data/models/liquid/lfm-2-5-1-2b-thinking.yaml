@@ -55,8 +55,10 @@ benchmarks:
       harness: 温度 0.6，五次运行均值
 highlights:
   - 在最终回答前显式输出推理过程，支持 32K 上下文
+  - 官方标注的知识截止时间为 2024 年中
 sources:
   - https://www.liquid.ai/blog/lfm2-5-1-2b-thinking-on-device-reasoning-under-1gb
   - https://huggingface.co/LiquidAI/LFM2.5-1.2B-Thinking
   - https://huggingface.co/LiquidAI/LFM2.5-1.2B-Thinking/blob/main/config.json
-verified_at: 2026-09-30
+  - https://docs.liquid.ai/lfm/key-concepts/thinking
+verified_at: 2026-12-29

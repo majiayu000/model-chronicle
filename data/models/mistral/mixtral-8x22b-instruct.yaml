@@ -25,6 +25,7 @@ specs:
     output_per_mtok: null
 arch:
   type: moe
+  attn: GQA
   total: 141
   active: 39
   layers: 56
@@ -61,12 +62,14 @@ benchmarks:
 highlights:
   - 将上下文扩展到 64K，141B 参数中每个 token 激活约 39B
   - 指令版以 Apache 2.0 许可开放权重，可调用外部工具
+  - 原厂 open-mixtral-8x22b 接口于 2025 年 3 月 30 日退役，指令权重仍可下载
 sources:
-  - https://mistral.ai/news/mixtral-8x22b
+  - https://mistral.ai/news/mixtral-8x22b/
   - https://docs.mistral.ai/resources/release-notes/2024-04-17-mixtral-8x22b-release
   - https://huggingface.co/mistralai/Mixtral-8x22B-Instruct-v0.1
   - https://docs.mistral.ai/models/mixtral-8x22b-0-1-0-3
   - https://huggingface.co/mistralai/Mixtral-8x22B-Instruct-v0.1/raw/main/config.json
+  - https://huggingface.co/docs/transformers/v4.40.1/en/model_doc/mixtral
   - https://storage.googleapis.com/crfm-helm-public/capabilities/benchmark_output/runs/v1.0.0/mmlu_pro:subset=all,use_chain_of_thought=true,use_few_shot=false,model=mistralai_mixtral-8x22b-instruct-v0.1/stats.json
   - https://storage.googleapis.com/crfm-helm-public/capabilities/benchmark_output/runs/v1.0.0/ifeval:model=mistralai_mixtral-8x22b-instruct-v0.1/display_predictions.json
-verified_at: 2026-09-30
+verified_at: 2026-12-29

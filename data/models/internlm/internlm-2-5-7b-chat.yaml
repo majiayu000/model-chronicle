@@ -36,7 +36,8 @@ sources:
 - https://github.com/InternLM/InternLM
 - https://huggingface.co/internlm/internlm2_5-7b-chat
 - https://huggingface.co/internlm/internlm2_5-7b-chat/blob/main/config.json
-verified_at: '2026-09-30'
+- https://huggingface.co/internlm/internlm2_5-7b-chat/blob/main/modeling_internlm2.py
+verified_at: '2026-12-29'
 arch:
   type: dense
   source: https://huggingface.co/internlm/internlm2_5-7b-chat/blob/main/config.json
@@ -45,3 +46,4 @@ arch:
   heads: 32
   kv: 8
   vocab: 92544
+  attn: GQA

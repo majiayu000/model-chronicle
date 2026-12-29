@@ -33,6 +33,7 @@ arch:
   attn: GQA
   vocab: 100352
   source: https://huggingface.co/ibm-granite/granite-4.2-30b
+  tokens: 15
 benchmarks:
   - name: AIME 2025
     score: 89.17
@@ -54,11 +55,16 @@ benchmarks:
       harness: IBM 基于 NeMo Evaluator SDK 的评测框架
 highlights:
   - 在 30B 稠密模型中加入原生推理，可切换完整思考、低强度思考与直接作答
-  - 原生上下文为 128K，模型卡另列扩展到 512K 的用法
+  - 在 Granite 4.1 30B 基础模型上进行后训练，基础模型预训练约用 15 万亿个 token
+  - 原生上下文为 128K，IBM 另列 512K 长上下文扩展能力
+  - 增加智能体强化学习阶段，覆盖软件工程、终端操作和搜索任务
 sources:
   - https://research.ibm.com/blog/introducing-granite-4-2
   - https://github.com/ibm-granite/granite-4.2-language-models
   - https://huggingface.co/ibm-granite/granite-4.2-30b
   - https://huggingface.co/ibm-granite/granite-4.2-30b/blob/main/config.json
   - https://github.com/ibm-granite/granite-4.2-language-models/blob/main/disclosures/granite_4.2_30b_disclosure.json
-verified_at: 2026-11-24
+  - https://huggingface.co/blog/ibm-granite/granite-4-2
+  - https://huggingface.co/blog/ibm-granite/granite-4-1
+  - https://www.ibm.com/granite/docs/models/granite4-2
+verified_at: 2026-12-29

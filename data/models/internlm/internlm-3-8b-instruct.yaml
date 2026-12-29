@@ -56,13 +56,14 @@ benchmarks:
   evaluation:
     harness: OpenCompass，pass@1
 highlights:
-- 可在普通对话和长思维链推理之间切换
-- 预训练使用 4 万亿个 token，模型卡另报告了 4K 到 128K 的 RULER 测试
+- 可在普通对话和长思维链推理之间切换。
+- 训练使用 4 万亿个词元。标准配置为 32K，模型卡另外报告了 4K 至 128K 下的 RULER 测试结果。
 sources:
 - https://github.com/InternLM/InternLM
 - https://huggingface.co/internlm/internlm3-8b-instruct
 - https://huggingface.co/internlm/internlm3-8b-instruct/blob/main/config.json
-verified_at: '2026-09-30'
+- https://huggingface.co/internlm/internlm3-8b-instruct/blob/main/modeling_internlm3.py
+verified_at: '2026-12-29'
 reasoning: true
 arch:
   type: dense
@@ -72,3 +73,4 @@ arch:
   heads: 32
   kv: 2
   vocab: 128512
+  attn: GQA

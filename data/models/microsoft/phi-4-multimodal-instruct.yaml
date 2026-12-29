@@ -33,13 +33,20 @@ arch:
   heads: 24
   kv: 8
   vocab: 200064
+  attn: GQA
+  vision: adapter
+  tokens: 5
 benchmarks:
   - name: MMMU
     score: 55.1
     reported_by: vendor
     source: https://huggingface.co/microsoft/Phi-4-multimodal-instruct
+    evaluation:
+      benchmark_version: MMMU 验证集
+      harness: 微软内部视觉语言评测流程，技术报告表 1
 highlights:
-  - 统一处理文本、图像及音频输入
+  - 以 Phi-4-mini 为语言骨干，通过视觉和语音适配器处理图像与音频，输出文本
+  - 语言预训练语料约 5 万亿个 token，模型卡另列 1.1 万亿个图文 token 和 230 万小时语音
   - 最大输出取自 Azure 托管端点的文本输出上限，自部署时以具体推理配置为准
   - Foundry 计划于 2027 年 1 月 17 日停用该托管端点，建议转到 Managed Compute 的 microsoft--phi-4，自部署权重不受影响
 sources:
@@ -49,7 +56,8 @@ sources:
   - https://learn.microsoft.com/en-us/azure/machine-learning/concept-models-featured?view=azureml-api-2
   - https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
   - https://prices.azure.com/api/retail/prices?%24filter=productName+eq+%27Azure+Phi+Models%27+and+armRegionName+eq+%27eastus%27+and+priceType+eq+%27Consumption%27
-verified_at: 2026-09-30
+  - https://arxiv.org/pdf/2503.01743
+verified_at: 2026-12-29
 price_history:
   - observed_at: 2026-12-29
     input_per_mtok: 0.08

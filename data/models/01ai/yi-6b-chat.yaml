@@ -23,14 +23,27 @@ specs:
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
+benchmarks:
+- name: MMLU
+  score: 58.2
+  reported_by: vendor
+  source: https://arxiv.org/html/2403.04652v1
+  evaluation:
+    harness: 0-shot，贪心解码后提取答案
+- name: MMLU
+  score: 61.0
+  reported_by: vendor
+  source: https://arxiv.org/html/2403.04652v1
+  evaluation:
+    harness: 5-shot，贪心解码后提取答案
 highlights:
 - 基于 Yi-6B 的监督微调对话模型
 sources:
 - https://github.com/01-ai/Yi
 - https://huggingface.co/01-ai/Yi-6B-Chat
 - https://huggingface.co/01-ai/Yi-6B-Chat/blob/main/config.json
-verified_at: '2026-09-30'
+- https://arxiv.org/html/2403.04652v1
+verified_at: '2026-12-29'
 arch:
   type: dense
   source: https://huggingface.co/01-ai/Yi-6B-Chat/blob/main/config.json
@@ -39,3 +52,4 @@ arch:
   heads: 32
   kv: 4
   vocab: 64000
+  attn: GQA

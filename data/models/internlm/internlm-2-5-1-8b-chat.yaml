@@ -31,12 +31,13 @@ benchmarks:
   evaluation:
     harness: OpenCompass，5-shot
 highlights:
-- 对话版本强化指令跟随、工具选择与函数调用
+- 加强复杂指令理解、工具选择和结果检查，支持多轮调用工具完成任务。
 sources:
 - https://github.com/InternLM/InternLM
 - https://huggingface.co/internlm/internlm2_5-1_8b-chat
 - https://huggingface.co/internlm/internlm2_5-1_8b-chat/blob/main/config.json
-verified_at: '2026-09-30'
+- https://huggingface.co/internlm/internlm2_5-1_8b-chat/blob/main/modeling_internlm2.py
+verified_at: '2026-12-29'
 arch:
   type: dense
   source: https://huggingface.co/internlm/internlm2_5-1_8b-chat/blob/main/config.json
@@ -45,3 +46,4 @@ arch:
   heads: 16
   kv: 8
   vocab: 92544
+  attn: GQA

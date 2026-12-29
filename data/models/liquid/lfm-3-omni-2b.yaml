@@ -42,18 +42,24 @@ arch:
   heads: 16
   kv: 4
   vocab: 128000
+  attn: GQA
+  vision: early
 benchmarks:
   - name: MMMU
     score: 42.44
     reported_by: vendor
     source: https://huggingface.co/LiquidAI/LFM3-Omni-2B
     evaluation:
-      harness: MMMU 验证集
+      benchmark_version: 验证集
+      harness: 文本输出采用贪心解码
 highlights:
-  - LFM3 系列首个全模态模型，可理解视频与音轨，并以文字或语音回复
+  - LFM3 系列首个全模态模型，可同时理解视频及其音轨，以文字或语音回复
+  - Liquid API 的输入清单列出文字、图片和音频
 sources:
   - https://www.liquid.ai/blog/lfm3
   - https://huggingface.co/LiquidAI/LFM3-Omni-2B
   - https://www.liquid.ai/pricing
   - https://huggingface.co/LiquidAI/LFM3-Omni-2B/blob/main/config.json
-verified_at: 2026-11-24
+  - https://docs.liquid.ai/api/models
+  - https://huggingface.co/LiquidAI/LFM3-Omni-2B/raw/main/modeling_lfm3_omni.py
+verified_at: 2026-12-29

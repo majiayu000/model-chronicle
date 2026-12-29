@@ -19,7 +19,7 @@ specs:
   modalities_out:
     - text
   knowledge_cutoff: null
-  params_b: 1.2
+  params_b: 1.170340608
   pricing:
     input_per_mtok: null
     output_per_mtok: null
@@ -38,10 +38,14 @@ benchmarks:
     score: 55.23
     reported_by: vendor
     source: https://huggingface.co/LiquidAI/LFM2-1.2B
+    evaluation:
+      harness: 5 样本
 highlights:
-  - 面向端侧部署，短卷积与分组查询注意力交替使用，支持 32K 上下文
+  - 面向端侧部署，16 层中有 10 个短卷积块和 6 个分组查询注意力块，支持 32K 上下文
+  - 官方已停止维护，权重仍可下载，新项目建议使用 LFM2.5-1.2B-Instruct
 sources:
   - https://www.liquid.ai/blog/liquid-foundation-models-v2-our-second-series-of-generative-ai-models
   - https://huggingface.co/LiquidAI/LFM2-1.2B
   - https://huggingface.co/LiquidAI/LFM2-1.2B/blob/main/config.json
-verified_at: 2026-09-30
+  - https://docs.liquid.ai/lfm/help/deprecations
+verified_at: 2026-12-29

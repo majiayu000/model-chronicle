@@ -23,14 +23,24 @@ specs:
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
+benchmarks:
+- name: MMLU
+  score: 76.8
+  reported_by: vendor
+  source: https://huggingface.co/01-ai/Yi-1.5-34B-Chat
+- name: HumanEval
+  score: 75.2
+  reported_by: vendor
+  source: https://huggingface.co/01-ai/Yi-1.5-34B-Chat
 highlights:
-- 使用 300 万条微调样本，增强代码、数学和指令跟随能力
+- 在初代 Yi 上追加 5000 亿个词元的预训练，再用 300 万条样本微调，提升代码、数学和指令跟随能力。
+- 标准对话权重的上下文为 4K，另有独立的 16K 对话版。
 sources:
 - https://github.com/01-ai/Yi-1.5
 - https://huggingface.co/01-ai/Yi-1.5-34B-Chat
 - https://huggingface.co/01-ai/Yi-1.5-34B-Chat/blob/main/config.json
-verified_at: '2026-09-30'
+- https://github.com/huggingface/transformers/blob/v4.44.0/src/transformers/models/llama/configuration_llama.py#L48-L51
+verified_at: '2026-12-29'
 arch:
   type: dense
   source: https://huggingface.co/01-ai/Yi-1.5-34B-Chat/blob/main/config.json
@@ -39,3 +49,4 @@ arch:
   heads: 56
   kv: 8
   vocab: 64000
+  attn: GQA

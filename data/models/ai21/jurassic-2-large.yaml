@@ -25,10 +25,10 @@ specs:
     output_per_mtok: null
 benchmarks: []
 highlights:
-- 2023 年 6 月 8 日，AI21 将 Jurassic-2 Large 更名为 Jurassic-2 Light
-- 最小档，适合关键词提取、分类和简短文案
-- 调整后三档均支持零样本和少样本指令提示
+- 最小档，首发只有基础版，适合关键词提取、分类和短文案
+- 2023 年 6 月 8 日，AI21 将 Jurassic-2 Large 更名为 Jurassic-2 Light，调整后三档均支持零样本和少样本指令提示
+- 发布时可免费试用至 2023 年 5 月 1 日，公告列出的后续计费依据是输入和输出文本总长度
 sources:
 - https://www.ai21.com/blog/introducing-j2/
 - https://www.ai21.com/blog/simplifying-our-jurassic-2-offering/
-verified_at: '2026-09-30'
+verified_at: '2026-12-29'

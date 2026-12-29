@@ -23,7 +23,19 @@ specs:
   pricing:
     input_per_mtok: null
     output_per_mtok: null
-benchmarks: []
+benchmarks:
+- name: MMLU
+  score: 67.6
+  reported_by: vendor
+  source: https://arxiv.org/html/2403.04652v1
+  evaluation:
+    harness: 0-shot，贪心解码后提取答案
+- name: MMLU
+  score: 73.5
+  reported_by: vendor
+  source: https://arxiv.org/html/2403.04652v1
+  evaluation:
+    harness: 5-shot，贪心解码后提取答案
 highlights:
 - 11 月 8 日邀请测试，11 月 23 日开放对话权重
 - 采用监督微调，支持中英双语对话
@@ -31,7 +43,8 @@ sources:
 - https://github.com/01-ai/Yi
 - https://huggingface.co/01-ai/Yi-34B-Chat
 - https://huggingface.co/01-ai/Yi-34B-Chat/blob/main/config.json
-verified_at: '2026-09-30'
+- https://arxiv.org/html/2403.04652v1
+verified_at: '2026-12-29'
 arch:
   type: dense
   source: https://huggingface.co/01-ai/Yi-34B-Chat/blob/main/config.json
@@ -40,3 +53,4 @@ arch:
   heads: 56
   kv: 8
   vocab: 64000
+  attn: GQA

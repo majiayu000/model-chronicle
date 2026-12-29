@@ -12,7 +12,7 @@ dates:
   deprecated: null
   retired: null
 specs:
-  context_window: 256000
+  context_window: 262144
   max_output: null
   modalities_in:
   - text
@@ -35,16 +35,29 @@ arch:
   kv: 8
   vocab: 65536
   source: https://huggingface.co/ai21labs/Jamba-v0.1
+  attn: GQA
+  interleave: true
+  ctxTrain: 1000000
 benchmarks:
 - name: MMLU
   score: 67.4
   reported_by: vendor
   source: https://huggingface.co/ai21labs/Jamba-v0.1
+  evaluation:
+    harness: Jamba 技术报告表 2，5-shot
+- name: HumanEval
+  score: 29.3
+  reported_by: vendor
+  source: https://arxiv.org/html/2403.19887v1
+  evaluation:
+    harness: Jamba 技术报告表 2，pass@1
 highlights:
 - 交替使用 Mamba、注意力和专家混合层，开放预训练基础权重
 - 总参数 520 亿，每次推理激活约 120 亿
+- 技术报告记载训练长度最高达 100 万 token，发布版配置上限为 262,144 个位置
 sources:
 - https://www.ai21.com/blog/announcing-jamba/
 - https://huggingface.co/ai21labs/Jamba-v0.1
 - https://huggingface.co/ai21labs/Jamba-v0.1/blob/main/config.json
-verified_at: '2026-09-30'
+- https://arxiv.org/html/2403.19887v1
+verified_at: '2026-12-29'

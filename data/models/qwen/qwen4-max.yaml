@@ -15,8 +15,8 @@ dates:
 specs:
   context_window: 1000000
   max_output: 131072
-  modalities_in: [ text, image, video ]
-  modalities_out: [ text ]
+  modalities_in: [text, image, video]
+  modalities_out: [text]
   knowledge_cutoff: null
   params_b: 2400
   pricing:
@@ -27,17 +27,17 @@ price_history:
     input_per_mtok: 1.5
     output_per_mtok: 4.5
     source: https://www.alibabacloud.com/blog/qwen4-max-one-flagship-for-complex-work-at-a-price-that-scales_603806
-    note: 阿里云国际站发布后文章列示的标准价
+    note: 阿里云国际站发布后文章列示的 Model Studio 国际部署标准价，思考与非思考模式同价
   - observed_at: 2026-12-29
     input_per_mtok: 1.5
     output_per_mtok: 4.5
     source: https://www.alibabacloud.com/help/en/model-studio/qwen4-max
-    note: 百炼新加坡国际部署，qwen4-max 标准非缓存文本价
+    note: 百炼新加坡国际部署，单次输入不超过 1M token，思考与非思考模式的标准非缓存文本价
 arch:
   type: moe
   total: 2400
   active: 71
-  source: https://www.alibabacloud.com/blog/alibaba-unveils-qwen4-max-new-ai-teammate-for-work-creativity-and-discovery_603783
+  source: https://qwen.ai/blog?id=qwen4-max
 benchmarks:
   - name: Terminal-Bench 4.0
     score: 48.485
@@ -64,4 +64,4 @@ sources:
   - https://github.com/QwenLM/Qwen4
   - https://docs.qwencloud.com/changelog/models
   - https://www.vals.ai/benchmarks/terminal-bench-4
-verified_at: 2026-11-24
+verified_at: 2026-12-29

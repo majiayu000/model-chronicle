@@ -31,7 +31,9 @@ sources:
 - https://github.com/baichuan-inc/Baichuan2
 - https://huggingface.co/baichuan-inc/Baichuan2-13B-Chat/blob/main/config.json
 - https://huggingface.co/baichuan-inc/Baichuan2-13B-Chat/blob/v2.0/config.json
-verified_at: '2026-09-30'
+- https://huggingface.co/baichuan-inc/Baichuan2-13B-Chat/blob/v2.0/modeling_baichuan.py
+- https://huggingface.co/baichuan-inc/Baichuan2-13B-Chat/tree/v2.0
+verified_at: '2026-12-29'
 arch:
   type: dense
   source: https://huggingface.co/baichuan-inc/Baichuan2-13B-Chat/blob/v2.0/config.json
@@ -39,3 +41,5 @@ arch:
   d: 5120
   heads: 40
   vocab: 125696
+  kv: 40
+  attn: MHA

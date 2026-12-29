@@ -6,6 +6,7 @@ tier: small
 generation: "2.5"
 predecessor: lfm-2-vl-1-6b
 open_weights: true
+reasoning: false
 dates:
   announced: 2026-01-05
   ga: 2026-01-05
@@ -32,17 +33,26 @@ arch:
   heads: 32
   kv: 8
   vocab: 65536
+  attn: GQA
+  vision: early
 benchmarks:
   - name: MMMU
     score: 40.56
     reported_by: vendor
     source: https://huggingface.co/LiquidAI/LFM2.5-VL-1.6B
     evaluation:
-      harness: MMMU 验证集
+      benchmark_version: 验证集
+      harness: VLMEvalKit
+  - name: MMLU-Pro
+    score: 29.61
+    reported_by: vendor
+    source: https://www.liquid.ai/blog/introducing-lfm2-5-the-next-generation-of-on-device-ai
 highlights:
   - 支持多图和多语言视觉理解，文本上下文为 32K
 sources:
   - https://www.liquid.ai/blog/introducing-lfm2-5-the-next-generation-of-on-device-ai
   - https://huggingface.co/LiquidAI/LFM2.5-VL-1.6B
   - https://huggingface.co/LiquidAI/LFM2.5-VL-1.6B/blob/main/config.json
-verified_at: 2026-09-30
+  - https://docs.liquid.ai/lfm/key-concepts/thinking
+  - https://raw.githubusercontent.com/huggingface/transformers/main/src/transformers/models/lfm2_vl/modeling_lfm2_vl.py
+verified_at: 2026-12-29

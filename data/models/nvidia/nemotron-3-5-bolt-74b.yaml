@@ -35,6 +35,10 @@ arch:
   vocab: 131072
   total: 74
   active: 9
+  layers: 88
+  topk: 9
+  shared: 1
+  vision: adapter
 benchmarks:
   - name: GPQA Diamond
     score: 88.83
@@ -45,8 +49,12 @@ benchmarks:
 highlights:
   - 带 C-RADIO 视觉编码器，支持切换推理模式，图像和视频与生成内容共用 256K 窗口
   - GPQA Diamond 采用 BF16 结果，24GB 量化版另报 86.43
+  - 由 Nemotron 3.5 Super VL 压缩而来，保留 40 层 Mamba、40 层 MoE 和 8 层注意力
+  - 各层有 240 至 496 个路由专家，每个 token 选用其中 9 个，另有 1 个共享专家
 sources:
   - https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-BF16
   - https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB-GGUF
   - https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-BF16/blob/main/config.json
-verified_at: 2026-11-24
+  - https://blogs.nvidia.com/blog/nemotron-3-5-super-vl/
+  - https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB-Technical-Report.pdf
+verified_at: 2026-12-29

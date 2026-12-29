@@ -10,7 +10,7 @@ reasoning: true
 dates:
   announced: 2025-04-29
   ga: 2025-04-29
-  deprecated: null
+  deprecated: 2026-04-13
   retired: 2026-05-13
 specs:
   context_window: 32768
@@ -29,8 +29,44 @@ arch:
   heads: 16
   kv: 8
   attn: GQA
+  d: 2048
+  vocab: 151669
+  ctxTrain: 32768
   source: https://huggingface.co/Qwen/Qwen3-1.7B
-benchmarks: []
+benchmarks:
+  - name: MMLU
+    score: 62.63
+    reported_by: vendor
+    source: https://arxiv.org/pdf/2505.09388
+    evaluation:
+      harness: 基础模型，5-shot，技术报告表 8
+  - name: MMLU-Pro
+    score: 36.76
+    reported_by: vendor
+    source: https://arxiv.org/pdf/2505.09388
+    evaluation:
+      harness: 基础模型，5-shot，思维链提示，技术报告表 8
+  - name: GPQA Diamond
+    score: 40.1
+    reported_by: vendor
+    source: https://arxiv.org/pdf/2505.09388
+    evaluation:
+      reasoning_effort: 思考模式
+      harness: 每题采样 10 次取平均准确率，技术报告表 19
+  - name: AIME 2024
+    score: 48.3
+    reported_by: vendor
+    source: https://arxiv.org/pdf/2505.09388
+    evaluation:
+      reasoning_effort: 思考模式
+      harness: 两卷共 30 题，每题采样 64 次取平均准确率，技术报告表 19
+  - name: AIME 2025
+    score: 36.8
+    reported_by: vendor
+    source: https://arxiv.org/pdf/2505.09388
+    evaluation:
+      reasoning_effort: 思考模式
+      harness: 两卷共 30 题，每题采样 64 次取平均准确率，技术报告表 19
 highlights:
   - 支持思考与非思考模式的稠密模型
   - 百炼已停用 qwen3-1.7b 接口，公开权重仍可下载
@@ -39,4 +75,7 @@ sources:
   - https://huggingface.co/Qwen/Qwen3-1.7B
   - https://help.aliyun.com/zh/model-studio/model-depreciation
   - https://www.alibabacloud.com/help/en/model-studio/model-depreciation
-verified_at: 2026-09-30
+  - https://huggingface.co/Qwen/Qwen3-1.7B/blob/main/config.json
+  - https://arxiv.org/pdf/2505.09388
+  - https://www.aliyun.com/notice/118178
+verified_at: 2026-12-29

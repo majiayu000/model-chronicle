@@ -28,6 +28,12 @@ specs:
   pricing:
     input_per_mtok: 4
     output_per_mtok: 20
+price_history:
+  - observed_at: 2026-12-29
+    input_per_mtok: 4
+    output_per_mtok: 20
+    source: https://dev.meta.ai/docs/pricing-rate-limits
+    note: Meta Model API 标准模式预览版，非缓存文本价，长上下文不加价
 benchmarks:
   - name: Terminal-Bench 4.0
     score: 49.495
@@ -43,10 +49,13 @@ benchmarks:
 highlights:
   - 面向多文件编程、长程任务与电脑操作，首发接入 Muse Code
   - Meta Model API 提供预览版，标准文本输入和输出分别为每百万 token 4 和 20 美元
+  - 支持从 minimal 到 max 的推理强度，默认使用 max。选择最高档仍调用标准版
 sources:
   - https://research.meta.ai/blog/muse-wonder
   - https://dev.meta.ai/resources/blog/build-with-muse-wonder
   - https://dev.meta.ai/docs/muse-wonder
   - https://dev.meta.ai/docs/models
   - https://www.vals.ai/benchmarks/terminal-bench-4
-verified_at: 2026-11-24
+  - https://research.meta.ai/static/muse-wonder-model-card
+  - https://dev.meta.ai/docs/pricing-rate-limits
+verified_at: 2026-12-29

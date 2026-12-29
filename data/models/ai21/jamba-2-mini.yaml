@@ -12,7 +12,7 @@ dates:
   deprecated: null
   retired: null
 specs:
-  context_window: 256000
+  context_window: 262144
   max_output: 4096
   modalities_in:
   - text
@@ -41,10 +41,18 @@ arch:
   kv: 8
   vocab: 65536
   source: https://huggingface.co/ai21labs/AI21-Jamba2-Mini
-benchmarks: []
+  interleave: true
+benchmarks:
+- name: IFEval
+  score: 97
+  reported_by: vendor
+  source: https://www.ai21.com/wp-content/uploads/2026/01/enterprise_reliability_benchmarks_for_mini_models_2x-1-1024x484.webp
+  evaluation:
+    harness: AI21 发布稿中的企业可靠性图，标值 0.97 换算为百分制，未说明严格或宽松计分
 highlights:
 - 共 520 亿参数，激活 120 亿，支持长文档检索和基于资料作答
 - 以 Apache 2.0 许可开放权重，AI21 Studio 的 jamba-mini 别名已指向此版
+- 开放权重的配置上限为 262,144 个位置，发布稿简写为 256K
 sources:
 - https://www.ai21.com/blog/introducing-jamba2/
 - https://huggingface.co/ai21labs/AI21-Jamba2-Mini
@@ -52,4 +60,5 @@ sources:
 - https://docs.ai21.com/docs/jamba-foundation-models
 - https://docs.ai21.com/reference/jamba-1-6-api-ref
 - https://www.ai21.com/pricing/
-verified_at: '2026-09-30'
+- https://www.ai21.com/wp-content/uploads/2026/01/enterprise_reliability_benchmarks_for_mini_models_2x-1-1024x484.webp
+verified_at: '2026-12-29'

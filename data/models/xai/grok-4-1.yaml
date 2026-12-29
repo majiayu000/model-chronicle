@@ -26,8 +26,10 @@ specs:
     output_per_mtok: null
 benchmarks: []
 highlights:
-- 面向 grok.com、X 与 iOS/Android 应用的全部用户上线
-- 后训练重点降低信息检索类问题的事实幻觉
+- 11 月 1 至 14 日在部分流量中测试，17 日向 grok.com、X、iOS 和 Android 全体用户开放
+- 支持思考和非思考两种模式，可在模型选择器中指定 Grok 4.1
+- xAI 在带网页搜索的非思考模式下抽测线上信息查询，报告幻觉率为 4.22%
 sources:
 - https://x.ai/news/grok-4-1
-verified_at: '2026-10-20'
+- https://data.x.ai/2025-11-17-grok-4-1-model-card.pdf
+verified_at: '2026-12-29'

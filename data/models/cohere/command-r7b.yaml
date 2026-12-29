@@ -29,13 +29,40 @@ price_history:
   output_per_mtok: 0.15
   source: https://docs.cohere.com/v2/docs/command-r7b
   note: Cohere 模型文档列出的标准文本价。
-benchmarks: []
+benchmarks:
+- name: MMLU
+  score: 65.2
+  reported_by: vendor
+  source: https://arxiv.org/pdf/2504.00698
+  evaluation:
+    harness: Command A 技术报告表 3、附录 B.7，5-shot CoT
+- name: MMLU-Pro
+  score: 42.4
+  reported_by: vendor
+  source: https://arxiv.org/pdf/2504.00698
+  evaluation:
+    harness: Command A 技术报告表 3、附录 B.7，5-shot CoT
+- name: GPQA Diamond
+  score: 26.3
+  reported_by: vendor
+  source: https://arxiv.org/pdf/2504.00698
+  evaluation:
+    harness: Command A 技术报告表 3、附录 B.7，0-shot CoT，仅使用 Diamond 子集
+- name: IFEval
+  score: 77.9
+  reported_by: vendor
+  source: https://arxiv.org/pdf/2504.00698
+  evaluation:
+    harness: Command A 技术报告表 3、附录 B.7，提示级与指令级严格准确率的均值
 highlights:
 - Command R 系列的小型开放权重模型，支持检索增强生成和多步工具调用
+- 训练覆盖 23 种语言，每 3 层滑动窗口注意力后接 1 层全局注意力
+- 所列评测取自 Command A 技术报告，权重卡另列了按 Hugging Face 榜单流程测得的成绩
 sources:
 - https://docs.cohere.com/changelog/command-r-7b
 - https://cohere.com/blog/command-r7b
 - https://docs.cohere.com/v2/docs/command-r7b
 - https://huggingface.co/CohereLabs/c4ai-command-r7b-12-2024
 - https://docs.cohere.com/v2/docs/models
-verified_at: '2026-09-30'
+- https://arxiv.org/pdf/2504.00698
+verified_at: '2026-12-29'

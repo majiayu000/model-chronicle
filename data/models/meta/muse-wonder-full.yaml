@@ -19,6 +19,7 @@ specs:
     - text
     - image
     - video
+    - audio
   modalities_out:
     - text
   knowledge_cutoff: null
@@ -39,11 +40,14 @@ benchmarks:
       reasoning_effort: reasoning_effort=max，max_output_tokens=131072，temperature=1
     comparison_group: Vals AI · Terminal-Bench 4.0 · Muse Wonder · max
 highlights:
-  - 与 Muse Wonder 同代的高能力版本，仅限 Muse Code 的指定订阅方案
+  - 10 月 12 日随 Muse Wonder 发布，仅向 Muse Code 的 Power Usage 和 Maximum Usage 订阅用户开放
   - Model API 中将 Muse Wonder 推理强度设为 max 仍然调用标准版
+  - 联合模型卡列出音频输入和 1M 上下文。音频接入取决于使用渠道
 sources:
   - https://research.meta.ai/blog/muse-wonder
   - https://dev.meta.ai/resources/blog/build-with-muse-wonder
   - https://dev.meta.ai/docs/muse-wonder
   - https://www.vals.ai/benchmarks/terminal-bench-4
-verified_at: 2026-11-24
+  - https://research.meta.ai/static/muse-wonder-model-card
+  - https://dev.meta.ai/models/muse-wonder
+verified_at: 2026-12-29

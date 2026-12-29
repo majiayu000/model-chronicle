@@ -32,13 +32,23 @@ arch:
   experts: 128
   topk: 8
   shared: 1
+  layers: 32
+  d: 4096
+  heads: 128
+  kv: 8
+  vocab: 262144
   source: https://huggingface.co/CohereLabs/command-a-plus-05-2026-bf16
 benchmarks: []
 highlights:
   - Cohere 首款 MoE，集成图像输入、推理与工具调用，支持 48 种语言
   - 每个 token 激活 8 个路由专家和 1 个共享专家，采用 Apache 2.0 许可
+  - 32 层文本主干每 3 层滑动窗口注意力后接 1 层全局注意力
+  - Cohere API 列出 128K 输入和 64K 输出，开放权重配置中的位置上限不作为 API 窗口
 sources:
   - https://cohere.com/blog/cohere-releases-command-a-plus
   - https://docs.cohere.com/docs/command-a-plus
   - https://huggingface.co/CohereLabs/command-a-plus-05-2026-bf16
-verified_at: 2026-11-24
+  - https://docs.cohere.com/v2/changelog/command-a-plus-05-2026
+  - https://huggingface.co/CohereLabs/command-a-plus-05-2026-bf16/blob/main/config.json
+  - https://github.com/huggingface/transformers/blob/c7965fa96761e91b547751dadd3c65fb6d50dbb3/src/transformers/models/cohere2_moe/modeling_cohere2_moe.py#L177-L194
+verified_at: 2026-12-29
