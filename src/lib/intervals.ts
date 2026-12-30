@@ -66,8 +66,11 @@ export function successions(models: Model[]): Succession[] {
 
 /** 厂商节奏：同一厂商按时间排序后相邻两次发布（同日发布合并为一次） */
 export function vendorCadence(models: Model[]): Gap[] {
-  const dates = [...new Set(models.map(releaseDate))].sort((a, b) => toTime(a) - toTime(b));
-  return dates.slice(1).map((d, i) => gapBetween(dates[i], d));
+  // Compute timestamps once per distinct date, retaining stable order for ties.
+  const dates = [...new Set(models.map(releaseDate))]
+    .map(date => ({ date, time: toTime(date) }))
+    .sort((a, b) => a.time - b.time);
+  return dates.slice(1).map((d, i) => gapBetween(dates[i].date, d.date));
 }
 
 /** 只对精确到天的间隔求中位数；没有可用数据返回 null */
