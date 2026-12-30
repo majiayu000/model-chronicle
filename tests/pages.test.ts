@@ -89,6 +89,9 @@ describe("static model pages", () => {
       const options = finder.split('name="language"')[1].split("</select>")[0];
       const names = new Map([...options.matchAll(/<option value="([a-z]+)">([^<]+)<\/option>/g)].map(([, code, label]) => [code, label]));
       expect(new Set(names.values()).size).toBe(names.size);
+      const labels = JSON.parse(readFileSync(join(root, "src/generated", en ? "languages.en.json" : "languages.json"), "utf8"));
+      expect(labels).toEqual(Object.fromEntries(names));
+      for (const [code, label] of names) expect(label).not.toBe(code);
       expect(names.get("tl")).toBe(en ? "Tagalog" : "他加禄语");
       expect(names.get("fil")).toBe(en ? "Filipino" : "菲律宾语");
       const unknown = en ? "Unverified" : "未核实";

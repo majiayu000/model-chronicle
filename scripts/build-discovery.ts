@@ -82,6 +82,9 @@ export function languageNames(en: boolean) {
     if (code === "tl") return en ? "Tagalog" : "他加禄语";
     if (code === "tw") return en ? "Twi" : "契维语";
     if (code === "kri") return en ? "Krio" : "克里奥语";
+    // The Linux build's ICU lacks Chinese names for these two CLDR entries.
+    if (!en && code === "lmo") return "伦巴第语";
+    if (!en && code === "szl") return "西里西亚语";
     return names.of(code) ?? code;
   };
 }
@@ -450,5 +453,5 @@ export function buildDiscovery(models: Model[], out: string, layout: Layout, tod
   };
   writeFileSync(join(out, "../releases.xml"), rss(false));
   writeFileSync(join(out, "../updates.xml"), rss(true));
-  return urls;
+  return { urls, labels: Object.fromEntries(languages.map(({ code, name }) => [code, name])) };
 }

@@ -12,7 +12,9 @@ function load(extra = []) {
 
 function runtime(records, lang) {
   const window = { __CHRONICLE_MODELS__: records, scrollTo() {} };
-  const context = createContext({ window, URL, URLSearchParams, document: lang && { documentElement: { lang } } });
+  const labels = readFileSync(new URL(lang === "en" ? "../src/generated/languages.en.json" : "../src/generated/languages.json", import.meta.url), "utf8");
+  const document = { documentElement: { lang }, getElementById: id => id === "language-names" ? { textContent: labels } : null };
+  const context = createContext({ window, URL, URLSearchParams, document });
   for (const name of ["catalog-tools.js", "chronicle.js", "chronicle-route.js", "chronicle-ext2.js", "chronicle-inspect.js", "chronicle-ext.js"]) {
     runInContext(readFileSync(new URL("../public/graph-v2/" + name, import.meta.url), "utf8"), context);
   }
