@@ -201,7 +201,15 @@ class Component extends DCLogic {
     const dialog = document.querySelector('[data-search-dialog="true"]');
     if (dialog && !this._searchDialog) {
       this._searchReturn = document.activeElement;
-      dialog.querySelector("input")?.focus();
+      const input = dialog.querySelector("input");
+      input?.focus();
+      // WebKit can ignore focus until the newly opened dialog has layout.
+      if (input && !dialog.contains(document.activeElement)) {
+        requestAnimationFrame(() => {
+          if (input.isConnected && !dialog.contains(document.activeElement))
+            input.focus();
+        });
+      }
     } else if (!dialog && this._searchDialog) {
       this._searchReturn?.focus?.({ preventScroll: true });
     }
