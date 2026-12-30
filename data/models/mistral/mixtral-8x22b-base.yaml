@@ -39,8 +39,12 @@ benchmarks: []
 highlights:
   - 141B 总参数的预训练基础版，单次前向计算激活约 39B
   - 每层由八个专家中选两个参与计算，上下文扩展至 64K
+languages:
+  codes: [en, fr, it, de, es]
+  source: "https://mistral.ai/news/mixtral-8x22b/"
 sources:
   - https://mistral.ai/news/mixtral-8x22b
+  - "https://mistral.ai/news/mixtral-8x22b/"
   - https://docs.mistral.ai/resources/release-notes/2024-04-17-mixtral-8x22b-release
   - https://docs.mistral.ai/models/mixtral-8x22b-0-1-0-3
   - https://huggingface.co/mistralai/Mixtral-8x22B-v0.1

@@ -35,8 +35,12 @@ arch:
 benchmarks: []
 highlights:
   - SEA-LION 首个 70B 型号，在 Llama 3.1 基础上加入东南亚语言和文化数据，支持 128K 上下文
+languages:
+  codes: [my, zh, en, fil, id, jv, km, lo, ms, su, ta, th, vi]
+  source: "https://docs.sea-lion.ai/models/sea-lion-v3/llama-sea-lion-v3-70b"
 sources:
   - https://sea-lion.ai/blog/sea-lion-v3/
+  - "https://docs.sea-lion.ai/models/sea-lion-v3/llama-sea-lion-v3-70b"
   - https://huggingface.co/aisingapore/Llama-SEA-LION-v3-70B-IT
   - https://huggingface.co/aisingapore/Llama-SEA-LION-v3-70B-IT/blob/main/config.json
 verified_at: 2026-12-29

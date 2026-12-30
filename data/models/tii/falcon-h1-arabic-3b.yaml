@@ -27,6 +27,9 @@ benchmarks: []
 highlights:
 - 采用并行的 Mamba 与 Transformer 混合架构，面向阿拉伯语及方言
 - 窗口延长到 128K，面向低延迟对话和设备端应用
+languages:
+  codes: [ar]
+  source: "https://falconllm.tii.ae/abu-dhabi-tii-launches-falcon-h1-arabic-establishing-the-worlds-leading-arabic-ai-model.html"
 sources:
 - https://huggingface.co/blog/tiiuae/falcon-h1-arabic
 - https://falconllm.tii.ae/abu-dhabi-tii-launches-falcon-h1-arabic-establishing-the-worlds-leading-arabic-ai-model.html

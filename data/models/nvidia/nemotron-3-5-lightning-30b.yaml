@@ -61,6 +61,9 @@ benchmarks:
 highlights:
   - 混合 Mamba-2、注意力和专家层，支持多 token 预测及切换思考模式
   - 最长支持 100 万 token，单张 H100 的 BF16 部署示例使用 256K 窗口
+languages:
+  codes: [en, de, es, fr, it, ja]
+  source: "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16"
 sources:
   - https://research.nvidia.com/labs/nemotron/Nemotron-3.5-Super-and-Lightning/
   - https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16

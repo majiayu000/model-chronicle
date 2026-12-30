@@ -34,6 +34,9 @@ arch:
 benchmarks: []
 highlights:
   - 沿用 1.3B 参数规模，将训练重点从 Python 编程扩展到自然语言理解、数学和常识推理
+languages:
+  codes: [en]
+  source: "https://huggingface.co/microsoft/phi-1_5"
 sources:
   - https://www.microsoft.com/en-us/research/publication/textbooks-are-all-you-need-ii-phi-1-5-technical-report/
   - https://arxiv.org/abs/2309.05463

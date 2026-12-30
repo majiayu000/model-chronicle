@@ -54,6 +54,9 @@ benchmarks:
     reasoning_effort: 温度 0.6，top_p 0.95，评测最多生成 32,768 个 token
 highlights:
 - 在 Olmo 3 32B Think 上继续强化学习 21 天，提升数学与指令跟随表现
+languages:
+  codes: [en]
+  source: "https://huggingface.co/allenai/Olmo-3.1-32B-Think"
 sources:
 - https://allenai.org/blog/olmo3
 - https://huggingface.co/allenai/Olmo-3.1-32B-Think

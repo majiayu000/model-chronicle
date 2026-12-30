@@ -40,6 +40,9 @@ highlights:
   - NVIDIA 的 BF16 NIM 服务接受文本、图像和音频，输出文本。模型卡中的 vLLM 示例关闭了多模态输入
   - 可以开关推理、设置思考预算，也可以开启简短对话模式
   - NVIDIA 于 2026 年 10 月 15 日预告，10 月 23 日开放权重和服务
+languages:
+  codes: [en, de, es, fr, it, ja]
+  source: "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16"
 sources:
   - https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16
   - https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB

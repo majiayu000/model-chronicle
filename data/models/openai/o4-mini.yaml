@@ -106,6 +106,9 @@ benchmarks:
       reasoning_effort: 0-shot，提示逐步推理，high
       harness: OpenAI simple-evals 245dba1f · Responses API，无系统提示 · 随机种子 0，每题 10 次打乱选项，正则提取答案后取准确率
     comparison_group: OpenAI simple-evals · GPQA Diamond · o 系列 high
+review:
+  zh: 2026 年 12 月 29 日记录的是 API 停用后归档页列出的单价。2025 年 4 月 16 日的首发价未核实。
+  en: The Dec 29, 2026 rates were recorded from the archived page after the API retired. Launch rates on Apr 16, 2025 remain unverified.
 highlights:
   - 面向高频推理任务，可在思考过程中结合图像和工具
   - API 停用时，官方建议改用 GPT-5.6 Terra

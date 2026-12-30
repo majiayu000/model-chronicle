@@ -37,6 +37,9 @@ benchmarks:
 highlights:
   - 基于 Llama 2 继续训练，新增 5,000 亿 token 的代码及相关数据
   - 首批最大的基础版，长上下文微调后支持最多 10 万 token 的推理输入
+languages:
+  codes: [en]
+  source: "https://github.com/meta-llama/codellama/blob/main/MODEL_CARD.md"
 sources:
   - https://ai.meta.com/blog/code-llama-large-language-model-coding/
   - https://github.com/meta-llama/codellama/blob/main/MODEL_CARD.md

@@ -42,6 +42,9 @@ benchmarks:
 highlights:
   - 参数量为 123B，上下文从 32K 扩展到 128K，权重按研究许可发布
   - 原厂退役日期对应 2407 版，后续 2411 版单列为 Large 2.1
+languages:
+  codes: [en, fr, de, es, it, zh, ja, ko, pt, nl, pl]
+  source: "https://huggingface.co/mistralai/Mistral-Large-Instruct-2407"
 sources:
   - https://mistral.ai/news/mistral-large-2407/
   - https://docs.mistral.ai/resources/release-notes/2024-07-24-mistral-large-2-release

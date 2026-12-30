@@ -38,6 +38,9 @@ benchmarks:
     harness: OpenCompass，0-shot
 highlights:
 - 使用 1.4 万亿个 token 预训练，位置编码采用 ALiBi
+languages:
+  codes: [zh, en]
+  source: "https://github.com/baichuan-inc/Baichuan-13B"
 sources:
 - https://github.com/baichuan-inc/Baichuan-13B
 - https://tech.ifeng.com/c/8SgansDKwg5

@@ -43,6 +43,9 @@ benchmarks:
 highlights:
   - 用 NVIDIA Elastic 从 Nano 9B v2 压缩得到，约 39.7 亿参数
   - 可切换推理与直接回答，最长序列为 262,144 个 token
+languages:
+  codes: [en]
+  source: "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16"
 sources:
   - https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16
   - https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16/blob/main/config.json

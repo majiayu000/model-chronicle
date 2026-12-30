@@ -27,8 +27,12 @@ benchmarks: []
 highlights:
   - 针对西亚和非洲语言加强指令跟随与多语言生成
   - 可在个人设备本地运行，开放模型权重
+languages:
+  codes: [en, nl, fr, it, pt, ro, es, cs, pl, uk, ru, el, de, da, sv, no, ca, gl, cy, ga, eu, hr, lv, lt, sk, sl, et, fi, hu, sr, bg, ar, fa, ur, tr, mt, he, hi, mr, bn, gu, pa, ta, te, ne, fil, ms, id, vi, jv, km, th, lo, zh, my, ja, ko, am, ha, ig, mg, sn, sw, wo, xh, yo, zu]
+  source: "https://docs.cohere.com/docs/tiny-aya"
 sources:
   - https://cohere.com/blog/cohere-labs-tiny-aya
+  - "https://docs.cohere.com/docs/tiny-aya"
   - https://docs.cohere.com/v2/docs/tiny-aya
   - https://huggingface.co/CohereLabs/tiny-aya-earth
   - https://docs.cohere.com/v2/docs/models

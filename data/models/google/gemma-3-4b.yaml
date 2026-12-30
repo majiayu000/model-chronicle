@@ -12,8 +12,8 @@ dates:
   deprecated: null
   retired: null
 specs:
-  context_window: 128000
-  max_output: 128000
+  context_window: null
+  max_output: null
   modalities_in:
     - text
     - image
@@ -70,6 +70,9 @@ benchmarks:
     model_snapshot: Gemma 3 4B（指令微调版）
     evaluation:
       harness: 指令微调版，0-shot
+review:
+  zh: Google 标注输入和输出共享 128K，输入越长，可生成的内容越少。精确窗口长度和独立输出上限未核实。
+  en: Google lists a shared 128K window. Input tokens reduce the space left for output. The exact token count and any separate output cap remain unverified.
 highlights:
   - 使用 SigLIP 视觉编码器处理图像，文字与图像共享 128K 上下文，最大输出需扣除输入长度
   - 每五层局部注意力搭配一层全局注意力，减少长上下文的缓存占用

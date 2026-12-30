@@ -26,6 +26,9 @@ specs:
 benchmarks: []
 highlights:
   - 沿用 6000 亿参数的基座规模，用合成的高阶思维链数据加强数理逻辑、英文和指令遵循能力。
+languages:
+  codes: [en]
+  source: "https://www.sensetime.com/cn/news/51168272"
 sources:
   - https://www.sensetime.com/cn/news/51168272
 verified_at: 2026-12-29

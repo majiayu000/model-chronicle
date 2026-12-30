@@ -97,13 +97,20 @@ benchmarks:
     source: https://cdn.amazon.science/e5/e6/ccc5378c42dca467d1abe1628ec9/amazon-nova-premier-technical-report-and-model-card.pdf
     evaluation:
       harness: Amazon 技术报告表 1，按指令级宽松准确率计分
+review:
+  zh: 同为美国区 v1:0，AWS 英文规格表列最大输出 10K，西班牙语模型卡列 25K。后者把退役日写为 2026 年 9 月 14 日，却又称最早为 10 月 31 日。两页均未注明规格更新日期。
+  en: For v1:0 in the US, the English AWS guide lists a 10K output limit and the Spanish card lists 25K. It gives Sep 14, 2026 as the retirement date but also says no earlier than Oct 31. Neither page gives a revision date.
 highlights:
   - 上下文达 100 万 token，可结合视频、图像和 PDF 分析复杂资料
   - AWS 建议评估迁往启用扩展思考的 Nova 2 Lite，尤其适用于智能体和工具调用
   - 2025 年 4 月 30 日正式开放，发布价按美国东部（弗吉尼亚北部）的标准按需费率计算
+languages:
+  codes: [en, de, es, fr, it, ja, ko, ar, zh, ru, hi, pt, nl, tr, he]
+  source: "https://docs.aws.amazon.com/nova/latest/userguide/what-is-nova.html"
 sources:
   - https://docs.aws.amazon.com/nova/latest/userguide/additional-resources.html
   - https://docs.aws.amazon.com/nova/latest/userguide/what-is-nova.html
+  - https://docs.aws.amazon.com/es_es/bedrock/latest/userguide/model-card-amazon-nova-premier.html
   - https://docs.aws.amazon.com/nova/latest/userguide/modalities-document.html
   - https://aws.amazon.com/blogs/machine-learning/migrate-from-amazon-nova-1-to-amazon-nova-2-on-amazon-bedrock/
   - https://cdn.amazon.science/e5/e6/ccc5378c42dca467d1abe1628ec9/amazon-nova-premier-technical-report-and-model-card.pdf

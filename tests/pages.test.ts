@@ -1,7 +1,9 @@
-import { readFileSync, existsSync } from "node:fs";
+import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { siteUrl } from "../scripts/site-config";
+import { catalogPath } from "../scripts/dataset-manifest";
+import { limitedSources, sourceNotice } from "../src/lib/source-notice";
+import { escapeHtml, siteUrl } from "../scripts/site-config";
 import type { Model } from "../src/lib/schema";
 
 const root = join(import.meta.dirname, "..");
@@ -16,6 +18,105 @@ describe("static model pages", () => {
     for (const model of data) expect(sitemap).toContain(`<loc>${siteUrl()}model/${model.id}.html</loc><lastmod>${model.verified_at}</lastmod>`);
     for (const model of data) expect(existsSync(join(modelDir, `${model.id}.html`))).toBe(true);
     expect(readFileSync(join(root, "public/dataset/LICENSE.md"), "utf8")).toContain("CC BY 4.0");
+  });
+
+  it("publishes the same model and topic URLs in both languages with reciprocal metadata", () => {
+    const englishDir = join(root, "public/en/model");
+    const filenames = (dir: string) => readdirSync(dir).filter(file => file.endsWith(".html")).sort();
+    const files = filenames(modelDir);
+    expect(filenames(englishDir)).toEqual(files);
+    const sitemap = readFileSync(join(root, "public/sitemap.xml"), "utf8");
+    const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]);
+    const base = siteUrl();
+    const paths = ["", ...files.map(name => name === "index.html" ? "model/" : "model/" + name)];
+    expect(urls.sort()).toEqual(paths.flatMap(path => [base + path, base + "en/" + path]).sort());
+    for (const file of ["index.html", "gpt-4o.html", "finder.html", "vendor-openai.html", "family-anthropic-sonnet.html"]) {
+      const path = file === "index.html" ? "model/" : "model/" + file;
+      for (const en of [false, true]) {
+        const html = readFileSync(join(en ? englishDir : modelDir, file), "utf8");
+        const canonical = base + (en ? "en/" : "") + path;
+        const alternate = base + (en ? "" : "en/") + path;
+        expect(html).toContain(`<html lang="${en ? "en" : "zh-CN"}">`);
+        expect(html).toContain(`<link rel="canonical" href="${canonical}">`);
+        expect(html).toContain(`<meta property="og:url" content="${canonical}">`);
+        expect(html).toContain(`<link rel="alternate" hreflang="zh-CN" href="${base}${path}">`);
+        expect(html).toContain(`<link rel="alternate" hreflang="en" href="${base}en/${path}">`);
+        expect(html).toContain(`<link rel="alternate" hreflang="x-default" href="${base}${path}">`);
+        const href = html.match(/<a [^>]*data-language-switch[^>]*href="([^"]+)"/)![1];
+        expect(new URL(href, canonical).href).toBe(alternate);
+        expect(html.match(/graph-v2\/locale\.js\?/g)).toHaveLength(1);
+        expect(html).toContain(`src="${en ? "../../" : "../"}graph-v2/catalog-page.js?`);
+        expect(html).toContain(`data-dataset="../${catalogPath(en)}"`);
+        expect(html).toContain('href="../dataset/LICENSE.md"');
+        expect(html).toContain('href="../dataset/models.csv"');
+        expect(html).toContain('href="../releases.xml"');
+        expect(html).toContain('href="../updates.xml"');
+      }
+    }
+  });
+
+  it("uses the English catalog, URLs and citation text on English records", () => {
+    const english = JSON.parse(readFileSync(join(root, "src/generated/models.en.json"), "utf8")) as Model[];
+    const page = (id: string) => readFileSync(join(root, "public/en/model", id + ".html"), "utf8");
+    const index = page("index");
+    const links = new Set([...index.matchAll(/href="\.\/([^"]+)\.html"/g)].map(m => m[1]));
+    expect(english.map(m => m.id).sort()).toEqual(data.map(m => m.id).sort());
+    expect(english.filter(m => !links.has(m.id))).toEqual([]);
+    const record = english.find(m => m.predecessor && m.highlights.length)!;
+    const html = page(record.id);
+    expect(html).toContain(`<h1>${escapeHtml(record.name)}</h1>`);
+    expect(html).toContain(`<li>${escapeHtml(record.highlights[0])}</li>`);
+    expect(html).toContain(`href="./${record.predecessor}.html"`);
+    expect(html).toContain(`href="../#/detail/${record.id}"`);
+    expect(html).toContain(`href="../#/compare?cmp=${record.predecessor},${record.id}"`);
+    expect(html).toContain(`"item":"${siteUrl()}en/model/vendor-${record.vendor}.html"`);
+    expect(html).toContain(`Record reviewed on ${record.verified_at}. ${siteUrl()}en/model/${record.id}.html`);
+    expect(html).toContain("Copy citation");
+    expect(page("claude-mythos-preview")).toContain("General availability</dt><dd>Unverified");
+    expect(page("gpt-4o")).toContain("https://openai.com/index/api-prompt-caching/");
+    expect(page("gpt-4-1")).toContain("Tested snapshot openai/gpt-4.1-2025-04-14");
+    expect(page("trinity-large-thinking")).toContain("Input Unverified / output $0.9");
+  });
+
+  it("keeps review notes, language evidence and unverified fields visible in both languages", () => {
+    for (const en of [false, true]) {
+      const dir = join(root, "public", en ? "en" : "", "model");
+      const index = readFileSync(join(dir, "index.html"), "utf8");
+      // Check against the labels visitors select. ICU versions differ between the
+      // Bun page builder and Node, e.g. Tagalog and Filipino can be collapsed.
+      const coverage = readFileSync(join(dir, "coverage.html"), "utf8");
+      const finder = readFileSync(join(dir, "finder.html"), "utf8");
+      const options = finder.split('name="language"')[1].split("</select>")[0];
+      const names = new Map([...options.matchAll(/<option value="([a-z]+)">([^<]+)<\/option>/g)].map(([, code, label]) => [code, label]));
+      expect(new Set(names.values()).size).toBe(names.size);
+      expect(names.get("tl")).toBe(en ? "Tagalog" : "他加禄语");
+      expect(names.get("fil")).toBe(en ? "Filipino" : "菲律宾语");
+      const unknown = en ? "Unverified" : "未核实";
+      for (const m of data) {
+        const notices = m.sources.map(url => sourceNotice(url, en)).filter(Boolean);
+        if (!m.review && !m.languages && m.open_weights != null && m.specs.modalities_in.length && m.specs.modalities_out.length && !notices.length) continue;
+        const html = readFileSync(join(dir, m.id + ".html"), "utf8");
+        if (m.review) {
+          const note = escapeHtml(en ? m.review.en : m.review.zh);
+          expect(coverage).toContain(note);
+          expect(index).toContain(note);
+          expect(html).toContain(note);
+        }
+        if (m.languages) {
+          const list = m.languages.codes.map(code => names.get(code)).join(en ? ", " : "、");
+          expect(html).toContain(`<dd>${list}</dd>`);
+          expect(html).toContain(`href="${escapeHtml(m.languages.source)}" rel="noopener noreferrer" target="_blank">${en ? "Language source" : "语言来源"}</a>`);
+        }
+        if (m.open_weights == null) expect(html).toContain(`${en ? "Open weights" : "开放权重"}</dt><dd>${unknown}`);
+        if (!m.specs.modalities_in.length) expect(html).toContain(`${en ? "Input modalities" : "输入模态"}</dt><dd>${unknown}`);
+        if (!m.specs.modalities_out.length) expect(html).toContain(`${en ? "Output modalities" : "输出模态"}</dt><dd>${unknown}`);
+        if (m.sources.some(url => limitedSources.has(url))) {
+          expect(coverage).toContain(`href="./${m.id}.html#sources"`);
+          expect(m.sources.some(url => !limitedSources.has(url) && sourceNotice(url, en))).toBe(true);
+        }
+        for (const notice of notices) expect(html).toContain(`<span class="source-notice">${escapeHtml(notice)}</span>`);
+      }
+    }
   });
 
   it("distinguishes announced-only dates and keeps historical prices sourced", () => {

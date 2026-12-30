@@ -38,8 +38,12 @@ benchmarks:
     harness: OpenCompass 20230706
 highlights:
 - 书生·浦语首批对话权重，发布清单另列 8K 长上下文版
+languages:
+  codes: [zh, en]
+  source: "https://arxiv.org/pdf/2309.15112#page=3"
 sources:
 - https://github.com/InternLM/InternLM/blob/ed04c7edb0d55027355dc5582cae3e65fee793d4/README.md
+- "https://arxiv.org/pdf/2309.15112#page=3"
 - https://www.shlab.org.cn/news/5443438
 - https://huggingface.co/internlm/internlm-chat-7b
 - https://huggingface.co/internlm/internlm-chat-7b/blob/main/config.json

@@ -55,6 +55,9 @@ benchmarks:
 highlights:
   - 设备端指令模型，支持调用工具，16 层由 10 个短卷积块和 6 个分组查询注意力块组成
   - 官方标注的知识截止时间为 2024 年中
+languages:
+  codes: [en, ar, zh, fr, de, ja, ko, es]
+  source: "https://huggingface.co/LiquidAI/LFM2.5-1.2B-Instruct"
 sources:
   - https://www.liquid.ai/blog/introducing-lfm2-5-the-next-generation-of-on-device-ai
   - https://huggingface.co/LiquidAI/LFM2.5-1.2B-Instruct

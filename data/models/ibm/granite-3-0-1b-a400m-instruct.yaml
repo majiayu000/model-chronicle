@@ -52,6 +52,9 @@ benchmarks:
       harness: IBM 技术报告表 11，5-shot
 highlights:
   - Granite 3.0 的稀疏专家指令模型，1.3B 总参数，每个 token 激活 0.4B 参数
+languages:
+  codes: [en, de, es, fr, ja, pt, ar, cs, it, ko, nl, zh]
+  source: "https://huggingface.co/ibm-granite/granite-3.0-1b-a400m-instruct"
 sources:
   - https://huggingface.co/ibm-granite/granite-3.0-1b-a400m-instruct
   - https://huggingface.co/ibm-granite/granite-3.0-1b-a400m-instruct/blob/main/config.json

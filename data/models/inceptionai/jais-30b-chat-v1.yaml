@@ -35,6 +35,9 @@ benchmarks:
       benchmark_version: 英语原版
 highlights:
   - 扩大到 30B 参数，扩充阿拉伯语和英语指令数据，覆盖问答、代码生成和文本推理
+languages:
+  codes: [ar, en]
+  source: "https://huggingface.co/inception42/jais-30b-chat-v1"
 sources:
   - https://www.cerebras.ai/press-release/core42-sets-new-benchmark-for-arabic-large-language-models-with-the-release-of-jais-30b
   - https://huggingface.co/inception42/jais-30b-chat-v1

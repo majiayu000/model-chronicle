@@ -53,8 +53,12 @@ benchmarks:
 highlights:
   - 基础模型使用 32K 序列预训练。指令版借助 YaRN 可处理 128K 上下文
   - 百炼已停用 qwen2-7b-instruct 接口，公开权重仍可下载
+languages:
+  codes: [zh, en, es, fr, de, ar, ru, ko, ja, th, vi]
+  source: "https://arxiv.org/html/2407.10671v1"
 sources:
   - https://qwenlm.github.io/blog/qwen2/
+  - "https://arxiv.org/html/2407.10671v1"
   - https://huggingface.co/Qwen/Qwen2-7B-Instruct
   - https://huggingface.co/Qwen/Qwen2-7B-Instruct/blob/main/config.json
   - https://help.aliyun.com/zh/model-studio/model-depreciation

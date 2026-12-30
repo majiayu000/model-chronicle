@@ -75,6 +75,9 @@ benchmarks:
 highlights:
   - 面向边缘和移动设备的轻量级文本模型
   - 模型卡列出 1.23B 参数，原始权重支持 131,072 token 上下文，INT4 版为 8,192 token
+languages:
+  codes: [en, de, fr, it, pt, hi, es, th]
+  source: "https://github.com/meta-llama/llama-models/blob/main/models/llama3_2/MODEL_CARD.md"
 sources:
   - https://ai.meta.com/blog/llama-3-2-connect-2024-vision-edge-mobile-devices/
   - https://github.com/meta-llama/llama-models/blob/main/models/llama3_2/MODEL_CARD.md

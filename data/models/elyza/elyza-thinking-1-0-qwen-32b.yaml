@@ -37,6 +37,9 @@ benchmarks: []
 highlights:
   - 在 Qwen2.5-32B-Instruct 上继续训练，强化日语逻辑推理
   - 通过蒙特卡洛树搜索生成推理路径，用约 15 万条合成样本微调
+languages:
+  codes: [ja]
+  source: "https://zenn.dev/elyza/articles/bc68f53fc0a83b"
 sources:
   - https://zenn.dev/elyza/articles/bc68f53fc0a83b
   - https://huggingface.co/elyza/ELYZA-Thinking-1.0-Qwen-32B

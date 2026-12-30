@@ -53,6 +53,9 @@ highlights:
   - 混合滑动窗口与全局注意力，反复使用中间的 40 个共享层处理同一个 token
   - 官方建议从 2 次循环起步，模型卡分别报告 1、2、4 次循环的成绩
   - 预训练数据截至 2025 年 9 月，后训练数据截至 2026 年 5 月
+languages:
+  codes: [en]
+  source: "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16"
 sources:
   - https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16
   - https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16/blob/main/config.json

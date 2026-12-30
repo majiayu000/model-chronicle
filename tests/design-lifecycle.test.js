@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { createContext, runInContext } from "node:vm";
 import { describe, expect, it } from "vitest";
 import { parse } from "yaml";
+import { makeModel } from "./fixture";
 
 describe("API lifecycle display", () => {
   it("honors sourced retirement even without GA and does not retire a future shutdown early", () => {
@@ -85,4 +86,23 @@ it("separates official notes from historical succession and extends the chart in
   expect(li.rows[0].vendorCount).toBe(1);
   expect(li.rows[0].schedAt).toBeGreaterThan(li.todayPct);
   expect(li.rows[0].schedAt).toBeLessThan(100);
+});
+
+it("preserves an unknown global retirement date and distinguishes one day from month precision in English", () => {
+  const window = { __CHRONICLE_MODELS__: [
+    makeModel({ id: "channels", name: "Channels", review: { zh: "各渠道日期不同", en: "Channels differ." } }),
+    makeModel({ id: "tomorrow", name: "Tomorrow", dates: { retired: "2026-12-31" } }),
+    makeModel({ id: "next-month", name: "Next month", dates: { retired: "2027-01" } }),
+    makeModel({ id: "retired", name: "Retired", dates: { ga: "2026-12-01", retired: "2026-12-03" } }),
+  ] };
+  const context = createContext({ window, document: { documentElement: { lang: "en" } } });
+  for (const file of ["chronicle", "chronicle-ext"]) {
+    runInContext(readFileSync(new URL("../public/graph-v2/" + file + ".js", import.meta.url), "utf8"), context);
+    window.MC.today = "2026-12-30";
+  }
+  const { li } = window.MC.ext({ view: "life", vendors: ["anthropic"], tiers: ["mid"], caps: [] }, () => {});
+  expect(li.rows.find(r => r.name === "Channels")).toMatchObject({ stLabel: "Status unverified", hasSched: false });
+  expect(li.upcoming.map(r => [r.name, r.left])).toEqual([["Tomorrow", "1 day"], ["Next month", "Month only"]]);
+  expect(li.served).toBe("2 days");
+  expect(JSON.stringify(li)).not.toMatch(/\p{Script=Han}/u);
 });

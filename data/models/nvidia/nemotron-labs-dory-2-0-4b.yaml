@@ -52,6 +52,9 @@ highlights:
   - 结合门控 DeltaProduct 与注意力，每次请求可让 24 个共享层循环计算 1 至 4 次
   - 同一份权重也能先以较少的循环次数生成草稿，再用更多轮计算核验
   - 下列成绩采用 4 次循环，单次循环的 AIME 2025 成绩为 74.8
+languages:
+  codes: [en]
+  source: "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16"
 sources:
   - https://research.nvidia.com/labs/nemotron/dory2.0/
   - https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16

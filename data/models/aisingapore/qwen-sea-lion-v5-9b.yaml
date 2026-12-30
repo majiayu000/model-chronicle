@@ -38,8 +38,12 @@ benchmarks: []
 highlights:
   - 基于 Qwen3.5-9B，采用门控 DeltaNet 和门控注意力，支持图像和视频理解
   - 使用 Qwen3.8 2.4T 进行在线蒸馏，默认开启思考
+languages:
+  codes: [my, zh, en, id, fil, ms, ta, th, vi]
+  source: "https://docs.sea-lion.ai/models/sea-lion-v5/qwen-sea-lion-v5"
 sources:
   - https://sea-lion.ai/blog/announcing-sea-lion-v5-our-largest-model-frontier-level-performance-and-open/
+  - "https://docs.sea-lion.ai/models/sea-lion-v5/qwen-sea-lion-v5"
   - https://huggingface.co/aisingapore/Qwen-SEA-LION-v5-9B
   - https://huggingface.co/aisingapore/Qwen-SEA-LION-v5-9B/blob/main/config.json
 verified_at: 2026-12-29

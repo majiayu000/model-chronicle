@@ -1,6 +1,7 @@
 // 能力趋势、架构图与单个型号详情。
 (function () {
   const MC = window.MC;
+  const { t } = MC;
   const startYear = Math.min(2023, ...MC.models.map((m) => m.year)),
     endYear = Number(MC.today.slice(0, 4));
   const T0 = Date.UTC(startYear, 0, 1),
@@ -60,7 +61,7 @@
         return f;
       };
       const fAll = step(comparablePts),
-        fOpen = step(comparablePts.filter((p) => p.m.open_weights));
+        fOpen = step(comparablePts.filter((p) => p.m.open_weights === true));
       const segsOf = (f, endT) => {
         const segs = [];
         f.forEach((p, i) => {
@@ -81,11 +82,15 @@
         oset = new Set(fOpen);
       const bestClosed = Math.max(
           -1,
-          ...comparablePts.filter((p) => !p.m.open_weights).map((p) => p.v),
+          ...comparablePts
+            .filter((p) => p.m.open_weights === false)
+            .map((p) => p.v),
         ),
         bestOpen = Math.max(
           -1,
-          ...comparablePts.filter((p) => p.m.open_weights).map((p) => p.v),
+          ...comparablePts
+            .filter((p) => p.m.open_weights === true)
+            .map((p) => p.v),
         );
       out.trend = {
         bench: s.bench,
@@ -101,8 +106,8 @@
         toggleGroup: () => set({ groupOnly: !groupOnly }),
         hasRuns: visible.length > 0,
         resultsTitle: groupOnly
-          ? "本组成绩与原始来源"
-          : "按发布时间查阅全部观测",
+          ? t("本组成绩与原始来源", "Scores and sources for this group")
+          : t("按发布时间查阅全部观测", "All results by release date"),
         shown: visible.length,
         points: visible.map((p) => ({
           href: "#/detail/" + p.m.id,
@@ -120,9 +125,13 @@
               ? 1
               : 0.33,
           protocol: [
+            p.m.open_weights == null &&
+              t("权重状态未核实", "Weight access unverified"),
             p.b.model_snapshot,
             p.b.comparison_group ||
-              (p.b.reported_by === "vendor" ? "厂商自报" : "第三方"),
+              (p.b.reported_by === "vendor"
+                ? t("厂商自报", "Vendor-reported")
+                : t("第三方", "Third party")),
           ]
             .filter(Boolean)
             .join(" · "),
@@ -149,21 +158,25 @@
           .map(({ m, b }) => ({
             name: m.name,
             report: [
-              b.reported_by === "vendor" ? "厂商" : "第三方",
+              b.reported_by === "vendor"
+                ? t("厂商", "Vendor")
+                : t("第三方", "Third party"),
               b.evaluation?.benchmark_version,
               b.comparison_group || b.evaluation?.harness,
-              b.model_snapshot && "实测版本 " + b.model_snapshot,
+              b.model_snapshot &&
+                t("实测版本 ", "Tested version ") + b.model_snapshot,
             ]
               .filter(Boolean)
               .join(" · "),
             score: b.score,
             date: m.date,
             source: b.source,
-            access: m.open_weights ? "开放权重" : "闭源",
+            access: m.weightsLabel,
             href: "#/detail/" + m.id,
             go: open(m.id),
           })),
-        comparisonGroup: comparable.name || "暂无同条件对照组",
+        comparisonGroup:
+          comparable.name || t("暂无同条件对照组", "No comparable group"),
         comparableCount: comparablePts.length,
         bestAll: fAll.length ? fAll[fAll.length - 1].v : "—",
         bestClosed: bestClosed < 0 ? "—" : bestClosed,
@@ -226,7 +239,11 @@
         attn: ["MHA", "GQA", "MLA"].map((k) => ({
           k,
           name:
-            k === "MHA" ? "多头注意力" : k === "GQA" ? "分组查询" : "多头潜在",
+            k === "MHA"
+              ? t("多头注意力", "Multi-head")
+              : k === "GQA"
+                ? t("分组查询", "Grouped-query")
+                : t("多头潜在", "Multi-head latent"),
           dots: known
             .filter((m) => m.arch.attn === k)
             .map((m) => ({
@@ -279,10 +296,11 @@
           x.vendor === m.vendor && x.family === m.family && x.tier === m.tier,
       );
       const num = (label, c, pv, f, hi) => {
-        const value = c == null ? "未公开" : f(c);
+        const value = c == null ? t("未公开", "Undisclosed") : f(c);
         if (c == null || pv == null || pv === 0)
           return { label, value, delta: "", tone: "none" };
-        if (c === pv) return { label, value, delta: "持平", tone: "none" };
+        if (c === pv)
+          return { label, value, delta: t("持平", "Unchanged"), tone: "none" };
         const r = c / pv;
         const delta =
           r >= 2 || r <= 0.5
@@ -298,47 +316,67 @@
       const ps = p && p.specs;
       const specRows = [
         num(
-          "上下文窗口",
+          t("上下文窗口", "Context window"),
           m.specs.context_window,
           ps && ps.context_window,
           MC.fmtTokens,
           true,
         ),
         num(
-          "输入价格 / 百万 token",
+          t("输入价格 / 百万 token", "Input / 1M tokens"),
           m.specs.pricing.input_per_mtok,
           ps && ps.pricing.input_per_mtok,
           (v) => "$" + v,
           false,
         ),
         num(
-          "输出价格 / 百万 token",
+          t("输出价格 / 百万 token", "Output / 1M tokens"),
           m.specs.pricing.output_per_mtok,
           ps && ps.pricing.output_per_mtok,
           (v) => "$" + v,
           false,
         ),
-        num("参数量", m.specs.params_b, ps && ps.params_b, MC.fmtParams, true),
+        num(
+          t("参数量", "Parameters"),
+          m.specs.params_b,
+          ps && ps.params_b,
+          MC.fmtParams,
+          true,
+        ),
         {
-          label: "知识截止",
-          value: m.specs.knowledge_cutoff || "未公开",
+          label: t("知识截止", "Knowledge cutoff"),
+          value: m.specs.knowledge_cutoff || t("未公开", "Undisclosed"),
           delta: "",
           tone: "none",
         },
         {
-          label: "输入模态",
-          value: m.specs.modalities_in.join(" / "),
+          label: t("输入模态", "Input modalities"),
+          value: MC.fmtModalities(m.specs.modalities_in),
           delta: "",
           tone: "none",
         },
         {
-          label: "输出模态",
-          value: m.specs.modalities_out.join(" / "),
+          label: t("输出模态", "Output modalities"),
+          value: MC.fmtModalities(m.specs.modalities_out),
           delta: "",
           tone: "none",
+        },
+        { label: t("权重", "Weights"), value: m.weightsLabel },
+        { label: t("推理", "Reasoning"), value: m.reasoningLabel },
+        {
+          label: t("已列明的语言", "Documented languages"),
+          value: MC.fmtLanguages(m.languages),
+          source: m.languages?.source,
+          sourceLabel: t("来源", "Source"),
         },
       ];
+      if (m.reviewText)
+        specRows.push({
+          label: t("核实说明", "Review note"),
+          value: m.reviewText,
+        });
       specRows.forEach((r) => {
+        r.delta ??= "";
         r.color =
           r.tone === "up"
             ? opts.up || "#1d8a5f"
@@ -361,14 +399,16 @@
                 ev.tools === undefined
                   ? null
                   : ev.tools
-                    ? "用工具"
-                    : "不用工具",
-                ev.reasoning_effort ? "推理 " + ev.reasoning_effort : null,
-                ev.harness || "评测框架未记录",
+                    ? t("用工具", "With tools")
+                    : t("不用工具", "Without tools"),
+                ev.reasoning_effort
+                  ? t("推理 ", "Reasoning effort · ") + ev.reasoning_effort
+                  : null,
+                ev.harness || t("评测框架未记录", "Harness unrecorded"),
               ]
                 .filter(Boolean)
                 .join(" · ")
-            : "评测条件未核实";
+            : t("评测条件未核实", "Evaluation conditions unverified");
         return {
           name: b.name,
           score: b.score,
@@ -386,9 +426,15 @@
               : b.score >= pb
                 ? opts.up || "#1d8a5f"
                 : opts.down || "#c2463d",
-          by: b.reported_by === "vendor" ? "厂商自报" : "第三方",
+          by:
+            b.reported_by === "vendor"
+              ? t("厂商自报", "Vendor-reported")
+              : t("第三方", "Third party"),
           evaluation: b.model_snapshot
-            ? "实测版本 " + b.model_snapshot + " · " + conditions
+            ? t("实测版本 ", "Tested version ") +
+              b.model_snapshot +
+              " · " +
+              conditions
             : conditions,
           source: b.source,
           protocol: b.comparison_group || "",
@@ -396,6 +442,9 @@
       });
       const diag = MC.archDiagram(m);
       const priceHistory = m.price_history || [];
+      const sources = m.languages?.source
+        ? [...new Set([...m.sources, m.languages.source])]
+        : m.sources;
 
       out.d = {
         m,
@@ -416,11 +465,11 @@
         hasPriceHistory: priceHistory.length > 0,
         facts: [
           [m.dateLabel, m.date],
-          ["架构", m.archLabel],
-          ["参数", m.paramsLabel],
-          ["上下文", m.ctxLabel],
+          [t("架构", "Architecture"), m.archLabel],
+          [t("参数", "Parameters"), m.paramsLabel],
+          [t("上下文", "Context"), m.ctxLabel],
           [
-            "发布价 入/出",
+            t("发布价 入/出", "Launch price, in/out"),
             [m.specs.pricing.input_per_mtok, m.specs.pricing.output_per_mtok]
               .map((price) => (price == null ? "—" : "$" + price))
               .join(" / "),
@@ -432,7 +481,10 @@
               gap:
                 p.dateKind === "ga" && m.dateKind === "ga"
                   ? MC.fmtGap(p.date, m.date)
-                  : "日期口径不同，暂不计算",
+                  : t(
+                      "日期口径不同，暂不计算",
+                      "No comparable availability dates",
+                    ),
               go: open(p.id),
             }
           : null,
@@ -442,18 +494,21 @@
               gap:
                 m.dateKind === "ga" && n.dateKind === "ga"
                   ? MC.fmtGap(m.date, n.date)
-                  : "日期口径不同，暂不计算",
+                  : t(
+                      "日期口径不同，暂不计算",
+                      "No comparable availability dates",
+                    ),
               go: open(n.id),
             }
           : null,
         noPrev: !p,
         noNext: !n,
-        cmp: p ? "对比 " + p.name : "",
+        cmp: p ? t("对比 ", "Compare with ") + p.name : "",
         life: [
-          ["announced", "宣布"],
-          ["ga", "正式可用"],
-          ["deprecated", "弃用"],
-          ["retired", "下线"],
+          ["announced", t("宣布", "Announced")],
+          ["ga", t("正式可用", "Generally available")],
+          ["deprecated", t("弃用", "Deprecated")],
+          ["retired", t("下线", "Retired")],
         ].map(([k, label]) => ({
           label,
           d: m.dates[k] || "—",
@@ -467,8 +522,8 @@
           go: open(x.id),
         })),
         lineLabel: m.family + " · " + m.tierLabel,
-        sources: m.sources,
-        hasSources: m.sources.length > 0,
+        sources: sources.map((url) => ({ url, note: MC.sourceNotice?.(url) })),
+        hasSources: sources.length > 0,
         staticUrl: `./model/${m.id}.html`,
         back: go("timeline"),
       };

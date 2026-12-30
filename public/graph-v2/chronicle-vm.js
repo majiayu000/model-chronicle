@@ -2,6 +2,10 @@
 (function init() {
   if (!window.MC || !window.MC.models) return setTimeout(init, 20);
   const MC = window.MC;
+  const en =
+    typeof document !== "undefined" && document.documentElement?.lang === "en";
+  const t = (zh, english) => (en ? english : zh);
+  const modelCount = (n) => `${n} model${n === 1 ? "" : "s"}`;
   const YEAR = 365.25 * 864e5;
   const CAP_KEYS = ["reasoning", "code", "vision", "long", "open"];
   const T0 = Date.UTC(Math.min(2023, ...MC.models.map((m) => m.year)), 0, 1);
@@ -10,10 +14,12 @@
     opts = opts || {};
     const tog = (arr, v) =>
       arr.includes(v) ? arr.filter((x) => x !== v) : arr.concat(v);
-    const pass = (m) =>
-      s.vendors.includes(m.vendor) &&
+    const matchesSpecs = (m) =>
       s.tiers.includes(m.tier) &&
-      s.caps.every((c) => (c === "open" ? m.open_weights : m.caps.includes(c)));
+      s.caps.every((c) =>
+        c === "open" ? m.open_weights === true : m.caps.includes(c),
+      );
+    const pass = (m) => s.vendors.includes(m.vendor) && matchesSpecs(m);
     const range = MC.timeline.windowRange(s.window);
     const hidden = MC.visibility.normalize(s.hiddenModels);
     const hiddenSet = new Set(hidden);
@@ -35,7 +41,9 @@
         set({
           hiddenModels: result.ids,
           hideUndo: result.added,
-          hideNotice: `已隐藏 ${label}（${result.added.length} 个型号）`,
+          hideNotice: en
+            ? `Hidden ${label} (${modelCount(result.added.length)})`
+            : `已隐藏 ${label}（${result.added.length} 个型号）`,
           hover: null,
         });
     };
@@ -58,7 +66,7 @@
         .map((m) => ({
           name: m.name,
           vendor: m.vendorLabel,
-          restoreLabel: `恢复 ${m.name}`,
+          restoreLabel: `${t("恢复", "Restore")} ${m.name}`,
           restore: () => restore([m.id]),
         })),
       restoreAll: () => restore(hidden),
@@ -95,28 +103,28 @@
     };
     const open = (id) => go("detail", id);
 
+    const viewport = window.innerWidth || 1440;
+    const mobile = viewport <= 760;
     const nav = [
-      ["timeline", "时间轴"],
-      ["trends", "能力趋势"],
-      ["arch", "架构演进"],
+      ["timeline", t("时间轴", "Timeline")],
+      ["trends", t("能力趋势", "Trends")],
+      ["arch", t("架构演进", mobile ? "Arch." : "Architecture")],
     ].map(([k, label]) => ({
       label,
       view: k,
       on: s.view === k || (k === "timeline" && s.view === "detail"),
       go: go(k),
     }));
+    const vendorCounts = new Map();
+    for (const m of windowModels) {
+      if (matchesSpecs(m))
+        vendorCounts.set(m.vendor, (vendorCounts.get(m.vendor) || 0) + 1);
+    }
     const vendorChips = MC.VENDORS.map((v) => ({
       label: MC.V[v].label,
       color: MC.V[v].color,
       on: s.vendors.includes(v),
-      n: windowModels.filter(
-        (m) =>
-          m.vendor === v &&
-          s.tiers.includes(m.tier) &&
-          s.caps.every((c) =>
-            c === "open" ? m.open_weights : m.caps.includes(c),
-          ),
-      ).length,
+      n: vendorCounts.get(v) || 0,
       toggle: () => set({ vendors: tog(s.vendors, v) }),
     }));
     const allVendors = s.vendors.length === MC.VENDORS.length;
@@ -128,8 +136,10 @@
           : "custom",
       custom: !allVendors && s.vendors.length !== 1,
       customLabel: s.vendors.length
-        ? `已选 ${s.vendors.length} 家（多选）`
-        : "未选择厂商",
+        ? en
+          ? `${s.vendors.length} selected`
+          : `已选 ${s.vendors.length} 家（多选）`
+        : t("未选择厂商", "No vendors selected"),
       canReset: !allVendors,
       options: vendorChips.map((chip, i) => ({
         id: MC.VENDORS[i],
@@ -152,7 +162,10 @@
       label: MC.CAPS[c],
       description:
         c === "code"
-          ? "已收录编程评测达标或属于 Coder 系列；缺少评测不等于不支持编程。"
+          ? t(
+              "已收录编程评测达标或属于 Coder 系列；缺少评测不等于不支持编程。",
+              "Includes coding-focused families and models with qualifying benchmark scores. Models without scores may still support coding.",
+            )
           : MC.CAPS[c],
       on: s.caps.includes(c),
       toggle: () => set({ caps: tog(s.caps, c) }),
@@ -228,11 +241,17 @@
         );
       const expanded = !!s.month || !!s.expandNews;
       out.news = {
-        title: s.month ? s.month + " 发布" : "近 30 天发布",
+        title: s.month
+          ? `${s.month} ${t("发布", "releases")}`
+          : t("近 30 天发布", "Releases · 30 days"),
         count: releases.length,
         empty: !releases.length,
         hasToggle: !!s.month || releases.length > 3,
-        toggleLabel: s.month ? "回到最近" : expanded ? "收起" : "展开全部",
+        toggleLabel: s.month
+          ? t("回到最近", mobile ? "Latest" : "Back to latest")
+          : expanded
+            ? t("收起", "Show less")
+            : t("展开全部", "Show all"),
         toggle: () => set({ month: null, expandNews: !expanded }),
         rows: (expanded ? releases : releases.slice(0, 3)).map((m) => ({
           id: m.id,
@@ -240,9 +259,14 @@
           vendor: m.vendorLabel,
           color: m.color,
           href: MC.route.serialize({ ...s, view: "detail", id: m.id }),
-          date: m.date.length === 10 ? m.date.slice(5) : "仅知月份",
+          date:
+            m.date.length === 10
+              ? m.date.slice(5)
+              : t("仅知月份", "Month only"),
           fullDate: m.date,
-          kind: m.dates.ga ? "正式可用" : "宣布",
+          kind: m.dates.ga
+            ? t("正式可用", "Available")
+            : t("宣布", "Announced"),
           open: open(m.id),
         })),
       };
@@ -259,14 +283,23 @@
         (f) =>
           !hiddenSet.has(f.id) && MC.timeline.inWindow(MC.byId[f.id], range),
       );
+      const bySeries = (items) => {
+        const groups = new Map();
+        for (const f of items) {
+          const key = MC.timeline.seriesOf(MC.byId[f.id]).id;
+          if (!groups.has(key)) groups.set(key, []);
+          groups.get(key).push(f);
+        }
+        return groups;
+      };
+      const predictionsBySeries = bySeries(forecasts);
+      const notesBySeries = bySeries(forecastNotes);
       const hasFutureForecasts = forecasts.some((f) => f.end > MC.today);
       const today = range.end,
         start = range.mode === "all" ? T0 : range.start,
         end =
           Math.max(today, ...forecastCandidates.map((f) => Date.parse(f.end))) +
           YEAR / 12;
-      const viewport = window.innerWidth || 1440;
-      const mobile = viewport <= 760;
       const axisSpace =
         Math.min(viewport, 1440) - (mobile ? 32 + 164 : 64 + 232);
       const labelWidth = Math.min(260, Math.max(100, axisSpace - 14));
@@ -314,8 +347,13 @@
             fromDate: `${from.date} · ${from.dateLabel}`,
             toDate: `${to.date} · ${to.dateLabel}`,
             interval: pair.gap
-              ? `相隔 ${pair.gap}`
-              : "日期口径不同，未计算间隔",
+              ? en
+                ? `${pair.gap} apart`
+                : `相隔 ${pair.gap}`
+              : t(
+                  "日期口径不同，未计算间隔",
+                  "Both GA dates are needed to calculate the gap",
+                ),
           };
         });
         const enter = (e) => {
@@ -357,7 +395,7 @@
         open: open(m.id),
         ...preview([m], m.name),
         tier: m.tierLabel,
-        hideLabel: `隐藏 ${m.name}`,
+        hideLabel: `${t("隐藏", "Hide")} ${m.name}`,
         hide: () => hide([m.id], m.name),
       });
       const changeWindow = (mode) => () =>
@@ -418,23 +456,26 @@
         }
       }
       const rows = [];
-      const catalogVersions = new Map(
-        MC.timeline.catalog.flatMap((row) =>
-          row.versions.map((v) => [v.id, v]),
-        ),
-      );
-      const catalogRows = new Map(
-        MC.timeline.catalog.map((row) => [row.id, row]),
-      );
+      const hideSeries = (row) => ({
+        hideLabel: en
+          ? `Hide all models in ${row.family}`
+          : `隐藏 ${row.family} 系列的全部型号`,
+        hide: () =>
+          hide(
+            MC.timeline.bySeries.get(row.id).models.map((m) => m.id),
+            en ? row.family : `${row.family} 系列`,
+          ),
+      });
       const toVersion = (v) => {
         const visible = v.models.filter((m) => MC.timeline.inWindow(m, range));
         if (!visible.length) return null;
-        const original = catalogVersions.get(v.id);
+        const original = MC.timeline.byVersion.get(v.id);
         const anchors = original.models.filter(
           (m) => pass(m) && MC.timeline.inWindow(m, range),
         );
         const dates = anchors.map((m) => m.date).sort();
         const multiple = visible.length > 1;
+        const expanded = multiple && (s.variants || []).includes(v.id);
         const architectures = new Set(visible.map((m) => m.archType));
         const architecture =
           architectures.size === 1 ? visible[0].archType : null;
@@ -458,21 +499,27 @@
           unknown: !architecture,
           reasoning,
           announcedOnly,
-          markerHint: `${v.name} · ${dates.join(" / ")} · ${architecture || "架构未公开或不一致"}${reasoning ? " · 推理" : ""}`,
-          expanded: multiple && (s.variants || []).includes(v.id),
-          expansionState: multiple ? (s.variants || []).includes(v.id) : null,
+          markerHint: `${v.name} · ${dates.join(" / ")} · ${architecture ? visible[0].archLabel : t("架构未公开或不一致", "Unknown or mixed architecture")}${reasoning ? t(" · 推理", " · Reasoning") : ""}`,
+          expanded,
+          expansionState: multiple ? expanded : null,
           expansionTarget: multiple ? v.id : null,
           action: multiple
-            ? `${v.name}：${(s.variants || []).includes(v.id) ? "收起" : "展开"} ${visible.length} 个型号`
-            : `查看 ${visible[0].name} 详情`,
+            ? en
+              ? `${expanded ? "Collapse" : "Expand"} ${modelCount(visible.length)} in ${v.name}`
+              : `${v.name}：${expanded ? "收起" : "展开"} ${visible.length} 个型号`
+            : en
+              ? `View details for ${visible[0].name}`
+              : `查看 ${visible[0].name} 详情`,
           toggle: multiple
             ? () => set({ variants: tog(s.variants || [], v.id), hover: null })
             : open(visible[0].id),
           models: visible.map(chip),
           ...preview(visible, v.name),
           hideLabel: multiple
-            ? `隐藏 ${v.name} 的全部型号`
-            : `隐藏 ${visible[0].name}`,
+            ? en
+              ? `Hide all models in ${v.name}`
+              : `隐藏 ${v.name} 的全部型号`
+            : `${t("隐藏", "Hide")} ${visible[0].name}`,
           hide: () =>
             hide(
               multiple ? original.models.map((m) => m.id) : [visible[0].id],
@@ -553,9 +600,8 @@
             }));
             treeBottom += v.models.length * 56 + 12;
           }
-          const predictions = forecasts
-            .filter((f) => MC.timeline.seriesOf(MC.byId[f.id]).id === row.id)
-            .map((f, i) => {
+          const predictions = (predictionsBySeries.get(row.id) || []).map(
+            (f, i) => {
               const source = versions.find((v) =>
                 v.models.some((m) => m.id === f.id),
               );
@@ -569,7 +615,9 @@
                 : Math.max(8, Math.min(target - 130, x(end) - 268));
               return {
                 ...f,
-                labelTag: f.hasFutureTarget ? "推测" : "推测剩余窗口",
+                labelTag: f.hasFutureTarget
+                  ? t("推测", "Forecast")
+                  : t("推测剩余窗口", "Remaining window"),
                 displayWindow: f.remainingWindow,
                 left,
                 top,
@@ -580,11 +628,18 @@
                 labelWidth,
                 labelLeft: labelLeft - left,
                 connector: `M${source.px},${source.top + 12} V${top} H${left}`,
-                action: `${f.name} 的下一代，${f.status}，剩余窗口 ${f.remainingWindow}，${f.hasFutureTarget ? `参考日期 ${f.target}` : "参考日已过，不给出单日推测"}。历史推测，非厂商预告。查看计算依据`,
-                ...preview([], `${f.name} → 下一代`, { forecast: f }),
+                action: en
+                  ? `Successor to ${f.name}. ${f.status}. Remaining window ${f.remainingWindow}. ${f.hasFutureTarget ? `Median estimate ${f.target}.` : "The median date has passed."} Independent forecast based on past announcements. View calculation.`
+                  : `${f.name} 的下一代，${f.status}，剩余窗口 ${f.remainingWindow}，${f.hasFutureTarget ? `参考日期 ${f.target}` : "参考日已过，不给出单日推测"}。历史推测，非厂商预告。查看计算依据`,
+                ...preview(
+                  [],
+                  `${f.name} → ${t("下一代", "Next generation")}`,
+                  { forecast: f },
+                ),
                 ...forecastLink(f.id),
               };
-            });
+            },
+          );
           const earlier =
             range.mode === "all"
               ? []
@@ -603,32 +658,29 @@
             links: MC.timeline.versionLinks(versions).map(linkPreview),
             forecasts: predictions,
             hasForecasts: predictions.length > 0,
-            forecastNotes: forecastNotes
-              .filter((f) => MC.timeline.seriesOf(MC.byId[f.id]).id === row.id)
-              .map((f) => ({
-                ...f,
-                className: f.overdue ? "forecast-note-overdue" : "",
-                text: `${f.name} · ${f.overdue ? f.reason : `依据不足：${f.reason}`}`,
-                ...forecastLink(f.id),
-              })),
+            forecastNotes: (notesBySeries.get(row.id) || []).map((f) => ({
+              ...f,
+              className: f.overdue ? "forecast-note-overdue" : "",
+              text: `${f.name} · ${f.overdue ? "" : t("依据不足：", "Insufficient data · ")}${f.reason}`,
+              ...forecastLink(f.id),
+            })),
             height:
               treeBottom +
               predictions.length * trackStep +
               (predictions.length ? 12 : 0),
-            hideLabel: `隐藏 ${row.family} 系列的全部型号`,
-            hide: () =>
-              hide(
-                catalogRows.get(row.id).models.map((m) => m.id),
-                `${row.family} 系列`,
-              ),
+            ...hideSeries(row),
             hasHistory: earlier.length > 0,
             historyOpen,
             history: earlier.map(chip),
             historyId: `history-${row.id}`,
             historyLabel: historyOpen
-              ? "收起历史"
-              : `··· 早期 ${earlier.length} 个型号`,
-            historyAction: `${MC.V[vendor].label} ${row.family}：${historyOpen ? "收起历史" : `展开早期 ${earlier.length} 个型号`}`,
+              ? t("收起历史", "Hide history")
+              : en
+                ? `${earlier.length} earlier`
+                : `··· 早期 ${earlier.length} 个型号`,
+            historyAction: en
+              ? `${historyOpen ? "Hide" : "Show"} ${earlier.length} earlier model${earlier.length === 1 ? "" : "s"} in ${MC.V[vendor].label} ${row.family}`
+              : `${MC.V[vendor].label} ${row.family}：${historyOpen ? "收起历史" : `展开早期 ${earlier.length} 个型号`}`,
             toggleHistory: () =>
               set({ history: tog(s.history || [], row.id), hover: null }),
           });
@@ -648,17 +700,12 @@
               (n, row) => n + row.models.length,
               0,
             ),
-            archiveLabel: `${archiveOpen ? "▾" : "▸"} 窗口外系列 ${archived.length} 条`,
+            archiveLabel: `${archiveOpen ? "▾" : "▸"} ${en ? `${archived.length} series outside this range` : `窗口外系列 ${archived.length} 条`}`,
             archivedRows: archived.map((row) => ({
               key: row.id,
               family: row.family,
               models: row.models.map(chip),
-              hideLabel: `隐藏 ${row.family} 系列的全部型号`,
-              hide: () =>
-                hide(
-                  catalogRows.get(row.id).models.map((m) => m.id),
-                  `${row.family} 系列`,
-                ),
+              ...hideSeries(row),
             })),
             toggleArchive: () =>
               set({ archives: tog(s.archives || [], vendor), hover: null }),
@@ -670,9 +717,11 @@
             group: i === 0,
             vendorLabel: MC.V[vendor].label,
             color: MC.V[vendor].color,
-            vendorCount: models.filter((m) => m.vendor === vendor).length,
+            vendorCount: vendorCounts.get(vendor) || 0,
             canFocusVendor: s.vendors.length !== 1 || s.vendors[0] !== vendor,
-            focusLabel: `只看 ${MC.V[vendor].label}`,
+            focusLabel: en
+              ? `Show only ${MC.V[vendor].label}`
+              : `只看 ${MC.V[vendor].label}`,
             focusVendor: () => set({ vendors: [vendor], hover: null }),
           }),
         );
@@ -703,7 +752,7 @@
         all: range.mode === "all",
         rangeLabel:
           range.mode === "all"
-            ? "全部历史"
+            ? t("全部历史", "All time")
             : `${range.startDate} — ${range.endDate}`,
         showRecent: changeWindow("recent"),
         showAll: changeWindow("all"),

@@ -33,7 +33,11 @@ benchmarks:
 highlights:
   - 通过结构化剪枝与知识蒸馏，将 310 亿参数的日英双语模型压缩至 80 亿参数
   - 开放的是预训练权重，未经对话指令微调
+languages:
+  codes: [ja, en]
+  source: "https://huggingface.co/pfnet/plamo-2.1-8b-cpt/blob/main/README.md"
 sources:
   - https://www.preferred.jp/ja/blog/tech/plamo-2-1-8b
+  - "https://huggingface.co/pfnet/plamo-2.1-8b-cpt/blob/main/README.md"
   - https://huggingface.co/pfnet/plamo-2.1-8b-cpt
 verified_at: 2026-12-29

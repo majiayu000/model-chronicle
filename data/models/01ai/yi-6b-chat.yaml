@@ -38,8 +38,12 @@ benchmarks:
     harness: 5-shot，贪心解码后提取答案
 highlights:
 - 基于 Yi-6B 的监督微调对话模型
+languages:
+  codes: [zh, en]
+  source: "https://huggingface.co/01-ai/Yi-VL-6B"
 sources:
 - https://github.com/01-ai/Yi
+- "https://huggingface.co/01-ai/Yi-VL-6B"
 - https://huggingface.co/01-ai/Yi-6B-Chat
 - https://huggingface.co/01-ai/Yi-6B-Chat/blob/main/config.json
 - https://arxiv.org/html/2403.04652v1

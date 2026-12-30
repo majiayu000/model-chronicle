@@ -27,6 +27,9 @@ specs:
 benchmarks: []
 highlights:
   - 将 Aya 的多语言能力扩展到图像理解，支持 23 种语言的视觉问答和描述生成
+languages:
+  codes: [ar, zh, cs, nl, en, fr, de, el, he, hi, id, it, ja, ko, fa, pl, pt, ro, ru, es, tr, uk, vi]
+  source: "https://huggingface.co/CohereLabs/aya-vision-32b"
 sources:
   - https://cohere.com/blog/aya-vision
   - https://huggingface.co/CohereLabs/aya-vision-32b

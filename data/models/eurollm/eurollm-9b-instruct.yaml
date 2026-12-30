@@ -59,6 +59,9 @@ benchmarks:
 highlights:
   - 将多语种解码器扩展到 42 层，在 MareNostrum 5 超级计算机上训练
   - 指令版使用 EuroBlocks，支持跨语言问答、摘要与翻译
+languages:
+  codes: [bg, hr, cs, da, nl, en, et, fi, fr, de, el, hu, ga, it, lv, lt, mt, pl, pt, ro, sk, sl, es, sv, ar, ca, zh, gl, hi, ja, ko, no, ru, tr, uk]
+  source: "https://huggingface.co/utter-project/EuroLLM-9B-Instruct"
 sources:
   - https://huggingface.co/blog/eurollm-team/eurollm-9b
   - https://huggingface.co/utter-project/EuroLLM-9B-Instruct

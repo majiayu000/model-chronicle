@@ -27,6 +27,9 @@ benchmarks: []
 highlights:
   - 从 120B 模型蒸馏后继续训练，原厂长文本评测覆盖到 256K 词元
   - 公开预训练权重，使用前需按具体任务进行微调和安全评估
+languages:
+  codes: [ja, en]
+  source: "https://huggingface.co/pfnet/plamo-3-nict-2604-31b-base"
 sources:
   - https://www.preferred.jp/ja/blog/tech/plamo_3_120b_distillation_cpt
   - https://huggingface.co/pfnet/plamo-3-nict-2604-31b-base

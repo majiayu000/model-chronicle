@@ -52,6 +52,9 @@ highlights:
 - 支持函数调用、JSON 输出和基于所给资料作答
 - AI21 将 jamba-mini-1.5-2024-08 的弃用日期列为 2025 年 5 月 6 日，下载权重需登录并接受条款
 - Azure 和 Bedrock 最多输出 4,096 个 token，AWS 列出的 us-east-1 端点终止日为 2026 年 11 月 26 日
+languages:
+  codes: [en, es, fr, pt, it, nl, de, ar, he]
+  source: "https://docs.ai21.com/docs/jamba-foundation-models"
 sources:
 - https://www.ai21.com/blog/announcing-jamba-model-family/
 - https://huggingface.co/ai21labs/AI21-Jamba-Mini-1.5

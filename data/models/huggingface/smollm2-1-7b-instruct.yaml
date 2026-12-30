@@ -43,6 +43,9 @@ benchmarks:
 highlights:
   - 预训练规模增至 11 万亿个词元，指令版加入函数调用训练
   - 经过监督微调与直接偏好优化，支持改写与摘要
+languages:
+  codes: [en]
+  source: "https://huggingface.co/HuggingFaceTB/SmolLM2-1.7B-Instruct"
 sources:
   - https://huggingface.co/posts/merve/530868300006432
   - https://huggingface.co/HuggingFaceTB/SmolLM2-1.7B-Instruct

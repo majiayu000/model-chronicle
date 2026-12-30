@@ -56,6 +56,9 @@ benchmarks:
 highlights:
   - LFM3 的文本型号，后训练覆盖设备端任务与工具调用，支持 256K token 上下文
   - 默认开启思考，可在对话模板中关闭，官方提示关闭后回答可能不稳定
+languages:
+  codes: [en, ar, zh, fr, de, it, ja, ko, pt, es, vi, th, id, hi, ru, pl]
+  source: "https://huggingface.co/LiquidAI/LFM3-1.7B"
 sources:
   - https://www.liquid.ai/blog/lfm3
   - https://huggingface.co/LiquidAI/LFM3-1.7B

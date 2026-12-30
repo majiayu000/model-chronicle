@@ -39,8 +39,12 @@ benchmarks:
 highlights:
 - 11 月 8 日邀请测试，11 月 23 日开放对话权重
 - 采用监督微调，支持中英双语对话
+languages:
+  codes: [zh, en]
+  source: "https://huggingface.co/01-ai/Yi-VL-6B"
 sources:
 - https://github.com/01-ai/Yi
+- "https://huggingface.co/01-ai/Yi-VL-6B"
 - https://huggingface.co/01-ai/Yi-34B-Chat
 - https://huggingface.co/01-ai/Yi-34B-Chat/blob/main/config.json
 - https://arxiv.org/html/2403.04652v1

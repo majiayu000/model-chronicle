@@ -31,6 +31,9 @@ benchmarks: []
 highlights:
   - 采用混合专家架构，官方称推理上下文约为 200K。
   - 在知识问答、数学推理和代码生成上升级。
+languages:
+  codes: [zh]
+  source: "https://www.sensetime.com/cn/news/51168386"
 sources:
   - https://www.sensetime.com/cn/news/51168386
   - https://www.sensetime.com/en/news/51167731

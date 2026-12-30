@@ -49,6 +49,9 @@ benchmarks:
       reasoning_effort: 开启推理
 highlights:
   - 在 Llama 3.1 8B 基础上训练，支持按任务需要开关推理
+languages:
+  codes: [en, de, fr, it, pt, hi, es, th]
+  source: "https://huggingface.co/nvidia/Llama-3.1-Nemotron-Nano-8B-v1"
 sources:
   - https://huggingface.co/nvidia/Llama-3.1-Nemotron-Nano-8B-v1
   - https://huggingface.co/nvidia/Llama-3.1-Nemotron-Nano-8B-v1/blob/main/config.json

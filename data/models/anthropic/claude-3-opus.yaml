@@ -105,6 +105,9 @@ benchmarks:
 highlights:
   - Claude 3 系列的旗舰型号，可分析照片、图表和技术示意图
   - 常规上下文为 200K，发布时 1M 窗口仅向有特定需求的客户提供
+languages:
+  codes: [es, ja, fr]
+  source: "https://www.anthropic.com/news/claude-3-family"
 sources:
   - https://www.anthropic.com/news/claude-3-family
   - https://platform.claude.com/docs/en/about-claude/model-deprecations

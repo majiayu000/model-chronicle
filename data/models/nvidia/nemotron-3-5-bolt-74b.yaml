@@ -51,6 +51,9 @@ highlights:
   - GPQA Diamond 采用 BF16 结果，24GB 量化版另报 86.43
   - 由 Nemotron 3.5 Super VL 压缩而来，保留 40 层 Mamba、40 层 MoE 和 8 层注意力
   - 各层有 240 至 496 个路由专家，每个 token 选用其中 9 个，另有 1 个共享专家
+languages:
+  codes: [en, de, es, fr, it, ja]
+  source: "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-BF16"
 sources:
   - https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-BF16
   - https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB-GGUF

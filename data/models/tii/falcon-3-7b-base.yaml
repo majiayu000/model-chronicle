@@ -39,6 +39,9 @@ benchmarks:
 highlights:
 - 以 14 万亿个 token 预训练，支持 32K 上下文
 - 支持英语、法语、西班牙语和葡萄牙语
+languages:
+  codes: [en, fr, es, pt]
+  source: "https://huggingface.co/tiiuae/Falcon3-7B-Base"
 sources:
 - https://www.tii.ae/news/falcon-3-uaes-technology-innovation-institute-launches-worlds-most-powerful-small-ai-models
 - https://huggingface.co/blog/falcon3

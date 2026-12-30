@@ -73,6 +73,9 @@ benchmarks:
 highlights:
 - 111B 参数、256K 上下文，可在两张 A100 或 H100 上运行
 - 每三层滑动窗口注意力后接一层全局注意力，开放权重默认配置为 128K
+languages:
+  codes: [ar, zh, cs, nl, en, fr, de, el, he, hi, id, it, ja, ko, fa, pl, pt, ro, ru, es, tr, uk, vi]
+  source: "https://docs.cohere.com/docs/command-a"
 sources:
 - https://docs.cohere.com/changelog/command-a
 - https://docs.cohere.com/docs/command-a

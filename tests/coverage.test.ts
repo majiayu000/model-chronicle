@@ -4,6 +4,13 @@ import { modelSchema } from "../src/lib/schema";
 import { makeModel } from "./fixture";
 
 describe("published data coverage", () => {
+  it("requires model-level evidence for listed languages and permits unknown weights", () => {
+    const model = makeModel({ open_weights: null });
+    const languages = { codes: ["zh", "en"], source: model.sources[0] };
+    expect(modelSchema.safeParse({ ...model, languages }).success).toBe(true);
+    expect(modelSchema.safeParse({ ...model, languages: { ...languages, source: "https://example.com/unlisted" } }).success).toBe(false);
+    expect(modelSchema.safeParse({ ...model, languages: { ...languages, codes: [] } }).success).toBe(false);
+  });
   it("separates missing values from zero and marks outdated verification", () => {
     const model = makeModel({ verified_at: "2026-01-01", dates: { ga: null, announced: "2026-01-01" } });
     const reasons = reviewReasons(model, "2026-09-27");

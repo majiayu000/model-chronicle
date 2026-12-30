@@ -55,6 +55,9 @@ benchmarks:
 highlights:
   - LFM3 系列首个全模态模型，可同时理解视频及其音轨，以文字或语音回复
   - Liquid API 的输入清单列出文字、图片和音频
+languages:
+  codes: [en, ar, zh, fr, de, it, ja, ko, pt, es, vi, th, id, hi, ru, pl]
+  source: "https://huggingface.co/LiquidAI/LFM3-Omni-2B"
 sources:
   - https://www.liquid.ai/blog/lfm3
   - https://huggingface.co/LiquidAI/LFM3-Omni-2B

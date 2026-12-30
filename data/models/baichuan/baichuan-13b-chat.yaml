@@ -32,6 +32,9 @@ benchmarks:
     harness: hendrycks/test，5-shot
 highlights:
 - 与 13B 基座同时开放，面向多轮中英文对话
+languages:
+  codes: [zh, en]
+  source: "https://github.com/baichuan-inc/Baichuan-13B"
 sources:
 - https://github.com/baichuan-inc/Baichuan-13B
 - https://tech.ifeng.com/c/8SgansDKwg5

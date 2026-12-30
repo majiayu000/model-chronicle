@@ -53,8 +53,12 @@ highlights:
   - 基于 3.6 Flash，Google 于 2026 年 10 月 8 日宣布弃用，原 API 请求自动转到 3.8 Flash
   - 首发限时优惠为每百万输入和输出 token 分别 0.75 和 3.75 美元，公告定于 2026 年 12 月 31 日结束
   - 模型卡将知识截止日标为 2026 年 3 月，部分领域的知识仍只到 2025 年 1 月
+languages:
+  codes: [af, sq, am, ar, hy, as, az, eu, be, bn, bs, bg, ca, ceb, zh, co, hr, cs, da, dv, nl, en, eo, et, fil, fi, fr, fy, gl, ka, de, el, gu, ht, ha, haw, he, hi, hmn, hu, is, ig, id, ga, it, ja, jv, kn, kk, km, ko, kri, ku, ky, lo, la, lv, lt, lb, mk, mg, ms, ml, mt, mi, mr, mni, mn, my, ne, no, ny, or, ps, fa, pl, pt, pa, ro, ru, sm, gd, sr, st, sn, sd, si, sk, sl, so, es, su, sw, sv, tg, ta, te, th, tr, uk, ur, ug, uz, vi, cy, xh, yi, yo, zu]
+  source: "https://docs.cloud.google.com/gemini/platform/models/google-models#languages-gemini"
 sources:
   - https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-3-7-flash/
+  - "https://docs.cloud.google.com/gemini/platform/models/google-models#languages-gemini"
   - https://ai.google.dev/gemini-api/docs/models/gemini-3.7-flash
   - https://ai.google.dev/gemini-api/docs/changelog
   - https://aistudio.google.com/docs/deprecations

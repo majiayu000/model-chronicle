@@ -1,4 +1,6 @@
 (async function () {
+  const en = document.documentElement?.lang === "en";
+  const t = (zh, english) => (en ? english : zh);
   const script = document.querySelector("script[data-dataset]");
   const finder = document.getElementById("finder");
   const calculator = document.getElementById("calculator");
@@ -9,11 +11,14 @@
       const status = document.getElementById("copy-status");
       try {
         await navigator.clipboard.writeText(field.value);
-        status.textContent = "引用已复制。";
+        status.textContent = t("引用已复制。", "Citation copied.");
       } catch {
         field.focus();
         field.select();
-        status.textContent = "浏览器未允许自动复制，请复制上方已选中的引用。";
+        status.textContent = t(
+          "浏览器未允许自动复制，请复制上方已选中的引用。",
+          "Clipboard access was denied. Copy the selected citation above.",
+        );
       }
     });
   if (!finder && !calculator) return;
@@ -29,16 +34,18 @@
     const status = document.getElementById(
       finder ? "finder-status" : "estimate",
     );
-    status.textContent =
-      "模型数据加载失败，请刷新重试；仍可通过模型索引查看静态资料。";
+    status.textContent = t(
+      "模型数据加载失败，请刷新重试。仍可通过模型索引查看静态资料。",
+      "Could not load model data. Refresh to try again. You can still browse the model index.",
+    );
     console.error("Catalog data failed", error);
     return;
   }
-  const labels = JSON.parse(
-    document.getElementById("catalog-labels").textContent,
-  );
   const params = new URLSearchParams(location.search);
   if (finder) {
+    const labels = JSON.parse(
+      document.getElementById("catalog-labels").textContent,
+    );
     let selected = models;
     const status = document.getElementById("finder-status");
     const exportButton = document.getElementById("export-selection");
@@ -74,16 +81,23 @@
       clear.hidden = !picks.size;
       picked.replaceChildren(
         picks.size
-          ? "已选 " + picks.size + " / 4"
-          : "可跨次搜索选择 2–4 个型号",
+          ? t("已选 ", "Selected ") + picks.size + " / 4"
+          : t("可跨次搜索选择 2–4 个型号", "Select 2–4 models across searches"),
       );
       for (const id of picks) {
         const remove = document.createElement("button");
         remove.textContent = names.get(id) + " ×";
-        remove.setAttribute("aria-label", "移除 " + names.get(id));
+        remove.setAttribute(
+          "aria-label",
+          t("移除 ", "Remove ") + names.get(id),
+        );
         remove.addEventListener("click", () => {
           togglePick(id);
-          (picked.querySelector("button") || buttons.get(id)).focus({
+          const button = buttons.get(id);
+          (
+            picked.querySelector("button") ||
+            (button.isConnected ? button : finder.elements.namedItem("q"))
+          ).focus({
             preventScroll: true,
           });
         });
@@ -94,18 +108,29 @@
       cost.href = "./calculator.html?cmp=" + ids.join(",");
       compare.href = "../#/compare?cmp=" + ids.join(",");
       compare.textContent = picks.size
-        ? "对比已选型号 →"
+        ? t("对比已选型号 →", "Compare selected models →")
         : selected.length > 4
-          ? "对比前 4 个型号"
-          : "对比这 " + ids.length + " 个型号";
+          ? t("对比前 4 个型号", "Compare the first 4 models")
+          : t(
+              `对比这 ${ids.length} 个型号`,
+              `Compare these ${ids.length} models`,
+            );
     };
     const refreshButtons = () => {
       for (const [id, button] of buttons) {
         const active = picks.has(id);
-        button.hidden = false;
+        if (button.hidden) button.hidden = false;
         button.disabled = !active && picks.size === 4;
+        if (button.getAttribute("aria-pressed") === String(active)) continue;
         button.setAttribute("aria-pressed", String(active));
-        button.textContent = active ? "✓ 已选" : "＋ 对比";
+        button.setAttribute(
+          "aria-label",
+          (active ? t("已选 ", "Selected ") : t("对比 ", "Compare ")) +
+            names.get(id),
+        );
+        button.textContent = active
+          ? t("✓ 已选", "✓ Selected")
+          : t("＋ 对比", "＋ Compare");
       }
     };
     const share = (query) => {
@@ -140,7 +165,20 @@
       if (!field.name) continue;
       const value = params.get(field.name);
       if (field.type === "checkbox") field.checked = value === "1";
-      else if (value !== null) field.value = value;
+      else if (value !== null) {
+        field.value = value;
+        // Keep stale language links narrow even when the catalog no longer lists that language.
+        if (field.name === "language" && value && !field.value) {
+          field.add(
+            new Option(
+              t("语言未收录", "Unlisted language"),
+              value,
+              false,
+              true,
+            ),
+          );
+        }
+      }
     }
     more.open = advanced.some((field) => params.has(field.name));
     const update = () => {
@@ -149,7 +187,9 @@
       );
       const options = Object.fromEntries(query);
       const active = advanced.filter((field) => query.has(field.name)).length;
-      count.textContent = active ? `（已选 ${active} 项）` : "";
+      count.textContent = active
+        ? t(`（已选 ${active} 项）`, ` (${active} active)`)
+        : "";
       const invalidRange =
         options.from && options.to && options.from > options.to;
       const valid = !invalidRange && finder.checkValidity();
@@ -162,10 +202,26 @@
         : [];
       container.replaceChildren(...selected.map((m) => nodes.get(m.id)));
       status.textContent = invalidRange
-        ? "开始日期不能晚于结束日期。"
+        ? t(
+            "开始日期不能晚于结束日期。",
+            "The start date must be on or before the end date.",
+          )
         : !valid
-          ? "请检查筛选条件，token 应为非负整数，价格应为非负数。"
-          : `${selected.length} / ${models.length} 个型号符合条件。${selected.length ? "按规格或价格排序时，该项未核实的型号排在最后。" : "可放宽筛选，未知规格不会被当作满足条件。"}`;
+          ? t(
+              "请检查筛选条件，token 应为非负整数，价格应为非负数。",
+              "Use nonnegative whole numbers for tokens and nonnegative numbers for prices.",
+            )
+          : `${selected.length} / ${models.length}` +
+            t(" 个型号符合条件。", " models match. ") +
+            (selected.length
+              ? t(
+                  "按规格或价格排序时，该项未核实的型号排在最后。",
+                  "When sorting by a specification or price, unverified values come last.",
+                )
+              : t(
+                  "可放宽筛选，未知规格不会被当作满足条件。",
+                  "Try fewer filters. Unknown values do not count as matches.",
+                ));
       exportButton.disabled = selected.length === 0;
       copyButton.disabled = !valid;
       share(query);
@@ -174,14 +230,21 @@
       const url = location.href;
       try {
         await navigator.clipboard.writeText(url);
-        if (location.href === url) shareStatus.textContent = "筛选链接已复制。";
+        if (location.href === url)
+          shareStatus.textContent = t(
+            "筛选链接已复制。",
+            "Filter link copied.",
+          );
       } catch {
         if (location.href !== url) return;
         link.value = url;
         link.hidden = false;
         link.focus();
         link.select();
-        shareStatus.textContent = "请手动复制已选中的链接。";
+        shareStatus.textContent = t(
+          "请手动复制已选中的链接。",
+          "Copy the selected link manually.",
+        );
       }
     });
     finder.addEventListener("submit", (e) => e.preventDefault());
@@ -197,6 +260,15 @@
     const priceSelect = calculator.elements.namedItem("price");
     const output = document.getElementById("estimate");
     const basis = document.getElementById("price-basis");
+    const appendReview = (container, model) => {
+      if (!model?.review) return;
+      const note = document.createElement("p");
+      note.className = "review";
+      note.textContent =
+        t("复核说明 · ", "Review note · ") +
+        t(model.review.zh, model.review.en);
+      container.append(note);
+    };
     const usageNames = ["input", "output", "requests"];
     for (const name of usageNames)
       if (params.has(name))
@@ -209,14 +281,20 @@
     const exceedsLimit = ({ specs }, [input, output]) =>
       (specs.context_window != null && input + output > specs.context_window) ||
       (specs.max_output != null && output > specs.max_output);
-    const warning = "这组用量超过已记录的上下文或输出上限，金额仅作算术参考。";
+    const warning = t(
+      "这组用量超过已记录的上下文或输出上限，金额仅作算术参考。",
+      "This usage exceeds the recorded context or output limit. The calculated cost may not reflect a valid request.",
+    );
     const money = (total) => {
       const precision =
         total > 0 && total < 1e-6
           ? { maximumSignificantDigits: 6 }
           : { minimumFractionDigits: 2, maximumFractionDigits: 6 };
       return total == null
-        ? "请输入有效的非负整数用量。"
+        ? t(
+            "请输入有效的非负整数用量。",
+            "Enter nonnegative whole numbers for usage.",
+          )
         : "$" + total.toLocaleString("en-US", precision) + " USD";
     };
     if (params.has("cmp")) {
@@ -231,16 +309,20 @@
         new Set(ids).size !== ids.length ||
         selected.some((m) => !m)
       ) {
-        output.textContent =
-          "比较链接中的型号有误，请重新选择 2–4 个不同的型号。";
+        output.textContent = t(
+          "比较链接中的型号有误，请重新选择 2–4 个不同的型号。",
+          "Invalid comparison link. Select 2–4 different models.",
+        );
         return;
       }
       const board = document.getElementById("price-comparison");
       const edit = document.getElementById("edit-shortlist");
       edit.href = "./finder.html?cmp=" + ids.join(",");
-      edit.textContent = "重新选取型号";
-      basis.textContent =
-        "每款按相同用量计算，单价为美元 / 百万 token。观测日期可能不同。点击金额查看依据。";
+      edit.textContent = t("重新选取型号", "Change models");
+      basis.textContent = t(
+        "每款按相同用量计算，单价为美元 / 百万 token。观测日期可能不同。点击金额查看依据。",
+        "All models use the same token counts and requests. Rates are in USD per million tokens. Observation dates may differ. Select an amount to see the calculation.",
+      );
       const element = (tag, text) => {
         const node = document.createElement(tag);
         node.textContent = text;
@@ -252,7 +334,10 @@
         const valid =
           calculator.checkValidity() && values.every(Number.isSafeInteger);
         output.textContent = valid
-          ? selected.length + " 款型号的费用对比"
+          ? t(
+              `${selected.length} 款型号的费用对比`,
+              `Cost comparison for ${selected.length} models`,
+            )
           : money(null);
         board.replaceChildren();
         if (valid)
@@ -267,17 +352,25 @@
             const launch = prices.find((p) => p.key === "launch");
             const latest = prices.filter((p) => p.key !== "launch").at(-1);
             for (const [title, p] of [
-              ["发布价", launch],
-              ["最近观测价", latest],
+              [t("发布价", "Launch price"), launch],
+              [t("最近观测价", "Latest observed price"), latest],
             ]) {
               const cell = document.createElement("div");
               cell.append(element("small", title));
-              if (!p) cell.append(element("span", "暂无完整价格"));
+              if (!p)
+                cell.append(
+                  element(
+                    "span",
+                    t("暂无完整价格", "Complete pricing unavailable"),
+                  ),
+                );
               else {
                 const total = T.estimate(p, ...values);
                 const link = element(
                   "a",
-                  total == null ? "超出试算范围" : money(total),
+                  total == null
+                    ? t("超出试算范围", "Outside calculation range")
+                    : money(total),
                 );
                 link.href =
                   "./calculator.html?model=" +
@@ -293,7 +386,7 @@
                     title +
                     " " +
                     link.textContent +
-                    "，查看试算依据",
+                    t("，查看试算依据", ", view calculation"),
                 );
                 const date = p.observed_at || m.dates.ga || m.dates.announced;
                 const source = element("a", date + " ↗");
@@ -301,16 +394,13 @@
                   p.key === "launch" ? "./" + m.id + ".html#sources" : p.source;
                 source.setAttribute(
                   "aria-label",
-                  m.name + " " + title + " " + date + " 来源",
+                  m.name + " " + title + " " + date + t(" 来源", " source"),
                 );
                 cell.append(
                   link,
                   element(
                     "small",
-                    "输入 $" +
-                      p.input_per_mtok +
-                      " / 输出 $" +
-                      p.output_per_mtok,
+                    `${t("输入", "Input")} $${p.input_per_mtok} / ${t("输出", "output")} $${p.output_per_mtok}`,
                   ),
                   source,
                 );
@@ -318,11 +408,16 @@
               }
               article.append(cell);
             }
+            appendReview(article, m);
             if (exceedsLimit(m, values)) article.append(element("p", warning));
             board.append(article);
           }
         query.set("cmp", ids.join(","));
-        history.replaceState({}, "", location.pathname + "?" + query);
+        history.replaceState(
+          {},
+          "",
+          location.pathname + "?" + query + (location.hash || ""),
+        );
       };
       calculator.addEventListener("input", updateBatch);
       updateBatch();
@@ -334,19 +429,29 @@
     modelSelect.replaceChildren(
       ...available.map((m) => new Option(m.name, m.id)),
     );
-    if (!available.length) {
-      output.textContent = "暂无可试算的价格资料。";
-      return;
-    }
     const requestedModel = params.get("model");
     const requestedPrice = params.get("price");
     const model = models.find((m) => m.id === requestedModel);
+    if (!available.length) {
+      output.textContent = t(
+        "暂无可试算的价格资料。",
+        "No prices are available for estimates.",
+      );
+      appendReview(basis, model);
+      return;
+    }
     const modelPrompt = model
-      ? `${model.name} 暂无可试算的价格资料`
+      ? t(
+          `${model.name} 暂无可试算的价格资料`,
+          `No prices are available for ${model.name}`,
+        )
       : requestedModel === null
-        ? "请先选择型号"
-        : "链接中的型号不可试算";
-    const pricePrompt = "链接中的价格依据不可用";
+        ? t("请先选择型号", "Choose a model first")
+        : t("链接中的型号不可试算", "The linked model is unavailable");
+    const pricePrompt = t(
+      "链接中的价格依据不可用",
+      "The linked price is unavailable",
+    );
     const showPrompt = (select, label) => {
       const option = new Option(label, "");
       option.disabled = true;
@@ -378,11 +483,17 @@
       if (!p) {
         // Leave the original link intact until a new model/price is selected.
         output.textContent = modelSelect.value
-          ? pricePrompt + "，请重新选择价格依据。"
+          ? pricePrompt +
+            t("，请重新选择价格依据。", ". Select another price basis.")
           : requestedModel === null
-            ? "请选择要试算的型号。"
-            : modelPrompt + "，请选择其他可试算的型号。";
+            ? t("请选择要试算的型号。", "Select a model to estimate its cost.")
+            : modelPrompt +
+              t(
+                "，请选择其他可试算的型号。",
+                ". Choose another model with pricing.",
+              );
         basis.replaceChildren();
+        appendReview(basis, selectedModel || model);
         return;
       }
       const values = usage();
@@ -393,21 +504,36 @@
       output.textContent = money(total);
       basis.replaceChildren(
         document.createTextNode(
-          `${p.label}；输入 $${p.input_per_mtok} / 输出 $${p.output_per_mtok} 每百万 token。${p.note || ""} 来源：`,
+          t(
+            `${p.label} · 输入 $${p.input_per_mtok} / 输出 $${p.output_per_mtok} 每百万 token。${p.note || ""} 来源`,
+            `${p.label} · Input $${p.input_per_mtok} / output $${p.output_per_mtok} per million tokens. ${p.note || ""} Sources`,
+          ),
         ),
       );
       p.sources.forEach((url, i) => {
         const a = document.createElement("a");
         a.href = url;
         a.textContent = ` ${i + 1} `;
+        a.setAttribute(
+          "aria-label",
+          t(
+            `${selectedModel.name} 价格来源 ${i + 1}`,
+            `${selectedModel.name} price source ${i + 1}`,
+          ),
+        );
         a.target = "_blank";
         a.rel = "noopener noreferrer";
         basis.append(a);
       });
       if (total != null && exceedsLimit(selectedModel, values))
         basis.append(document.createTextNode(" " + warning));
+      appendReview(basis, selectedModel);
       const query = new URLSearchParams(new FormData(calculator));
-      history.replaceState({}, "", `${location.pathname}?${query}`);
+      history.replaceState(
+        {},
+        "",
+        `${location.pathname}?${query}${location.hash || ""}`,
+      );
     };
     setPrices();
     if (requestedPrice !== null && choices.length) {

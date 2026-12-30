@@ -47,6 +47,9 @@ highlights:
   - 沿用 3.8B 稠密架构和分组查询注意力
   - 最大输出取自 Azure 托管端点的文本输出上限，自部署时以具体推理配置为准
   - Foundry 计划于 2027 年 1 月 17 日停用该托管端点，建议转到 Managed Compute 的 microsoft--phi-4，自部署权重不受影响
+languages:
+  codes: [en]
+  source: "https://huggingface.co/microsoft/Phi-4-mini-reasoning"
 sources:
   - https://azure.microsoft.com/en-us/blog/one-year-of-phi-small-language-models-making-big-leaps-in-ai/
   - https://huggingface.co/microsoft/Phi-4-mini-reasoning

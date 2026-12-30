@@ -51,6 +51,9 @@ benchmarks:
 highlights:
   - 采用 SlimMoE 对 Phi-3.5-MoE 进行结构化压缩和蒸馏，每个 token 激活 2.4B 参数
   - 保留 16 个专家，支持 4K 上下文的通用文本对话
+languages:
+  codes: [en]
+  source: "https://huggingface.co/microsoft/Phi-mini-MoE-instruct"
 sources:
   - https://www.microsoft.com/en-us/research/publication/slimmoe-structured-compression-of-large-moe-models-via-expert-slimming-and-distillation/
   - https://huggingface.co/microsoft/Phi-mini-MoE-instruct

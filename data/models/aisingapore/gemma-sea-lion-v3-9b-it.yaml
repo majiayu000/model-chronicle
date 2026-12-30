@@ -35,8 +35,12 @@ arch:
 benchmarks: []
 highlights:
   - 基于 Gemma 2 9B，使用 2,000 亿个东南亚语言 token 继续预训练，再做指令微调和模型合并
+languages:
+  codes: [my, zh, en, fil, id, km, lo, ms, ta, th, vi]
+  source: "https://docs.sea-lion.ai/models/sea-lion-v3/gemma-sea-lion-v3-9b"
 sources:
   - https://sea-lion.ai/blog/sea-lion-v3-2/
+  - "https://docs.sea-lion.ai/models/sea-lion-v3/gemma-sea-lion-v3-9b"
   - https://huggingface.co/aisingapore/Gemma-SEA-LION-v3-9B-IT
   - https://huggingface.co/aisingapore/Gemma-SEA-LION-v3-9B-IT/blob/main/config.json
   - https://docs.sea-lion.ai/models/sea-lion-v3

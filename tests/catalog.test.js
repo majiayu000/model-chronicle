@@ -1,15 +1,50 @@
 import { readFileSync } from "node:fs";
 import { createContext, runInContext } from "node:vm";
 import { describe, expect, it } from "vitest";
+import { generationTable, vendorName } from "../scripts/build-discovery";
 import { makeModel } from "./fixture";
 
 const records = JSON.parse(readFileSync(new URL("../src/generated/models.json", import.meta.url), "utf8"));
-function load() {
-  const window = { __CHRONICLE_MODELS__: records, scrollTo() {} };
+function load(lang, models = records) {
+  const window = { __CHRONICLE_MODELS__: models, scrollTo() {} };
   const context = createContext({ window, URL, URLSearchParams });
+  if (lang) context.document = { documentElement: { lang } };
   for (const file of ["catalog-tools.js", "chronicle.js", "chronicle-vm.js", "chronicle-route.js", "chronicle-ext.js", "chronicle-ext2.js"]) runInContext(readFileSync(new URL(`../public/graph-v2/${file}`, import.meta.url), "utf8"), context);
-  return { mc: window.MC, tools: window.MCCatalog };
+  return { mc: window.MC, tools: window.MCCatalog, context };
 }
+
+it("pages the time axis without narrowing exports or losing late shared rows", () => {
+  const { mc, context } = load();
+  mc.today = "2026-09-30";
+  context.DCLogic = class {};
+  context.React = { Component: class {}, createElement() {} };
+  for (const file of ["chronicle-timeline.js", "chronicle-visibility.js", "chronicle-forecast.js", "chronicle-inspect.js"])
+    runInContext(readFileSync(new URL(`../public/graph-v2/${file}`, import.meta.url), "utf8"), context);
+  runInContext(readFileSync(new URL("../src/design/application.js", import.meta.url), "utf8") + "\nwindow.App = Component;", context);
+  const render = (state = {}) => {
+    const app = new context.window.App();
+    app.props = {};
+    app.state = { ...mc.initState(), ready: true, ...state };
+    return app.renderVals();
+  };
+  const full = mc.vm(mc.initState(), () => {}), first = render();
+  expect(first.tl.rows.length).toBeLessThan(full.tl.rows.length);
+  expect(first.tl.moreRows).toBeTruthy();
+  expect(first.exportModels.map(m => m.id)).toEqual(full.exportModels.map(m => m.id));
+  expect(first.shown).toBe(full.shown);
+  const late = full.tl.rows.findLast(r => r.hasHistory);
+  const archived = full.tl.rows.findLast(r => r.archive);
+  const grouped = full.tl.rows.flatMap(r => r.versions || []).findLast(v => v.n > 1);
+  for (const [field, id, expanded] of [
+    ["history", late.key, r => r.historyOpen],
+    ["archives", archived.key.slice("archive-".length), r => r.archiveOpen],
+    ["variants", grouped.key, r => r.versions?.some(v => v.expanded)],
+  ]) {
+    const hash = mc.route.serialize({ ...mc.initState(), [field]: [id] });
+    const page = render(mc.route.parse(hash));
+    expect(page.tl.rows.some(expanded)).toBe(true);
+  }
+});
 
 describe("catalog search and tools", () => {
   it("reveals the initialized interface and removes the loading indicator only when ready", () => {
@@ -33,17 +68,47 @@ describe("catalog search and tools", () => {
   });
   it("normalizes spelling, prioritizes exact models, and exposes all results", () => {
     const { mc } = load();
-    const search = (q, extra = {}) => mc.ext2({ ...mc.initState(), q, ...extra }, () => {}).pal;
+    const search = (q, extra = {}) => mc.ext2({ ...mc.initState(), pal: true, q, ...extra }, () => {}).pal;
     expect(search("gpt 4o").hits[0].name).toBe("GPT-4o");
     expect(search("千问").count).toBe(records.filter(m => m.vendor === "qwen").length);
     expect(search("千问").hits).toHaveLength(8);
     expect(search("千问").hasMore).toBe(true);
     expect(search("千问", { searchAll: true }).hits).toHaveLength(search("千问").count);
   });
+  it("preserves a full translated model query and comparison group across editions", () => {
+    const english = JSON.parse(readFileSync(new URL("../src/generated/models.en.json", import.meta.url), "utf8"));
+    const { tools } = load();
+    for (const list of [records, english]) {
+      for (const query of ["讯飞星火 X2 Flash", "iFLYTEK Spark X2 Flash"]) {
+        expect(tools.search(list, query).map(m => m.id)).toEqual(["spark-x2-flash"]);
+      }
+    }
+    const item = english.flatMap(m => m.benchmarks).find(b => b.comparison_key);
+    const { mc } = load("en", english);
+    const key = { [item.name]: item.comparison_key };
+    const state = mc.route.parse("#/trends?" + new URLSearchParams({ groups: JSON.stringify(key) }));
+    expect(state.groups[item.name]).toBe(item.comparison_group);
+    expect(JSON.parse(new URLSearchParams(mc.route.serialize(state).split("?")[1]).get("groups"))).toEqual(key);
+  });
+
+  it("keeps disputed fields out of hard filters while retaining verified neighboring facts", () => {
+    const { tools } = load();
+    const matches = (id, options) => tools.filter(records.filter(m => m.id === id), options).length;
+    expect(matches("seed-1-8", { output: "80000" })).toBe(0);
+    expect(matches("hunyuan-a13b", { output: "32000" })).toBe(0);
+    expect(matches("hunyuan-a13b", { context: "262144" })).toBe(1);
+    expect(matches("gpt-5-3-instant", { reasoning: "1" })).toBe(0);
+    expect(matches("gpt-5-3-instant", { modality: "pdf" })).toBe(1);
+    expect(matches("gpt-5-5-instant", { modality: "pdf" })).toBe(0);
+    expect(matches("gpt-5-5-instant", { modality: "image" })).toBe(1);
+    expect(matches("llama-3-3-8b", { open: "1" })).toBe(0);
+    expect(matches("spark-x2-flash", { exclude: "1" })).toBe(1);
+  });
+
   it("finds canonical vendor IDs alongside translated labels in the finder and palette", () => {
     const { tools, mc } = load();
     const labels = { zhipu: "Z.ai / 智谱", moonshot: "Kimi / 月之暗面" };
-    const search = q => mc.ext2({ ...mc.initState(), q, searchAll: true }, () => {}).pal.hits;
+    const search = q => mc.ext2({ ...mc.initState(), pal: true, q, searchAll: true }, () => {}).pal.hits;
     for (const [vendor, queries] of [["zhipu", ["Zhi Pu", "智谱", "Z.ai"]], ["moonshot", ["moonshot", "Kimi"]]]) {
       const expected = records.filter(m => m.vendor === vendor);
       expect(expected.length).toBeGreaterThan(0);
@@ -57,7 +122,7 @@ describe("catalog search and tools", () => {
 
   it("opens the keyboard-selected search result and ignores composition Enter", () => {
     const { mc } = load();
-    let state = { ...mc.initState(), q: "gpt 4o" };
+    let state = { ...mc.initState(), pal: true, q: "gpt 4o" };
     const set = patch => { state = { ...state, ...patch }; };
     mc.ext2(state, set).pal.onKey({ key: "ArrowDown", preventDefault() {} });
     expect(state.searchIndex).toBe(1);
@@ -113,6 +178,51 @@ describe("catalog search and tools", () => {
     const actualPdf = records.filter(model => model.specs.modalities_in.includes("pdf"));
     expect(actualPdf.length).toBeGreaterThan(0);
     expect(tools.filter(records, { modality: "pdf" })).toEqual(actualPdf);
+  });
+
+  it("filters only vendor-listed languages independently of the interface and other criteria", () => {
+    const chinese = makeModel({
+      id: "chinese", open_weights: true,
+      languages: { codes: ["en", "zh"], source: "https://example.com/languages" },
+    });
+    const english = makeModel({
+      id: "english", open_weights: null, languages: { codes: ["en"], source: "https://example.com/en" },
+    });
+    const unknown = makeModel({ name: "English and Chinese", highlights: ["Supports multilingual prompts"] });
+    const models = [unknown, chinese, english];
+    for (const lang of ["zh-CN", "en"]) {
+      const { tools } = load(lang);
+      expect(tools.filter(models, { language: "" })).toEqual(models);
+      expect(tools.filter(models, { language: "zh" })).toEqual([chinese]);
+      expect(tools.filter(models, { language: "en" })).toEqual([chinese, english]);
+      expect(tools.filter(models, { language: "en", open: "1" })).toEqual([chinese]);
+      expect(tools.filter(models, { language: "ja" })).toEqual([]);
+      expect(tools.filter(models, { language: "en", modality: "audio" })).toEqual([]);
+    }
+  });
+
+  it("keeps unknown evidence distinct from false across generation tables and exports", () => {
+    const reviewed = makeModel({
+      open_weights: null, specs: { modalities_in: [], modalities_out: [] },
+      languages: { codes: ["zh", "de"], source: "https://example.com/languages" },
+      review: { zh: "仅有公告", en: "Announcement <only>" },
+    });
+    const en = generationTable([reviewed], true);
+    expect(en).toContain("Chinese, German");
+    expect(en).toContain("Announcement &lt;only&gt;");
+    expect(en).not.toMatch(/[\p{Script=Han}]/u);
+    for (const label of ["Open weights", "Reasoning", "Input types", "Output types"]) {
+      expect(en).toContain(`${label}</th><td>Unverified</td>`);
+    }
+    expect(generationTable([reviewed])).toContain("仅有公告");
+    expect(generationTable([makeModel()])).toContain("开放权重</th><td>否</td>");
+    expect(vendorName("qwen", true)).toContain("Qwen");
+    expect(vendorName("qwen")).toContain("通义千问");
+    const csv = load("en").tools.csv([reviewed]);
+    expect(csv).toContain('"languages","language_source","review"');
+    expect(csv).toContain('"zh | de","https://example.com/languages","Announcement <only>"');
+    expect(csv).not.toContain('"false"');
+    expect(load().tools.csv([reviewed])).toContain("仅有公告");
   });
 
   it("combines inclusive output, launch price, reasoning and existing filters without using historical prices", () => {
@@ -172,7 +282,7 @@ describe("catalog search and tools", () => {
     const [head, ...rows] = tools.csv(tools.filter(models, { sort: "outputPrice" })).split("\r\n");
     expect(head).toContain('"modalities_in","open_weights","reasoning","deprecated","retired"');
     expect(rows.map(row => row.split('"')[1])).toEqual(["second", "first", "unknown"]);
-    expect(rows[2]).toMatch(/"false","","",""$/);
+    expect(rows[2]).toMatch(/"false","","","","text","","",""$/);
   });
 
   it("calculates explicit usage without inventing missing prices", () => {

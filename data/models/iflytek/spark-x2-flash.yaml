@@ -10,8 +10,8 @@ reasoning: true
 dates:
   announced: 2026-04-29
   ga: 2026-04-29
-  deprecated: 2026-12-11
-  retired: 2026-12-16
+  deprecated: null
+  retired: null
 specs:
   context_window: 262144
   max_output: 262144
@@ -25,11 +25,17 @@ specs:
     input_per_mtok: null
     output_per_mtok: null
 benchmarks: []
+review:
+  zh: xsparkx2flash 的下线计划因渠道而异。星辰 MaaS 在 2026 年 12 月 11 日公告中列出 12 月 16 日，Token Plan 团队版列出 12 月 31 日。实际执行情况未核实。
+  en: For xsparkx2flash, the Dec 11, 2026 Xingchen MaaS notice scheduled retirement for Dec 16. Token Plan Team lists Dec 31. Neither shutdown has been confirmed.
 highlights:
-- 共有 30B 参数，每个 token 激活 3B。发布时同步开放 API，面向智能体和编程任务
+- 共有 30B 参数，新浪转载的讯飞演示稿标注每个 token 激活 3B。发布时同步开放 API，面向智能体和编程任务
 - 思考模式可开启、关闭或自动选择。开放平台的 256K 窗口由输入和输出共享
-- 星辰 MaaS 专项公告将 xsparkx2flash 的下线日定为 12 月 16 日，Token Plan 团队版另标 12 月 31 日
 sources:
+- https://disc.static.szse.cn/download/disc/disk03/finalpage/2026-07-15/19f75dad-75b8-4c41-b297-13da10b66f8e.PDF#page=2
+- https://disc.static.szse.cn/disc/disk03/finalpage/2026-08-21/96392fda-b44a-43a9-9587-02f277a34e67.PDF#page=10
+- https://disc.static.szse.cn/disc/disk03/finalpage/2026-08-21/96392fda-b44a-43a9-9587-02f277a34e67.PDF#page=25
+- https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12291249&stockid=002230
 - https://static.cninfo.com.cn/finalpage/2026-08-21/1225485550.PDF
 - https://maas.xfyun.cn/document/guide/0%E3%80%81%E5%85%AC%E5%91%8A/0.7%20%E8%80%81%E6%97%A7%E6%A8%A1%E5%9E%8B%E4%B8%8B%E7%BA%BF%E9%80%9A%E7%9F%A5%EF%BC%88261216%EF%BC%89.html
 - https://static.cninfo.com.cn/finalpage/2026-04-29/1225268686.PDF

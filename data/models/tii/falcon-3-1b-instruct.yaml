@@ -79,8 +79,12 @@ highlights:
   - 采用剪枝和知识蒸馏，使用约 800 亿个 token 恢复模型能力，支持 8K 上下文
   - 支持英语、法语、西班牙语和葡萄牙语对话
   - 后训练使用 120 万条样本，涵盖对话、编程和函数调用
+languages:
+  codes: [en, fr, es, pt]
+  source: "https://huggingface.co/tiiuae/Falcon3-1B-Instruct/blob/main/README.md"
 sources:
   - https://www.tii.ae/news/falcon-3-uaes-technology-innovation-institute-launches-worlds-most-powerful-small-ai-models
+  - "https://huggingface.co/tiiuae/Falcon3-1B-Instruct/blob/main/README.md"
   - https://huggingface.co/blog/falcon3
   - https://huggingface.co/tiiuae/Falcon3-1B-Instruct
   - https://huggingface.co/tiiuae/Falcon3-1B-Instruct/blob/main/config.json

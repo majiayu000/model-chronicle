@@ -43,6 +43,9 @@ benchmarks:
 highlights:
   - 在 4 万亿个词元上预训练，加入筛选后的网页和代码数据
   - 经过监督微调与直接偏好优化，支持改写与摘要
+languages:
+  codes: [en]
+  source: "https://huggingface.co/HuggingFaceTB/SmolLM2-360M-Instruct"
 sources:
   - https://huggingface.co/posts/merve/530868300006432
   - https://huggingface.co/HuggingFaceTB/SmolLM2-360M-Instruct

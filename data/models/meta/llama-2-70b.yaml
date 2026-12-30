@@ -50,6 +50,9 @@ highlights:
   - 可免费用于研究与商业用途
   - 预训练数据 2 万亿 token，70B 引入 GQA
   - 新增经 SFT 与 RLHF 对齐的 Llama-2-Chat 对话版
+languages:
+  codes: [en]
+  source: "https://github.com/meta-llama/llama/blob/main/MODEL_CARD.md"
 sources:
   - https://ai.meta.com/blog/llama-2/
   - https://github.com/meta-llama/llama/blob/main/MODEL_CARD.md

@@ -36,6 +36,9 @@ benchmarks: []
 highlights:
   - 3.7B 稠密模型，支持 512K 上下文，英语与阿拉伯语可分别设置思考模式的采样参数
   - 基于 K2 Horizon，支持阿拉伯语与英语的思考模式
+languages:
+  codes: [ar, en]
+  source: "https://huggingface.co/inception42/Jais-3-3.7B"
 sources:
   - https://mbzuai.ac.ae/news-events/news/mbzuais-institute-foundation-models-inception42-launch-jais-3-arabic-native-ai/
   - https://huggingface.co/inception42/Jais-3-3.7B

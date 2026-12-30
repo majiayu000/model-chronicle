@@ -48,6 +48,9 @@ benchmarks:
 highlights:
   - 开放韩英双语指令模型权重，预训练使用 8 万亿个词元
   - 后训练结合监督微调和直接偏好优化
+languages:
+  codes: [en, ko]
+  source: "https://github.com/LG-AI-EXAONE/EXAONE-3.0"
 sources:
   - https://github.com/LG-AI-EXAONE/EXAONE-3.0
   - https://huggingface.co/LGAI-EXAONE/EXAONE-3.0-7.8B-Instruct

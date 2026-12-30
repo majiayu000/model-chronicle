@@ -27,6 +27,9 @@ benchmarks: []
 highlights:
   - 韩英双语模型，可用于对话、摘要和翻译
   - 同系列的多模态模型支持图文双向生成，企业可按需选择语言或多模态版本
+languages:
+  codes: [ko, en]
+  source: "https://www.lg.co.kr/media/release/26532"
 sources:
   - https://www.lg.co.kr/media/release/26532
 verified_at: 2026-12-29

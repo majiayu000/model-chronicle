@@ -54,6 +54,9 @@ benchmarks:
     reasoning_effort: 温度 0.6，top_p 0.95，评测最多生成 32,768 个 token
 highlights:
 - 使用长思维链解决数学和编程问题，公开从监督微调到强化学习的权重
+languages:
+  codes: [en]
+  source: "https://huggingface.co/allenai/Olmo-3-7B-Think"
 sources:
 - https://allenai.org/blog/olmo3
 - https://huggingface.co/allenai/Olmo-3-7B-Think

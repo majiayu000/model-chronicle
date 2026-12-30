@@ -28,6 +28,9 @@ benchmarks: []
 highlights:
   - 可开关思考并控制推理预算，支持 23 种语言
   - 支持多步工具调用、检索增强生成和复杂问题求解
+languages:
+  codes: [en]
+  source: "https://docs.cohere.com/changelog/2025-08-21-command-a-reasoning"
 sources:
   - https://docs.cohere.com/changelog/2025-08-21-command-a-reasoning
   - https://huggingface.co/CohereLabs/command-a-reasoning-08-2025

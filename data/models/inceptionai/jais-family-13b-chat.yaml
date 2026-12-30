@@ -40,8 +40,12 @@ benchmarks:
       harness: LM-harness，零样本
 highlights:
   - 新版 13B 使用 4,800 亿个 token 预训练，更新了阿拉伯语和英语的指令数据
+languages:
+  codes: [ar, en]
+  source: "https://huggingface.co/inception42/jais-adapted-13b-chat"
 sources:
   - https://inception42.ai/news/Jais-70B-Launch
+  - "https://huggingface.co/inception42/jais-adapted-13b-chat"
   - https://huggingface.co/inception42/jais-family-13b-chat
   - https://huggingface.co/inception42/jais-family-13b-chat/blob/main/config.json
 verified_at: 2026-12-29

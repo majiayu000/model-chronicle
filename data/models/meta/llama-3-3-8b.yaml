@@ -5,7 +5,7 @@ family: llama
 tier: small
 generation: "3.3"
 predecessor: null
-open_weights: false
+open_weights: null
 dates:
   announced: 2025-04-29
   ga: null
@@ -14,16 +14,17 @@ dates:
 specs:
   context_window: null
   max_output: null
-  modalities_in:
-    - text
-  modalities_out:
-    - text
+  modalities_in: []
+  modalities_out: []
   knowledge_cutoff: null
   params_b: 8
   pricing:
     input_per_mtok: null
     output_per_mtok: null
 benchmarks: []
+review:
+  zh: Meta 只确认在限量 API 预览中提供 8B 版微调与评估。输入输出类型及权重开放情况未核实。
+  en: Meta confirmed fine-tuning and evaluation for the 8B model in a limited API preview. Supported input and output types remain unknown, as does the availability of weights.
 highlights:
   - 在 Llama API 限量预览中提供微调与评估
 sources:

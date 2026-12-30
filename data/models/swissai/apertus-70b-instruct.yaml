@@ -50,6 +50,9 @@ benchmarks:
 highlights:
   - 由苏黎世联邦理工学院、洛桑联邦理工学院和瑞士国家超级计算中心合作开发
   - 在 15 万亿个词元上预训练，语料覆盖超过 1000 种语言，采用 xIELU 激活函数
+languages:
+  codes: [gsw, rm]
+  source: "https://ethz.ch/en/news-and-events/eth-news/news/2025/09/press-release-apertus-a-fully-open-transparent-multilingual-language-model.html"
 sources:
   - https://ethz.ch/en/news-and-events/eth-news/news/2025/09/press-release-apertus-a-fully-open-transparent-multilingual-language-model.html
   - https://huggingface.co/swiss-ai/Apertus-70B-Instruct-2509

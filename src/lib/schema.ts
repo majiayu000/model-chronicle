@@ -48,7 +48,12 @@ export const modelSchema = z
     // 保留未加引号的数字版本，但不能把缺值或结构化数据转成展示文本。
     generation: z.union([z.string().regex(/\S/, "代号不能为空白"), z.number()]).transform(String),
     predecessor: z.string().nullable(),
-    open_weights: z.boolean(),
+    open_weights: z.boolean().nullable(),
+    languages: z.strictObject({
+      codes: z.array(z.string().regex(/^[a-z]{2,3}$/)).min(1),
+      source: sourceUrl,
+    }).optional(),
+    review: z.strictObject({ zh: z.string().min(1), en: z.string().min(1) }).optional(),
     arch: architecture.nullable().optional(),
     reasoning: z.boolean().optional(),
     dates: z.strictObject({
@@ -110,6 +115,10 @@ export const modelSchema = z
   .refine((m) => m.dates.announced !== null || m.dates.ga !== null, {
     message: "announced 和 ga 至少要有一个",
     path: ["dates"],
+  })
+  .refine((m) => !m.languages || m.sources.includes(m.languages.source), {
+    message: "语言支持的依据必须列在 sources 中",
+    path: ["languages", "source"],
   })
   .refine((m) => !m.arch || m.sources.includes(m.arch.source), {
     message: "架构来源必须列在 sources 中",

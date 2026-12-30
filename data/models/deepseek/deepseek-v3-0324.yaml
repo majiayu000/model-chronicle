@@ -71,8 +71,12 @@ benchmarks:
 highlights:
   - 3 月 24 日更新 deepseek-chat，3 月 25 日另发公告，模型权重改用 MIT 许可
   - 沿用 V3 架构，改进推理、前端代码生成、中文写作与函数调用
+languages:
+  codes: [zh]
+  source: "https://api-docs.deepseek.com/zh-cn/updates/"
 sources:
   - https://api-docs.deepseek.com/updates/
+  - "https://api-docs.deepseek.com/zh-cn/updates/"
   - https://api-docs.deepseek.com/news/news250325/
   - https://huggingface.co/deepseek-ai/DeepSeek-V3-0324
   - https://github.com/deepseek-ai/DeepSeek-V3

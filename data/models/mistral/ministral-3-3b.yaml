@@ -72,6 +72,9 @@ benchmarks:
 highlights:
   - 面向设备端的最小版本，采用稠密架构，支持 256K 图文上下文
   - 基础版、指令版和推理版分别提供权重，均支持图像输入
+languages:
+  codes: [en, fr, es, de, it, pt, nl, zh, ja, ko, ar]
+  source: "https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512"
 sources:
   - https://mistral.ai/news/mistral-3/
   - https://docs.mistral.ai/resources/release-notes/2025-12-02-mistral-large-3-and-ministral-3-release

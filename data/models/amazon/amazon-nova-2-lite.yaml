@@ -73,8 +73,12 @@ highlights:
 - 扩展思考默认关闭，启用后可选低、中、高三档
 - 可结合 PDF 的正文、图表和表格回答问题
 - 发布价按全球跨区域推理计算，指定地理区域的请求另计
+languages:
+  codes: [en, de, es, fr, it, ja, ko, ar, zh, ru, hi, pt, nl, tr, he]
+  source: "https://docs.aws.amazon.com/ai/responsible-ai/nova-2-lite/overview.html"
 sources:
 - https://aws.amazon.com/about-aws/whats-new/2025/12/nova-2-foundation-models-amazon-bedrock/
+- "https://docs.aws.amazon.com/ai/responsible-ai/nova-2-lite/overview.html"
 - https://aws.amazon.com/blogs/aws/introducing-amazon-nova-2-lite-a-fast-cost-effective-reasoning-model/
 - https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-2-lite.html
 - https://docs.aws.amazon.com/nova/latest/nova2-userguide/what-is-nova-2.html

@@ -39,6 +39,9 @@ benchmarks:
 highlights:
   - 采用 Griffin 架构，将门控线性递归与局部滑动窗口注意力结合，减少生成长文本时的内存占用
   - 预训练序列长 8,192 token，局部注意力窗口为 2,048 token
+languages:
+  codes: [en]
+  source: "https://gemma.ai/models/recurrentgemma/model-card/"
 sources:
   - https://gemma.ai/models/releases/
   - https://gemma.ai/models/recurrentgemma/model-card/

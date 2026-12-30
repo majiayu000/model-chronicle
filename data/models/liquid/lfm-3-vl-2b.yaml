@@ -53,6 +53,9 @@ benchmarks:
 highlights:
   - 公开权重支持视频、图表和界面问答，输入输出共享 128,000 个词元
   - 默认先思考再回答，可在对话模板中关闭思考。Liquid API 的输入清单仅列出文字和图片
+languages:
+  codes: [en, ar, zh, fr, de, it, ja, ko, pt, es, vi, th, id, hi, ru, pl]
+  source: "https://huggingface.co/LiquidAI/LFM3-VL-2B"
 sources:
   - https://www.liquid.ai/blog/lfm3
   - https://huggingface.co/LiquidAI/LFM3-VL-2B

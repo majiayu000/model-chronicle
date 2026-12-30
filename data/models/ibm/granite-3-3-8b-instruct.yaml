@@ -51,6 +51,9 @@ benchmarks:
 highlights:
   - 在 8B 指令模型上强化数学推理与指令遵循，支持通过聊天模板切换思考模式
   - 弃用及撤下日期仅指 watsonx.ai 多租户服务。IBM 建议迁至 Granite 4.0-H-Small，公开权重仍可自行部署
+languages:
+  codes: [en, de, es, fr, ja, pt, ar, cs, it, ko, nl, zh]
+  source: "https://huggingface.co/ibm-granite/granite-3.3-8b-instruct"
 sources:
   - https://huggingface.co/ibm-granite/granite-3.3-8b-instruct
   - https://huggingface.co/ibm-granite/granite-3.3-8b-instruct/blob/main/config.json

@@ -27,6 +27,9 @@ benchmarks: []
 highlights:
   - 在腾讯全球数字生态大会亮相，通过腾讯云向国内企业开放 API
   - 支持多轮对话、中文写作、文本摘要和基于行业数据的微调
+languages:
+  codes: [zh]
+  source: "https://developer.cloud.tencent.com/article/2327110?policyId=1004"
 sources:
   - https://developer.cloud.tencent.com/article/2327110?policyId=1004
   - https://www.tencent.com/zh-cn/%E8%85%BE%E8%AE%AF%E8%87%AA%E7%A0%94%E6%B7%B7%E5%85%83%E5%A4%A7%E6%A8%A1%E5%9E%8B%E6%AD%A3%E5%BC%8F%E4%BA%AE%E7%9B%B8/

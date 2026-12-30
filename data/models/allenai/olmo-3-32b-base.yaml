@@ -40,6 +40,9 @@ benchmarks:
 highlights:
 - 采用 Dolma 3 数据，公开预训练、训练中期与长文本训练的检查点
 - 以 5.50 万亿个 token 训练，支持 64K 上下文
+languages:
+  codes: [en]
+  source: "https://huggingface.co/allenai/Olmo-3-1125-32B"
 sources:
 - https://allenai.org/blog/olmo3
 - https://huggingface.co/allenai/Olmo-3-1125-32B

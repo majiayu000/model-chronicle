@@ -69,6 +69,9 @@ highlights:
   - 在 4K 上下文中预训练后，微软将训练序列扩展到 16K
   - 微软最初报告的 MMLU-Pro 成绩为 70.4，后续推理模型报告中重测为 71.5
   - 微软计划于 2027 年 1 月 17 日停用 Foundry 上的该托管版本，仍可使用公开权重自行部署
+languages:
+  codes: [en]
+  source: "https://huggingface.co/microsoft/phi-4"
 sources:
   - https://huggingface.co/microsoft/phi-4
   - https://huggingface.co/microsoft/phi-4/blob/main/config.json

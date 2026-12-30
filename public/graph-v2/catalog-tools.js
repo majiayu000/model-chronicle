@@ -1,5 +1,7 @@
 // Small, shared catalog operations used by the timeline and static tools.
 (function () {
+  const en =
+    typeof document !== "undefined" && document.documentElement?.lang === "en";
   const normalize = (text) =>
     String(text || "")
       .normalize("NFKC")
@@ -10,10 +12,12 @@
     const score = (m) => {
       if (!q) return 1;
       const names = [normalize(m.name), normalize(m.id)];
+      if (m.alternate_name) names.push(normalize(m.alternate_name));
       if (names.includes(q)) return 3;
       if (names.some((name) => name.startsWith(q))) return 2;
       return [
         m.name,
+        m.alternate_name,
         m.id,
         m.family,
         m.vendor,
@@ -54,11 +58,12 @@
       const end = date.length === 7 ? date + "-31" : date;
       return (
         (!options.vendor || m.vendor === options.vendor) &&
+        (!options.language || m.languages?.codes.includes(options.language)) &&
         (!options.modality ||
           m.specs.modalities_in.includes(options.modality)) &&
         (!options.produces ||
           m.specs.modalities_out.includes(options.produces)) &&
-        (!options.open || m.open_weights) &&
+        (!options.open || m.open_weights === true) &&
         (!options.reasoning || m.reasoning === true) &&
         (!options.exclude ||
           !(reached(m.dates.deprecated) || reached(m.dates.retired))) &&
@@ -105,14 +110,16 @@
       choices.push({
         ...m.specs.pricing,
         key: "launch",
-        label: `发布价 · ${m.dates.ga || m.dates.announced}（型号发布日期）`,
+        label: en
+          ? `Launch price · ${m.dates.ga || m.dates.announced} (model release date)`
+          : `发布价 · ${m.dates.ga || m.dates.announced}（型号发布日期）`,
         sources: m.sources,
       });
     for (const p of m.price_history || [])
       choices.push({
         ...p,
         key: p.observed_at,
-        label: `历史观测 · ${p.observed_at}`,
+        label: (en ? "Observed price · " : "历史观测 · ") + p.observed_at,
         sources: [p.source],
       });
     return choices;
@@ -145,6 +152,10 @@
       "reasoning",
       "deprecated",
       "retired",
+      "modalities_out",
+      "languages",
+      "language_source",
+      "review",
     ];
     const quote = (v) => {
       const text = String(v ?? "");
@@ -175,6 +186,10 @@
           m.reasoning,
           m.dates.deprecated,
           m.dates.retired,
+          m.specs.modalities_out.join(" | "),
+          m.languages?.codes.join(" | "),
+          m.languages?.source,
+          m.review?.[en ? "en" : "zh"],
         ]),
       ]
         .map((r) => r.map(quote).join(","))

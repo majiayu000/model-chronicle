@@ -34,6 +34,9 @@ highlights:
 - 公开模型权重、训练代码和训练数据
 - 主分支预训练使用约 2.5 万亿个 token，序列长度为 2,048
 - 模型卡将数据截止时间列为 2023 年 2 月或 3 月，取决于 Dolma 数据版本
+languages:
+  codes: [en]
+  source: "https://huggingface.co/allenai/OLMo-7B"
 sources:
 - https://allenai.org/blog/hello-olmo-a-truly-open-llm-43f7e7359222
 - https://docs.allenai.org/release_notes/olmo-release-notes

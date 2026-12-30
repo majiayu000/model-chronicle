@@ -45,6 +45,9 @@ benchmarks:
 highlights:
   - 首批 Magistral 推理模型之一，面向复杂分析、数学和多步规划
   - 首发时通过 Le Chat 和 La Plateforme 提供预览
+languages:
+  codes: [en, fr, es, de, it, ar, ru, zh]
+  source: "https://mistral.ai/news/magistral/"
 sources:
   - https://mistral.ai/news/magistral/
   - https://docs.mistral.ai/resources/release-notes/2025-06-10-magistral-medium-and-small-release

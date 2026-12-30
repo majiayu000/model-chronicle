@@ -53,6 +53,9 @@ benchmarks:
 highlights:
   - 首批 Magistral 推理模型之一，基于 Small 3.1 训练，24B 权重按 Apache 2.0 发布
   - 支持用多种语言分步推理，面向本地部署
+languages:
+  codes: [en, fr, de, el, hi, id, it, ja, ko, ms, ne, pl, pt, ro, ru, sr, es, tr, uk, vi, ar, bn, zh, fa]
+  source: "https://huggingface.co/mistralai/Magistral-Small-2506"
 sources:
   - https://mistral.ai/news/magistral/
   - https://docs.mistral.ai/resources/release-notes/2025-06-10-magistral-medium-and-small-release

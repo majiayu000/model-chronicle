@@ -41,6 +41,9 @@ benchmarks:
 highlights:
 - 32 层中每 3 层 Gated DeltaNet 后接 1 层全注意力，支持 64K 上下文
 - 公开预训练数据、训练代码和 7B 基座权重
+languages:
+  codes: [en]
+  source: "https://huggingface.co/allenai/Olmo-Hybrid-7B"
 sources:
 - https://allenai.org/blog/olmohybrid
 - https://huggingface.co/allenai/Olmo-Hybrid-7B

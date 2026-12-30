@@ -36,7 +36,11 @@ benchmarks:
       harness: LM-harness，零样本
 highlights:
   - 从头预训练的双语模型，聊天微调同时使用人工整理和合成的问答数据
+languages:
+  codes: [ar, en]
+  source: "https://huggingface.co/inception42/jais-adapted-13b-chat"
 sources:
   - https://inception42.ai/news/Jais-70B-Launch
+  - "https://huggingface.co/inception42/jais-adapted-13b-chat"
   - https://huggingface.co/inception42/jais-family-2p7b-chat
 verified_at: 2026-12-29

@@ -36,6 +36,9 @@ benchmarks: []
 highlights:
   - 用 TAID 方法将 Qwen2.5 32B 指令模型的知识蒸馏至 1.5B
   - 与 Swallow 团队合作开发，支持在手机或电脑上离线进行日语对话
+languages:
+  codes: [ja]
+  source: "https://huggingface.co/SakanaAI/TinySwallow-1.5B-Instruct"
 sources:
   - https://sakana.ai/taid-jp/
   - https://huggingface.co/SakanaAI/TinySwallow-1.5B-Instruct

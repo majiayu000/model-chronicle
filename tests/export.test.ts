@@ -28,7 +28,7 @@ describe("dataset exports", () => {
     expect(sortModels(reversed)).toEqual(models);
     expect(modelsCsv(reversed)).toBe(modelsCsv(models));
     expect(reversed[0]).toEqual(models.at(-1));
-    expect(readFileSync(new URL("../public/dataset/models.json", import.meta.url), "utf8")).toBe(JSON.stringify(models, null, 2));
+    expect(readFileSync(new URL("../public/dataset/models.json", import.meta.url), "utf8")).toBe(JSON.stringify(models));
     expect(readFileSync(new URL("../public/dataset/models.csv", import.meta.url), "utf8")).toBe(modelsCsv(models));
   });
 
@@ -37,7 +37,7 @@ describe("dataset exports", () => {
       specs: { ...models[0].specs, context_window: null, pricing: { input_per_mtok: 0, output_per_mtok: null } } };
     const [header, values] = parseCsv(modelsCsv([model]));
     const row = Object.fromEntries(header.map((name, i) => [name, values[i]]));
-    expect(header).toHaveLength(27);
+    expect(header).toHaveLength(31);
     expect(values).toHaveLength(header.length);
     expect(row).toMatchObject({ name: model.name, input_per_mtok: "0", output_per_mtok: "", context_window: "", open_weights: "false" });
     expect(JSON.parse(row.benchmarks)).toEqual(model.benchmarks);

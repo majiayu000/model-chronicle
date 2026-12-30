@@ -21,7 +21,7 @@ family: sonnet                 # 产品线，见下方“family 取值”
 tier: mid                      # flagship | mid | small
 generation: "3.7"              # 字符串形式的代号/版本
 predecessor: claude-3-5-sonnet-new   # 同 vendor + family + tier 的上一个模型 id；该线第一个填 null
-open_weights: false
+open_weights: false            # 已确认的开放状态。资料不足时用 null
 reasoning: true                # 可选；官方明确支持推理模式时填写
 dates:
   announced: 2025-02-24        # YYYY-MM-DD 或 YYYY-MM（只知道月份时）；未知 null
@@ -70,6 +70,12 @@ verified_at: 2026-09-24
 `specs.pricing` 始终是发布价。`price_history` 是逐次核实的历史观测，不等于当前可购买价格；不同缓存、地区、长上下文、批处理或快照价格不可混为一条记录。资料缺失时留空，不从旧观测推断今天的价格。
 
 `specs.modalities_in` 的 `pdf` 标签表示有官方资料确认厂商第一方模型 API 接受 PDF 文档输入；即使服务端先提取文本或渲染页面图像也可收录（例如 [Claude PDF 文档](https://platform.claude.com/docs/en/build-with-claude/pdf-support)）。仅能通过用户自行转换文档为文本或图像的情况不算。此标签不代表模型原生读取 PDF 二进制、不保证第三方平台也支持，也不推断首次支持日期；无标签仅表示目录未记录该能力，不证明不支持。
+
+## 语言与复核说明
+
+- `languages` 为可选对象。`codes` 是有厂商明确依据的两位或三位小写语言代码数组，如 `[en, zh]`。`source` 指向该版本的说明，必须同时列入 `sources`。没有单独列出的语言不进入确定匹配。多语言宣传、训练材料、演示对话和跑分本身不足以确认支持。
+- `review` 为可选对象，包含 `zh` 与 `en` 两段说明。遇到同一型号在不同渠道或版本上规格冲突时，留下原始口径，通用数值填 `null`。未知的 `reasoning` 省略，输入或输出模态完全未确认时使用空数组。部分复核保留原核验日。
+- 中英文页面均以 YAML 为事实来源。`data/en.json` 的 `highlights` 按 ID 保存英文要点，`terms` 翻译名称、评测条件和报价备注。英文要点暂缺时展示标有 Chinese original 的原文。译名不同的 JSON 记录额外生成 `alternate_name` 供双语搜索。若对照组名称被翻译，英文 JSON 的 `comparison_key` 保留分享链接使用的原组名。这两个派生字段无需写入 YAML。
 
 ## family 取值
 
@@ -166,6 +172,6 @@ SWE-bench Pro 与 Verified 分开。厂商未说明 Pro 子集时，保留说明
 
 ## CSV 导出
 
-JSON 与 CSV 均按模型 `id` 的固定字符顺序导出，不依赖文件系统顺序。CSV 保留原先的前 11 列，扩为 27 列：新增 generation、predecessor、open_weights、reasoning、deprecated、retired、context_window、max_output、knowledge_cutoff、params_b、modalities_in、modalities_out、architecture、benchmarks、price_history、highlights。
+JSON 与 CSV 均按模型 `id` 的固定字符顺序导出，不依赖文件系统顺序。CSV 保留原先的前 11 列，共 31 列，后续列为 generation、predecessor、open_weights、reasoning、deprecated、retired、context_window、max_output、knowledge_cutoff、params_b、modalities_in、modalities_out、architecture、benchmarks、price_history、highlights、languages、language_source、review_zh、review_en。语言代码与来源列表均使用 ` | ` 分隔。
 
 空单元格表示 null 或未提供；数字 0 与布尔 false 保留。模态、架构、基准（含评测条件与来源）、价格历史和关键变化使用单元格内 JSON；sources 延续 ` | ` 分隔。采用双引号包裹并转义逗号、引号和换行，读取时应使用 CSV 解析器。价格列仍为发布价，价格历史不能覆盖它。

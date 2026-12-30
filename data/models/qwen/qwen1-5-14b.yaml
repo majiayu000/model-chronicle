@@ -44,6 +44,9 @@ benchmarks:
 highlights:
   - 同步提供基础与对话权重，支持 32K 上下文和多语言对话
   - 百炼已停用 qwen1.5-14b-chat 接口，公开权重仍可下载
+languages:
+  codes: [ar, es, fr, ja, ko, th]
+  source: "https://qwenlm.github.io/blog/qwen1.5/"
 sources:
   - https://qwenlm.github.io/blog/qwen1.5/
   - https://huggingface.co/Qwen/Qwen1.5-14B/blob/main/config.json

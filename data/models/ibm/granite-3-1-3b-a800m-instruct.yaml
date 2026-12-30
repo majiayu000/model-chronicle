@@ -52,6 +52,9 @@ benchmarks:
       harness: Hugging Face Open LLM Leaderboard V2，归一化得分
 highlights:
   - 在 Granite 3.0 的稀疏专家架构上将上下文扩至 128K，每个 token 激活 0.8B 参数
+languages:
+  codes: [en, de, es, fr, ja, pt, ar, cs, it, ko, nl, zh]
+  source: "https://huggingface.co/ibm-granite/granite-3.1-3b-a800m-instruct"
 sources:
   - https://huggingface.co/docs/leaderboards/en/open_llm_leaderboard/normalization
   - https://huggingface.co/ibm-granite/granite-3.1-3b-a800m-instruct

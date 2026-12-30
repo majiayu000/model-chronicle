@@ -37,8 +37,12 @@ benchmarks:
 highlights:
   - 与 72B 同日发布，提供基础和对话两套权重，支持 32K 上下文
   - 百炼已停用 qwen-1.8b-chat 接口，公开权重仍可下载
+languages:
+  codes: [zh, en, es, fr, ja]
+  source: "https://qwenlm.github.io/blog/qwen/"
 sources:
   - https://github.com/QwenLM/Qwen
+  - "https://qwenlm.github.io/blog/qwen/"
   - https://huggingface.co/Qwen/Qwen-1_8B
   - https://help.aliyun.com/zh/model-studio/model-depreciation
 verified_at: 2026-12-29

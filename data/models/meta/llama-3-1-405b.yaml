@@ -61,6 +61,9 @@ highlights:
   - Meta 称其为首个前沿级开源权重模型
   - 上下文扩展到 128K，支持 8 种语言
   - 在超 1.6 万块 H100 上训练，为此前最大 Llama
+languages:
+  codes: [en, de, fr, it, pt, hi, es, th]
+  source: "https://github.com/meta-llama/llama-models/blob/main/models/llama3_1/MODEL_CARD.md"
 sources:
   - https://ai.meta.com/blog/meta-llama-3-1/
   - https://github.com/meta-llama/llama-models/blob/main/models/llama3_1/MODEL_CARD.md

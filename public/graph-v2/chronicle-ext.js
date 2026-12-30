@@ -2,6 +2,7 @@
 (function init() {
   if (!window.MC || !window.MC.models) return setTimeout(init, 20);
   const MC = window.MC,
+    { t, fmtDays } = MC,
     DAY = 864e5;
   const startYear = Math.min(2023, ...MC.models.map((m) => m.year)),
     endYear = Number(MC.today.slice(0, 4));
@@ -94,11 +95,11 @@
       const pts = comparable.models
         .map((m) => ({ m, t: m.t, v: MC.bench(m, s.bench, comparable.name) }))
         .sort((a, b) => a.t - b.t || b.v - a.v);
-      const openPts = pts.filter((p) => p.m.open_weights),
+      const openPts = pts.filter((p) => p.m.open_weights === true),
         fr = [];
       let best = -1;
       pts
-        .filter((p) => !p.m.open_weights)
+        .filter((p) => p.m.open_weights === false)
         .forEach((p) => {
           if (p.v > best) {
             best = p.v;
@@ -126,7 +127,9 @@
           pending: !o,
           lag,
           oT: o ? o.t : 0,
-          lagLabel: matched ? lag + " 天" : "已 " + lag + " 天",
+          lagLabel: matched
+            ? fmtDays(lag)
+            : t("已 " + fmtDays(lag), fmtDays(lag) + " so far"),
           openName: o ? o.m.name : "",
           openScore: o ? o.v : "",
           nameTf: R > 70 ? "translateX(-100%)" : "none",
@@ -148,27 +151,40 @@
         todayPct,
         count: rows.length,
         empty: rows.length === 0,
-        comparisonGroup: comparable.name || "暂无同条件对照组",
+        comparisonGroup:
+          comparable.name || t("暂无同条件对照组", "No comparable group"),
         insufficient: !openPts.length || !fr.length,
-        median: med == null ? "—" : med + " 天",
-        medianSub: m.length + " 次追平闭源纪录",
-        latest: latest ? latest.lag + " 天" : "—",
-        latestSub: latest ? latest.openName + " 追平 " + latest.name : "暂无",
+        median: med == null ? "—" : fmtDays(med),
+        medianSub: t(
+          m.length + " 次追平闭源纪录",
+          m.length +
+            (m.length === 1
+              ? " closed-weight record matched"
+              : " closed-weight records matched"),
+        ),
+        latest: latest ? fmtDays(latest.lag) : "—",
+        latestSub: latest
+          ? latest.openName + t(" 追平 ", " matched ") + latest.name
+          : t("暂无", "No matches yet"),
         pendingDays: pend
-          ? pend.lag + " 天"
+          ? fmtDays(pend.lag)
           : openPts.length && fr.length
             ? "0"
             : "—",
         pendingSub: pend
-          ? "自 " +
-            pend.name +
-            "（" +
-            pend.score +
-            "）起，开源最高 " +
-            (bestOpen < 0 ? "—" : bestOpen)
+          ? t(
+              `自 ${pend.name}（${pend.score}）起，开放权重最高 ${bestOpen}`,
+              `${pend.name} scored ${pend.score}. The best open-weight score is ${bestOpen}.`,
+            )
           : openPts.length && fr.length
-            ? "开放权重模型已追平该组闭源纪录"
-            : "资料不足：需要同组的开放权重与闭源样本",
+            ? t(
+                "开放权重模型已追平该组闭源纪录",
+                "Open-weight models have matched the best closed-weight score in this group.",
+              )
+            : t(
+                "资料不足：需要同组的开放权重与闭源样本",
+                "This group needs both open- and closed-weight models for comparison.",
+              ),
       };
     }
 
@@ -214,7 +230,8 @@
         thr,
         min: 20,
         max: 95,
-        comparisonGroup: comparable.name || "暂无同条件对照组",
+        comparisonGroup:
+          comparable.name || t("暂无同条件对照组", "No comparable group"),
         onThr: (e) =>
           set({ thr: { ...(s.thr || {}), [s.bench]: +e.target.value } }),
         points: pts.map((x) => {
@@ -248,7 +265,10 @@
         firstPrice: first ? fmt$(first.p) : "—",
         firstSub: first
           ? first.m.name + " · " + first.m.date
-          : "暂无可比且有价格的达标模型",
+          : t(
+              "暂无可比且有价格的达标模型",
+              "No qualifying model has a comparable score and a known price.",
+            ),
         bestPrice: last ? fmt$(last.p) : "—",
         bestSub: last ? last.m.name + " · " + last.m.date : "—",
         drop:
@@ -257,10 +277,13 @@
             : "—",
         dropSub:
           drop && drop > 1
-            ? "用时 " + days(first.t, last.t) + " 天"
+            ? t("用时 ", "Over ") + fmtDays(days(first.t, last.t))
             : first
-              ? "尚无更便宜的达标模型"
-              : "暂无可比降幅",
+              ? t(
+                  "尚无更便宜的达标模型",
+                  "No cheaper model has met the threshold.",
+                )
+              : t("暂无可比降幅", "No price drop to compare."),
         table: q
           .slice()
           .sort((a, b) => a.p - b.p)
@@ -311,9 +334,9 @@
             ? "deprecated"
             : "unknown";
       const ST = {
-        unknown: ["状态未核实", "#9a9ca3"],
-        deprecated: ["弃用中", "#ff6b5b"],
-        retired: ["已下线", "#858892"],
+        unknown: [t("状态未核实", "Status unverified"), "#9a9ca3"],
+        deprecated: [t("弃用中", "Deprecated"), "#ff6b5b"],
+        retired: [t("已下线", "Retired"), "#858892"],
       };
       const mode = s.lifeMode || "all";
       const counts = {
@@ -383,8 +406,8 @@
           dep: m.dates.deprecated || "—",
           ret: m.dates.retired,
           left: exact(m.dates.retired)
-            ? days(TODAY, T(m.dates.retired)) + " 天"
-            : "仅知月份",
+            ? fmtDays(days(TODAY, T(m.dates.retired)))
+            : t("仅知月份", "Month only"),
           href: "#/detail/" + m.id,
           notes: m.highlights,
           sources: m.sources,
@@ -401,14 +424,16 @@
         unknown: counts.unknown,
         deprecated: counts.deprecated,
         retired: counts.retired,
-        served: served.length ? median(served) + " 天" : "—",
-        servedSub:
+        served: served.length ? fmtDays(median(served)) : "—",
+        servedSub: t(
           served.length + " 个日期精确的已下线模型，发布到下线的中位数",
+          `Median time from release to retirement for ${served.length} ${served.length === 1 ? "model" : "models"} with exact dates.`,
+        ),
         modes: [
-          ["all", "全部"],
-          ["unknown", "未核实"],
-          ["deprecated", "已弃用"],
-          ["retired", "已下线"],
+          ["all", t("全部", "All")],
+          ["unknown", t("未核实", "Unverified")],
+          ["deprecated", t("已弃用", "Deprecated")],
+          ["retired", t("已下线", "Retired")],
         ].map(([k, label]) => ({
           label,
           n: counts[k],

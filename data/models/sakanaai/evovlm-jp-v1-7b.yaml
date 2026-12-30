@@ -33,6 +33,9 @@ benchmarks: []
 highlights:
   - 将 LLaVA 视觉语言模型和 Shisa Gamma 日语模型合并
   - 支持用日语针对图像提问，按 Apache 2.0 许可开放权重
+languages:
+  codes: [ja]
+  source: "https://huggingface.co/SakanaAI/EvoVLM-JP-v1-7B"
 sources:
   - https://sakana.ai/evolutionary-model-merge/
   - https://github.com/SakanaAI/evolutionary-model-merge

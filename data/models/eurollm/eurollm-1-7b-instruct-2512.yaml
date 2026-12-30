@@ -35,6 +35,9 @@ arch:
 benchmarks: []
 highlights:
   - 将 EuroLLM-22B 的长上下文训练和新版后训练方法用于 1.7B，序列长度增至 32K
+languages:
+  codes: [bg, hr, cs, da, nl, en, et, fi, fr, de, el, hu, ga, it, lv, lt, mt, pl, pt, ro, sk, sl, es, sv, ar, ca, zh, gl, hi, ja, ko, no, ru, tr, uk]
+  source: "https://huggingface.co/utter-project/EuroLLM-1.7B-Instruct-2512"
 sources:
   - https://huggingface.co/utter-project/EuroLLM-1.7B-Instruct-2512
   - https://huggingface.co/utter-project/EuroLLM-1.7B-Instruct-2512/commits/main

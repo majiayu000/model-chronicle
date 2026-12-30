@@ -40,6 +40,9 @@ highlights:
   - 每层从 64 个专家中选用 8 个，每个词元激活约 6 亿个参数
   - 使用 EuroBlocks 进行多语种指令微调，覆盖通用任务和翻译
   - 正式版模型卡的序列长度为 4096，配置的位置上限为 32,768，未确认可用窗口
+languages:
+  codes: [bg, hr, cs, da, nl, en, et, fi, fr, de, el, hu, ga, it, lv, lt, mt, pl, pt, ro, sk, sl, es, sv, ar, ca, zh, gl, hi, ja, ko, no, ru, tr, uk]
+  source: "https://huggingface.co/utter-project/EuroMoE-2.6B-A0.6B-Instruct-2512"
 sources:
   - https://huggingface.co/utter-project/EuroMoE-2.6B-A0.6B-Instruct-2512
   - https://huggingface.co/utter-project/EuroMoE-2.6B-A0.6B-Instruct-2512/commits/main

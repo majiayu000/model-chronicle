@@ -14,7 +14,7 @@ dates:
   retired: 2026-09-21
 specs:
   context_window: 262144
-  max_output: 98304
+  max_output: null
   modalities_in:
   - text
   - image
@@ -68,9 +68,11 @@ benchmarks:
   source: https://lf3-static.bytednsdoc.com/obj/eden-cn/lapzild-tss/ljhwZthlaukjlkulzlp/research/Seed-1.8-Modelcard.pdf
   evaluation:
     harness: Pass@1
+review:
+  zh: 方舟对 251228 版的最大输出有两种说法，介绍页列 64K，详情页列 96K。是否计入思考 token 尚未确认。
+  en: For version 251228, Ark lists a 64K output limit in the overview and 96K on the model page. It is unclear whether either limit includes reasoning tokens.
 highlights:
 - 12 月 17 日列入 Seed 官方目录，18 日发布文提供体验入口。支持搜索、代码生成和图形界面操作
-- 同一 251228 版的方舟介绍页列最大输出 64K，模型详情页列 96K，此处采用后者
 - 方舟于 2026 年 9 月 21 日停用原模型，存量在线接入点转至 Seed 2.0 Lite（260428 LTS）
 sources:
 - https://seed.bytedance.com/zh/seed_model_portfolio

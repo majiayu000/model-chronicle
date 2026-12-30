@@ -40,6 +40,9 @@ benchmarks:
     source: https://huggingface.co/microsoft/Phi-3-vision-128k-instruct
 highlights:
   - 将图像编码器与 Phi-3 Mini 连接，在 128K 上下文中处理图文问答
+languages:
+  codes: [en]
+  source: "https://huggingface.co/microsoft/Phi-3-vision-128k-instruct"
 sources:
   - https://huggingface.co/microsoft/Phi-3-vision-128k-instruct
   - https://huggingface.co/microsoft/Phi-3-vision-128k-instruct/blob/main/config.json

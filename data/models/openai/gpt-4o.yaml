@@ -118,6 +118,9 @@ highlights:
   - API 规格取自 2024-08-06 快照，发布价取自 2024-05-13 快照，所列评测使用 2024-11-20 快照
   - 2026 年 10 月 23 日停用的是 2024-05-13 快照，其他快照和通用型号另有安排
   - API 计划于 2027 年 1 月 14 日停用，官方建议改用 GPT-6 Luna
+languages:
+  codes: [en]
+  source: "https://openai.com/index/hello-gpt-4o/"
 sources:
   - https://community.openai.com/t/announcing-gpt-4o-in-the-api/744700
   - https://openai.com/index/hello-gpt-4o/

@@ -58,6 +58,9 @@ highlights:
   - 混合 Mamba-2 和 Transformer 的稀疏专家模型，总参数 7B，每个 token 激活 1B 参数
   - 支持 128K 上下文，可用于文本生成与工具调用
   - IBM 于 5 月 2 日披露 Tiny Preview，10 月 2 日公布 Granite 4.0-H-Tiny 正式版
+languages:
+  codes: [en, de, es, fr, ja, pt, ar, cs, it, ko, nl, zh]
+  source: "https://huggingface.co/ibm-granite/granite-4.0-h-tiny"
 sources:
   - https://huggingface.co/ibm-granite/granite-4.0-h-tiny
   - https://huggingface.co/ibm-granite/granite-4.0-h-tiny/blob/main/config.json

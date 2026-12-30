@@ -32,6 +32,9 @@ benchmarks:
     harness: 0-shot
 highlights:
 - 面向指令对话，在 7B 基座上进行监督微调与偏好优化
+languages:
+  codes: [en]
+  source: "https://huggingface.co/allenai/OLMo-7B-Instruct"
 sources:
 - https://docs.allenai.org/release_notes/olmo-release-notes
 - https://huggingface.co/allenai/OLMo-7B-Instruct

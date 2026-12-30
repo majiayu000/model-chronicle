@@ -35,6 +35,9 @@ benchmarks: []
 highlights:
   - 使用日英双语开放数据训练，按 Apache 2.0 许可开放权重
   - 在 LLaMA 架构上引入分组查询注意力和并行层
+languages:
+  codes: [ja, en]
+  source: "https://huggingface.co/pfnet/plamo-13b"
 sources:
   - https://www.preferred.jp/ja/news/pr20230928
   - https://huggingface.co/pfnet/plamo-13b

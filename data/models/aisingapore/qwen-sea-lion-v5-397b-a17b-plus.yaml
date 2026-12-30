@@ -42,8 +42,12 @@ highlights:
   - 基于 Qwen3.5-397B-A17B，引入稀疏注意力、门控残差和 n-gram 嵌入
   - 型号沿用 397B-A17B，官方模型卡给出约 398B 有效参数，计入 n-gram 表约 569B，每个 token 激活约 19B
   - 默认开启思考，支持图像、视频和文本输入
+languages:
+  codes: [my, zh, en, id, fil, ms, ta, th, vi]
+  source: "https://docs.sea-lion.ai/models/sea-lion-v5/qwen-sea-lion-v5"
 sources:
   - https://sea-lion.ai/blog/announcing-sea-lion-v5-our-largest-model-frontier-level-performance-and-open/
+  - "https://docs.sea-lion.ai/models/sea-lion-v5/qwen-sea-lion-v5"
   - https://huggingface.co/aisingapore/Qwen-SEA-LION-v5-397B-A17B-Plus
   - https://huggingface.co/aisingapore/Qwen-SEA-LION-v5-397B-A17B-Plus/blob/main/config.json
 verified_at: 2026-12-29

@@ -56,8 +56,12 @@ benchmarks:
 highlights:
   - 本代唯一的混合专家型号，共 57.41B 参数，每步激活约 14B。指令版支持 64K 上下文
   - 百炼已停用 qwen2-57b-a14b-instruct 接口，公开权重仍可下载
+languages:
+  codes: [zh, en, es, fr, de, ar, ru, ko, ja, th, vi]
+  source: "https://arxiv.org/html/2407.10671v1"
 sources:
   - https://qwenlm.github.io/blog/qwen2/
+  - "https://arxiv.org/html/2407.10671v1"
   - https://huggingface.co/Qwen/Qwen2-57B-A14B-Instruct
   - https://huggingface.co/Qwen/Qwen2-57B-A14B-Instruct/blob/main/config.json
   - https://help.aliyun.com/zh/model-studio/model-depreciation

@@ -63,6 +63,9 @@ benchmarks:
 highlights:
   - 在 EXAONE 4.0 上接入自研视觉编码器，可分析文档和图表
   - 上下文增至 262,144 个词元，支持多词元预测
+languages:
+  codes: [ko, en, es, de, ja, vi]
+  source: "https://www.lg.co.kr/media/release/30024"
 sources:
   - https://www.lg.co.kr/media/release/30024
   - https://huggingface.co/LGAI-EXAONE/EXAONE-4.5-33B

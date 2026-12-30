@@ -2,13 +2,20 @@ import { readFileSync } from "node:fs";
 import { createContext, runInContext } from "node:vm";
 import { describe, expect, it } from "vitest";
 
-function render(history) {
+function render(history, lang) {
   const window = { React: { createElement: (tag, props, ...children) => ({ tag, props, children }) } };
-  runInContext(readFileSync(new URL("../public/graph-v2/price-chart.js", import.meta.url), "utf8"), createContext({ window }));
+  runInContext(readFileSync(new URL("../public/graph-v2/price-chart.js", import.meta.url), "utf8"), createContext({ window, document: lang && { documentElement: { lang } } }));
   return window.ChroniclePriceChart({ history });
 }
 
 describe("price history chart", () => {
+  it("explains date precision to English screen-reader users", () => {
+    const at = observed_at => ({ observed_at, input_per_mtok: 1, output_per_mtok: 2 });
+    expect(render([at("2026-01-01"), at("2026-03-02")], "en").props["aria-label"])
+      .toBe("Input and output prices by observation date");
+    expect(render([at("2026-01"), at("2026-03-02")], "en").props["aria-label"])
+      .toBe("Input and output prices in observation order");
+  });
   it("renders no chart for unknown prices", () => expect(render([])).toBeNull());
   it("renders two finite paths and four dots for two observations", () => {
     const chart = render([{ input_per_mtok: 5, output_per_mtok: 15 }, { input_per_mtok: 2.5, output_per_mtok: 10 }]);

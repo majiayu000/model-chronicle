@@ -45,6 +45,9 @@ benchmarks:
     source: https://huggingface.co/LiquidAI/LFM2.5-VL-450M
 highlights:
   - 新增视觉定位能力，强化图文指令跟随与多语言识别
+languages:
+  codes: [en, ar, zh, fr, de, ja, ko, pt, es]
+  source: "https://huggingface.co/LiquidAI/LFM2.5-VL-450M"
 sources:
   - https://www.liquid.ai/blog/lfm2-5-vl-450m
   - https://huggingface.co/LiquidAI/LFM2.5-VL-450M

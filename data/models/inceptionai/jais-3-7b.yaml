@@ -43,8 +43,12 @@ benchmarks:
 highlights:
   - 7B 稠密模型，将这一档的上下文扩展到 512K，支持多轮工具调用
   - 基于 K2 Horizon，支持阿拉伯语与英语的思考模式
+languages:
+  codes: [ar, en]
+  source: "https://huggingface.co/inception42/Jais-3-7B/blob/main/README.md"
 sources:
   - https://mbzuai.ac.ae/news-events/news/mbzuais-institute-foundation-models-inception42-launch-jais-3-arabic-native-ai/
+  - "https://huggingface.co/inception42/Jais-3-7B/blob/main/README.md"
   - https://huggingface.co/inception42/Jais-3-7B
   - https://huggingface.co/inception42/Jais-3-7B/blob/main/config.json
 verified_at: 2026-12-29

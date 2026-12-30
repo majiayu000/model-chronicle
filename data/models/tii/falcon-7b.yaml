@@ -32,6 +32,9 @@ benchmarks:
     harness: 技术报告表 21
 highlights:
 - 以 RefinedWeb 为主要语料，在 1.5 万亿个 token 上预训练
+languages:
+  codes: [en, de, es, fr]
+  source: "https://huggingface.co/tiiuae/falcon-7b"
 sources:
 - https://www.tii.ae/news/uaes-technology-innovation-institute-launches-open-source-falcon-40b-large-language-model
 - https://huggingface.co/blog/falcon

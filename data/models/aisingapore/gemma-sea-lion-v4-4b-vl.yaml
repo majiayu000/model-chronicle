@@ -36,6 +36,9 @@ arch:
 benchmarks: []
 highlights:
   - 基于 Gemma 3 4B，使用约 670 万组指令和文本做区域适配，保留图文输入和 128K 上下文
+languages:
+  codes: [id, vi, th, fil, ta, my, ms]
+  source: "https://huggingface.co/aisingapore/Gemma-SEA-LION-v4-4B-VL"
 sources:
   - https://sea-lion.ai/blog/two-paths-to-open-small-and-efficient-ai-announcing-apertus-and-gemma-sea-lion-v4-models/
   - https://huggingface.co/aisingapore/Gemma-SEA-LION-v4-4B-VL

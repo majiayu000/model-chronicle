@@ -46,6 +46,9 @@ highlights:
   - 2023 年 8 月 3 日与 Qwen-7B-Chat 同时在 ModelScope 和 Hugging Face 开放权重
   - 首版上下文为 2,048 token，9 月 25 日更新至 8,192，后续可外推至 32K。架构和评测采用更新版
   - 百炼已停用上下文为 7,500 token 的 qwen-7b-chat 接口，公开权重仍可下载
+languages:
+  codes: [zh, en, es, fr, ja]
+  source: "https://qwenlm.github.io/blog/qwen/"
 sources:
   - https://github.com/QwenLM/Qwen
   - https://qwenlm.github.io/blog/qwen/

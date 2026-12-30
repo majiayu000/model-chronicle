@@ -47,8 +47,12 @@ highlights:
   - 2023 年 9 月 25 日与 Qwen-14B-Chat 同时在 ModelScope 和 Hugging Face 开放权重
   - 基础模型训练序列为 2,048 token，通过插值和注意力缩放可扩展到 8,192 token
   - 百炼已停用上下文为 8,000 token 的 qwen-14b-chat 接口，公开权重仍可下载
+languages:
+  codes: [zh, en, es, fr, ja]
+  source: "https://qwenlm.github.io/blog/qwen/"
 sources:
   - https://github.com/QwenLM/Qwen
+  - "https://qwenlm.github.io/blog/qwen/"
   - https://help.aliyun.com/zh/model-studio/model-depreciation
   - https://huggingface.co/Qwen/Qwen-14B
   - https://arxiv.org/pdf/2309.16609

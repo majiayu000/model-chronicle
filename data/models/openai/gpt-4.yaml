@@ -50,8 +50,12 @@ highlights:
   - 图文输入和 2021 年 9 月知识截止取自首发报告，图像输入当时仅限合作方测试
   - API 规格取自文本快照 gpt-4-0613，模型页另列知识截止为 2023 年 12 月
   - API 停用时，官方建议改用 GPT-5.6 Sol
+languages:
+  codes: [en, is]
+  source: "https://openai.com/index/government-of-iceland/"
 sources:
   - https://openai.com/index/gpt-4-research/
+  - "https://openai.com/index/government-of-iceland/"
   - https://developers.openai.com/api/docs/models/gpt-4
   - https://developers.openai.com/api/docs/deprecations
   - https://cdn.openai.com/papers/gpt-4.pdf

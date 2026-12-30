@@ -40,6 +40,9 @@ benchmarks:
       reasoning_effort: 开启推理
 highlights:
   - 用架构搜索和蒸馏将 Llama 3.1 405B 压缩为 253B，支持切换推理模式
+languages:
+  codes: [en, de, fr, it, pt, hi, es, th]
+  source: "https://huggingface.co/nvidia/Llama-3_1-Nemotron-Ultra-253B-v1"
 sources:
   - https://huggingface.co/nvidia/Llama-3_1-Nemotron-Ultra-253B-v1
   - https://huggingface.co/nvidia/Llama-3_1-Nemotron-Ultra-253B-v1/blob/main/config.json

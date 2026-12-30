@@ -49,6 +49,9 @@ highlights:
   - 通过 LongRoPE 将上下文扩展至 128K，Azure 所列单次输出上限为 4,096 个 token
   - 首版使用 3.3 万亿个训练 token，所列 4.9 万亿个训练 token 和评测结果对应 2024 年 6 月更新版
   - Azure AI Foundry 于 2025 年 8 月 30 日停用该型号，微软仍提供模型权重
+languages:
+  codes: [en]
+  source: "https://huggingface.co/microsoft/Phi-3-mini-128k-instruct"
 sources:
   - https://azure.microsoft.com/en-us/blog/introducing-phi-3-redefining-whats-possible-with-slms/
   - https://huggingface.co/microsoft/Phi-3-mini-128k-instruct

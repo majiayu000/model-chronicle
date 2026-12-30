@@ -45,6 +45,9 @@ highlights:
   - 6 月在 Edge Canary 和 Dev 开放预览，11 月 19 日在 Edge 正式可用并开放权重
   - Windows 系统内置版另行推送，正式日期仅指 Edge 与公开权重
   - 28 层中有 21 层采用滑动窗口注意力，7 层采用全局注意力
+languages:
+  codes: [en, de, es, pt, it, fr, zh, ja]
+  source: "https://huggingface.co/microsoft/Aion-1.0-Instruct-2.3B"
 sources:
   - https://blogs.windows.com/msedgedev/2026/06/02/expanding-on-device-ai-in-microsoft-edge-new-models-and-apis-for-the-web/
   - https://blogs.windows.com/msedgedev/2026/11/19/hybrid-intelligence-on-the-web-introducing-aion-instruct-and-prompt-api-in-microsoft-edge/

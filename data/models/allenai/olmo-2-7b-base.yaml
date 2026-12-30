@@ -34,6 +34,9 @@ benchmarks:
   source: https://huggingface.co/allenai/OLMo-2-1124-7B
 highlights:
 - 预训练使用 4 万亿个 token，公开权重和各阶段训练检查点
+languages:
+  codes: [en]
+  source: "https://huggingface.co/allenai/OLMo-2-1124-7B"
 sources:
 - https://docs.allenai.org/release_notes/olmo-release-notes
 - https://huggingface.co/allenai/OLMo-2-1124-7B

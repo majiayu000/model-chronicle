@@ -54,6 +54,9 @@ benchmarks:
       harness: IBM Granite 3.3 数学评测表，同尺寸的 3.1 行
 highlights:
   - 将 2B 稠密模型的上下文从 4K 扩至 128K，支持处理长文档和多语言对话
+languages:
+  codes: [en, de, es, fr, ja, pt, ar, cs, it, ko, nl, zh]
+  source: "https://huggingface.co/ibm-granite/granite-3.1-2b-instruct"
 sources:
   - https://huggingface.co/docs/leaderboards/en/open_llm_leaderboard/normalization
   - https://huggingface.co/ibm-granite/granite-3.1-2b-instruct

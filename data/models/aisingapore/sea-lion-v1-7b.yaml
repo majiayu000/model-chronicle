@@ -42,6 +42,9 @@ benchmarks:
 highlights:
   - 使用 9,800 亿个 token 预训练，覆盖英语、中文、泰语、马来语等 11 种语言
   - 后续指令版在这一基础模型上加入英语和印度尼西亚语等问答数据
+languages:
+  codes: [en, zh, id, ms, th, vi, fil, ta, my, km, lo]
+  source: "https://docs.sea-lion.ai/models/sea-lion-v1"
 sources:
   - https://docs.sea-lion.ai/models/sea-lion-v1
   - https://huggingface.co/aisingapore/SEA-LION-v1-7B

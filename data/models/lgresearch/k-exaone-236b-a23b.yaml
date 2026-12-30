@@ -67,6 +67,9 @@ benchmarks:
 highlights:
   - 采用混合专家架构，每个词元激活约 230 亿参数
   - 支持韩、英、西、德、日、越六种语言，可关闭默认推理模式
+languages:
+  codes: [ko, en, es, de, ja, vi]
+  source: "https://github.com/LG-AI-EXAONE/K-EXAONE"
 sources:
   - https://github.com/LG-AI-EXAONE/K-EXAONE
   - https://huggingface.co/LGAI-EXAONE/K-EXAONE-236B-A23B

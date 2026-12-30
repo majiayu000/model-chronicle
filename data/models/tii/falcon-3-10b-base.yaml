@@ -39,6 +39,9 @@ benchmarks:
 highlights:
 - 在 7B 基座上增加深度，再以 2 万亿个 token 继续预训练
 - 支持英语、法语、西班牙语和葡萄牙语
+languages:
+  codes: [en, fr, es, pt]
+  source: "https://huggingface.co/tiiuae/Falcon3-10B-Base"
 sources:
 - https://www.tii.ae/news/falcon-3-uaes-technology-innovation-institute-launches-worlds-most-powerful-small-ai-models
 - https://huggingface.co/blog/falcon3

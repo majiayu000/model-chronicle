@@ -1,9 +1,12 @@
 // Display hierarchy only. Source dates, IDs and predecessor edges remain unchanged.
 (function () {
   const MC = window.MC;
+  const en =
+    typeof document !== "undefined" && document.documentElement?.lang === "en";
+  const t = (zh, english) => (en ? english : zh);
   const titles = {
     gpt: "GPT",
-    "o-series": "o 系列",
+    "o-series": t("o 系列", "o-series"),
     "gpt-oss": "gpt-oss",
     gemini: "Gemini",
     gemma: "Gemma",
@@ -19,8 +22,8 @@
     mythos: "Mythos",
     hy: "Hy",
     step: "Step",
-    spark: "星火",
-    "spark-x": "星火 X",
+    spark: t("星火", "Spark"),
+    "spark-x": t("星火 X", "Spark X"),
     jurassic: "Jurassic",
     jamba: "Jamba",
     olmo: "Olmo",
@@ -76,22 +79,22 @@
     "glm-z1": "GLM Z1",
     "minimax-m": "MiniMax M",
     "minimax-01": "MiniMax 01",
-    seed: "豆包 Seed",
+    seed: t("豆包 Seed", "Doubao Seed"),
     "seed-vl": "Seed VL",
     coze: "Coze",
     "seed-code": "Seed Code",
     "seed-oss": "Seed OSS",
     "seed-thinking": "Seed Thinking",
-    skylark: "云雀 Skylark",
-    ernie: "文心 ERNIE",
+    skylark: t("云雀 Skylark", "Skylark"),
+    ernie: t("文心 ERNIE", "ERNIE"),
     "ernie-x": "ERNIE X",
-    "ernie-open": "ERNIE 开放权重",
-    "ernie-open-vl": "ERNIE VL 开放权重",
+    "ernie-open": t("ERNIE 开放权重", "ERNIE Open Weights"),
+    "ernie-open-vl": t("ERNIE VL 开放权重", "ERNIE VL Open Weights"),
     "ernie-vl": "ERNIE VL",
-    "qianfan-vl": "千帆 VL",
-    "hunyuan-t": "混元 T",
-    "hunyuan-a": "混元 A",
-    hunyuan: "混元",
+    "qianfan-vl": t("千帆 VL", "Qianfan VL"),
+    "hunyuan-t": t("混元 T", "Hunyuan T"),
+    "hunyuan-a": t("混元 A", "Hunyuan A"),
+    hunyuan: t("混元", "Hunyuan"),
     grok: "Grok",
     "grok-fast": "Grok Fast",
     "grok-code": "Grok Code",
@@ -137,20 +140,20 @@
     "falcon-vlm": "Falcon VLM",
     "lfm-audio": "LFM Audio",
     openpangu: "openPangu",
-    "openpangu-embedded": "openPangu 端侧",
+    "openpangu-embedded": t("openPangu 端侧", "openPangu Embedded"),
     "openpangu-r": "openPangu R",
     "openpangu-vl": "openPangu VL",
-    pangu: "盘古 Pangu",
-    ling: "百灵 Ling",
+    pangu: t("盘古 Pangu", "Pangu"),
+    ling: t("百灵 Ling", "Ling"),
     "ling-coder": "Ling Coder",
     "ling-vl": "Ling VL",
     llada: "LLaDA",
     ming: "Ming",
-    ring: "百灵 Ring",
+    ring: t("百灵 Ring", "Ring"),
     longcat: "LongCat",
     "longcat-omni": "LongCat Omni",
     "longcat-thinking": "LongCat Thinking",
-    sensenova: "日日新 SenseNova",
+    sensenova: t("日日新 SenseNova", "SenseNova"),
     "sensenova-loop": "SenseNova Loop",
     "sensenova-u": "SenseNova U",
     mimo: "MiMo",
@@ -261,6 +264,13 @@
     }
     return model.generation;
   }
+  // Keep source generations in version IDs so links work across locales.
+  function versionLabel(version) {
+    if (!en) return version;
+    if (version === "初代") return "Original";
+    if (version === "3.5 新") return "3.5 (new)";
+    return version;
+  }
   function catalogSeries() {
     const series = new Map();
     for (const model of MC.models) {
@@ -296,6 +306,7 @@
         for (const [depth, models] of revisions) {
           models.sort((a, b) => a.t - b.t || a.id.localeCompare(b.id));
           const revision = revisions.size > 1 ? ` · ${models[0].date}` : "";
+          const label = versionLabel(version) + revision;
           row.versions.push({
             id:
               "version-" +
@@ -303,8 +314,8 @@
                 `${row.key}/${version}${revisions.size > 1 ? `/revision-${depth}` : ""}`,
               ),
             version,
-            label: version + revision,
-            name: `${row.family}${row.family === "GPT" ? "-" : " "}${version}${revision}`,
+            label,
+            name: `${row.family}${row.family === "GPT" ? "-" : " "}${label}`,
             models,
           });
         }
@@ -320,6 +331,10 @@
     );
   }
   const catalog = catalogSeries();
+  const bySeries = new Map(catalog.map((row) => [row.id, row]));
+  const byVersion = new Map(
+    catalog.flatMap((row) => row.versions.map((v) => [v.id, v])),
+  );
   function windowRange(mode = "recent", today = MC.today) {
     const end = Date.parse(today),
       [year, month, day] = today.split("-").map(Number);
@@ -361,11 +376,9 @@
     };
   }
   function normalizeVersionIds(ids) {
-    const versions = catalog.flatMap((row) => row.versions),
-      valid = new Set(versions.map((v) => v.id));
     const result = [];
     for (const id of ids) {
-      if (valid.has(id)) result.push(id);
+      if (byVersion.has(id)) result.push(id);
       else if (id.startsWith("variants-")) {
         // Previously shared version groups map through their actual source model IDs.
         let parts;
@@ -380,7 +393,7 @@
             m.family === parts[1] &&
             m.generation === parts.slice(2).join("/"),
         );
-        for (const v of versions)
+        for (const v of byVersion.values())
           if (v.models.some((m) => matches.some((old) => old.id === m.id)))
             result.push(v.id);
       }
@@ -388,11 +401,14 @@
     return [...new Set(result)];
   }
   function normalizeHistoryIds(ids) {
-    const valid = new Set(catalog.map((row) => row.id));
     return [
       ...new Set(
         ids.flatMap((id) =>
-          valid.has(id) ? [id] : MC.byId[id] ? [seriesOf(MC.byId[id]).id] : [],
+          bySeries.has(id)
+            ? [id]
+            : MC.byId[id]
+              ? [seriesOf(MC.byId[id]).id]
+              : [],
         ),
       ),
     ];
@@ -431,7 +447,12 @@
           .map(
             (pair) =>
               pair.label +
-              (pair.gap ? ` · ${pair.gap}` : " · 日期口径不同，不计算间隔"),
+              (pair.gap
+                ? ` · ${pair.gap}`
+                : t(
+                    " · 日期口径不同，不计算间隔",
+                    " · Both GA dates are needed to calculate the gap",
+                  )),
           )
           .join("\n"),
         gap: gaps.size === 1 ? link.pairs[0].gap : null,
@@ -445,6 +466,8 @@
     seriesOf,
     versionOf,
     catalog,
+    bySeries,
+    byVersion,
     partition,
     normalizeVersionIds,
     normalizeHistoryIds,

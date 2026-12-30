@@ -39,6 +39,9 @@ benchmarks:
 highlights:
 - 在 5.5 万亿个 token 上训练，支持多语言文本生成
 - 分阶段延长训练序列，最终达到 8K
+languages:
+  codes: [en, de, es, fr, it, pt, pl, nl, ro, cs, sv]
+  source: "https://huggingface.co/tiiuae/falcon-11B"
 sources:
 - https://www.tii.ae/news/falcon-2-uaes-technology-innovation-institute-releases-new-ai-model-series-outperforming-metas
 - https://huggingface.co/tiiuae/falcon-11B

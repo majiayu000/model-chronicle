@@ -48,6 +48,9 @@ benchmarks:
 highlights:
   - 首发的 4K 指令版，6 月更新沿用原模型名。基准和训练量采用 6 月版权重
   - 最大输出采用 Azure 托管规格。Foundry 已于 2025 年 8 月 30 日停用原端点，建议改用 Phi-4-mini-instruct，自部署权重不受影响
+languages:
+  codes: [en]
+  source: "https://huggingface.co/microsoft/Phi-3-mini-4k-instruct"
 sources:
   - https://azure.microsoft.com/en-us/blog/introducing-phi-3-redefining-whats-possible-with-slms/
   - https://huggingface.co/microsoft/Phi-3-mini-4k-instruct

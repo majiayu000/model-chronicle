@@ -35,6 +35,9 @@ benchmarks:
 highlights:
 - 保留通用图像、多图和视频问答，新增三维空间推理与定位
 - 能按文本指令估计物体深度，给出分割掩码和三维框
+languages:
+  codes: [en]
+  source: "https://huggingface.co/allenai/Molmo3-4B"
 sources:
 - https://allenai.org/blog/molmo3
 - https://huggingface.co/allenai/Molmo3-4B

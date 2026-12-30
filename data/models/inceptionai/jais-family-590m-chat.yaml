@@ -40,8 +40,12 @@ benchmarks:
       harness: LM-harness，零样本
 highlights:
   - 2024 年 8 月发布的 Jais 系列中最小的聊天模型，使用 4,800 亿个 token 从头预训练
+languages:
+  codes: [ar, en]
+  source: "https://huggingface.co/inception42/jais-adapted-13b-chat"
 sources:
   - https://inception42.ai/news/Jais-70B-Launch
+  - "https://huggingface.co/inception42/jais-adapted-13b-chat"
   - https://huggingface.co/inception42/jais-family-590m-chat
   - https://huggingface.co/inception42/jais-family-590m-chat/blob/main/config.json
 verified_at: 2026-12-29

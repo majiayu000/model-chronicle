@@ -40,6 +40,9 @@ benchmarks:
 highlights:
   - Inception、MBZUAI 与 Cerebras 联合发布的阿拉伯语和英语对话模型
   - 采用 40 层解码器和 ALiBi 位置编码，基于 13B 预训练模型做指令微调
+languages:
+  codes: [ar, en]
+  source: "https://huggingface.co/inception42/jais-13b-chat"
 sources:
   - https://mbzuai.ac.ae/news-events/news/meet-jais-the-worlds-most-advanced-arabic-large-language-model-open-sourced-g42s
   - https://huggingface.co/inception42/jais-13b-chat

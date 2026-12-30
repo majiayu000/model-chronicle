@@ -53,6 +53,9 @@ benchmarks:
 highlights:
   - 同一份权重可切换直接回答和延长思考，支持英、法、西、德、意、葡六种语言
   - 每四层有一层省去旋转位置编码，原生 64K 上下文可用 YaRN 扩展到 128K
+languages:
+  codes: [en, fr, es, de, it, pt]
+  source: "https://huggingface.co/HuggingFaceTB/SmolLM3-3B"
 sources:
   - https://huggingface.co/blog/smollm3
   - https://huggingface.co/HuggingFaceTB/SmolLM3-3B

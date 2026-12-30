@@ -6,7 +6,6 @@ tier: small
 generation: "2"
 predecessor: null
 open_weights: true
-reasoning: false
 dates:
   announced: 2024-05-16
   ga: 2024-05-16
@@ -52,6 +51,9 @@ benchmarks:
     model_snapshot: DeepSeek-V2-Lite-Chat (SFT)
     evaluation:
       benchmark_version: HumanEval（官方 Chat 对比表）
+review:
+  zh: DeepSeek 公布了 Lite-Chat 的监督微调结果，未说明该版是否支持独立推理模式。
+  en: DeepSeek reports results for Lite-Chat after supervised fine-tuning. It does not specify whether this version offers a separate reasoning mode.
 highlights:
   - 面向较小部署规模的 16B MoE 模型，仅激活 2.4B 参数
   - 监督微调的对话版，支持 32K 上下文。预训练权重与对话版分开列示

@@ -32,6 +32,9 @@ benchmarks:
     harness: OLMES
 highlights:
 - 从 1B 基座出发，依次进行监督微调、偏好优化和可验证奖励强化学习
+languages:
+  codes: [en]
+  source: "https://huggingface.co/allenai/OLMo-2-0425-1B-Instruct"
 sources:
 - https://docs.allenai.org/release_notes/olmo-release-notes
 - https://huggingface.co/allenai/OLMo-2-0425-1B-Instruct

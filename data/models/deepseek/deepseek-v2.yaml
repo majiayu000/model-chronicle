@@ -91,8 +91,12 @@ highlights:
   - 使用 8.1 万亿 token 预训练，并开放基座和对话权重
   - 2024 年 7 月 25 日，deepseek-chat 的 Beta 接口将最长输出提高至 8,192 token，默认 4,096
   - 9 月 5 日起，deepseek-chat 和 deepseek-coder 均由 V2.5 响应
+languages:
+  codes: [zh, en]
+  source: "https://arxiv.org/html/2405.04434v1"
 sources:
   - https://github.com/deepseek-ai/DeepSeek-V2
+  - "https://arxiv.org/html/2405.04434v1"
   - https://api-docs.deepseek.com/news/news0905/
   - https://huggingface.co/deepseek-ai/DeepSeek-V2/raw/main/config.json
   - https://api-docs.deepseek.com/news/news0725/

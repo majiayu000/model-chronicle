@@ -59,6 +59,9 @@ benchmarks:
 highlights:
   - 沿用 22B 的长上下文训练和后训练方法，上下文由 4K 扩展到 32K
   - 更新 EuroBlocks 多语种指令数据，加入更多代码、数学和科学任务
+languages:
+  codes: [bg, hr, cs, da, nl, en, et, fi, fr, de, el, hu, ga, it, lv, lt, mt, pl, pt, ro, sk, sl, es, sv, ar, ca, zh, gl, hi, ja, ko, no, ru, tr, uk]
+  source: "https://huggingface.co/utter-project/EuroLLM-9B-Instruct-2512"
 sources:
   - https://huggingface.co/utter-project/EuroLLM-9B-Instruct-2512
   - https://huggingface.co/organizations/utter-project/activity/models

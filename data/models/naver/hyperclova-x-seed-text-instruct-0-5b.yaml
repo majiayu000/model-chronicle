@@ -36,6 +36,9 @@ benchmarks: []
 highlights:
   - 针对韩语和韩国文化知识优化的紧凑型指令模型
   - 在预训练后结合拒绝采样微调与监督微调
+languages:
+  codes: [ko]
+  source: "https://huggingface.co/naver-hyperclovax/HyperCLOVAX-SEED-Text-Instruct-0.5B"
 sources:
   - https://www.navercorp.com/en/media/pressReleasesDetail?seq=32495
   - https://huggingface.co/naver-hyperclovax/HyperCLOVAX-SEED-Text-Instruct-0.5B

@@ -18,7 +18,6 @@ specs:
   modalities_in:
     - text
     - image
-    - pdf
   modalities_out:
     - text
   knowledge_cutoff: null
@@ -33,6 +32,9 @@ benchmarks:
     source: https://openai.com/index/gpt-5-5-instant/
     evaluation:
       benchmark_version: AIME 2025
+review:
+  zh: 发布公告确认支持图像分析。chat-latest 已指向其他版本，首发 API 快照能否接收 PDF 未核实。
+  en: OpenAI confirmed image analysis at launch. The chat-latest alias has since changed, and PDF input on the original API snapshot remains unverified.
 highlights:
   - 接替 GPT-5.3 Instant 成为 ChatGPT 默认模型，改进照片分析、事实准确性和个性化回答
   - 5 月 5 日通过 chat-latest 上线 API，后续该别名已指向其他快照

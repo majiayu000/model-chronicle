@@ -43,6 +43,9 @@ highlights:
 - 稠密混合架构，侧重端侧部署、指令跟随和基于资料作答
 - 以 Apache 2.0 许可开放权重，AI21 文档未列单独的 Studio API 端点
 - 开放权重的配置上限为 262,144 个位置，发布稿简写为 256K
+languages:
+  codes: [en, es, fr, pt, it, nl, de, ar, he]
+  source: "https://docs.ai21.com/docs/jamba-foundation-models"
 sources:
 - https://www.ai21.com/blog/introducing-jamba2/
 - https://huggingface.co/ai21labs/AI21-Jamba2-3B

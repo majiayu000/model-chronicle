@@ -50,6 +50,9 @@ highlights:
   - 将 20 亿参数语言模型与 4 亿参数视觉编码器结合，支持多图和原始宽高比
   - 128K 是语言主干的窗口，多模态提示已验证至 8K
   - 采用 Apache 2.0 许可，适用于图表、文档和截图理解
+languages:
+  codes: [en, de, fr, es, it, pt, hi, ja, ko, zh, ar]
+  source: "https://huggingface.co/CohereLabs/North-Micro-Vision-Instruct"
 sources:
   - https://huggingface.co/blog/CohereLabs/meet-north-micro-vision-instruct
   - https://huggingface.co/CohereLabs/North-Micro-Vision-Instruct

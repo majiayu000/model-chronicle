@@ -36,7 +36,11 @@ benchmarks:
       harness: LM-harness，零样本
 highlights:
   - 训练到约 1.67 万亿个 token，借助长文档将上下文从 8K 继续扩展到 16K
+languages:
+  codes: [ar, en]
+  source: "https://huggingface.co/inception42/jais-adapted-13b-chat"
 sources:
   - https://inception42.ai/news/Jais-70B-Launch
+  - "https://huggingface.co/inception42/jais-adapted-13b-chat"
   - https://huggingface.co/inception42/jais-family-30b-16k-chat
 verified_at: 2026-12-29

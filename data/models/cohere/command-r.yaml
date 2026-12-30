@@ -72,6 +72,9 @@ highlights:
   - 面向检索增强生成和工具调用，支持 12.8 万 token 上下文
   - 3 月 11 日的新闻室记录与权重仓库讨论均早于 3 月 24 日开发者日志，首次开放时间按月记录
   - 2025 年 9 月 15 日弃用 command-r-03-2024 和别名 command-r，原厂建议迁往 command-r-08-2024
+languages:
+  codes: [en, fr, es, it, de, pt, ja, ko, zh, ar]
+  source: "https://huggingface.co/CohereLabs/c4ai-command-r-v01"
 sources:
   - https://docs.cohere.com/changelog/command-r-retrieval-augmented-generation-at-production-scale
   - https://cohere.com/newsroom?page=9

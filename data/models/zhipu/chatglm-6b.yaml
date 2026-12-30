@@ -45,8 +45,12 @@ benchmarks:
 highlights:
   - 62 亿参数中英双语对话模型，权重向学术研究完全开放，登记后可免费商用
   - 约 1 万亿中英双语 token 参与训练，训练序列长度为 2,048 token
+languages:
+  codes: [zh, en]
+  source: "https://github.com/zai-org/ChatGLM-6B"
 sources:
   - https://github.com/THUDM/ChatGLM-6B
+  - "https://github.com/zai-org/ChatGLM-6B"
   - https://keg.cs.tsinghua.edu.cn/yuxiao/papers/slides-2023-chatglm-agent.pdf#page=10
   - https://github.com/zai-org/ChatGLM2-6B
   - https://huggingface.co/zai-org/chatglm-6b/raw/main/config.json

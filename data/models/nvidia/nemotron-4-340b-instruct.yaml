@@ -45,6 +45,9 @@ benchmarks:
 highlights:
   - 2024 年的 Nemotron-4 系列指令模型，支持英语对话、指令跟随和合成训练数据生成
   - 底座预训练覆盖 50 多种自然语言和 40 多种编程语言，训练序列长 4,096 个 token
+languages:
+  codes: [en]
+  source: "https://huggingface.co/nvidia/Nemotron-4-340B-Instruct"
 sources:
   - https://blogs.nvidia.com/blog/nemotron-4-synthetic-data-generation-llm-training/
   - https://huggingface.co/nvidia/Nemotron-4-340B-Instruct

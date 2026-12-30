@@ -33,6 +33,9 @@ highlights:
 - 改进长文档检索和基于上下文的问答，支持通过 AI21 Studio 或私有环境部署
 - AI21 将 jamba-mini-1.6-2025-03 的弃用日期列为 2025 年 8 月 3 日，下载权重需登录并接受条款
 - 支持函数调用、JSON 结构化输出和基于所给文档作答，以 Jamba Open Model License 开放权重
+languages:
+  codes: [en, es, fr, pt, it, nl, de, ar, he]
+  source: "https://docs.ai21.com/docs/jamba-foundation-models"
 sources:
 - https://www.ai21.com/blog/introducing-jamba-1-6/
 - https://huggingface.co/ai21labs/AI21-Jamba-Mini-1.6

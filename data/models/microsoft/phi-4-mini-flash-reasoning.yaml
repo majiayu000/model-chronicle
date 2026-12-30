@@ -55,6 +55,9 @@ benchmarks:
 highlights:
   - 使用 SambaY 混合架构和差分注意力，加快长推理序列生成
   - 微软模型卡将权重发布记为 6 月，Azure 介绍文章发表于 7 月 9 日
+languages:
+  codes: [en]
+  source: "https://huggingface.co/microsoft/Phi-4-mini-flash-reasoning"
 sources:
   - https://azure.microsoft.com/en-us/blog/reasoning-reimagined-introducing-phi-4-mini-flash-reasoning/
   - https://huggingface.co/microsoft/Phi-4-mini-flash-reasoning

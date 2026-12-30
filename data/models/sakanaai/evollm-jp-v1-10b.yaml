@@ -36,6 +36,9 @@ benchmarks: []
 highlights:
   - 将 7B 版本与 Shisa Gamma 进一步合并，语言模型扩展到 44 层
   - 通过进化搜索选择模型合并方案，权重按研究许可开放
+languages:
+  codes: [ja]
+  source: "https://huggingface.co/SakanaAI/EvoLLM-JP-v1-10B"
 sources:
   - https://sakana.ai/evolutionary-model-merge/
   - https://github.com/SakanaAI/evolutionary-model-merge

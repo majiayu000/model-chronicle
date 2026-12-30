@@ -35,6 +35,9 @@ benchmarks: []
 highlights:
   - 小尺寸版以 32 层语言解码器处理交错的多图与文本
   - 基于公开数据复现 Flamingo 的图文交互方式，指令版针对对话做微调
+languages:
+  codes: [en]
+  source: "https://huggingface.co/HuggingFaceM4/idefics-9b-instruct"
 sources:
   - https://huggingface.co/blog/idefics
   - https://huggingface.co/HuggingFaceM4/idefics-9b-instruct

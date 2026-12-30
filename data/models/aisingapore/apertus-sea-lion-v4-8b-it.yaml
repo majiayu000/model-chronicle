@@ -36,6 +36,9 @@ benchmarks: []
 highlights:
   - 基于瑞士的 Apertus-8B-Instruct，面向东南亚 7 种语言做后训练
   - 同步公开后训练数据及 SEA-HELM 评测代码与数据
+languages:
+  codes: [id, vi, th, fil, ta, my, ms]
+  source: "https://huggingface.co/aisingapore/Apertus-SEA-LION-v4-8B-IT"
 sources:
   - https://sea-lion.ai/blog/two-paths-to-open-small-and-efficient-ai-announcing-apertus-and-gemma-sea-lion-v4-models/
   - https://huggingface.co/aisingapore/Apertus-SEA-LION-v4-8B-IT

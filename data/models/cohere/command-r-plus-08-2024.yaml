@@ -34,8 +34,12 @@ highlights:
   - 保留 1,040 亿参数，Cohere 报告吞吐量提高约 50%，延迟降低约 25%
   - 新增可选安全模式，独立发布模型权重和 API 价格
   - Cohere 将此版列为原始版弃用后的迁移选项
+languages:
+  codes: [en, fr, es, it, de, pt, ja, ko, zh, ar]
+  source: "https://docs.cohere.com/docs/command-r-plus"
 sources:
   - https://docs.cohere.com/changelog/command-gets-refreshed
+  - "https://docs.cohere.com/docs/command-r-plus"
   - https://huggingface.co/CohereLabs/c4ai-command-r-plus-08-2024
   - https://docs.cohere.com/v2/docs/models
   - https://docs.cohere.com/v2/docs/deprecations

@@ -33,6 +33,9 @@ benchmarks:
 highlights:
   - 日英双语预训练模型，训练使用 2 万亿个词元
   - 公开预训练权重，商业用途和非商业用途分别授权
+languages:
+  codes: [ja, en]
+  source: "https://huggingface.co/pfnet/plamo-100b"
 sources:
   - https://www.preferred.jp/ja/blog/tech/plamo-100b
   - https://www.preferred.jp/ja/news/pr20241015

@@ -59,6 +59,9 @@ highlights:
   - 支持思考与非思考模式的稠密模型
   - 原生窗口为 32,768 token，启用 YaRN 后可扩展至 131,072 token
   - 百炼已停用 qwen3-4b 接口，公开权重仍可下载
+languages:
+  codes: [zh, en, fr, pt, de, ro, sv, da, bg, ru, cs, el, uk, es, nl, sk, hr, pl, lt, nb, nn, fa, sl, gu, lv, it, oc, ne, mr, be, sr, lb, vec, as, cy, szl, ast, awa, mai, bho, sd, ga, fo, hi, pa, bn, or, tg, lmo, lij, scn, fur, sc, gl, ca, is, li, prs, af, mk, si, ur, mag, bs, hy, my, ar, he, mt, id, ms, tl, ceb, jv, su, min, ban, pag, ilo, war, ta, te, kn, ml, tr, kk, ba, tt, th, lo, fi, et, hu, vi, km, ja, ko, ka, eu, ht, pap, kea, tpi, sw]
+  source: "https://qwenlm.github.io/blog/qwen3/"
 sources:
   - https://qwenlm.github.io/blog/qwen3/
   - https://huggingface.co/Qwen/Qwen3-4B

@@ -36,6 +36,9 @@ arch:
 benchmarks: []
 highlights:
   - 在 v4 27B 指令版上追加视觉训练，第一阶段采用 1,000 万组图文对，优先选择东南亚场景
+languages:
+  codes: [my, en, id, km, lo, ms, zh, tl, ta, th, vi]
+  source: "https://huggingface.co/aisingapore/Gemma-SEA-LION-v4-27B-VL"
 sources:
   - https://sea-lion.ai/blog/sea-lion-vl-vision-text-model/
   - https://huggingface.co/aisingapore/Gemma-SEA-LION-v4-27B-VL

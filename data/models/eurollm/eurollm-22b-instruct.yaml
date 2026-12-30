@@ -58,6 +58,9 @@ benchmarks:
 highlights:
   - 2025 年 6 月先发布预览版，12 月正式发布的指令版支持 32K 上下文
   - 覆盖 35 种语言，使用新版 EuroBlocks 做多语种指令微调
+languages:
+  codes: [bg, hr, cs, da, nl, en, et, fi, fr, de, el, hu, ga, it, lv, lt, mt, pl, pt, ro, sk, sl, es, sv, ar, ca, zh, gl, hi, ja, ko, no, ru, tr, uk]
+  source: "https://huggingface.co/utter-project/EuroLLM-22B-Instruct-2512"
 sources:
   - https://huggingface.co/blog/eurollm-team/eurollm-22b
   - https://huggingface.co/utter-project/EuroLLM-22B-Instruct-2512

@@ -39,6 +39,9 @@ benchmarks:
 highlights:
 - 以 3 万亿个词元训练的中英双语基座，训练窗口为 4K。
 - 官方说明推理时可外推至 32K，200K 版另有独立权重。
+languages:
+  codes: [zh, en]
+  source: "https://github.com/01-ai/Yi"
 sources:
 - https://github.com/01-ai/Yi
 - https://huggingface.co/01-ai/Yi-34B

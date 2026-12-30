@@ -46,6 +46,9 @@ benchmarks:
 highlights:
   - 通用文本推理模型，每个 token 激活 1.5B 参数，支持连续调用工具
   - 在 LFM2-8B-A1B 基础上将预训练量从 12T 提高至 38T，窗口扩至 128,000 个 token
+languages:
+  codes: [en, ar, zh, fr, de, it, ja, ko, pt, es]
+  source: "https://huggingface.co/LiquidAI/LFM2.5-8B-A1B"
 sources:
   - https://www.liquid.ai/blog/lfm2-5-8b-a1b
   - https://huggingface.co/LiquidAI/LFM2.5-8B-A1B

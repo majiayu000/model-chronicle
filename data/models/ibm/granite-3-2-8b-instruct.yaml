@@ -52,6 +52,9 @@ highlights:
   - 基于 Granite 3.1 8B Instruct 继续微调，新增可选的思考模式，能直接作答或逐步推理
   - 2 月 7 日在达拉斯推出技术预览。IBM 多租户表列 2 月 20 日可用，更新日志在 2 月 26 日明确宣布正式开放。另有按需部署版本
   - 弃用及撤下日期仅指 watsonx.ai 多租户服务。IBM 建议迁至 Granite 4.0-H-Small，公开权重仍可自行部署
+languages:
+  codes: [en, de, es, fr, ja, pt, ar, cs, it, ko, nl, zh]
+  source: "https://huggingface.co/ibm-granite/granite-3.2-8b-instruct"
 sources:
   - https://huggingface.co/ibm-granite/granite-3.2-8b-instruct
   - https://huggingface.co/ibm-granite/granite-3.2-8b-instruct/blob/main/config.json

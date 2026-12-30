@@ -54,6 +54,9 @@ benchmarks:
 highlights:
   - Granite 4.1 的 8B 指令模型，采用 40 层稠密 Transformer 与分组查询注意力
   - 通过监督微调和强化学习改进工具调用，支持 131,072 个 token 的上下文
+languages:
+  codes: [en, de, es, fr, ja, pt, ar, cs, it, ko, nl, zh]
+  source: "https://huggingface.co/ibm-granite/granite-4.1-8b"
 sources:
   - https://huggingface.co/ibm-granite/granite-4.1-8b/blob/main/config.json
   - https://research.ibm.com/blog/granite-4-1-ai-foundation-models

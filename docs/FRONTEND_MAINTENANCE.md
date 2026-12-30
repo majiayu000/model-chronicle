@@ -17,6 +17,14 @@
 
 上述应用文件是仓库维护的源码。执行 `bun run format:ui` 格式化，`bun run format:check` 检查；固定 Prettier 版本，避免每次编辑生成大量样式差异。HTML 保持一个入口以兼容导出运行时；状态逻辑已从 HTML 拆出。
 
+## 中英文与首屏
+
+两种语言共用 `index.html`。Vite 以 `en/index.html` 作为英文入口，`scripts/english-home.ts` 翻译模板的文本和无障碍属性。修改模板时保留绑定，动态文案在对应视图中按文档语言生成。译文来自构建产物，不依赖在线服务。静态资料页与 RSS 由 `build-pages.ts` 和 `build-discovery.ts` 生成。引用访问说明及对应段落见 `src/lib/source-notice.ts`。
+
+`public/graph-v2/locale.js` 使用当前查询和片段更新语言切换链接。访客明确选择的语言存在 `model-chronicle.locale`。启动时仅对直接进入无查询、无片段的默认首页应用偏好。深链优先，禁用存储时仍可手动切换。
+
+时间轴先绘制前 12 行，向下滚动追加 24 行。历史、旧系列及版本的分享链接会先展开到目标行。底部按钮、键盘 End 和页面内查找可加载全部行。筛选、搜索、计数和导出仍使用完整数据。修改后在两种语言下核对窄屏、滚动、键盘焦点、链接还原、试算和导出。
+
 ## 资料页与工具
 
 - `scripts/build-pages.ts`：型号页、面包屑、引用、来源与 sitemap；`scripts/build-discovery.ts`：厂商/系列/专题/对比页及两份 RSS。

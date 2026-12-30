@@ -27,6 +27,9 @@ benchmarks: []
 highlights:
   - 结合多语言指令微调、偏好训练和模型合并，支持 23 种语言
   - 2026 年 4 月 4 日 Cohere API 停用 8B 端点，开放权重仍可下载，32B 端点不受影响
+languages:
+  codes: [ar, zh, cs, nl, en, fr, de, el, he, hi, id, it, ja, ko, fa, pl, pt, ro, ru, es, tr, uk, vi]
+  source: "https://huggingface.co/CohereLabs/aya-expanse-8b"
 sources:
   - https://cohere.com/blog/aya-expanse-connecting-our-world
   - https://huggingface.co/CohereLabs/aya-expanse-8b

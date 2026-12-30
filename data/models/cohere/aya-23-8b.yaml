@@ -26,6 +26,9 @@ specs:
 benchmarks: []
 highlights:
   - 聚焦 23 种语言的多语言生成与指令跟随，开放 8B 版本权重
+languages:
+  codes: [ar, zh, cs, nl, en, fr, de, el, he, hi, id, it, ja, ko, fa, pl, pt, ro, ru, es, tr, uk, vi]
+  source: "https://huggingface.co/CohereLabs/aya-23-8B"
 sources:
   - https://cohere.com/blog/aya23
   - https://huggingface.co/CohereLabs/aya-23-8B

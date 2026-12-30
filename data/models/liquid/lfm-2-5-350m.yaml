@@ -44,6 +44,9 @@ benchmarks:
     source: https://huggingface.co/LiquidAI/LFM2.5-350M
 highlights:
   - 将 350M 模型预训练量从 10T 扩至 28T，结合多阶段强化学习提高指令跟随能力
+languages:
+  codes: [en, ar, zh, fr, de, ja, ko, pt, es]
+  source: "https://huggingface.co/LiquidAI/LFM2.5-350M"
 sources:
   - https://www.liquid.ai/blog/lfm2-5-350m-no-size-left-behind
   - https://huggingface.co/LiquidAI/LFM2.5-350M

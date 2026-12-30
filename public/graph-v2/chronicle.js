@@ -1,4 +1,9 @@
 (function () {
+  const en =
+    typeof document !== "undefined" && document.documentElement?.lang === "en";
+  const t = (zh, english) => (en ? english : zh);
+  const unknown = t("未核实", "Unverified");
+  const undisclosed = t("未公开", "Undisclosed");
   const V = {
     anthropic: { label: "Anthropic", color: "#D97757" },
     openai: { label: "OpenAI", color: "#10A37F" },
@@ -27,37 +32,57 @@
     microsoft: { label: "Microsoft", color: "#7AB8F5" },
     ibm: { label: "IBM", color: "#9B8BFA" },
     nvidia: { label: "NVIDIA", color: "#76B900" },
-    stepfun: { label: "阶跃星辰", color: "#29A7E8" },
-    iflytek: { label: "讯飞星火", color: "#6D94FF" },
+    stepfun: {
+      label: t("阶跃星辰", "StepFun"),
+      searchLabel: "StepFun / 阶跃星辰",
+      color: "#29A7E8",
+    },
+    iflytek: {
+      label: t("讯飞星火", "iFLYTEK Spark"),
+      searchLabel: "iFLYTEK Spark / 讯飞星火",
+      color: "#6D94FF",
+    },
     ai21: { label: "AI21", color: "#E8A580" },
     allenai: { label: "Ai2", color: "#74BEA5" },
-    "01ai": { label: "零一万物", color: "#C595ED" },
-    internlm: { label: "书生浦语", color: "#70B9DC" },
-    baichuan: { label: "百川智能", color: "#E69173" },
+    "01ai": {
+      label: t("零一万物", "01.AI"),
+      searchLabel: "01.AI / 零一万物",
+      color: "#C595ED",
+    },
+    internlm: {
+      label: t("书生浦语", "InternLM"),
+      searchLabel: "InternLM / 书生浦语",
+      color: "#70B9DC",
+    },
+    baichuan: {
+      label: t("百川智能", "Baichuan"),
+      searchLabel: "Baichuan / 百川智能",
+      color: "#E69173",
+    },
     tii: { label: "TII / Falcon", color: "#A3BA64" },
     liquid: { label: "Liquid AI", color: "#D69CCC" },
     huawei: {
-      label: "华为",
+      label: t("华为", "Huawei"),
       searchLabel: "Huawei / 华为 盘古",
       color: "#F07476",
     },
     inclusionai: {
-      label: "蚂蚁集团",
+      label: t("蚂蚁集团", "Ant Group"),
       searchLabel: "inclusionAI / 蚂蚁集团 Ant Group 百灵",
       color: "#5A97FA",
     },
     meituan: {
-      label: "美团",
+      label: t("美团", "Meituan"),
       searchLabel: "Meituan / 美团 LongCat",
       color: "#FFC645",
     },
     sensetime: {
-      label: "商汤科技",
+      label: t("商汤科技", "SenseTime"),
       searchLabel: "SenseTime / 商汤科技 日日新",
       color: "#DE8D7E",
     },
     xiaomi: {
-      label: "小米",
+      label: t("小米", "Xiaomi"),
       searchLabel: "Xiaomi / 小米 MiMo",
       color: "#FF9752",
     },
@@ -184,7 +209,11 @@
   };
   const VENDORS = Object.keys(V),
     TIERS = ["flagship", "mid", "small"];
-  const TIER_LABEL = { flagship: "旗舰", mid: "中档", small: "小型" };
+  const TIER_LABEL = {
+    flagship: t("旗舰", "Flagship"),
+    mid: t("中档", "Mid-tier"),
+    small: t("小型", "Small"),
+  };
   const BENCH = [
     "SWE-bench Verified",
     "SWE-bench Pro",
@@ -209,7 +238,6 @@
     arch: m.arch
       ? { ...m.arch, total: m.arch.total ?? m.specs.params_b }
       : null,
-    reasoning: !!m.reasoning,
     sample: false,
   }));
   const rel = (m) => m.dates.ga || m.dates.announced;
@@ -217,7 +245,22 @@
   all.forEach((m) => {
     m.date = rel(m);
     m.dateKind = m.dates.ga ? "ga" : "announced";
-    m.dateLabel = m.dates.ga ? "正式可用" : "仅有宣布日期";
+    m.dateLabel = m.dates.ga
+      ? t("正式可用", "Generally available")
+      : t("仅有宣布日期", "Announcement only");
+    m.weightsLabel =
+      m.open_weights == null
+        ? unknown
+        : m.open_weights
+          ? t("开放权重", "Open weights")
+          : t("闭源", "Closed weights");
+    m.reasoningLabel =
+      m.reasoning == null
+        ? unknown
+        : m.reasoning
+          ? t("支持", "Supported")
+          : t("不支持", "Not supported");
+    m.reviewText = m.review?.[en ? "en" : "zh"];
     m.t = toTime(m.date);
     m.year = +m.date.slice(0, 4);
     m.month = m.date.slice(0, 7);
@@ -231,20 +274,50 @@
   const byId = Object.fromEntries(all.map((m) => [m.id, m]));
   const fmtTokens = (n) =>
     n == null
-      ? "未公开"
+      ? undisclosed
       : n >= 1e6
         ? Math.round(n / 1e5) / 10 + "M"
         : n < 1000
           ? String(n)
           : Math.round(n / 1000) + "K";
   const fmtParams = (n) =>
-    n == null ? "未公开" : n >= 1000 ? n / 1000 + "T" : n + "B";
+    n == null ? undisclosed : n >= 1000 ? n / 1000 + "T" : n + "B";
+  const modalities = {
+    text: t("文本", "Text"),
+    image: t("图像", "Image"),
+    audio: t("音频", "Audio"),
+    video: t("视频", "Video"),
+    pdf: "PDF",
+  };
+  const fmtModalities = (values) =>
+    values.length ? values.map((v) => modalities[v]).join(" / ") : unknown;
+  let languageNames;
+  const fmtLanguages = (languages) => {
+    if (!languages?.codes.length) return unknown;
+    languageNames ??= new Intl.DisplayNames(en ? "en" : "zh-CN", {
+      type: "language",
+    });
+    return languages.codes
+      .map((code) => {
+        // Some browser ICU releases fold these into Filipino and Akan.
+        if (code === "tl") return t("他加禄语", "Tagalog");
+        if (code === "tw") return t("契维语", "Twi");
+        if (code === "kri") return t("克里奥语", "Krio");
+        return languageNames.of(code);
+      })
+      .join(t("、", ", "));
+  };
+  const fmtDays = (n) => t(n + " 天", n + (n === 1 ? " day" : " days"));
   const gapDays = (a, b) => Math.round((toTime(b) - toTime(a)) / 864e5);
   const fmtGap = (a, b) => {
-    if (a.length === 10 && b.length === 10) return gapDays(a, b) + " 天";
+    if (a.length === 10 && b.length === 10) return fmtDays(gapDays(a, b));
     const [fy, fm] = a.split("-").map(Number),
       [ty, tm] = b.split("-").map(Number);
-    return "约 " + ((ty - fy) * 12 + tm - fm) + " 个月";
+    const months = (ty - fy) * 12 + tm - fm;
+    return t(
+      "约 " + months + " 个月",
+      "About " + months + (months === 1 ? " month" : " months"),
+    );
   };
   // A single model can have a vendor score and independent runs of the same benchmark.
   const benchRecord = (m, n, group) =>
@@ -287,11 +360,11 @@
   )[0];
   const exampleIds = latestGroup?.models.slice(-3).map((m) => m.id) || [];
   const CAPS = {
-    reasoning: "推理",
-    code: "代码",
-    vision: "多模态",
-    long: "长上下文",
-    open: "开放权重",
+    reasoning: t("推理", "Reasoning"),
+    code: t("代码", "Coding"),
+    vision: t("多模态", "Multimodal"),
+    long: t("长上下文", "Long context"),
+    open: t("开放权重", "Open weights"),
   };
   all.forEach((m) => {
     const c = [];
@@ -312,10 +385,12 @@
     m.capLabels = c.map((k) => CAPS[k]);
     const a = m.arch;
     m.archType = a ? a.type : null;
-    m.archLabel = !a ? "未核实" : a.type === "moe" ? "MoE" : "Dense";
+    m.archLabel = !a ? unknown : a.type === "moe" ? "MoE" : "Dense";
     m.paramsLabel =
       a && a.type === "moe"
-        ? fmtParams(a.total) + " · 激活 " + fmtParams(a.active)
+        ? fmtParams(a.total) +
+          " · " +
+          t("激活 " + fmtParams(a.active), fmtParams(a.active) + " active")
         : fmtParams(a?.total ?? m.specs.params_b);
     m.ctxLabel = fmtTokens(m.specs.context_window);
   });
@@ -368,17 +443,20 @@
     }));
     const attnLabel =
       a.attn === "MLA"
-        ? "多头潜在注意力 MLA"
+        ? t("多头潜在注意力 MLA", "Multi-head latent attention (MLA)")
         : a.attn === "GQA"
-          ? "分组查询注意力 GQA"
+          ? t("分组查询注意力 GQA", "Grouped-query attention (GQA)")
           : a.attn === "MHA"
-            ? "多头注意力 MHA"
-            : "注意力结构未公开";
+            ? t("多头注意力 MHA", "Multi-head attention (MHA)")
+            : t("注意力结构未公开", "Attention type undisclosed");
     const attnDetail =
       a.attn === "GQA" && a.heads && a.kv
-        ? a.heads + " Q 头 / " + a.kv + " KV 头"
+        ? t(
+            `${a.heads} Q 头 / ${a.kv} KV 头`,
+            `${a.heads} Q ${a.heads === 1 ? "head" : "heads"} / ${a.kv} KV ${a.kv === 1 ? "head" : "heads"}`,
+          )
         : a.heads
-          ? a.heads + " 头"
+          ? a.heads + t(" 头", a.heads === 1 ? " head" : " heads")
           : "";
     return {
       moe,
@@ -387,44 +465,79 @@
       expertsLabel:
         moe && a.experts
           ? a.experts +
-            " 路由专家" +
-            (a.topk ? " · 每 token 激活 " + a.topk : "") +
-            (a.shared ? " · " + a.shared + " 共享专家" : "")
+            t(
+              " 路由专家",
+              a.experts === 1 ? " routed expert" : " routed experts",
+            ) +
+            (a.topk
+              ? t(" · 每 token 激活 " + a.topk, ` · ${a.topk} active per token`)
+              : "") +
+            (a.shared
+              ? t(" · " + a.shared + " 共享专家", ` · ${a.shared} shared`)
+              : "")
           : moe
-            ? "专家数未公开"
+            ? t("专家数未公开", "Expert count undisclosed")
             : "",
-      layersLabel: a.layers ? "× " + a.layers + " 层" : "× ? 层",
+      layersLabel:
+        "× " +
+        (a.layers || "?") +
+        t(" 层", a.layers === 1 ? " layer" : " layers"),
       attnLabel,
       attnDetail,
-      ffnLabel: moe ? "MoE 前馈层" : "稠密前馈层",
+      ffnLabel: moe
+        ? t("MoE 前馈层", "MoE feed-forward layer")
+        : t("稠密前馈层", "Dense feed-forward layer"),
       ffnDetail: moe ? "" : "d_model " + (a.d || "?"),
       vision: a.vision || null,
       visionLabel:
         a.vision === "early"
-          ? "早期融合：图像 token 与文本共用主干"
+          ? t(
+              "早期融合：图像 token 与文本共用主干",
+              "Early fusion with a shared backbone for image and text tokens",
+            )
           : a.vision === "adapter"
-            ? "视觉编码器 + 适配器"
+            ? t("视觉编码器 + 适配器", "Vision encoder + adapter")
             : "",
-      vocabLabel: a.vocab ? "词表 " + Math.round(a.vocab / 1000) + "K" : "",
+      vocabLabel: a.vocab
+        ? t("词表 ", "Vocabulary ") + Math.round(a.vocab / 1000) + "K"
+        : "",
       interleave: !!a.interleave,
       mtp: !!a.mtp,
       rows: [
-        ["结构", moe ? "稀疏 MoE" : "稠密 Dense"],
-        ["总参数", fmtParams(a.total)],
-        ["激活参数", moe ? fmtParams(a.active) : fmtParams(a.total)],
-        ["层数", a.layers || "未公开"],
-        ["隐藏维度", a.d || "未公开"],
-        ["注意力", attnLabel + (attnDetail ? "（" + attnDetail + "）" : "")],
         [
-          "专家",
+          t("结构", "Architecture"),
+          moe ? t("稀疏 MoE", "Sparse MoE") : t("稠密 Dense", "Dense"),
+        ],
+        [t("总参数", "Total parameters"), fmtParams(a.total)],
+        [
+          t("激活参数", "Active parameters"),
+          moe ? fmtParams(a.active) : fmtParams(a.total),
+        ],
+        [t("层数", "Layers"), a.layers || undisclosed],
+        [t("隐藏维度", "Hidden size"), a.d || undisclosed],
+        [
+          t("注意力", "Attention"),
+          attnLabel +
+            (attnDetail ? t("（" + attnDetail + "）", " · " + attnDetail) : ""),
+        ],
+        [
+          t("专家", "Experts"),
           moe && a.experts
             ? a.experts +
-              (a.topk ? " 选 " + a.topk : "") +
-              (a.shared ? " + " + a.shared + " 共享" : "")
+              (a.topk ? t(" 选 ", " · top ") + a.topk : "") +
+              (a.shared ? " + " + a.shared + t(" 共享", " shared") : "")
             : "—",
         ],
-        ["训练数据", a.tokens ? a.tokens + "T token" : "未公开"],
-        ["词表", a.vocab ? a.vocab.toLocaleString() : "未公开"],
+        [
+          t("训练数据", "Training data"),
+          a.tokens ? a.tokens + t("T token", "T tokens") : undisclosed,
+        ],
+        [
+          t("词表", "Vocabulary"),
+          a.vocab
+            ? a.vocab.toLocaleString(en ? "en-US" : "zh-CN")
+            : undisclosed,
+        ],
       ].map(([k, v]) => ({ k, v: String(v) })),
     };
   }
@@ -444,6 +557,10 @@
     models: all,
     byId,
     lines,
+    t,
+    fmtDays,
+    fmtModalities,
+    fmtLanguages,
     fmtTokens,
     fmtParams,
     fmtGap,

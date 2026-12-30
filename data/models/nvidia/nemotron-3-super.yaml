@@ -72,6 +72,9 @@ highlights:
   - SWE-bench Verified 采用 OpenHands 结果，另有 OpenCode 和 Codex 评测
   - 2025 年 12 月预告时约为 100B，2026 年 3 月公开的版本为 120B，每个 token 激活 12B 参数
   - 默认上下文为 256K，可通过 vLLM 或 SGLang 设置为 1,048,576 个 token
+languages:
+  codes: [en, fr, de, it, ja, es, zh]
+  source: "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16"
 sources:
   - https://developer.nvidia.com/blog/introducing-nemotron-3-super-an-open-hybrid-mamba-transformer-moe-for-agentic-reasoning/
   - https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16

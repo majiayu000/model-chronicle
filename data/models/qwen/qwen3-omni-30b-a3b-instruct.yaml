@@ -48,8 +48,12 @@ benchmarks:
 highlights:
   - 指令版同时包含 Thinker 与 Talker，可生成文本和语音
   - 支持 119 种文本语言及 19 种输入语音语言，Thinker 的配置窗口为 65,536 token
+languages:
+  codes: [zh, en, fr, pt, de, ro, sv, da, bg, ru, cs, el, uk, es, nl, sk, hr, pl, lt, nb, nn, fa, sl, gu, lv, it, oc, ne, mr, be, sr, lb, vec, as, cy, szl, ast, awa, mai, bho, sd, ga, fo, hi, pa, bn, or, tg, lmo, lij, scn, fur, sc, gl, ca, is, li, prs, af, mk, si, ur, mag, bs, hy, my, ar, he, mt, id, ms, tl, ceb, jv, su, min, ban, pag, ilo, war, ta, te, kn, ml, tr, kk, ba, tt, th, lo, fi, et, hu, vi, km, ja, ko, ka, eu, ht, pap, kea, tpi, sw]
+  source: "https://arxiv.org/html/2509.17765v1"
 sources:
   - https://github.com/QwenLM/Qwen3-Omni
+  - "https://arxiv.org/html/2509.17765v1"
   - https://huggingface.co/Qwen/Qwen3-Omni-30B-A3B-Instruct
   - https://huggingface.co/Qwen/Qwen3-Omni-30B-A3B-Instruct/blob/main/config.json
 verified_at: 2026-12-29
