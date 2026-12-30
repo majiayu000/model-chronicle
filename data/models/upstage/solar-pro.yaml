@@ -27,6 +27,9 @@ benchmarks: []
 highlights:
   - 正式版支持英语、韩语和日语，可按指定结构生成内容，处理 32K 上下文
   - 2025 年 8 月 13 日最后一版被标为弃用，8 月 15 日起 solar-pro 别名自动转至 Solar Pro 2
+languages:
+  codes: [en, ko, ja]
+  source: "https://console.upstage.ai/docs/models/history"
 sources:
   - https://www.upstage.ai/blog/en/solar-pro
   - https://www.upstage.ai/news/solar-pro-aws

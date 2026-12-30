@@ -94,7 +94,7 @@ highlights:
   - 采用多模态早期融合，指令版上下文为 10,485,760 token，基础版为 262,144 token
   - Int4 量化后可在单块 H100 上运行
 languages:
-  codes: [ar, en, fr, de, hi, id, it, pt, es, fil, th, vi]
+  codes: [ar, en, fr, de, hi, id, it, pt, es, tl, th, vi]
   source: "https://github.com/meta-llama/llama-models/blob/main/models/llama4/MODEL_CARD.md"
 sources:
   - https://ai.meta.com/blog/llama-4-multimodal-intelligence/

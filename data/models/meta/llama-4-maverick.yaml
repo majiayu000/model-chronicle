@@ -95,7 +95,7 @@ highlights:
   - 采用多模态早期融合，指令版上下文为 1,048,576 token，基础版为 262,144 token
   - 通过蒸馏学习 Llama 4 Behemoth 的能力，交替使用稠密层与混合专家层
 languages:
-  codes: [ar, en, fr, de, hi, id, it, pt, es, fil, th, vi]
+  codes: [ar, en, fr, de, hi, id, it, pt, es, tl, th, vi]
   source: "https://github.com/meta-llama/llama-models/blob/main/models/llama4/MODEL_CARD.md"
 sources:
   - https://ai.meta.com/blog/llama-4-multimodal-intelligence/

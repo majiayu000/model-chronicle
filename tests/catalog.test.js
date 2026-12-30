@@ -21,8 +21,7 @@ it("pages the time axis without narrowing exports or losing late shared rows", (
   for (const file of ["chronicle-timeline.js", "chronicle-visibility.js", "chronicle-forecast.js", "chronicle-inspect.js"])
     runInContext(readFileSync(new URL(`../public/graph-v2/${file}`, import.meta.url), "utf8"), context);
   runInContext(readFileSync(new URL("../src/design/application.js", import.meta.url), "utf8") + "\nwindow.App = Component;", context);
-  const render = (state = {}) => {
-    const app = new context.window.App();
+  const render = (state = {}, app = new context.window.App()) => {
     app.props = {};
     app.state = { ...mc.initState(), ready: true, ...state };
     return app.renderVals();
@@ -41,8 +40,11 @@ it("pages the time axis without narrowing exports or losing late shared rows", (
     ["variants", grouped.key, r => r.versions?.some(v => v.expanded)],
   ]) {
     const hash = mc.route.serialize({ ...mc.initState(), [field]: [id] });
-    const page = render(mc.route.parse(hash));
+    const app = new context.window.App();
+    const page = render(mc.route.parse(hash), app);
     expect(page.tl.rows.some(expanded)).toBe(true);
+    const collapsed = render({}, app);
+    expect(collapsed.tl.rows.map(r => r.key)).toEqual(page.tl.rows.map(r => r.key));
   }
 });
 
@@ -70,6 +72,8 @@ describe("catalog search and tools", () => {
     const { mc } = load();
     const search = (q, extra = {}) => mc.ext2({ ...mc.initState(), pal: true, q, ...extra }, () => {}).pal;
     expect(search("gpt 4o").hits[0].name).toBe("GPT-4o");
+    expect(search("Jais-Family-13B-Chat").hits[0].name).toBe("Jais-Family-13B-Chat");
+    expect(search("Jais-Family-1.3B-Chat").hits[0].name).toBe("Jais-Family-1.3B-Chat");
     expect(search("千问").count).toBe(records.filter(m => m.vendor === "qwen").length);
     expect(search("千问").hits).toHaveLength(8);
     expect(search("千问").hasMore).toBe(true);
@@ -89,6 +93,13 @@ describe("catalog search and tools", () => {
     const state = mc.route.parse("#/trends?" + new URLSearchParams({ groups: JSON.stringify(key) }));
     expect(state.groups[item.name]).toBe(item.comparison_group);
     expect(JSON.parse(new URLSearchParams(mc.route.serialize(state).split("?")[1]).get("groups"))).toEqual(key);
+  });
+
+  it("respects the language the vendor actually names", () => {
+    const { tools } = load();
+    const sample = records.filter(m => ["llama-4-scout", "tiny-aya-global", "aya-101"].includes(m.id));
+    expect(tools.filter(sample, { language: "tl" }).map(m => m.id)).toEqual(["llama-4-scout", "tiny-aya-global"]);
+    expect(tools.filter(sample, { language: "fil" }).map(m => m.id)).toEqual(["aya-101"]);
   });
 
   it("keeps disputed fields out of hard filters while retaining verified neighboring facts", () => {

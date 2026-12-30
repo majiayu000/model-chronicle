@@ -76,9 +76,18 @@
             : MC.fmtTokens,
         );
       };
-      const languages = row(
+      // Keep source order for display. A different order alone isn't a difference.
+      const listRow = (label, values, format) => ({
+        label,
+        cells: cell(values.map(format)),
+        differs:
+          new Set(values.map((items) => items.slice().sort().join(","))).size >
+          1,
+      });
+      const languages = listRow(
         t("已列明的语言", "Documented languages"),
-        ms.map((m) => MC.fmtLanguages(m.languages)),
+        ms.map((m) => m.languages?.codes || []),
+        (codes) => MC.fmtLanguages({ codes }),
       );
       languages.cells.forEach((c, i) => {
         c.source = ms[i].languages?.source;
@@ -141,13 +150,15 @@
           t("知识截止", "Knowledge cutoff"),
           ms.map((m) => m.specs.knowledge_cutoff),
         ),
-        row(
+        listRow(
           t("输入模态", "Input modalities"),
-          ms.map((m) => MC.fmtModalities(m.specs.modalities_in)),
+          ms.map((m) => m.specs.modalities_in),
+          MC.fmtModalities,
         ),
-        row(
+        listRow(
           t("输出模态", "Output modalities"),
-          ms.map((m) => MC.fmtModalities(m.specs.modalities_out)),
+          ms.map((m) => m.specs.modalities_out),
+          MC.fmtModalities,
         ),
         row(
           t("API 弃用公告", "API deprecation"),

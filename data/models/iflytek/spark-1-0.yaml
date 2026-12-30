@@ -26,6 +26,9 @@ specs:
 benchmarks: []
 highlights:
 - 首版发布时展示了中英文文本生成、知识问答和数学解题等能力，首批应用覆盖教育、办公、汽车和数字员工
+languages:
+  codes: [zh, en]
+  source: "https://edu.iflytek.com/about-us/news/company-news/83.html"
 sources:
 - https://disc.static.szse.cn/disc/disk03/finalpage/2024-04-22/c59db4a5-0fb9-4852-b238-1870c5d6906d.PDF#page=14
 - https://edu.iflytek.com/about-us/news/company-news/83.html

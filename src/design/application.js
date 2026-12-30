@@ -6,6 +6,11 @@ class Component extends DCLogic {
     const scroller = document.querySelector(".timeline-scroll");
     if (!scroller?.querySelector(".timeline-load")) return;
     endEvent?.preventDefault();
+    if (
+      !focusNext &&
+      document.activeElement === scroller.querySelector(".timeline-load")
+    )
+      scroller.focus({ preventScroll: true });
     const previous = scroller.querySelectorAll(
       "button:not(.timeline-load), a[href]",
     ).length;
@@ -184,7 +189,7 @@ class Component extends DCLogic {
         target?.classList?.contains("timeline-scroll") &&
         target.scrollTop > 0 &&
         target.scrollHeight - target.scrollTop < target.clientHeight * 2.25 &&
-        target.querySelector(".timeline-load")
+        target.querySelector(".timeline-load:not(:focus)")
       ) {
         this.rowLimit += 24;
         this.setState({ hover: null });
@@ -497,9 +502,11 @@ class Component extends DCLogic {
           row.historyOpen ||
           row.versions?.some((version) => version.expanded),
       );
-      const count = Math.max(this.rowLimit, expanded + 1);
-      if (count < rows.length) {
-        v.tl.rows = rows.slice(0, count);
+      // Keep the newly exposed rows mounted when the visitor closes a shared
+      // expansion. Keyboard focus and the next scroll both depend on this.
+      this.rowLimit = Math.max(this.rowLimit, expanded + 1);
+      if (this.rowLimit < rows.length) {
+        v.tl.rows = rows.slice(0, this.rowLimit);
         v.tl.moreRows = t("显示剩余全部系列", "Show all remaining series");
         v.tl.showRemaining = () => this.showAllRows(true);
       }
@@ -513,7 +520,7 @@ class Component extends DCLogic {
       "select",
       {
         id: "vendor-focus",
-        "aria-label": t("只看某个厂商", "Filter by provider"),
+        "aria-label": t("只看某个厂商", "Filter by vendor"),
         value: focus.value,
         onChange: focus.change,
       },

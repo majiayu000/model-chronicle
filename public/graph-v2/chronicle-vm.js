@@ -527,14 +527,14 @@
             ),
         };
       };
+      const touch = window.matchMedia?.("(pointer: coarse)")?.matches;
+      const control = touch ? 44 : 24,
+        step = control + 8,
+        baseline = touch ? 64 : 48;
       for (const vendor of MC.VENDORS.filter((v) => s.vendors.includes(v))) {
         const vendorRows = [];
         for (const row of grouped.rows.filter((row) => row.vendor === vendor)) {
           const versions = row.versions.map(toVersion).filter(Boolean);
-          const touch = window.matchMedia?.("(pointer: coarse)")?.matches;
-          const control = touch ? 44 : 24,
-            step = control + 8,
-            baseline = touch ? 64 : 48;
           const labelEnds = [];
           // Partition pointer targets between nearby dates without moving their glyphs.
           const positions = [...new Set(versions.map((v) => v.px))].sort(
@@ -643,9 +643,7 @@
           const earlier =
             range.mode === "all"
               ? []
-              : row.models.filter(
-                  (m) => MC.timeline.dateBounds(m.date)[1] < range.start,
-                );
+              : row.models.filter((m) => MC.timeline.beforeWindow(m, range));
           const historyOpen =
             earlier.length > 0 && (s.history || []).includes(row.id);
           vendorRows.push({

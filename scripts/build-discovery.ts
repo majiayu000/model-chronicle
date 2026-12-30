@@ -350,8 +350,8 @@ export function buildDiscovery(models: Model[], out: string, layout: Layout, tod
       "Filter by specifications and budget. Standard text API launch prices are in USD per million tokens. Check vendor documentation for current rates."),
     `${setup}
     <p id="language-note" class="muted">${t(
-      `已为 ${documented.length} 个型号核对语言资料。只匹配厂商明确列出的自然语言。没有列出的语言仍待核实，不能据此判断不支持。`,
-      `We have language sources for ${modelCount(documented.length)}. The filter matches languages a vendor explicitly lists. A model may also support other languages.`)}</p>
+      `已为 ${documented.length} 个型号核对文字任务的语言资料，未列出的语言仍待核实。语言和输入类型分别筛选，图像或语音任务可能支持不同的语言。`,
+      `Vendors document text languages for ${modelCount(documented.length)} in this catalog. Other languages may also work. Language and input type are separate filters. Image and audio tasks may support different languages.`)}</p>
     <form id="finder" class="form-grid" data-as-of="${today}">
       <label>${t("型号或厂商", "Model or vendor")}<input name="q" type="search" placeholder="${t("例如 gpt 4o、千问", "e.g. GPT-4o, Qwen")}"></label>
       <label>${t("厂商", "Vendor")}<select name="vendor"><option value="">${t("全部", "All vendors")}</option>${vendors.map(v => `<option value="${v}">${e(vendorLabel(v))}</option>`).join("")}</select></label>

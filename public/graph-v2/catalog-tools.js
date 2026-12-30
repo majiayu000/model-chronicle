@@ -9,21 +9,21 @@
       .replace(/[\s._-]+/g, "");
   function search(models, query, labels = {}) {
     const q = normalize(query);
+    const exact = String(query ?? "")
+      .trim()
+      .toLowerCase();
     const score = (m) => {
       if (!q) return 1;
-      const names = [normalize(m.name), normalize(m.id)];
-      if (m.alternate_name) names.push(normalize(m.alternate_name));
+      const titles = [m.name, m.id, m.alternate_name].filter(Boolean);
+      // Keep 1.3B and 13B distinct before trying punctuation-insensitive search.
+      if (titles.some((name) => name.toLowerCase() === exact)) return 4;
+      const names = titles.map(normalize);
       if (names.includes(q)) return 3;
       if (names.some((name) => name.startsWith(q))) return 2;
-      return [
-        m.name,
-        m.alternate_name,
-        m.id,
-        m.family,
-        m.vendor,
-        labels[m.vendor],
-        m.generation,
-      ].some((v) => normalize(v).includes(q))
+      return names.some((name) => name.includes(q)) ||
+        [m.family, m.vendor, labels[m.vendor], m.generation].some((v) =>
+          normalize(v).includes(q),
+        )
         ? 1
         : 0;
     };

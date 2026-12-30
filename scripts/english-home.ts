@@ -352,6 +352,7 @@ const copy: Record<string, string> = {
     "Branches excluded because the latest model was deprecated or retired · {{ fc.ended }}",
 
   // Model detail, search and shortcuts
+  关闭型号详情: "Close model details",
   关闭搜索: "Close search",
   "示意数据 · 待核实": "Illustrative data · Unverified",
   关键变化: "Key changes",

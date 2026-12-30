@@ -6,7 +6,7 @@
 
 - [Seed 1.8](https://majiayu000.github.io/model-chronicle/model/seed-1-8.html) 的最大输出有 64K 和 96K 两种说法。[Hunyuan A13B](https://majiayu000.github.io/model-chronicle/model/hunyuan-a13b.html) 的独立上限缺少依据。两者均不再以争议值匹配输出下限。星火 X2 Flash 的下线计划按渠道说明。
 - 目前有上下文数值的型号 1,149 个，最大输出 283 个，有明确弃用或下线日期 296 个。146 个型号保留完整发布价，298 条带日期的历史观测仍与发布价分开。基准仍为 2,256 条。
-- 416 款型号有可追溯的自然语言说明，覆盖 38 家厂商、143 个语言代码。资料仅覆盖本次能确认的范围。尚无逐语言证据的 866 款可通过取消语言限制查看。使用[按语言筛选](https://majiayu000.github.io/model-chronicle/model/finder.html?language=zh)或 [English model finder](https://majiayu000.github.io/model-chronicle/en/model/finder.html?language=zh) 可对照同一组型号。
+- 434 款型号有可追溯的自然语言说明，覆盖 42 家厂商、143 个语言代码。资料仅覆盖本次能确认的范围。尚无逐语言证据的 848 款可通过取消语言限制查看。使用[按语言筛选](https://majiayu000.github.io/model-chronicle/model/finder.html?language=zh)或 [English model finder](https://majiayu000.github.io/model-chronicle/en/model/finder.html?language=zh) 可对照同一组型号。
 
 ## 2026-12-29 全目录复核
 

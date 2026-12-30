@@ -28,6 +28,9 @@ highlights:
   - AWS 版面向韩语和英语，支持摘要、翻译与内容生成
   - 早期 32K 聊天版本的数据截至 2023 年 12 月，后续版本增加日语和函数调用
   - Upstage API 于 2026 年 10 月 30 日停止支持 solar-mini 及其全部版本
+languages:
+  codes: [en, ko]
+  source: "https://console.upstage.ai/docs/models/history"
 sources:
   - https://www.upstage.ai/news/solarmini-aws
   - https://console.upstage.ai/docs/models/history

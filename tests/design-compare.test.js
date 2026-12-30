@@ -51,6 +51,25 @@ describe("design model comparison", () => {
     expect(mixed.find(r => r.label === "最大输出").cells.map(c => c.v)).toEqual(["—", "128K"]);
   });
 
+  it("compares language sets independently of source order without mutating records", () => {
+    const source = "https://example.com/list";
+    const models = [["ko", "en"], ["en", "ko"], ["en"]].map((codes, i) =>
+      makeModel({ id: "lang-" + i, languages: { codes, source } }));
+    models[0].specs.modalities_in = ["text", "image"];
+    models[1].specs.modalities_in = ["image", "text"];
+    models[2].specs.modalities_in = ["text"];
+    for (const lang of ["zh-CN", "en"]) {
+      const mc = runtime(models, lang);
+      const compare = second => mc.ext2({ view: "compare", cmp: ["lang-0", second], diffOnly: true }, () => {}).cp;
+      const labels = lang === "en" ? ["Documented languages", "Input modalities"] : ["已列明的语言", "输入模态"];
+      for (const label of labels) {
+        expect(compare("lang-1").specs.some(r => r.label === label)).toBe(false);
+        expect(compare("lang-2").specs.some(r => r.label === label)).toBe(true);
+      }
+    }
+    expect(models[0].languages.codes).toEqual(["ko", "en"]);
+  });
+
   it("shows unverified scores without claiming a benchmark winner", () => {
     const mc = load();
     const result = mc.ext2({ view: "compare", cmp: ["gpt-5-mini", "gpt-5-nano"] }, () => {});

@@ -5238,6 +5238,8 @@
                   align-items: center;
                   gap: 12px;
                   white-space: nowrap;
+                  max-width: 100%;
+                  min-width: 0;
                 "
                 >分数线<input
                   type="range"
@@ -5246,7 +5248,7 @@
                   step="1"
                   value="{{ co.thr }}"
                   onChange="{{ co.onThr }}"
-                  style="width: min(200px, 48vw)"
+                  style="width: min(200px, 48vw); min-width: 0"
                 /><span
                   style="
                     font-family: &quot;Geist Mono&quot;, monospace;
@@ -6842,7 +6844,11 @@
                     font-size: 10px;
                     line-height: 14px;
                   "
-                  ><button onClick="{{ pal.close }}" aria-label="关闭搜索">
+                  ><button
+                    type="button"
+                    onClick="{{ d.back }}"
+                    aria-label="关闭型号详情"
+                  >
                     关闭
                   </button></span
                 >

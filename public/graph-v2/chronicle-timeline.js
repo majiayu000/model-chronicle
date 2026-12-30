@@ -348,14 +348,16 @@
       endDate: today,
     };
   }
-  function dateBounds(date) {
-    if (date.length === 10) return [Date.parse(date), Date.parse(date)];
-    const [year, month] = date.split("-").map(Number);
-    return [Date.UTC(year, month - 1, 1), Date.UTC(year, month, 0)];
+  // ISO dates sort chronologically at equal precision. A month-only release
+  // overlaps any window beginning or ending within that month.
+  function beforeWindow(model, range) {
+    return model.date < range.startDate.slice(0, model.date.length);
   }
   function inWindow(model, range) {
-    const [first, last] = dateBounds(model.date);
-    return range.mode === "all" || (last >= range.start && first <= range.end);
+    return (
+      range.mode === "all" ||
+      (!beforeWindow(model, range) && model.date <= range.endDate)
+    );
   }
   function partition(models, range) {
     const ids = new Set(models.map((m) => m.id));
@@ -461,7 +463,7 @@
   }
   MC.timeline = {
     windowRange,
-    dateBounds,
+    beforeWindow,
     inWindow,
     seriesOf,
     versionOf,

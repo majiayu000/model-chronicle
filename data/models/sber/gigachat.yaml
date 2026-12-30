@@ -28,6 +28,9 @@ benchmarks: []
 highlights:
   - 俄语对话助手，支持写作、编程和问答，图像由配套的 Kandinsky 模型生成
   - 首发采用邀请测试，9 月 5 日向所有用户开放
+languages:
+  codes: [ru]
+  source: "https://sberdevices.ru/press/detail/gigachat_vs_chatgpt_sber_otkryvaet_dostup_k_svoei_noveisei_neirosetevoi_modeli/"
 sources:
   - https://sberdevices.ru/press/detail/gigachat_vs_chatgpt_sber_otkryvaet_dostup_k_svoei_noveisei_neirosetevoi_modeli/
   - https://sberbusiness.live/news/sber-otkryl-dostup-k-gigachat-dlia-vsekh-zhelaiushchikh

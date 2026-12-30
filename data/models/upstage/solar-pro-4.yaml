@@ -53,6 +53,9 @@ benchmarks:
 highlights:
   - 上下文扩大至 512K，单次最多输出 128K，针对跨文档分析、编程和连续工具调用优化
   - 8 月 6 日开放 API，8 月 11 日开始计费，官方未披露参数规模
+languages:
+  codes: [en, ko, ja]
+  source: "https://console.upstage.ai/docs/models/history"
 sources:
   - https://console.upstage.ai/docs/models/history
   - https://console.upstage.ai/docs/resources/changelog

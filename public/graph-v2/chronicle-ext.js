@@ -59,6 +59,13 @@
     Math.max(0, Math.min(100, (1 - (Math.log10(p) + 2) / 4) * 100));
 
   function ext(s, set) {
+    const out = {
+      isCatchup: s.view === "catchup",
+      isCost: s.view === "cost",
+      isLife: s.view === "life",
+    };
+
+    if (!out.isCatchup && !out.isCost && !out.isLife) return out;
     const MC = window.MC;
     const pass = (m) =>
       s.vendors.includes(m.vendor) &&
@@ -84,12 +91,6 @@
         on: name === selected,
         pick: () => set({ groups: { ...(s.groups || {}), [s.bench]: name } }),
       }));
-    const out = {
-      isCatchup: s.view === "catchup",
-      isCost: s.view === "cost",
-      isLife: s.view === "life",
-    };
-
     if (out.isCatchup) {
       const comparable = MC.comparable(models, s.bench, s.groups?.[s.bench]);
       const pts = comparable.models

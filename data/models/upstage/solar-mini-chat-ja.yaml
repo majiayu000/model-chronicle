@@ -28,8 +28,8 @@ highlights:
   - 为日语多轮对话单独微调，后续版本增加函数调用
   - Upstage 于 2025 年 4 月 10 日将两个日语专版标为弃用
 languages:
-  codes: [ja, en, ko]
-  source: "https://www.upstage.ai/blog/en/solar-mini-chat-ja"
+  codes: [ja]
+  source: "https://console.upstage.ai/docs/models/history"
 sources:
   - https://www.upstage.ai/blog/en/solar-mini-chat-ja
   - https://console.upstage.ai/docs/models/history

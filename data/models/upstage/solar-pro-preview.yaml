@@ -49,6 +49,9 @@ benchmarks:
 highlights:
   - 用深度扩展把 Phi-3 Medium 从 14B 扩到 22B，公开英文指令权重
   - 公开权重的上下文为 4K，Upstage 后来的服务版本目录列为 32K
+languages:
+  codes: [en]
+  source: "https://console.upstage.ai/docs/models/history"
 sources:
   - https://www.upstage.ai/blog/en/solar-pro-preview-the-most-intelligent-llm-on-a-single-gpu
   - https://console.upstage.ai/docs/models/history

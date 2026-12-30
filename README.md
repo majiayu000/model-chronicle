@@ -6,7 +6,7 @@
 
 网站提供简体中文和英文。可在任一型号、对比、资料页或时间轴切换语言，当前筛选与分享链接的参数会保留。直接打开根目录时沿用上次选择的语言。英文版用 `/en/` 下的对应路径，例如 [Model finder](https://majiayu000.github.io/model-chronicle/en/model/finder.html)。
 
-[查找支持中文的型号](https://majiayu000.github.io/model-chronicle/model/finder.html?language=zh)按厂商明确列出的自然语言筛选。语言清单可能不完整，未列入表示缺少充分依据。筛选语言和界面语言可以独立选择。
+[查找支持中文的型号](https://majiayu000.github.io/model-chronicle/model/finder.html?language=zh)按厂商明确列出的自然语言筛选。语言清单可能不完整，未列入表示缺少充分依据。筛选语言和界面语言可以独立选择。语言依据针对文本任务，图像或语音输入的语言范围还需查看原厂说明。
 
 ## 使用
 
