@@ -2,12 +2,12 @@ import { readFileSync } from "node:fs";
 import { createContext, runInContext } from "node:vm";
 import { describe, expect, it } from "vitest";
 import { generationTable, vendorName } from "../scripts/build-discovery";
-import { makeModel } from "./fixture";
+import { catalogDocument, makeModel } from "./fixture";
 
 const records = JSON.parse(readFileSync(new URL("../src/generated/models.json", import.meta.url), "utf8"));
 function load(lang, models = records) {
   const window = { __CHRONICLE_MODELS__: models, scrollTo() {} };
-  const context = createContext({ window, URL, URLSearchParams });
+  const context = createContext({ window, URL, URLSearchParams, document: catalogDocument() });
   if (lang) context.document = { documentElement: { lang } };
   for (const file of ["catalog-tools.js", "chronicle.js", "chronicle-vm.js", "chronicle-route.js", "chronicle-ext.js", "chronicle-ext2.js"]) runInContext(readFileSync(new URL(`../public/graph-v2/${file}`, import.meta.url), "utf8"), context);
   return { mc: window.MC, tools: window.MCCatalog, context };
