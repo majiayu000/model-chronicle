@@ -144,18 +144,34 @@ export function buildDiscovery(models: Model[], out: string, layout: Layout, tod
   const byId = new Map<string, Model>();
   for (const model of models) if (!byId.has(model.id)) byId.set(model.id, model);
   const chronologicallyDescending = descending(models);
-  const vendors = VENDORS.filter(v => models.some(m => m.vendor === v));
+  // The chronological order is already available. Partition it once instead of
+  // rescanning (and sorting) the full catalog for every vendor and family.
+  const byVendor = new Map<string, Model[]>();
+  for (const model of chronologicallyDescending) {
+    const key = model.vendor;
+    const group = byVendor.get(key);
+    if (group) group.push(model);
+    else byVendor.set(key, [model]);
+  }
+  const vendors = VENDORS.filter(v => byVendor.has(v));
   const vendorStats = [];
   for (const vendor of vendors) {
-    const items = descending(models.filter(m => m.vendor === vendor));
+    const items = byVendor.get(vendor)!;
     vendorStats.push({ vendor, latest: releaseDate(items[0]), context: items.filter(m => m.specs.context_window != null).length, ...coverage(items, today) });
-    const families = [...new Set(items.map(m => m.family))];
+    const byFamily = new Map<string, Model[]>();
+    for (const model of items) {
+      const key = model.family;
+      const group = byFamily.get(key);
+      if (group) group.push(model);
+      else byFamily.set(key, [model]);
+    }
+    const families = [...byFamily.keys()];
     write(`vendor-${vendor}`, vendorLabel(vendor) + t(" 模型发布时间线", " release timeline"),
       t(`已收录 ${items.length} 个型号，按正式可用或宣布日期排列。每条记录可追溯到来源，收录不代表厂商全部产品。`,
         `${modelCount(items.length)} in this catalog, ordered by general availability or announcement date. Each entry links to its source. The vendor may offer other models.`),
       `<nav class="actions">${families.map(f => `<a href="./family-${vendor}-${f}.html">${e(f)} ${t("系列", "family")}</a>`).join("")}</nav>${list(items)}`);
     for (const family of families) {
-      const familyModels = items.filter(m => m.family === family);
+      const familyModels = byFamily.get(family)!;
       const links = familyModels.filter(m => m.predecessor).map(m => {
         const previous = byId.get(m.predecessor!)!;
         return `<li>${modelLink(previous)} → ${modelLink(m)} · ${gap(previous, m)}</li>`;
