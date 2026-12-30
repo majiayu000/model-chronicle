@@ -6,6 +6,7 @@ declare const __CHRONICLE_RUNTIME_VERSION__: string;
 
 declare global {
   interface Window {
+    __CHRONICLE_CATALOG__: Promise<Response | Error> | null;
     __CHRONICLE_MODELS__: Model[];
     MC: { sourceNotice: (url: string) => string };
   }
@@ -28,18 +29,8 @@ function loadScript(path: string): Promise<void> {
 }
 
 async function boot() {
-  // Only a fresh visit to the bare home page uses the saved preference.
-  // Decide before preloading the runtime or trying to mount the Chinese app.
-  if (!en && !location.search && !location.hash && !document.referrer.startsWith(location.origin + "/")) {
-    try {
-      if (localStorage.getItem("model-chronicle.locale") === "en") {
-        location.replace(new URL("./en/", location.href));
-        return;
-      }
-    } catch {
-      // Storage may be disabled. The language links still work.
-    }
-  }
+  const catalog = window.__CHRONICLE_CATALOG__;
+  if (catalog === null) return; // The saved language is redirecting to the English homepage.
   const paths = [
     "graph-v2/vendor/react.production.min.js", "graph-v2/vendor/react-dom.production.min.js",
     "graph-v2/catalog-tools.js", "graph-v2/chronicle.js", "graph-v2/chronicle-timeline.js",
@@ -55,9 +46,8 @@ async function boot() {
     link.href = `${shared}${path}?v=${__CHRONICLE_RUNTIME_VERSION__}`;
     document.head.appendChild(link);
   }
-  // The HTML preload, finder and calculator refer to the same versioned dataset.
-  const catalog = document.querySelector<HTMLLinkElement>("#catalog-data")!;
-  const response = await fetch(catalog.href);
+  const response = await catalog;
+  if (response instanceof Error) throw response;
   if (!response.ok) throw new Error(en ? `Could not load model data (HTTP ${response.status})` : `无法加载模型数据（HTTP ${response.status}）`);
   window.__CHRONICLE_MODELS__ = await response.json();
   window.MC = { sourceNotice: (url) => sourceNotice(url, en) };
