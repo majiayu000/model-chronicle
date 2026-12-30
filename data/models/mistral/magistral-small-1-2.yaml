@@ -55,6 +55,9 @@ highlights:
   - 加入图像输入，可结合图表和技术文档进行多步推理，上下文扩展到 128K
   - 以 Small 3.2 为基础，使用 Medium 的推理示例和强化学习训练
   - 9 月 17 日发布公告，原厂模型卡将 9 月 18 日列为发布日
+languages:
+  codes: [en, fr, de, el, hi, id, it, ja, ko, ms, ne, pl, pt, ro, ru, sr, es, tr, uk, vi, ar, bn, zh, fa]
+  source: "https://huggingface.co/mistralai/Magistral-Small-2509"
 sources:
   - https://docs.mistral.ai/resources/release-notes/2025-09-17-magistral-1-2-multimodal-reasoning-release
   - https://docs.mistral.ai/models/magistral-small-1-2-25-09

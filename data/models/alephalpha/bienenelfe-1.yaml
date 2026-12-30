@@ -75,6 +75,9 @@ benchmarks:
 highlights:
   - 面向英语和德语的混合专家模型，可直接回答或选择低、中、高三档推理强度
   - 每个词元激活约 3.46B 参数，原生上下文为 256K，可外推至 1,048,576 个词元
+languages:
+  codes: [de, en]
+  source: "https://huggingface.co/Aleph-Alpha/Bienenelfe-1"
 sources:
   - https://aleph-alpha.com/en/model-documentation/
   - https://huggingface.co/Aleph-Alpha/Bienenelfe-1

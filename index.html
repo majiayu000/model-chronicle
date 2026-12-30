@@ -526,6 +526,44 @@
         </style>
 
         <style>
+          .site-header .language-switch {
+            flex: none;
+            color: #d4f53c;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+            padding: 7px 3px;
+          }
+          .language-switch:hover,
+          .field-source:hover {
+            text-decoration: underline;
+            text-underline-offset: 3px;
+          }
+          .field-source {
+            display: inline-block;
+            margin: 3px 0;
+            color: #d4f53c;
+            font:
+              12px "Geist",
+              sans-serif;
+          }
+          .compare-line > span {
+            min-width: 0;
+            overflow-wrap: anywhere;
+          }
+          .timeline-load {
+            position: sticky;
+            left: 12px;
+            padding: 12px 16px;
+            margin: 12px;
+            border-radius: 6px;
+            border: 1px solid #42502d;
+            font: inherit;
+            font-size: 13px;
+            color: #d4f53c;
+            background: #1b1c20;
+            cursor: pointer;
+          }
           .site-header nav a {
             display: inline-flex;
             justify-content: center;
@@ -1406,7 +1444,7 @@
             border-radius: 2px;
             background: linear-gradient(to right, #25272c, #d4f53c);
           }
-          @media (max-width: 1230px) {
+          @media (max-width: 1370px) {
             .site-header nav kbd {
               display: none;
             }
@@ -1423,7 +1461,7 @@
               padding: 8px 11px;
             }
           }
-          @media (max-width: 1000px) {
+          @media (max-width: 1120px) {
             .site-header {
               height: auto !important;
               flex-wrap: wrap;
@@ -1447,10 +1485,35 @@
               grid-template-columns: minmax(0, 1fr) minmax(316px, 42%);
             }
             .news-row {
-              grid-template-columns: 46px 8px minmax(0, 1fr) 54px 12px;
+              grid-template-columns: 46px 8px minmax(0, 1fr) 68px 12px;
               gap: 9px;
             }
             .news-row .news-vendor {
+              display: none;
+            }
+          }
+          @media (max-width: 480px) {
+            .site-header {
+              column-gap: 10px !important;
+            }
+            .site-header > a:first-child {
+              gap: 6px !important;
+            }
+            .site-header .tool-link {
+              font-size: 12px;
+            }
+            .site-header .language-switch {
+              padding-inline: 0;
+              font-size: 12px;
+            }
+            .site-header button {
+              font-size: 0 !important;
+              gap: 0 !important;
+              min-height: 32px;
+            }
+          }
+          @media (max-width: 374px) {
+            .site-header > a:first-child > span:last-child {
               display: none;
             }
           }
@@ -2516,6 +2579,7 @@
         >
           <a
             href="#"
+            aria-label="Model Chronicle"
             onClick="{{ goHome }}"
             style="
               display: flex;
@@ -2566,18 +2630,26 @@
           >
             <sc-for list="{{ nav }}" as="n">
               <sc-if value="{{ n.on }}"
-                ><a href="{{ n.href }}" onClick="{{ n.go }}" aria-current="page"
+                ><a
+                  href="{{ n.href }}"
+                  aria-label="{{ n.fullLabel }}"
+                  onClick="{{ n.go }}"
+                  aria-current="page"
                   >{{ n.label }}<kbd>{{ n.key }}</kbd></a
                 ></sc-if
               >
               <sc-if value="{{ n.off }}"
-                ><a href="{{ n.href }}" onClick="{{ n.go }}"
+                ><a
+                  href="{{ n.href }}"
+                  aria-label="{{ n.fullLabel }}"
+                  onClick="{{ n.go }}"
                   >{{ n.label }}<kbd>{{ n.key }}</kbd></a
                 ></sc-if
               >
             </sc-for>
           </nav>
           <a href="./model/explore.html" class="tool-link">资料与工具</a>
+          <!-- LANGUAGE_SWITCH -->
           <button
             aria-label="搜索模型"
             title="搜索模型（/ 或 ⌘ K）"
@@ -3645,6 +3717,15 @@
                   >
                 </sc-if>
               </sc-for>
+              <sc-if value="{{ tl.moreRows }}">
+                <button
+                  type="button"
+                  class="timeline-load"
+                  onClick="{{ tl.showRemaining }}"
+                >
+                  {{ tl.moreRows }}
+                </button>
+              </sc-if>
             </div>
             <sc-if value="{{ empty }}"
               ><div
@@ -5157,6 +5238,8 @@
                   align-items: center;
                   gap: 12px;
                   white-space: nowrap;
+                  max-width: 100%;
+                  min-width: 0;
                 "
                 >分数线<input
                   type="range"
@@ -5165,7 +5248,7 @@
                   step="1"
                   value="{{ co.thr }}"
                   onChange="{{ co.onThr }}"
-                  style="width: min(200px, 48vw)"
+                  style="width: min(200px, 48vw); min-width: 0"
                 /><span
                   style="
                     font-family: &quot;Geist Mono&quot;, monospace;
@@ -6323,7 +6406,15 @@
                       <sc-for list="{{ r.cells }}" as="c"
                         ><span
                           style="padding:9px 16px;font-family:'Geist Mono',monospace;font-size:12px;border-right:1px solid #1f2125;color:{{ c.fg }}"
-                          >{{ c.v }}</span
+                          >{{ c.v }}<sc-if value="{{ c.source }}">
+                            <a
+                              class="field-source"
+                              href="{{ c.source }}"
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              >{{ c.sourceLabel }} ↗</a
+                            ></sc-if
+                          ></span
                         ></sc-for
                       >
                     </div>
@@ -6753,7 +6844,11 @@
                     font-size: 10px;
                     line-height: 14px;
                   "
-                  ><button onClick="{{ pal.close }}" aria-label="关闭搜索">
+                  ><button
+                    type="button"
+                    onClick="{{ d.back }}"
+                    aria-label="关闭型号详情"
+                  >
                     关闭
                   </button></span
                 >
@@ -7433,7 +7528,9 @@
                       ><div
                         style="
                           display: grid;
-                          grid-template-columns: 44px minmax(0, 1fr) auto auto;
+                          grid-template-columns:
+                            24px minmax(74px, 1fr) minmax(0, 1.6fr)
+                            auto;
                           gap: 12px;
                           padding: 4px 16px 4px 0;
                           align-items: baseline;
@@ -7450,9 +7547,18 @@
                               sans-serif;
                           "
                           >{{ r.label }}</span
-                        ><span style="color: #ecebe6">{{ r.value }}</span
+                        ><span style="color: #ecebe6; overflow-wrap: anywhere"
+                          >{{ r.value }}<sc-if value="{{ r.source }}">
+                            <a
+                              class="field-source"
+                              href="{{ r.source }}"
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              >{{ r.sourceLabel }} ↗</a
+                            ></sc-if
+                          ></span
                         ><span
-                          style="min-width:64px;text-align:right;color:{{ r.color }}"
+                          style="overflow-wrap:anywhere;text-align:right;color:{{ r.color }}"
                           >{{ r.delta }}</span
                         >
                       </div></sc-for
@@ -7688,14 +7794,24 @@
                   <sc-if value="{{ d.hasSources }}"
                     ><sc-for list="{{ d.sources }}" as="s"
                       ><a
-                        href="{{ s }}"
+                        href="{{ s.url }}"
                         target="_blank"
+                        rel="noopener noreferrer"
                         style="
                           font-size: 11px;
                           word-break: break-all;
                           font-family: &quot;Geist Mono&quot;, monospace;
                         "
-                        >{{ s }}</a
+                        >{{ s.url }}</a
+                      ><sc-if value="{{ s.note }}"
+                        ><span
+                          style="
+                            font-size: 12px;
+                            color: #ffd385;
+                            line-height: 1.5;
+                          "
+                          >{{ s.note }}</span
+                        ></sc-if
                       ></sc-for
                     ></sc-if
                   >
@@ -7958,7 +8074,7 @@
             align-items: center;
             border-right: 1px solid #26282d;
           "
-          >{{ shown }}/{{ total }} models</span
+          ><span>{{ shown }}/{{ total }} models</span></span
         >
         <span
           style="
@@ -7967,8 +8083,10 @@
             align-items: center;
             border-right: 1px solid #26282d;
           "
-          >价格 {{ priceCount }}/{{ total }} · 基准 {{ benchmarkCount }}/{{
-          total }}</span
+          ><span
+            >价格 {{ priceCount }}/{{ total }} · 基准 {{ benchmarkCount }}/{{
+            total }}</span
+          ></span
         >
         <span
           style="

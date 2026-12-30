@@ -98,8 +98,12 @@ benchmarks:
 highlights:
   - 首发支持文本和视觉输入，128,000 token 上下文，面向大量并行请求和低延迟应用
   - API 计划于 2027 年 1 月 14 日停用，官方建议改用 GPT-6 Luna
+languages:
+  codes: [fr, es]
+  source: "https://openai.com/index/zalando/"
 sources:
   - https://openai.com/index/gpt-4o-mini-advancing-cost-efficient-intelligence/
+  - "https://openai.com/index/zalando/"
   - https://developers.openai.com/api/docs/models/gpt-4o-mini
   - https://developers.openai.com/api/docs/guides/file-inputs
   - https://developers.openai.com/api/docs/deprecations

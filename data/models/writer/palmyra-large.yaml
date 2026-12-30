@@ -34,6 +34,9 @@ benchmarks: []
 highlights:
   - 采用超过 8000 亿个 token 预训练，语料以英语为主
   - 首发通过 Writer 企业平台和 API 提供，现有公开权重，模型卡已标记停止维护
+languages:
+  codes: [en]
+  source: "https://huggingface.co/Writer/palmyra-large"
 sources:
   - https://writer.com/blog/palmyra/
   - https://www.prweb.com/releases/Writer_Launches_Three_New_Generative_AI_Models_for_the_Enterprise/prweb19166118.htm

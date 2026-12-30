@@ -6,7 +6,6 @@ tier: mid
 generation: X2
 predecessor: null
 open_weights: false
-reasoning: true
 dates:
   announced: 2026-06-11
   ga: null
@@ -29,9 +28,14 @@ arch:
   type: moe
   source: https://www.wuxi.gov.cn/doc/2026/06/13/4790697.shtml
 benchmarks: []
+review:
+  zh: 已确认支持视觉推理。转载的问答提到快慢思考共用一个模型，能否切换模式及正式开放日期仍待核实。
+  en: Visual reasoning is documented. A reprinted Q&A describes one model for fast and slow thinking. Mode switching and the public release date remain unverified.
 highlights:
 - 支持图文理解和视觉推理，可分析文档、表格与场景中的信息
 sources:
+- https://disc.static.szse.cn/disc/disk03/finalpage/2026-08-21/96392fda-b44a-43a9-9587-02f277a34e67.PDF#page=10
 - https://static.cninfo.com.cn/finalpage/2026-08-21/1225485550.PDF
 - https://www.wuxi.gov.cn/doc/2026/06/13/4790697.shtml
+- https://yuanchuang.10jqka.com.cn/20260709/c678077460.shtml
 verified_at: 2026-09-30

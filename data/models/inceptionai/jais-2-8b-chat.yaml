@@ -41,6 +41,9 @@ benchmarks:
       harness: 零样本
 highlights:
   - 从头训练的阿英双语模型，词表扩至 150,272，覆盖现代标准阿拉伯语、地区方言和英阿混用
+languages:
+  codes: [ar, en]
+  source: "https://huggingface.co/inception42/Jais-2-8B-Chat"
 sources:
   - https://www.cerebras.ai/blog/jais2
   - https://huggingface.co/inception42/Jais-2-8B-Chat

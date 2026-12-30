@@ -86,6 +86,9 @@ benchmarks:
       benchmark_version: IFEval
       harness: OpenAI GPT-4.1 发布附表，未标明严格或宽松评分方式
       reasoning_effort: high
+review:
+  zh: 2024 年 12 月 5 日在 ChatGPT 推出，12 月 17 日开放 API。2026 年 12 月 29 日记录的是归档页报价，API 首发价未核实。
+  en: ChatGPT added o1 on Dec 5, 2024. The API followed on Dec 17. The Dec 29, 2026 rates come from the archived model page. API launch rates remain unverified.
 highlights:
   - 12 月 5 日在 ChatGPT 推出，12 月 17 日开放经额外训练的 o1-2024-12-17 API 快照，支持视觉输入和结构化输出
   - API 停用时，官方建议改用 GPT-5.6 Sol

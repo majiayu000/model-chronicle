@@ -49,6 +49,9 @@ highlights:
   - 预训练数据超 15T token，是 Llama 2 的七倍
   - 128K 词表分词器，全尺寸使用 GQA
   - 上下文从 4K 提升到 8K
+languages:
+  codes: [en]
+  source: "https://github.com/meta-llama/llama3/blob/main/MODEL_CARD.md"
 sources:
   - https://ai.meta.com/blog/meta-llama-3/
   - https://github.com/meta-llama/llama3/blob/main/MODEL_CARD.md

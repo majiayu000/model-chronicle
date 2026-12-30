@@ -45,6 +45,9 @@ highlights:
   - 在指令版上用 KTO 学习偏好，加入安全训练以减少有害回复
   - 面向多语种任务，特别优化德语、法语和西班牙语
   - 公开权重采用 Open Aleph 许可，仅供非商业研究和教育使用
+languages:
+  codes: [de, fr, es]
+  source: "https://huggingface.co/Aleph-Alpha/Pharia-1-LLM-7B-control"
 sources:
   - https://aleph-alpha.com/en/blog/introducing-pharia-1-llm-transparent-and-compliant/
   - https://huggingface.co/Aleph-Alpha/Pharia-1-LLM-7B-control-aligned

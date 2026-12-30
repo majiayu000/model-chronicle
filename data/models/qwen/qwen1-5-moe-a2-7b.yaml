@@ -42,6 +42,9 @@ benchmarks:
 highlights:
   - 从 Qwen-1.8B 继续训练，改用混合专家架构，每个 token 激活约 2.7B 参数
   - 官方配置的最大位置数为 8,192
+languages:
+  codes: [ar, es, fr, ja, ko, th]
+  source: "https://qwenlm.github.io/blog/qwen1.5/"
 sources:
   - https://qwenlm.github.io/blog/qwen-moe/
   - https://huggingface.co/Qwen/Qwen1.5-MoE-A2.7B/blob/main/config.json

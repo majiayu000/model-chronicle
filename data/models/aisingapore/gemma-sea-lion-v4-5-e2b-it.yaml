@@ -39,8 +39,12 @@ benchmarks: []
 highlights:
   - 使用 Gemma 4 31B 指令版蒸馏，支持图像、视频、音频和文本输入
   - 有效参数约 2.3B，计入嵌入层后共约 5.1B
+languages:
+  codes: [en, my, id, fil, ms, ta, th, vi]
+  source: "https://docs.sea-lion.ai/models/sea-lion-v4.5/gemma-sea-lion-v4.5"
 sources:
   - https://sea-lion.ai/blog/introducing-the-sea-lion-v4-5-suite-agentic-power-and-speed/
+  - "https://docs.sea-lion.ai/models/sea-lion-v4.5/gemma-sea-lion-v4.5"
   - https://huggingface.co/aisingapore/Gemma-SEA-LION-v4.5-E2B-IT
   - https://huggingface.co/aisingapore/Gemma-SEA-LION-v4.5-E2B-IT/blob/main/config.json
 verified_at: 2026-12-29

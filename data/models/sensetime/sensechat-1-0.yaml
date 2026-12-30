@@ -26,6 +26,9 @@ specs:
 benchmarks: []
 highlights:
   - 商汤在首批「日日新」模型中发布「商量」，用于中文对话、内容撰写和编程。
+languages:
+  codes: [zh]
+  source: "https://www.sensetime.com/en/news/51166397"
 sources:
   - https://www.sensetime.com/en/news/51166397
   - https://sensetime.com/en/news/51167237

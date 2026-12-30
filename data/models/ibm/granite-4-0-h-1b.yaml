@@ -53,6 +53,9 @@ benchmarks:
 highlights:
   - 混合 Mamba-2 和 Transformer 的稠密指令模型，官方架构表列出 1.5B 参数
   - 支持 128K 上下文，可用于文本生成与工具调用
+languages:
+  codes: [en, de, es, fr, ja, pt, ar, cs, it, ko, nl, zh]
+  source: "https://huggingface.co/ibm-granite/granite-4.0-h-1b"
 sources:
   - https://huggingface.co/ibm-granite/granite-4.0-h-1b
   - https://huggingface.co/ibm-granite/granite-4.0-h-1b/blob/main/config.json

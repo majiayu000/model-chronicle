@@ -1,5 +1,29 @@
 class Component extends DCLogic {
+  // Only the time axis is paged. Filtering, totals, search and export always
+  // use the entire catalog, including rows beyond the current viewport.
+  rowLimit = 12;
+  showAllRows(focusNext = false, endEvent) {
+    const scroller = document.querySelector(".timeline-scroll");
+    if (!scroller?.querySelector(".timeline-load")) return;
+    endEvent?.preventDefault();
+    if (
+      !focusNext &&
+      document.activeElement === scroller.querySelector(".timeline-load")
+    )
+      scroller.focus({ preventScroll: true });
+    const previous = scroller.querySelectorAll(
+      "button:not(.timeline-load), a[href]",
+    ).length;
+    this.rowLimit = Infinity;
+    this.setState({ hover: null }, () => {
+      if (endEvent) scroller.scrollTop = scroller.scrollHeight;
+      if (focusNext)
+        scroller.querySelectorAll("button, a[href]")[previous]?.focus();
+    });
+  }
   state = { ready: false };
+  en =
+    typeof document !== "undefined" && document.documentElement?.lang === "en";
   update(p) {
     const patch = { ...p };
     if (!Object.hasOwn(patch, "hover")) patch.hover = null;
@@ -78,10 +102,14 @@ class Component extends DCLogic {
     window.addEventListener("hashchange", this._route);
     this._key = (e) => {
       if (!this.state.ready) return;
+      if (this.state.view === "timeline" && !this.state.pal) {
+        const find = (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "f";
+        if (find) this.showAllRows();
+        if (e.key === "End" && e.target?.closest?.(".timeline-scroll"))
+          this.showAllRows(false, e);
+      }
       if (this.state.pal && e.key === "Tab") {
-        const dialog = document.querySelector(
-          '[role="dialog"][aria-label="搜索模型"]',
-        );
+        const dialog = document.querySelector('[data-search-dialog="true"]');
         const nodes = [
           ...(dialog?.querySelectorAll(
             "a[href],button:not([disabled]),input",
@@ -155,18 +183,33 @@ class Component extends DCLogic {
     this._resize = () =>
       this.setState({ viewportWidth: window.innerWidth, hover: null });
     window.addEventListener("resize", this._resize);
-    this._scroll = () => {
-      if (this.state.hover) this.setState({ hover: null });
+    this._scroll = (event) => {
+      const target = event?.target;
+      if (
+        target?.classList?.contains("timeline-scroll") &&
+        target.scrollTop > 0 &&
+        target.scrollHeight - target.scrollTop < target.clientHeight * 2.25 &&
+        target.querySelector(".timeline-load:not(:focus)")
+      ) {
+        this.rowLimit += 24;
+        this.setState({ hover: null });
+      } else if (this.state.hover) this.setState({ hover: null });
     };
     window.addEventListener("scroll", this._scroll, true);
   }
   componentDidUpdate() {
-    const dialog = document.querySelector(
-      '[role="dialog"][aria-label="搜索模型"]',
-    );
+    const dialog = document.querySelector('[data-search-dialog="true"]');
     if (dialog && !this._searchDialog) {
       this._searchReturn = document.activeElement;
-      dialog.querySelector("input")?.focus();
+      const input = dialog.querySelector("input");
+      input?.focus();
+      // WebKit can ignore focus until the newly opened dialog has layout.
+      if (input && !dialog.contains(document.activeElement)) {
+        requestAnimationFrame(() => {
+          if (input.isConnected && !dialog.contains(document.activeElement))
+            input.focus();
+        });
+      }
     } else if (!dialog && this._searchDialog) {
       this._searchReturn?.focus?.({ preventScroll: true });
     }
@@ -266,7 +309,9 @@ class Component extends DCLogic {
         width,
         height: row.height,
         role: "img",
-        "aria-label": `${row.family} 已记录的继任关系`,
+        "aria-label": this.en
+          ? row.family + " succession links"
+          : `${row.family} 已记录的继任关系`,
       },
       ...row.versions
         .filter((v) => v.expanded)
@@ -381,8 +426,15 @@ class Component extends DCLogic {
             month: k,
             canPick: !future && n > 0,
             selected: this.state.month === k,
-            tip: k + (future ? " · 尚未到来" : " · " + n),
-            label: `${k}：${future ? "尚未到来" : `${n} 个型号`}${k === nowK ? `，截至 ${today}` : ""}`,
+            tip:
+              k +
+              (future ? (this.en ? " · Upcoming" : " · 尚未到来") : " · " + n),
+            label: this.en
+              ? k +
+                " · " +
+                (future ? "Upcoming" : n + (n === 1 ? " model" : " models")) +
+                (k === nowK ? " through " + today : "")
+              : `${k}：${future ? "尚未到来" : `${n} 个型号`}${k === nowK ? `，截至 ${today}` : ""}`,
             count: future ? "—" : n,
             color: future
               ? "#62656d"
@@ -404,6 +456,7 @@ class Component extends DCLogic {
     return rows;
   }
   renderVals() {
+    const t = (zh, english) => (this.en ? english : zh);
     const showHero = this.props.showHero ?? true;
     const base = { clock: this.clockEl() };
     if (!this.state.ready || !window.MC || !window.MC.vm)
@@ -414,7 +467,7 @@ class Component extends DCLogic {
         heroTotal: "…",
         heatTotal: "…",
         coverageTotal: "…",
-        statLabel: "收录模型",
+        statLabel: t("收录模型", "Models"),
         shown: "…",
         priceCount: "…",
         benchmarkCount: "…",
@@ -448,21 +501,42 @@ class Component extends DCLogic {
       muted: "#858892",
     });
     Object.assign(v, base, MC.ext(this.state, set), MC.ext2(this.state, set));
-    if (v.tl)
+    if (v.tl) {
+      const rows = v.tl.rows;
+      // A shared link may have expanded a late series or provider archive.
+      const expanded = rows.findLastIndex(
+        (row) =>
+          row.archiveOpen ||
+          row.historyOpen ||
+          row.versions?.some((version) => version.expanded),
+      );
+      // Keep the newly exposed rows mounted when the visitor closes a shared
+      // expansion. Keyboard focus and the next scroll both depend on this.
+      this.rowLimit = Math.max(this.rowLimit, expanded + 1);
+      if (this.rowLimit < rows.length) {
+        v.tl.rows = rows.slice(0, this.rowLimit);
+        v.tl.moreRows = t("显示剩余全部系列", "Show all remaining series");
+        v.tl.showRemaining = () => this.showAllRows(true);
+      }
       for (const row of v.tl.rows) {
         if (row.isLine) row.linksEl = this.linksEl(row, v.tl.width);
       }
+    }
     // Native option text avoids the template runtime's interpolation spans inside <option>.
     const focus = v.vendorFocus;
     v.vendorSelect = React.createElement(
       "select",
       {
         id: "vendor-focus",
-        "aria-label": "只看某个厂商",
+        "aria-label": t("只看某个厂商", "Filter by vendor"),
         value: focus.value,
         onChange: focus.change,
       },
-      React.createElement("option", { value: "all" }, "全部厂商"),
+      React.createElement(
+        "option",
+        { value: "all" },
+        t("全部厂商", "All vendors"),
+      ),
       focus.custom
         ? React.createElement(
             "option",
@@ -481,11 +555,11 @@ class Component extends DCLogic {
     if (v.isCompare) v.showFilters = false;
     v.nav = v.nav.concat(
       [
-        ["catchup", "开源追赶"],
-        ["cost", "能力成本"],
-        ["life", "在役状态"],
-        ["compare", "对比"],
-        ["forecast", "发布推测"],
+        ["catchup", t("开源追赶", "Catch-up")],
+        ["cost", t("能力成本", "Cost")],
+        ["life", t("在役状态", "Lifecycle")],
+        ["compare", t("对比", "Compare")],
+        ["forecast", t("发布推测", "Forecast")],
       ].map(([k, label]) => ({
         label,
         view: k,
@@ -517,8 +591,10 @@ class Component extends DCLogic {
     v.hero = showHero && !v.isDetail;
     v.filterGap = v.hero ? 0 : 24;
     v.pageTitle = v.isTimeline
-      ? "大模型编年史"
-      : v.nav.find((n) => n.on)?.label;
+      ? t("大模型编年史", "Model Chronicle")
+      : this.en && this.state.view === "arch"
+        ? "Architecture"
+        : v.nav.find((n) => n.on)?.label;
     v.brandCount = MC.VENDORS.length;
     v.lastReview = MC.models.reduce(
       (last, m) => (m.verified_at > last ? m.verified_at : last),
@@ -535,8 +611,10 @@ class Component extends DCLogic {
     };
     v.vendorSummary =
       this.state.vendors.length === MC.VENDORS.length
-        ? "全部厂商"
-        : "已选 " + this.state.vendors.length + " 家";
+        ? t("全部厂商", "All vendors")
+        : this.en
+          ? this.state.vendors.length + " selected"
+          : "已选 " + this.state.vendors.length + " 家";
     v.clearVendors = () => set({ vendors: [] });
     v.resetFilters = () =>
       set({ vendors: MC.VENDORS.slice(), tiers: MC.TIERS.slice(), caps: [] });
@@ -548,9 +626,9 @@ class Component extends DCLogic {
     v.heroTotal = stats.length;
     v.statLabel = v.isTimeline
       ? v.range.mode === "all"
-        ? "历史模型 · 筛选后"
-        : "窗口内模型 · 筛选后"
-      : "收录模型";
+        ? t("历史模型 · 筛选后", "All time · filtered")
+        : t("窗口内模型 · 筛选后", "In range · filtered")
+      : t("收录模型", "Models");
     v.coverageTotal = stats.length;
     v.vendorCount = new Set(stats.map((m) => m.vendor)).size;
     v.priceCount = stats.filter(
@@ -592,8 +670,9 @@ class Component extends DCLogic {
         ? v.range.startDate + " → " + v.range.endDate
         : ys.length
           ? Math.min(...ys) + " → " + Math.max(...ys)
-          : "暂无匹配模型";
+          : t("暂无匹配模型", "No matching models");
     v.nav.forEach((n, i) => {
+      n.fullLabel = this.en && n.view === "arch" ? "Architecture" : n.label;
       n.off = !n.on;
       n.key = i + 1;
       n.href = MC.route.serialize({ ...this.state, view: n.view, id: null });
@@ -621,7 +700,7 @@ class Component extends DCLogic {
         t.bd = t.on ? TX : LN;
       });
       v.trend.points.forEach((p) => {
-        p.fill = p.open ? "#141518" : p.color;
+        p.fill = p.open == null ? "#858892" : p.open ? "#141518" : p.color;
         p.layer = p.emphasis === 1 ? 3 : 2;
         p.tip = p.name + " · " + p.score + " · " + p.date + " · " + p.protocol;
       });

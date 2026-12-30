@@ -81,9 +81,15 @@ benchmarks:
     evaluation:
       reasoning_effort: high
       harness: Mistral 内部推理模型评测
+review:
+  zh: 发布页的动态价卡缺少历史日期。仅记录 2026 年 12 月 29 日的报价，3 月 16 日的首发价和独立输出上限未核实。
+  en: The launch page has an undated price card. The rates were recorded on Dec 29, 2026. The Mar 16 launch rates and a separate output cap remain unverified.
 highlights:
   - 统一对话、编程和多模态推理能力，可按请求切换推理模式
   - 采用混合专家架构，128 个路由专家中每个 token 选择 4 个，上下文扩展到 256K
+languages:
+  codes: [en, fr, es, de, it, pt, nl, zh, ja, ko, ar]
+  source: "https://huggingface.co/mistralai/Mistral-Small-4-119B-2603"
 sources:
   - https://mistral.ai/news/mistral-small-4/
   - https://docs.mistral.ai/resources/release-notes/2026-03-16-mistral-small-4-release

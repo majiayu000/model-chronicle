@@ -106,6 +106,9 @@ highlights:
   - 面向复杂多模态与代码任务
   - 按亚马逊 12 月 3 日的公开发布和可用公告记载。Nova 目录列 12 月 2 日，Bedrock 模型卡列 12 月 5 日
   - 模型卡标注 10K 输出上限，Nova 请求参数文档另将 maxTokens 限为 5K
+languages:
+  codes: [en, de, es, fr, it, ja, ko, ar, zh, ru, hi, pt, nl, tr, he]
+  source: "https://docs.aws.amazon.com/nova/latest/userguide/what-is-nova.html"
 sources:
   - https://docs.aws.amazon.com/nova/latest/userguide/additional-resources.html
   - https://docs.aws.amazon.com/nova/latest/userguide/what-is-nova.html

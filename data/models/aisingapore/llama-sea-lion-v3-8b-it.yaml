@@ -35,8 +35,12 @@ arch:
 benchmarks: []
 highlights:
   - 基于 Llama 3.1 8B，将上下文扩展到 128K，指令数据覆盖爪哇语和巽他语等东南亚语言
+languages:
+  codes: [my, zh, en, fil, id, jv, km, lo, ms, su, ta, th, vi]
+  source: "https://docs.sea-lion.ai/models/sea-lion-v3/llama-sea-lion-v3-8b"
 sources:
   - https://sea-lion.ai/blog/sea-lion-v3/
+  - "https://docs.sea-lion.ai/models/sea-lion-v3/llama-sea-lion-v3-8b"
   - https://huggingface.co/aisingapore/Llama-SEA-LION-v3-8B-IT
   - https://huggingface.co/aisingapore/Llama-SEA-LION-v3-8B-IT/blob/main/config.json
 verified_at: 2026-12-29

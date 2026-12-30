@@ -36,6 +36,9 @@ benchmarks: []
 highlights:
   - 以 Llama 3 8B Instruct 为基础，补充日语预训练和指令微调
   - 与 70B 同期发布，8B 版开放可商用权重
+languages:
+  codes: [ja]
+  source: "https://note.com/elyza/n/n360b6084fdbd"
 sources:
   - https://note.com/elyza/n/n360b6084fdbd
   - https://huggingface.co/elyza/Llama-3-ELYZA-JP-8B

@@ -20,6 +20,7 @@ it("compiles catalog files without treating a .yaml-suffixed directory as a mode
     const record = makeModel();
     writeFileSync(join(vendor, record.id + ".yaml"), stringify(record));
     writeFileSync(join(root, "data/LICENSE.md"), "test fixture");
+    writeFileSync(join(root, "data/en.json"), JSON.stringify({ highlights: {}, terms: {} }));
 
     const run = spawnSync("bun", ["scripts/build-data.ts"], { cwd: root, encoding: "utf8" });
     expect(run.status, run.stderr).toBe(0);
@@ -36,7 +37,7 @@ it("compiles catalog files without treating a .yaml-suffixed directory as a mode
   }
 });
 
-it("serializes the catalog once and gives both JSON destinations identical bytes", () => {
+it("serializes each edition once and gives both JSON destinations identical bytes", () => {
   const root = mkdtempSync(join(tmpdir(), "chronicle-data-serialization-"));
   try {
     const source = join(import.meta.dirname, "..");
@@ -52,6 +53,7 @@ it("serializes the catalog once and gives both JSON destinations identical bytes
       writeFileSync(join(vendor, record.id + ".yaml"), stringify(record));
     }
     writeFileSync(join(root, "data/LICENSE.md"), "test fixture");
+    writeFileSync(join(root, "data/en.json"), JSON.stringify({ highlights: {}, terms: {} }));
 
     // Observe only serialization of the complete model array in the actual builder.
     writeFileSync(join(root, "observe.ts"), `
@@ -69,7 +71,9 @@ it("serializes the catalog once and gives both JSON destinations identical bytes
     const generated = readFileSync(join(root, "src/generated/models.json"), "utf8");
     expect(generated).toBe(readFileSync(join(root, "public/dataset/models.json"), "utf8"));
     expect(JSON.parse(generated)).toEqual([records[1], records[0]]);
-    expect(run.stdout).toContain("fixture catalog serializations: 1");
+    const english = readFileSync(join(root, "src/generated/models.en.json"), "utf8");
+    expect(english).toBe(readFileSync(join(root, "public/en/dataset/models.json"), "utf8"));
+    expect(run.stdout).toContain("fixture catalog serializations: 2");
   } finally {
     rmSync(root, { recursive: true, force: true });
   }

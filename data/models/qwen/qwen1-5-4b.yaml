@@ -43,6 +43,9 @@ benchmarks:
       harness: 基础模型
 highlights:
   - 同步提供基础与对话权重，支持 32K 上下文和多语言对话
+languages:
+  codes: [ar, es, fr, ja, ko, th]
+  source: "https://qwenlm.github.io/blog/qwen1.5/"
 sources:
   - https://qwenlm.github.io/blog/qwen1.5/
   - https://huggingface.co/Qwen/Qwen1.5-4B/blob/main/config.json

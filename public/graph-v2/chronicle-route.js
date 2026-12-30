@@ -2,6 +2,24 @@
 (function init() {
   if (!window.MC || !window.MC.models) return setTimeout(init, 20);
   const MC = window.MC;
+  // Comparison labels can be translated. Their URL keys are shared by both editions.
+  const groupLabels = new Map();
+  const groupKeys = new Map();
+  for (const model of MC.models) {
+    for (const b of model.benchmarks || []) {
+      if (b.comparison_key) {
+        groupLabels.set(b.comparison_key, b.comparison_group);
+        groupKeys.set(b.comparison_group, b.comparison_key);
+      }
+    }
+  }
+  const mapGroups = (groups, names) =>
+    Object.fromEntries(
+      Object.entries(groups).map(([bench, label]) => [
+        bench,
+        names.get(label) || label,
+      ]),
+    );
   const VIEWS = new Set([
     "timeline",
     "trends",
@@ -97,13 +115,16 @@
       try {
         const groups = JSON.parse(q.get("groups"));
         if (groups && typeof groups === "object" && !Array.isArray(groups)) {
-          state.groups = Object.fromEntries(
-            Object.entries(groups).filter(
-              ([bench, name]) =>
-                MC.BENCH.includes(bench) &&
-                typeof name === "string" &&
-                name.length < 200,
+          state.groups = mapGroups(
+            Object.fromEntries(
+              Object.entries(groups).filter(
+                ([bench, name]) =>
+                  MC.BENCH.includes(bench) &&
+                  typeof name === "string" &&
+                  name.length < 200,
+              ),
             ),
+            groupLabels,
           );
         }
       } catch {
@@ -149,7 +170,7 @@
     if (s.thr?.[s.bench] !== undefined)
       q.set("threshold", String(s.thr[s.bench]));
     if (s.groups && Object.keys(s.groups).length)
-      q.set("groups", JSON.stringify(s.groups));
+      q.set("groups", JSON.stringify(mapGroups(s.groups, groupKeys)));
     if (s.lifeMode && s.lifeMode !== "all") q.set("life", s.lifeMode);
     if (s.px && (s.autoScale === false || s.px !== 840))
       q.set("px", String(s.px));

@@ -36,6 +36,9 @@ benchmarks: []
 highlights:
   - 2411 版更新了系统提示词，改进长文理解、代码生成和函数调用
   - 123B 稠密模型，研究用途可下载权重
+languages:
+  codes: [en, fr, de, es, it, zh, ja, ko, pt, nl, pl]
+  source: "https://huggingface.co/mistralai/Mistral-Large-Instruct-2411"
 sources:
   - https://docs.mistral.ai/resources/release-notes/2024-11-18-mistral-large-2-1-and-pixtral-large-release
   - https://mistral.ai/news/pixtral-large/

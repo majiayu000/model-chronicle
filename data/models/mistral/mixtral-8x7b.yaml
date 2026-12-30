@@ -52,6 +52,9 @@ benchmarks:
 highlights:
   - 每个 token 从 8 个专家中选择 2 个，激活约 12.9B 参数
   - 与指令版同日开放的预训练权重。原厂聊天端点使用指令版
+languages:
+  codes: [en, fr, it, de, es]
+  source: "https://mistral.ai/news/mixtral-of-experts/"
 sources:
   - https://mistral.ai/news/mixtral-of-experts/
   - https://docs.mistral.ai/models/mixtral-8x7b-0-1

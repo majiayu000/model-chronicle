@@ -36,6 +36,9 @@ benchmarks: []
 highlights:
   - 日语扩散语言模型，从整段掩码开始反复去噪，逐步生成文本
   - 基于 Dream 继续预训练并使用日语指令数据微调
+languages:
+  codes: [ja]
+  source: "https://zenn.dev/elyza/articles/f9dd010e895a34"
 sources:
   - https://zenn.dev/elyza/articles/f9dd010e895a34
   - https://huggingface.co/elyza/ELYZA-Diffusion-Instruct-1.0-Dream-7B

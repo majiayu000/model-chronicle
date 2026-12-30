@@ -33,6 +33,9 @@ benchmarks:
 highlights:
 - 以纯状态空间模型处理文本，无需注意力层
 - 最后阶段的训练序列为 8,192 个 token
+languages:
+  codes: [en]
+  source: "https://huggingface.co/tiiuae/falcon-mamba-7b"
 sources:
 - https://www.tii.ae/ar/node/3168
 - https://huggingface.co/blog/falconmamba

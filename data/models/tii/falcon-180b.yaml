@@ -39,6 +39,9 @@ benchmarks:
 highlights:
 - 将旗舰基座扩展至 1,800 亿参数，使用 3.5 万亿个 token 训练
 - 支持英文、德文、西班牙文和法文
+languages:
+  codes: [en, de, es, fr]
+  source: "https://huggingface.co/tiiuae/falcon-180B"
 sources:
 - https://www.tii.ae/news/technology-innovation-institute-introduces-worlds-most-powerful-open-llm-falcon-180b
 - https://huggingface.co/tiiuae/falcon-180B

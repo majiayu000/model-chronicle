@@ -48,6 +48,9 @@ benchmarks:
       harness: IBM 技术报告表 10，5-shot
 highlights:
   - Granite 3.0 的 2B 稠密指令模型，采用分组查询注意力，支持检索问答和工具调用
+languages:
+  codes: [en, de, es, fr, ja, pt, ar, cs, it, ko, nl, zh]
+  source: "https://huggingface.co/ibm-granite/granite-3.0-2b-instruct"
 sources:
   - https://huggingface.co/ibm-granite/granite-3.0-2b-instruct
   - https://huggingface.co/ibm-granite/granite-3.0-2b-instruct/blob/main/config.json

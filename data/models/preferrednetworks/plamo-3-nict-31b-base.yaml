@@ -27,6 +27,9 @@ benchmarks: []
 highlights:
   - 与日本信息通信研究机构共同开发，使用 3 万亿个词元预训练
   - 交替使用滑窗与常规注意力，开放日英双语基础权重
+languages:
+  codes: [ja, en]
+  source: "https://huggingface.co/pfnet/plamo-3-nict-31b-base"
 sources:
   - https://www.preferred.jp/ja/blog/tech/plamo_3_8b_31b
   - https://huggingface.co/pfnet/plamo-3-nict-31b-base

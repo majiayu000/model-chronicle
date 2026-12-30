@@ -28,6 +28,9 @@ benchmarks: []
 highlights:
   - 面向中英双语图文对话，语言部分采用 ChatGLM-6B
   - 以 BLIP2-QFormer 连接视觉和语言模型，全模型共 78 亿参数
+languages:
+  codes: [zh, en]
+  source: "https://github.com/zai-org/VisualGLM-6B"
 sources:
   - https://github.com/zai-org/ChatGLM-6B
   - https://github.com/zai-org/VisualGLM-6B

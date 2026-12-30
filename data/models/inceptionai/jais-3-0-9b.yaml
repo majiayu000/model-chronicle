@@ -36,6 +36,9 @@ benchmarks: []
 highlights:
   - 紧凑型稠密模型，采用 28 层解码器和 128K 上下文
   - 基于 K2 Horizon，支持阿拉伯语与英语的思考模式
+languages:
+  codes: [ar, en]
+  source: "https://huggingface.co/inception42/Jais-3-0.9B"
 sources:
   - https://mbzuai.ac.ae/news-events/news/mbzuais-institute-foundation-models-inception42-launch-jais-3-arabic-native-ai/
   - https://huggingface.co/inception42/Jais-3-0.9B

@@ -27,6 +27,9 @@ benchmarks: []
 highlights:
   - 与 KARAKURI 合作将模型从 10.7B 扩到 31B，上下文加倍至 65,536 个 token
   - 面向日本企业对话场景，除日语和英语外增加韩语支持
+languages:
+  codes: [ja, en, ko]
+  source: "https://console.upstage.ai/docs/models/history"
 sources:
   - https://www.upstage.ai/blog/en/upstage-ai-jp-syn-pro
   - https://console.upstage.ai/docs/models/history

@@ -37,6 +37,9 @@ benchmarks: []
 highlights:
   - 基于 Qwen3-32B 的实验版，使用 1,000 亿个 token 继续预训练，覆盖 7 种东南亚语言
   - 原生上下文为 32,768 token，可切换思考模式并调用函数
+languages:
+  codes: [my, en, id, km, lo, ms, zh, tl, ta, th, vi]
+  source: "https://huggingface.co/aisingapore/Qwen-SEA-LION-v4-32B-IT"
 sources:
   - https://sea-lion.ai/blog/qwen-sea-lion-v4-advanced-reasoning/
   - https://huggingface.co/aisingapore/Qwen-SEA-LION-v4-32B-IT

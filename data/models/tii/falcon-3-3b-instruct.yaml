@@ -79,6 +79,9 @@ highlights:
   - 由 Falcon3-7B-Base 剪枝并蒸馏而来，保留 22 层解码器和 32K 上下文
   - 支持英语、法语、西班牙语和葡萄牙语对话
   - 后训练使用 120 万条样本，涵盖对话、编程和函数调用
+languages:
+  codes: [en, fr, es, pt]
+  source: "https://huggingface.co/tiiuae/Falcon3-3B-Instruct"
 sources:
   - https://www.tii.ae/news/falcon-3-uaes-technology-innovation-institute-launches-worlds-most-powerful-small-ai-models
   - https://huggingface.co/blog/falcon3

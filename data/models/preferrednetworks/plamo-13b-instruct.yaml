@@ -35,8 +35,12 @@ benchmarks: []
 highlights:
   - 以 8,192 词元上下文版本为基础，使用多个公开日语数据集做指令微调
   - 采用 Apache 2.0 许可，可用于商业项目
+languages:
+  codes: [ja, en]
+  source: "https://huggingface.co/pfnet/plamo-13b-instruct/raw/main/README.md"
 sources:
   - https://www.preferred.jp/ja/blog/tech/llm-plamo-instruct
+  - "https://huggingface.co/pfnet/plamo-13b-instruct/raw/main/README.md"
   - https://huggingface.co/pfnet/plamo-13b-instruct
   - https://www.preferred.jp/ja/blog/tech/llm-plamo
   - https://huggingface.co/pfnet/plamo-13b-instruct/blob/main/config.json

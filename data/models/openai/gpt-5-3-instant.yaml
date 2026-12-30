@@ -6,7 +6,6 @@ tier: mid
 generation: "5.3"
 predecessor: gpt-5-2-instant
 open_weights: false
-reasoning: true
 dates:
   announced: 2026-03-03
   ga: 2026-03-03
@@ -33,11 +32,17 @@ benchmarks:
     source: https://openai.com/index/gpt-5-5-instant/
     evaluation:
       benchmark_version: AIME 2025
+review:
+  zh: 模型卡确认上下文为 128,000、最大输出为 16,384 个 token。该快照的推理模式和首发价未核实。
+  en: The model card lists a 128,000-token context and a 16,384-token output limit. Reasoning mode and launch pricing remain unverified for this snapshot.
 highlights:
   - 改善联网检索结果的整合与对话流畅性，减少无关铺垫和不必要的拒答
   - 3 月 3 日开放 API，3 月 16 日更新同名快照，模型页所列上下文与最大输出适用于该端点
   - gpt-5.3-chat-latest API 已停用，官方建议改用 GPT-5.6 Sol
   - 已停用的模型页列出每百万 token 输入 1.75 美元、输出 14 美元，首发价格未确认
+languages:
+  codes: [ja, ko]
+  source: "https://openai.com/index/gpt-5-3-instant/"
 sources:
   - https://openai.com/index/gpt-5-3-instant/
   - https://developers.openai.com/api/docs/models/gpt-5.3-chat-latest

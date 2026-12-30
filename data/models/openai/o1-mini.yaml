@@ -51,6 +51,9 @@ benchmarks:
     source: https://openai.com/index/openai-o1-mini-advancing-cost-efficient-reasoning/
     evaluation:
       benchmark_version: HumanEval
+review:
+  zh: 2024 年 9 月 12 日的公告只说明比 o1-preview 便宜 80%。10 月 1 日的公告列出输入和输出单价，首发价未核实。
+  en: On Sep 12, 2024, OpenAI said o1-mini cost 80% less than o1-preview. The Oct 1 rates do not establish launch pricing.
 highlights:
   - 与 o1-preview 同日开放早期预览，面向数学和编程任务
   - 首发 80% 的价差以 o1-preview 为基准，后期模型页所列价格低于 2024 年 10 月的公告价

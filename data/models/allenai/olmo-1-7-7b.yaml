@@ -33,8 +33,12 @@ benchmarks:
 highlights:
 - 改用 Dolma 1.7 数据集和分阶段训练，将窗口从 2K 扩展到 4K
 - 官方后来将该版本命名为 Olmo 7B April 2024
+languages:
+  codes: [en]
+  source: "https://huggingface.co/allenai/OLMo-7B-0424"
 sources:
 - https://docs.allenai.org/release_notes/olmo-release-notes
+- "https://huggingface.co/allenai/OLMo-7B-0424"
 - https://allenai.org/blog/olmo-1-7-7b-a-24-point-improvement-on-mmlu-92b43f7d269d
 - https://huggingface.co/allenai/OLMo-1.7-7B
 - https://huggingface.co/allenai/OLMo-1.7-7B/blob/main/config.json

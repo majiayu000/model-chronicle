@@ -54,6 +54,9 @@ benchmarks:
     reasoning_effort: 温度 0.6，top_p 0.95，评测最多生成 32,768 个 token
 highlights:
 - 将 Olmo 3 7B Instruct 的后训练方法扩展到 32B，支持多轮对话与工具调用
+languages:
+  codes: [en]
+  source: "https://huggingface.co/allenai/Olmo-3.1-32B-Instruct"
 sources:
 - https://allenai.org/blog/olmo3
 - https://huggingface.co/allenai/Olmo-3.1-32B-Instruct

@@ -52,10 +52,16 @@ benchmarks:
     evaluation:
       reasoning_effort: 最高推理强度
       harness: 官方模型卡，avg@16
+review:
+  zh: 2026 年 4 月 28 日公开权重。5 月 22 日公布 API 价格时仍为公开预览，4 月首发价和 API 正式开放日未核实。
+  en: Mistral released the weights on Apr 28, 2026. The May 22 API rates were for public preview. April pricing and the date of general API availability remain unverified.
 highlights:
   - 128B 稠密模型把指令、推理和编程合并在同一套权重中，支持按请求调整推理强度
   - 4 月 28 日发布日志列出开放权重，5 月 22 日的 Vibe 公告仍标为公开预览
   - 原厂 API 已弃用，计划于 2027 年 4 月 30 日停用，建议迁移至 Large 4
+languages:
+  codes: [en, fr, es, de, it, pt, nl, zh, ja, ko, ar]
+  source: "https://huggingface.co/mistralai/Mistral-Medium-3.5-128B"
 sources:
   - https://docs.mistral.ai/resources/release-notes/2026-04-28-mistral-medium-3-5-release
   - https://mistral.ai/news/vibe-remote-agents-mistral-medium-3-5/

@@ -27,6 +27,9 @@ benchmarks: []
 highlights:
 - 以 Falcon3-7B 为基础，使用原生阿拉伯语语料，覆盖现代标准阿拉伯语和地区方言
 - 通过 Falcon Chat 提供对话体验
+languages:
+  codes: [ar, en]
+  source: "https://huggingface.co/blog/tiiuae/falcon-arabic"
 sources:
 - https://huggingface.co/blog/tiiuae/falcon-arabic
 - https://www.tii.ae/news/middle-easts-leading-ai-powerhouse-tii-launches-two-new-ai-models-falcon-arabic-first-arabic

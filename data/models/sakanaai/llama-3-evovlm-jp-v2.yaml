@@ -34,6 +34,9 @@ benchmarks: []
 highlights:
   - 支持将多张图片穿插在文字中，并用日语进行跨图问答
   - 合并 Mantis、ELYZA 和 Bunny 三个基于 Llama 3 的模型
+languages:
+  codes: [ja]
+  source: "https://huggingface.co/SakanaAI/Llama-3-EvoVLM-JP-v2"
 sources:
   - https://sakana.ai/evovlm-jp/
   - https://huggingface.co/SakanaAI/Llama-3-EvoVLM-JP-v2

@@ -27,6 +27,9 @@ benchmarks: []
 highlights:
   - 随 La Plateforme 首次公测推出，支持英、法、意、德、西五种语言和代码
   - 后来使用的 mistral-medium-2312 和 mistral-medium-latest 指向同一款原型模型
+languages:
+  codes: [en, fr, it, de, es]
+  source: "https://mistral.ai/news/la-plateforme/"
 sources:
   - https://mistral.ai/news/la-plateforme/
   - https://docs.mistral.ai/resources/release-notes/2024-02-26-mistral-large-and-mistral-small-api-endpoints

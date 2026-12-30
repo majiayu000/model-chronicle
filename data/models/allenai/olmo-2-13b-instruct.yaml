@@ -61,6 +61,9 @@ benchmarks:
 highlights:
   - 从 13B 基座出发，依次进行监督微调、偏好优化和可验证奖励强化学习
   - 2025 年 1 月 3 日模型卡说明已统一分词预处理并重新训练，原权重改名为 preview
+languages:
+  codes: [en]
+  source: "https://huggingface.co/allenai/OLMo-2-1124-13B-Instruct"
 sources:
   - https://allenai.org/blog/olmo2
   - https://docs.allenai.org/release_notes/olmo-release-notes

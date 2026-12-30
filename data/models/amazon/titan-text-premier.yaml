@@ -38,8 +38,12 @@ benchmarks: []
 highlights:
 - 支持接入 Bedrock 知识库和智能体，单次最多生成 3,072 个 token
 - 首发地区为美国东部（弗吉尼亚北部），该区的标准按需价按每百万 token 折算
+languages:
+  codes: [en]
+  source: "https://aws.amazon.com/blogs/machine-learning/get-the-most-from-amazon-titan-text-premier/"
 sources:
 - https://docs.aws.amazon.com/nova/latest/userguide/additional-resources.html
+- "https://aws.amazon.com/blogs/machine-learning/get-the-most-from-amazon-titan-text-premier/"
 - https://docs.aws.amazon.com/bedrock/latest/userguide/model-parameters-titan-text.html
 - https://aws.amazon.com/about-aws/whats-new/2024/05/amazon-titan-text-premier-amazon-bedrock/
 - https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/20240529225846/us-east-1/index.json

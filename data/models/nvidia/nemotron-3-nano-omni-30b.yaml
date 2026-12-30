@@ -44,6 +44,9 @@ benchmarks: []
 highlights:
   - 在 Nemotron 3 Nano 的混合专家底座上加入视觉和音频编码器
   - 可综合文档、视频画面和音频进行推理，返回文本或工具调用
+languages:
+  codes: [en]
+  source: "https://huggingface.co/nvidia/Nemotron-3-Nano-Omni-30B-A3B-Reasoning-BF16"
 sources:
   - https://blogs.nvidia.com/blog/nemotron-3-nano-omni-multimodal-ai-agents/
   - https://huggingface.co/nvidia/Nemotron-3-Nano-Omni-30B-A3B-Reasoning-BF16

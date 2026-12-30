@@ -43,6 +43,9 @@ benchmarks:
 highlights:
   - 采用 Mamba-2、前馈网络和 6 层注意力组成的混合架构
   - 支持关闭思考模式，也能为推理过程指定 token 预算
+languages:
+  codes: [en, de, es, fr, it, ja]
+  source: "https://huggingface.co/nvidia/NVIDIA-Nemotron-Nano-12B-v2"
 sources:
   - https://huggingface.co/nvidia/NVIDIA-Nemotron-Nano-12B-v2
   - https://huggingface.co/nvidia/NVIDIA-Nemotron-Nano-12B-v2/blob/main/config.json

@@ -7,6 +7,7 @@
 
   function ext2(s, set) {
     const MC = window.MC,
+      { t } = MC,
       ids = cmpIds(s);
     const open = (id) => (e) => {
       if (
@@ -75,49 +76,69 @@
             : MC.fmtTokens,
         );
       };
+      // Keep source order for display. A different order alone isn't a difference.
+      const listRow = (label, values, format) => ({
+        label,
+        cells: cell(values.map(format)),
+        differs:
+          new Set(values.map((items) => items.slice().sort().join(","))).size >
+          1,
+      });
+      const languages = listRow(
+        t("已列明的语言", "Documented languages"),
+        ms.map((m) => m.languages?.codes || []),
+        (codes) => MC.fmtLanguages({ codes }),
+      );
+      languages.cells.forEach((c, i) => {
+        c.source = ms[i].languages?.source;
+        c.sourceLabel = t("来源", "Source");
+      });
       const specs = [
         row(
-          "厂商",
+          t("厂商", "Vendor"),
           ms.map((m) => MC.V[m.vendor].label),
         ),
         row(
-          "档位",
+          t("档位", "Tier"),
           ms.map((m) => m.tierLabel),
         ),
         row(
-          "发布",
+          t("发布", "Release date"),
           ms.map((m) => m.date),
         ),
         row(
-          "架构",
+          t("架构", "Architecture"),
           ms.map((m) => m.archLabel),
         ),
         row(
-          "参数",
+          t("参数", "Parameters"),
           ms.map((m) => m.paramsLabel),
         ),
         tokenRow(
-          "上下文窗口",
+          t("上下文窗口", "Context window"),
           ms.map((m) => m.specs.context_window),
         ),
         tokenRow(
-          "最大输出",
+          t("最大输出", "Max output"),
           ms.map((m) => m.specs.max_output),
         ),
         row(
-          "输入发布价 / 百万 token",
+          t("输入发布价 / 百万 token", "Input at launch / 1M tokens"),
           ms.map((m) => m.specs.pricing.input_per_mtok),
           "lo",
           (v) => "$" + v,
         ),
         row(
-          "输出发布价 / 百万 token",
+          t("输出发布价 / 百万 token", "Output at launch / 1M tokens"),
           ms.map((m) => m.specs.pricing.output_per_mtok),
           "lo",
           (v) => "$" + v,
         ),
         row(
-          "最近核实观测价 / 百万 token",
+          t(
+            "最近核实观测价 / 百万 token",
+            "Latest input / output per 1M tokens",
+          ),
           ms.map((m) => {
             const p = m.price_history?.at(-1);
             return p
@@ -126,30 +147,44 @@
           }),
         ),
         row(
-          "知识截止",
+          t("知识截止", "Knowledge cutoff"),
           ms.map((m) => m.specs.knowledge_cutoff),
         ),
-        row(
-          "输入模态",
-          ms.map((m) => m.specs.modalities_in.join(" / ")),
+        listRow(
+          t("输入模态", "Input modalities"),
+          ms.map((m) => m.specs.modalities_in),
+          MC.fmtModalities,
+        ),
+        listRow(
+          t("输出模态", "Output modalities"),
+          ms.map((m) => m.specs.modalities_out),
+          MC.fmtModalities,
         ),
         row(
-          "输出模态",
-          ms.map((m) => m.specs.modalities_out.join(" / ")),
-        ),
-        row(
-          "API 弃用公告",
+          t("API 弃用公告", "API deprecation"),
           ms.map((m) => m.dates.deprecated),
         ),
         row(
-          "API 下线日期",
+          t("API 下线日期", "API retirement"),
           ms.map((m) => m.dates.retired),
         ),
         row(
-          "权重",
-          ms.map((m) => (m.open_weights ? "开放权重" : "闭源")),
+          t("权重", "Weights"),
+          ms.map((m) => m.weightsLabel),
         ),
+        row(
+          t("推理", "Reasoning"),
+          ms.map((m) => m.reasoningLabel),
+        ),
+        languages,
       ];
+      if (ms.some((m) => m.reviewText))
+        specs.push(
+          row(
+            t("核实说明", "Review note"),
+            ms.map((m) => m.reviewText),
+          ),
+        );
       const bench = MC.BENCH.filter((b) =>
         ms.some((m) => MC.bench(m, b) != null),
       ).map((b) => {
@@ -172,7 +207,7 @@
         });
         return {
           label: b,
-          group: group.name || "暂无同条件对照组",
+          group: group.name || t("暂无同条件对照组", "No comparable group"),
           groups: MC.comparisonGroups(ms, b).map(([name, members]) => ({
             name,
             count: members.length,
@@ -242,13 +277,18 @@
       };
     }
 
-    const matches = window.MCCatalog.search(
-      MC.models,
-      s.q,
-      Object.fromEntries(
-        Object.entries(MC.V).map(([id, v]) => [id, v.searchLabel || v.label]),
-      ),
-    );
+    const matches = s.pal
+      ? window.MCCatalog.search(
+          MC.models,
+          s.q,
+          Object.fromEntries(
+            Object.entries(MC.V).map(([id, v]) => [
+              id,
+              v.searchLabel || v.label,
+            ]),
+          ),
+        )
+      : [];
     const hits = s.searchAll ? matches : matches.slice(0, 8);
     const active = Math.max(0, Math.min(s.searchIndex || 0, hits.length - 1));
     out.pal = {

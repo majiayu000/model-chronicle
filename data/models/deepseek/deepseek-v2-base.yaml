@@ -54,8 +54,12 @@ benchmarks:
 highlights:
   - 使用多头潜在注意力和混合专家架构，基础权重文件与 DeepSeek-V2-Chat 分开发布
   - 此处仅记录可下载的基础权重，未沿用对话 API 的价格、输出限制或退役日期
+languages:
+  codes: [zh, en]
+  source: "https://arxiv.org/html/2405.04434v1"
 sources:
   - https://github.com/deepseek-ai/DeepSeek-V2
+  - "https://arxiv.org/html/2405.04434v1"
   - https://huggingface.co/deepseek-ai/DeepSeek-V2
   - https://huggingface.co/deepseek-ai/DeepSeek-V2/raw/main/config.json
 verified_at: 2026-12-29

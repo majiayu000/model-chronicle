@@ -36,6 +36,9 @@ benchmarks: []
 highlights:
   - 用 ELYZA 自建指令集训练，可在多轮对话中沿用先前的信息
   - 允许按许可条款商用，演示服务结束后仍提供权重下载
+languages:
+  codes: [ja]
+  source: "https://note.com/elyza/n/n5d42686b60b7"
 sources:
   - https://note.com/elyza/n/n5d42686b60b7
   - https://huggingface.co/elyza/ELYZA-japanese-Llama-2-13b-instruct

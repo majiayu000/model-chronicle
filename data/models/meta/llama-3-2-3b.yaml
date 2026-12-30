@@ -75,6 +75,9 @@ benchmarks:
 highlights:
   - 面向端侧与移动设备的轻量文本模型
   - 支持 131,072 token 上下文，首发适配高通与联发科硬件
+languages:
+  codes: [en, de, fr, it, pt, hi, es, th]
+  source: "https://github.com/meta-llama/llama-models/blob/main/models/llama3_2/MODEL_CARD.md"
 sources:
   - https://ai.meta.com/blog/llama-3-2-connect-2024-vision-edge-mobile-devices/
   - https://github.com/meta-llama/llama-models/blob/main/models/llama3_2/MODEL_CARD.md

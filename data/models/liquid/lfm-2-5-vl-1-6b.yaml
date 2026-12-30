@@ -49,6 +49,9 @@ benchmarks:
     source: https://www.liquid.ai/blog/introducing-lfm2-5-the-next-generation-of-on-device-ai
 highlights:
   - 支持多图和多语言视觉理解，文本上下文为 32K
+languages:
+  codes: [en, ar, zh, fr, de, ja, ko, es]
+  source: "https://huggingface.co/LiquidAI/LFM2.5-VL-1.6B"
 sources:
   - https://www.liquid.ai/blog/introducing-lfm2-5-the-next-generation-of-on-device-ai
   - https://huggingface.co/LiquidAI/LFM2.5-VL-1.6B

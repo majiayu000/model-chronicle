@@ -46,6 +46,9 @@ highlights:
   - 使用 3 万亿 token 训练，与 1.8B 版本同时开放权重
   - 权重支持 32,768 token。百炼下线公告中，qwen-72b-chat 接口的窗口为 32,000 token
   - 百炼已停用该接口，公开权重仍可下载
+languages:
+  codes: [zh, en, es, fr, ja]
+  source: "https://qwenlm.github.io/blog/qwen/"
 sources:
   - https://qwenlm.github.io/blog/qwen/
   - https://github.com/QwenLM/Qwen

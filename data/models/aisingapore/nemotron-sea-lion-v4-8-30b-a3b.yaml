@@ -38,6 +38,9 @@ benchmarks: []
 highlights:
   - 与 NVIDIA 合作推出的首批 SEA-LION 混合专家模型，基于 Nemotron 3 Nano，每个 token 激活约 3B 参数
   - 融合 Mamba 2 与 Transformer，使用 1,500 亿个 token 继续预训练
+languages:
+  codes: [my, en, id, fil, ms, ta, th, vi]
+  source: "https://huggingface.co/aisingapore/Nemotron-SEA-LION-v4.8-30B-A3B"
 sources:
   - https://sea-lion.ai/blog/uplifting-ai-in-southeast-asia-sea-announcing-nemotron-sea-lion-v4-8-in-collaboration-with-nvidia/
   - https://huggingface.co/aisingapore/Nemotron-SEA-LION-v4.8-30B-A3B

@@ -56,6 +56,9 @@ benchmarks:
 highlights:
   - 在最终回答前显式输出推理过程，支持 32K 上下文
   - 官方标注的知识截止时间为 2024 年中
+languages:
+  codes: [en, ar, zh, fr, de, ja, ko, es]
+  source: "https://huggingface.co/LiquidAI/LFM2.5-1.2B-Thinking"
 sources:
   - https://www.liquid.ai/blog/lfm2-5-1-2b-thinking-on-device-reasoning-under-1gb
   - https://huggingface.co/LiquidAI/LFM2.5-1.2B-Thinking

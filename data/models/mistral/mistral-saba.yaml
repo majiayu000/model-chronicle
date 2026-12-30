@@ -27,6 +27,9 @@ benchmarks: []
 highlights:
   - 面向中东和南亚语言的 24B 模型，擅长阿拉伯语和泰米尔语对话及写作
   - 支持云端 API 和企业本地部署
+languages:
+  codes: [ar, ta]
+  source: "https://mistral.ai/news/mistral-saba/"
 sources:
   - https://mistral.ai/news/mistral-saba/
   - https://docs.mistral.ai/resources/release-notes/2025-02-17-mistral-saba-release

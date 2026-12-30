@@ -1,5 +1,8 @@
 // Native SVG is created only after the template has resolved its data.
 (function () {
+  const en =
+    typeof document !== "undefined" && document.documentElement?.lang === "en";
+  const t = (zh, english) => (en ? english : zh);
   window.ChroniclePriceChart = function ({ history = [] }) {
     const h = window.React.createElement;
     if (!history.length) return null;
@@ -38,8 +41,14 @@
         viewBox: "0 0 400 150",
         role: "img",
         "aria-label": byDate
-          ? "输入和输出价格随观测日期变化"
-          : "按观测顺序排列的输入和输出价格",
+          ? t(
+              "输入和输出价格随观测日期变化",
+              "Input and output prices by observation date",
+            )
+          : t(
+              "按观测顺序排列的输入和输出价格",
+              "Input and output prices in observation order",
+            ),
         style: {
           display: "block",
           width: "100%",

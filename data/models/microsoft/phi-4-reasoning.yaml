@@ -61,6 +61,9 @@ highlights:
   - 从 Phi-4 出发，用 160 亿个 token 进行监督微调，训练模型在作答前展开推理
   - 14B 参数，支持 32K 上下文
   - 微软计划于 2027 年 1 月 17 日停用 Foundry 上的该托管版本，仍可使用公开权重自行部署
+languages:
+  codes: [en]
+  source: "https://huggingface.co/microsoft/Phi-4-reasoning"
 sources:
   - https://azure.microsoft.com/en-us/blog/one-year-of-phi-small-language-models-making-big-leaps-in-ai/
   - https://huggingface.co/microsoft/Phi-4-reasoning

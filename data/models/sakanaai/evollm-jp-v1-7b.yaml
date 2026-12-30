@@ -36,6 +36,9 @@ benchmarks: []
 highlights:
   - 将日语模型与数学模型合并，兼顾日语通用问答和数学能力
   - 通过进化搜索选择模型合并方案，权重按研究许可开放
+languages:
+  codes: [ja]
+  source: "https://huggingface.co/SakanaAI/EvoLLM-JP-v1-7B"
 sources:
   - https://sakana.ai/evolutionary-model-merge/
   - https://github.com/SakanaAI/evolutionary-model-merge

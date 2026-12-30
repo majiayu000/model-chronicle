@@ -36,6 +36,9 @@ benchmarks: []
 highlights:
   - 改用 Llama 3 8B Instruct 继续预训练，上下文扩至 8,192 token
   - 使用英语、印度尼西亚语、泰语和越南语等做指令微调
+languages:
+  codes: [en, id, th, vi, ta]
+  source: "https://docs.sea-lion.ai/models/sea-lion-v2"
 sources:
   - https://docs.sea-lion.ai/models/sea-lion-v2
   - https://huggingface.co/aisingapore/Llama-SEA-LION-v2-8B-IT

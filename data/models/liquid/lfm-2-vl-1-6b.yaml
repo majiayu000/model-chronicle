@@ -58,6 +58,9 @@ benchmarks:
 highlights:
   - 结合 1.2B 文本模型和 400M 视觉编码器，支持图文问答和文档理解
   - Liquid 已停止维护，权重仍可下载，官方建议使用 LFM2.5-VL-1.6B
+languages:
+  codes: [en]
+  source: "https://huggingface.co/LiquidAI/LFM2-VL-1.6B"
 sources:
   - https://www.liquid.ai/blog/lfm2-vl-efficient-vision-language-models
   - https://huggingface.co/LiquidAI/LFM2-VL-1.6B

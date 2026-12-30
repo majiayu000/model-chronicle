@@ -52,6 +52,9 @@ benchmarks:
 highlights:
   - 在 Phi-4-reasoning 的监督微调基础上继续强化学习，生成更长的推理过程
   - 与原版同日发布，沿用 14B 稠密架构和 32K 上下文
+languages:
+  codes: [en]
+  source: "https://huggingface.co/microsoft/Phi-4-reasoning-plus"
 sources:
   - https://azure.microsoft.com/en-us/blog/one-year-of-phi-small-language-models-making-big-leaps-in-ai/
   - https://huggingface.co/microsoft/Phi-4-reasoning-plus

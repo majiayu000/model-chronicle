@@ -51,6 +51,9 @@ benchmarks:
 highlights:
   - 首批支持图像输入的 Llama，可直接替换对应的文本模型
   - 在 32 层语言主干之外，视觉适配器通过 8 层交叉注意力接入图像特征
+languages:
+  codes: [en, de, fr, it, pt, hi, es, th]
+  source: "https://github.com/meta-llama/llama-models/blob/main/models/llama3_2/MODEL_CARD_VISION.md"
 sources:
   - https://ai.meta.com/blog/llama-3-2-connect-2024-vision-edge-mobile-devices/
   - https://github.com/meta-llama/llama-models/blob/main/models/llama3_2/MODEL_CARD_VISION.md

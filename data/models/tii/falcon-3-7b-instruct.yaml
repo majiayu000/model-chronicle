@@ -79,6 +79,9 @@ highlights:
   - 基础模型在约 14 万亿个 token 上预训练，语料涵盖网页、代码和多语言资料
   - 支持英语、法语、西班牙语和葡萄牙语对话
   - 后训练使用 120 万条样本，涵盖对话、编程和函数调用
+languages:
+  codes: [en, fr, es, pt]
+  source: "https://huggingface.co/tiiuae/Falcon3-7B-Instruct"
 sources:
   - https://www.tii.ae/news/falcon-3-uaes-technology-innovation-institute-launches-worlds-most-powerful-small-ai-models
   - https://huggingface.co/blog/falcon3

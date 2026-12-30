@@ -40,6 +40,9 @@ highlights:
   - 从头预训练，35B 参数中每个 token 激活 3B，支持推理和工具调用
   - 2026 年 12 月 3 日起，Upstage 将 solar-mini-4 别名转向 4.5
   - 指定 solar-mini-4-260922 仍可使用旧版，官方计划于 12 月 30 日按韩国时间停止服务
+languages:
+  codes: [en, ko, ja]
+  source: "https://console.upstage.ai/docs/models/history"
 sources:
   - https://console.upstage.ai/docs/models/history
   - https://console.upstage.ai/docs/resources/changelog

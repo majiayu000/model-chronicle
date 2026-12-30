@@ -53,6 +53,9 @@ benchmarks:
 highlights:
   - 用专用标记区分推理过程和最终回答，便于多轮对话处理
   - 保留 40K 上下文，24B 权重按 Apache 2.0 发布
+languages:
+  codes: [en, fr, de, el, hi, id, it, ja, ko, ms, ne, pl, pt, ro, ru, sr, es, tr, uk, vi, ar, bn, zh, fa]
+  source: "https://huggingface.co/mistralai/Magistral-Small-2507"
 sources:
   - https://docs.mistral.ai/resources/release-notes/2025-07-24-magistral-1-1-release
   - https://docs.mistral.ai/models/magistral-small-1-1-25-07

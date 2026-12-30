@@ -51,6 +51,9 @@ benchmarks:
 highlights:
 - 指令版在同一模块中并行使用 Transformer 注意力和 Mamba 状态空间模型
 - 采用 44 层设计，可在 256K 窗口中处理长文档
+languages:
+  codes: [ar, cs, de, en, es, fr, hi, it, ja, ko, nl, pl, pt, ro, ru, sv, ur, zh]
+  source: "https://huggingface.co/blog/tiiuae/falcon-h1"
 sources:
 - https://www.tii.ae/news/middle-easts-leading-ai-powerhouse-tii-launches-two-new-ai-models-falcon-arabic-first-arabic
 - https://huggingface.co/blog/tiiuae/falcon-h1

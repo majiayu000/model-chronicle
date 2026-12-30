@@ -43,6 +43,9 @@ benchmarks:
 highlights:
   - 以 Large 2 为基础，将 123B 多模态解码器与 1B 视觉编码器组合
   - 128K 窗口至少可容纳 30 张高分辨率图像，支持文档和图表理解
+languages:
+  codes: [en, fr, de, es, it, zh, ja, ko, pt, nl, pl]
+  source: "https://huggingface.co/mistralai/Pixtral-Large-Instruct-2411"
 sources:
   - https://mistral.ai/news/pixtral-large/
   - https://docs.mistral.ai/resources/release-notes/2024-11-18-mistral-large-2-1-and-pixtral-large-release

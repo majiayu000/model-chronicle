@@ -34,8 +34,12 @@ benchmarks:
 highlights:
 - 在 Yi-34B-Chat 上接入视觉编码器和两层投影网络，支持中英文图文对话。
 - 视觉编码器的训练分辨率从 224 × 224 提高到 448 × 448。
+languages:
+  codes: [zh, en]
+  source: "https://huggingface.co/01-ai/Yi-VL-6B"
 sources:
 - https://github.com/01-ai/Yi
+- "https://huggingface.co/01-ai/Yi-VL-6B"
 - https://arxiv.org/html/2403.04652v1
 - https://huggingface.co/01-ai/Yi-VL-34B
 - https://huggingface.co/01-ai/Yi-VL-34B/blob/main/config.json

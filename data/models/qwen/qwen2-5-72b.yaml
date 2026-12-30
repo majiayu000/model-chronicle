@@ -76,6 +76,9 @@ benchmarks:
 highlights:
   - 指令版可通过 YaRN 扩展至 128K 上下文，单次最多生成 8,192 个 token
   - 百炼已停用 qwen2.5-72b-instruct 接口，公开权重仍可下载
+languages:
+  codes: [zh, en, fr, es, pt, de, it, ru, ja, ko, vi, th, ar]
+  source: "https://qwenlm.github.io/blog/qwen2.5/"
 sources:
   - https://qwenlm.github.io/blog/qwen2.5/
   - https://qwenlm.github.io/blog/qwen2.5-llm/

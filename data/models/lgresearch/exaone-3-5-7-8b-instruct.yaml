@@ -49,6 +49,9 @@ benchmarks:
 highlights:
   - 保持上一代 7.8B 规模，上下文从 4,096 扩至 32,768 个词元
   - 通过长上下文微调增强韩文和英文长文本处理能力
+languages:
+  codes: [en, ko]
+  source: "https://github.com/LG-AI-EXAONE/EXAONE-3.5"
 sources:
   - https://github.com/LG-AI-EXAONE/EXAONE-3.5
   - https://huggingface.co/LGAI-EXAONE/EXAONE-3.5-7.8B-Instruct

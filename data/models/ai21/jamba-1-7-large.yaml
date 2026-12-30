@@ -39,6 +39,9 @@ highlights:
   - 增强对给定资料的利用和指令遵循，支持私有部署
   - AI21 发布日志列明 7 月 3 日已在 Studio 和 Hugging Face 同步开放
   - AI21 Studio 的 jamba-large 别名指向 1.7，单次 API 输出上限为 4,096 个 token
+languages:
+  codes: [en, es, fr, pt, it, nl, de, ar, he]
+  source: "https://docs.ai21.com/docs/jamba-foundation-models"
 sources:
   - https://docs.ai21.com/changelog
   - https://huggingface.co/ai21labs/AI21-Jamba-Large-1.7

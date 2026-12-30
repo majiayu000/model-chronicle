@@ -38,6 +38,9 @@ benchmarks: []
 highlights:
   - 通过 SigLIP 视觉编码器理解图像和视频，可处理图表问答
   - 语言模块约 32 亿参数，视觉模块约 4.3 亿参数
+languages:
+  codes: [ko]
+  source: "https://huggingface.co/naver-hyperclovax/HyperCLOVAX-SEED-Vision-Instruct-3B"
 sources:
   - https://www.navercorp.com/en/media/pressReleasesDetail?seq=32495
   - https://huggingface.co/naver-hyperclovax/HyperCLOVAX-SEED-Vision-Instruct-3B

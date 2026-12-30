@@ -39,8 +39,12 @@ benchmarks: []
 highlights:
   - 支持图像、音频和视频帧输入，可做语音识别、跨语言转写和图表理解
   - 计入嵌入层后约 5.1B 参数，有效参数约 2.3B，默认开启思考
+languages:
+  codes: [my, zh, en, id, fil, ms, ta, th, vi]
+  source: "https://docs.sea-lion.ai/models/sea-lion-v5/gemma-sea-lion-v5"
 sources:
   - https://sea-lion.ai/blog/announcing-sea-lion-v5-our-largest-model-frontier-level-performance-and-open/
+  - "https://docs.sea-lion.ai/models/sea-lion-v5/gemma-sea-lion-v5"
   - https://huggingface.co/aisingapore/Gemma-SEA-LION-v5-E2B
   - https://huggingface.co/aisingapore/Gemma-SEA-LION-v5-E2B/blob/main/config.json
 verified_at: 2026-12-29

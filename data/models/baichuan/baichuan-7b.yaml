@@ -39,6 +39,9 @@ benchmarks:
 highlights:
 - 支持中英双语，以约 1.2 万亿个 token 预训练
 - 采用旋转位置编码，训练窗口为 4,096 个 token
+languages:
+  codes: [zh, en]
+  source: "https://github.com/baichuan-inc/Baichuan-7B"
 sources:
 - https://github.com/baichuan-inc/Baichuan-7B
 - https://tech.ifeng.com/c/8SgansDKwg5

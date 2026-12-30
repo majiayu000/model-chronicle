@@ -59,8 +59,12 @@ benchmarks:
       harness: OpenCode，vLLM，温度 0.6，评测输出上限 32,768
 highlights:
   - LFM2.5 系列最大的型号，专为设备端推理和工具调用训练，推理始终开启
+languages:
+  codes: [en, ar, zh, fr, de, it, ja, ko, pt, es, vi, th, id, hi, ru, pl]
+  source: "https://huggingface.co/LiquidAI/LFM2.5-24B-A2B/blob/main/README.md"
 sources:
   - https://www.liquid.ai/blog/lfm2-5-24b-a2b
+  - "https://huggingface.co/LiquidAI/LFM2.5-24B-A2B/blob/main/README.md"
   - https://huggingface.co/LiquidAI/LFM2.5-24B-A2B
   - https://www.liquid.ai/pricing
   - https://huggingface.co/LiquidAI/LFM2.5-24B-A2B/blob/main/config.json

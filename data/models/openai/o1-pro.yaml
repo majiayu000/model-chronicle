@@ -49,6 +49,9 @@ benchmarks:
       benchmark_version: GPQA Diamond
       reasoning_effort: medium
       harness: ChatGPT 默认思考时间，pass@1
+review:
+  zh: ChatGPT Pro 按月订阅，API 按 token 计价。2026 年 12 月 29 日记录的是归档页报价，2025 年 3 月 19 日的 API 首发价未核实。
+  en: ChatGPT Pro charged monthly and the API billed per token. The Dec 29, 2026 rates come from the archived page. API launch rates on Mar 19, 2025 remain unverified.
 highlights:
   - 先以 o1 pro 模式在 ChatGPT Pro 推出，2025 年 3 月 19 日上线 Responses API
   - API 停用时，官方建议使用 GPT-5.6 Sol 的 pro 推理模式

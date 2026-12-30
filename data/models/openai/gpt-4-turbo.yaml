@@ -60,8 +60,12 @@ highlights:
   - 2023 年 11 月 6 日发布预览，2024 年 4 月 9 日含视觉输入的版本在 API 正式可用
   - 正式版 gpt-4-turbo-2024-04-09 支持 128,000 token 上下文和 4,096 token 最大输出
   - API 停用时，官方建议改用 GPT-5.6 Sol
+languages:
+  codes: [en]
+  source: "https://openai.com/index/hello-gpt-4o/"
 sources:
   - https://openai.com/index/new-models-and-developer-products-announced-at-devday/
+  - "https://openai.com/index/hello-gpt-4o/"
   - https://developers.openai.com/api/docs/models/gpt-4-turbo
   - https://developers.openai.com/api/docs/deprecations
   - https://developers.openai.com/api/docs/guides/file-inputs

@@ -36,6 +36,9 @@ benchmarks: []
 highlights:
   - 以 Llama 2 为底座，先用日语语料继续预训练，再做指令微调
   - 允许按许可条款商用，演示服务结束后仍提供权重下载
+languages:
+  codes: [ja]
+  source: "https://note.com/elyza/n/na405acaca130"
 sources:
   - https://note.com/elyza/n/na405acaca130
   - https://huggingface.co/elyza/ELYZA-japanese-Llama-2-7b-instruct

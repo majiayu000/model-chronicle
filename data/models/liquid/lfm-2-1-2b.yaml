@@ -43,6 +43,9 @@ benchmarks:
 highlights:
   - 面向端侧部署，16 层中有 10 个短卷积块和 6 个分组查询注意力块，支持 32K 上下文
   - 官方已停止维护，权重仍可下载，新项目建议使用 LFM2.5-1.2B-Instruct
+languages:
+  codes: [en, ar, zh, fr, de, ja, ko, es]
+  source: "https://huggingface.co/LiquidAI/LFM2-1.2B"
 sources:
   - https://www.liquid.ai/blog/liquid-foundation-models-v2-our-second-series-of-generative-ai-models
   - https://huggingface.co/LiquidAI/LFM2-1.2B

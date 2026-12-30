@@ -35,6 +35,9 @@ benchmarks: []
 highlights:
   - EuroLLM 首批多语种模型，覆盖欧盟全部官方语言
   - 用 4 万亿个词元预训练，再用 EuroBlocks 训练通用指令遵循和翻译
+languages:
+  codes: [bg, hr, cs, da, nl, en, et, fi, fr, de, el, hu, ga, it, lv, lt, mt, pl, pt, ro, sk, sl, es, sv, ar, ca, zh, gl, hi, ja, ko, no, ru, tr, uk]
+  source: "https://huggingface.co/utter-project/EuroLLM-1.7B-Instruct"
 sources:
   - https://arxiv.org/abs/2409.16235
   - https://huggingface.co/utter-project/EuroLLM-1.7B-Instruct

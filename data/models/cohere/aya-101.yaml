@@ -27,6 +27,9 @@ benchmarks: []
 highlights:
   - 面向 101 种语言的指令微调模型，使用 Apache 2.0 许可开放权重
   - 同步公开多语言数据集，覆盖多种此前缺少训练数据的语言
+languages:
+  codes: [af, am, ar, az, be, bn, bg, ca, ceb, cs, cy, da, de, el, en, eo, et, eu, fi, fil, fr, fy, gd, ga, gl, gu, ht, ha, he, hi, hu, hy, ig, id, is, it, jv, ja, kn, ka, kk, km, ky, ko, ku, lo, lv, la, lt, lb, ml, mr, mk, mg, mt, mn, mi, ms, my, ne, nl, no, nso, ny, or, pa, fa, pl, pt, ps, ro, ru, si, sk, sl, sm, sn, sd, so, st, es, sq, sr, su, sw, sv, ta, te, tg, th, tr, tw, uk, ur, uz, vi, xh, yi, yo, zh, zu]
+  source: "https://huggingface.co/CohereLabs/aya-101"
 sources:
   - https://cohere.com/blog/aya
   - https://huggingface.co/CohereLabs/aya-101

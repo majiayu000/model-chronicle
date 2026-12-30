@@ -36,6 +36,9 @@ benchmarks: []
 highlights:
   - SEA-LION 首次支持图文输入，可对区域文档和图像进行问答
   - 基于 Gemma 3 27B，支持函数调用和 128K 上下文
+languages:
+  codes: [my, en, id, km, lo, ms, zh, tl, ta, th, vi]
+  source: "https://huggingface.co/aisingapore/Gemma-SEA-LION-v4-27B-IT"
 sources:
   - https://sea-lion.ai/blog/sea-lion-v4-multimodal/
   - https://huggingface.co/aisingapore/Gemma-SEA-LION-v4-27B-IT

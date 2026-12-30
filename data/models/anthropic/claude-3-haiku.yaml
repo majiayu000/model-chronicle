@@ -105,6 +105,9 @@ benchmarks:
 highlights:
   - 3 月 4 日随 Claude 3 系列公布，3 月 13 日开放 API
   - 适合需要快速响应的客服、文档分析和图像处理
+languages:
+  codes: [es, ja, fr]
+  source: "https://www.anthropic.com/news/claude-3-family"
 sources:
   - https://www.anthropic.com/news/claude-3-haiku
   - https://platform.claude.com/docs/en/about-claude/model-deprecations

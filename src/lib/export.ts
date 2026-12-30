@@ -23,6 +23,9 @@ const columns: [string, (model: Model) => unknown][] = [
   ["benchmarks", m => JSON.stringify(m.benchmarks)],
   ["price_history", m => JSON.stringify(m.price_history ?? [])],
   ["highlights", m => JSON.stringify(m.highlights)],
+  ["languages", m => m.languages?.codes.join(" | ")],
+  ["language_source", m => m.languages?.source],
+  ["review_zh", m => m.review?.zh], ["review_en", m => m.review?.en],
 ];
 
 export function modelsCsv(models: Model[]): string {

@@ -3,8 +3,8 @@ import { createHash } from "node:crypto";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-export function catalogPath() {
-  const manifest = JSON.parse(readFileSync(new URL("../public/dataset/manifest.json", import.meta.url), "utf8"));
+export function catalogPath(en = false) {
+  const manifest = JSON.parse(readFileSync(new URL(en ? "../public/en/dataset/manifest.json" : "../public/dataset/manifest.json", import.meta.url), "utf8"));
   return `dataset/models.json?v=${manifest.sha256["models.json"].slice(0, 16)}`;
 }
 

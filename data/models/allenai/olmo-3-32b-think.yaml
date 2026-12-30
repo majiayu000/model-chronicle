@@ -54,6 +54,9 @@ benchmarks:
     reasoning_effort: 温度 0.6，top_p 0.95，评测最多生成 32,768 个 token
 highlights:
 - 在 32B 基座上进行长思维链训练，公开各阶段推理模型权重
+languages:
+  codes: [en]
+  source: "https://huggingface.co/allenai/Olmo-3-32B-Think"
 sources:
 - https://allenai.org/blog/olmo3
 - https://huggingface.co/allenai/Olmo-3-32B-Think

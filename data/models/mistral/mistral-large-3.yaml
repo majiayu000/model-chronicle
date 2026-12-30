@@ -68,6 +68,9 @@ highlights:
   - 改用稀疏混合专家架构，675B 参数中每个 token 激活约 41B
   - 可在 256K 上下文中处理图像和文本，基础版、指令版均按 Apache 2.0 发布
   - 原厂 API 已弃用，计划于 2027 年 4 月 30 日停用，建议迁移至 Large 4
+languages:
+  codes: [en, fr, es, de, it, pt, nl, zh, ja, ko, ar]
+  source: "https://huggingface.co/mistralai/Mistral-Large-3-675B-Instruct-2512"
 sources:
   - https://mistral.ai/news/mistral-3/
   - https://docs.mistral.ai/resources/release-notes/2025-12-02-mistral-large-3-and-ministral-3-release

@@ -55,8 +55,12 @@ benchmarks:
 highlights:
   - 同一模型可切换直接回答和推理模式，支持工具调用
   - 每三个局部滑窗注意力层搭配一个全局注意力层
+languages:
+  codes: [en, ko, es]
+  source: "https://github.com/LG-AI-EXAONE/EXAONE-4.0"
 sources:
   - https://www.lg.co.kr/media/release/29154
+  - "https://github.com/LG-AI-EXAONE/EXAONE-4.0"
   - https://huggingface.co/LGAI-EXAONE/EXAONE-4.0-32B
   - https://huggingface.co/LGAI-EXAONE/EXAONE-4.0-32B/blob/main/config.json
 verified_at: 2026-12-29

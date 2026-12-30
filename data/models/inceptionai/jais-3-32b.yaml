@@ -43,6 +43,9 @@ benchmarks:
 highlights:
   - Jais 3 最大的稠密模型，采用 64 层解码器，支持 512K 上下文和工具调用
   - 基于 K2 Horizon，支持阿拉伯语与英语的思考模式
+languages:
+  codes: [ar, en]
+  source: "https://huggingface.co/inception42/Jais-3-32B"
 sources:
   - https://mbzuai.ac.ae/news-events/news/mbzuais-institute-foundation-models-inception42-launch-jais-3-arabic-native-ai/
   - https://huggingface.co/inception42/Jais-3-32B

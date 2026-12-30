@@ -28,6 +28,9 @@ benchmarks: []
 highlights:
   - 先用英语推理，再使用目标语言作答
   - 输入和输出共享 32K 窗口，训练覆盖英语及另外 44 种语言的推理任务
+languages:
+  codes: [am, ar, eu, bn, bg, ca, zh, cs, en, fil, fi, fr, de, el, ha, he, hi, hu, ig, id, ga, it, ja, jv, km, ko, lt, ms, mt, no, fa, pl, pa, ru, sk, sw, ta, te, th, tr, uk, ur, vi, yo, zu]
+  source: "https://huggingface.co/CohereLabs/tiny-aya-en-thinker"
 sources:
   - https://cohere.com/blog/building-multilingual-bridges
   - https://huggingface.co/CohereLabs/tiny-aya-en-thinker

@@ -65,6 +65,9 @@ highlights:
   - 混合 Mamba-2 和 Transformer 的稀疏专家模型，总参数 32B，每个 token 激活 9B 参数
   - 支持 128K 上下文，可用于文本生成与工具调用
   - IBM 在 2025 年 5 月预告 Small，当时仅开放 Tiny 预览版，10 月 2 日正式发布 H-Small
+languages:
+  codes: [en, de, es, fr, ja, pt, ar, cs, it, ko, nl, zh]
+  source: "https://huggingface.co/ibm-granite/granite-4.0-h-small"
 sources:
   - https://www.ibm.com/new/announcements/ibm-granite-4-0-hyper-efficient-high-performance-hybrid-models
   - https://huggingface.co/ibm-granite/granite-4.0-h-small

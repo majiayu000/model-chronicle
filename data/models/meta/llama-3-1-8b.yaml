@@ -60,6 +60,9 @@ benchmarks:
 highlights:
   - 上下文从 8K 扩展到 128K
   - 支持 8 种语言与工具调用
+languages:
+  codes: [en, de, fr, it, pt, hi, es, th]
+  source: "https://github.com/meta-llama/llama-models/blob/main/models/llama3_1/MODEL_CARD.md"
 sources:
   - https://ai.meta.com/blog/meta-llama-3-1/
   - https://github.com/meta-llama/llama-models/blob/main/models/llama3_1/MODEL_CARD.md

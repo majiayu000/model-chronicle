@@ -69,6 +69,9 @@ highlights:
   - 3.8B 参数，使用分组查询注意力和共享输入输出嵌入，支持函数调用
   - 最大输出取自 Azure 托管端点的文本输出上限，自部署时以具体推理配置为准
   - Foundry 计划于 2027 年 1 月 17 日停用该托管端点，建议转到 Managed Compute 的 microsoft--phi-4，自部署权重不受影响
+languages:
+  codes: [ar, zh, cs, da, nl, en, fi, fr, de, he, hu, it, ja, ko, no, pl, pt, ru, es, sv, th, tr, uk]
+  source: "https://huggingface.co/microsoft/Phi-4-mini-instruct"
 sources:
   - https://azure.microsoft.com/en-us/blog/empowering-innovation-the-next-generation-of-the-phi-family/
   - https://huggingface.co/microsoft/Phi-4-mini-instruct

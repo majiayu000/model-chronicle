@@ -33,6 +33,9 @@ benchmarks: []
 highlights:
   - 改用混合专家架构，每个 token 激活 12B 参数，支持并行调用工具
   - Upstage 于 2026 年 9 月 30 日公告停用计划，10 月 30 日结束对全部版本的 API 支持
+languages:
+  codes: [en, ko, ja]
+  source: "https://console.upstage.ai/docs/models/history"
 sources:
   - https://www.upstage.ai/blog/en/solar-pro-3-0127
   - https://console.upstage.ai/docs/models/history

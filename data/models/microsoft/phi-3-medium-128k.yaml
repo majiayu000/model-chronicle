@@ -48,6 +48,9 @@ benchmarks:
 highlights:
   - Phi-3 的 14B 稠密指令模型，在 128K 长上下文中支持语言、数学和代码任务
   - 最大输出采用 Azure 托管规格。Foundry 已在 2025 年 8 月 30 日停用原端点，建议改用 Phi-4，自部署权重不受影响
+languages:
+  codes: [en]
+  source: "https://huggingface.co/microsoft/Phi-3-medium-128k-instruct"
 sources:
   - https://azure.microsoft.com/en-us/blog/introducing-phi-3-redefining-whats-possible-with-slms/
   - https://huggingface.co/microsoft/Phi-3-medium-128k-instruct

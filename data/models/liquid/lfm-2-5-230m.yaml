@@ -44,6 +44,9 @@ benchmarks:
     source: https://huggingface.co/LiquidAI/LFM2.5-230M
 highlights:
   - 为低内存设备与后续微调设计，14 层架构结合短卷积和分组查询注意力
+languages:
+  codes: [en, ar, zh, fr, de, it, ja, ko, pt, es]
+  source: "https://huggingface.co/LiquidAI/LFM2.5-230M"
 sources:
   - https://www.liquid.ai/blog/lfm2-5-230m
   - https://huggingface.co/LiquidAI/LFM2.5-230M

@@ -43,8 +43,12 @@ benchmarks: []
 highlights:
 - 面向英文摘要和文案撰写等任务，支持定制和微调
 - AWS 发布文章给出的上下文为 4,096 个 token，实际生成长度还受输入占用影响
+languages:
+  codes: [en]
+  source: "https://aws.amazon.com/blogs/machine-learning/get-the-most-from-amazon-titan-text-premier/"
 sources:
 - https://docs.aws.amazon.com/nova/latest/userguide/additional-resources.html
+- "https://aws.amazon.com/blogs/machine-learning/get-the-most-from-amazon-titan-text-premier/"
 - https://docs.aws.amazon.com/bedrock/latest/userguide/model-parameters-titan-text.html
 - https://aws.amazon.com/about-aws/whats-new/2023/11/amazon-titan-models-express-lite-bedrock/
 - https://aws.amazon.com/blogs/aws/amazon-titan-image-generator-multimodal-embeddings-and-text-models-are-now-available-in-amazon-bedrock/

@@ -38,6 +38,9 @@ benchmarks: []
 highlights:
   - Ai2 在 NeurIPS 期间披露的预训练基础模型。预览权重需申请，仅限经批准的非商业研究，尚未向公众开放
   - 40 层中有 35 层使用 Kimi Delta Attention，其余 5 层使用全注意力。每个 token 激活约 4.1B 参数
+languages:
+  codes: [en]
+  source: "https://huggingface.co/allenai/Olmo-Research-Preview-72B-A4B-Base"
 sources:
   - https://allenai.org/blog/google-cloud-neurips
   - https://huggingface.co/allenai/Olmo-Research-Preview-72B-A4B-Base

@@ -1,6 +1,7 @@
 // 发布推测只读取已收录的继任链，不生成模型记录或官方发布日期。
 (function () {
   const MC = window.MC;
+  const { t, fmtDays } = MC;
   const DAY = 864e5;
   const iso = (t) => new Date(t).toISOString().slice(0, 10);
   const exact = (d) => d?.length === 10;
@@ -67,7 +68,9 @@
         vendor: latest.vendorLabel,
         tier: latest.tierLabel,
         color: latest.color,
-        date: latest.dates.announced || "未收录宣布日",
+        date:
+          latest.dates.announced ||
+          t("未收录宣布日", "Announcement date unknown"),
         verified: latest.verified_at,
         count: samples.length,
         samples: samples.map((p) => ({
@@ -84,8 +87,14 @@
       };
       if (!exact(latest.dates.announced) || samples.length < 3) {
         row.reason = !exact(latest.dates.announced)
-          ? "最新型号缺少精确到天的宣布日期"
-          : `仅有 ${samples.length} 个有效周期，至少需要 3 个`;
+          ? t(
+              "最新型号缺少精确到天的宣布日期",
+              "The latest model has no exact announcement date.",
+            )
+          : t(
+              `仅有 ${samples.length} 个有效周期，至少需要 3 个`,
+              `${samples.length || "No"} usable ${samples.length === 1 ? "interval" : "intervals"}. At least 3 are required.`,
+            );
         insufficient.push(row);
         continue;
       }
@@ -113,22 +122,36 @@
         overdue: passed,
         hasFutureTarget: target >= now,
         remainingWindow,
-        reason: passed ? "历史周期已过，暂无法推测未来日期" : null,
+        reason: passed
+          ? t(
+              "历史周期已过，暂无法推测未来日期",
+              "The historical window has passed. No future date can be estimated.",
+            )
+          : null,
         target: iso(target),
         start: iso(start),
         end: iso(end),
         window: start === end ? iso(start) : `${iso(start)} — ${iso(end)}`,
         status: passed
-          ? "窗口已过"
+          ? t("窗口已过", "Window passed")
           : now >= start
-            ? "处于推测窗口"
-            : "尚未到窗口",
+            ? t("处于推测窗口", "Within the estimated window")
+            : t("尚未到窗口", "Before the estimated window"),
         statusColor: passed ? "#edb96d" : "#d4f53c",
         note: passed
-          ? "原窗口已过。库内尚无后继记录，无法据此推算新的日期。"
+          ? t(
+              "原窗口已过。库内尚无后继记录，无法据此推算新的日期。",
+              "The original window has passed. No successor is on record, so there is no basis for a new estimate.",
+            )
           : target >= now
-            ? "仅按历史间隔推算，非厂商预告。"
-            : `参考日已过 ${elapsed - referenceDays} 天，仅显示剩余窗口。此为历史推测，非厂商预告。`,
+            ? t(
+                "仅按历史间隔推算，非厂商预告。",
+                "This estimate uses past intervals only. It does not represent a vendor announcement.",
+              )
+            : t(
+                `参考日已过 ${elapsed - referenceDays} 天，仅显示剩余窗口。此为历史推测，非厂商预告。`,
+                `The reference date passed ${fmtDays(elapsed - referenceDays)} ago. Only the remaining window is shown. This estimate uses historical intervals and does not represent a vendor announcement.`,
+              ),
         rangeLeft: (Math.max(low, elapsed) / horizon) * 100,
         rangeWidth:
           (Math.max(0, high - Math.max(low, elapsed)) / horizon) * 100,

@@ -92,8 +92,12 @@ highlights:
   - 开放模型权重，同日发布 R1-Zero 和六款蒸馏模型
   - API 首发使用 deepseek-reasoner，非缓存输入和输出分别为每百万 token 0.55、2.19 美元
   - 5 月 28 日，deepseek-reasoner 更新至 R1-0528
+languages:
+  codes: [zh, en]
+  source: "https://arxiv.org/pdf/2501.12948#page=10"
 sources:
   - https://api-docs.deepseek.com/news/news250120/
+  - "https://arxiv.org/pdf/2501.12948#page=10"
   - https://github.com/deepseek-ai/DeepSeek-R1
   - https://api-docs.deepseek.com/zh-cn/news/news250120/
   - https://arxiv.org/html/2501.12948v1

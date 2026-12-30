@@ -64,6 +64,9 @@ benchmarks:
     evaluation:
       benchmark_version: AIME 2024
       harness: pass@1
+review:
+  zh: 2024 年 9 月 12 日开放预览。可核对的单价见 10 月 1 日的提示缓存公告，预览首日价格未核实。
+  en: The preview opened Sep 12, 2024. OpenAI listed rates in its Oct 1 prompt caching announcement. Opening-day rates remain unverified.
 highlights:
   - 首批 o 系列推理预览模型，通过强化学习训练模型在回答前尝试多种解法
   - 预览 API 停用时，官方建议改用 o3

@@ -37,6 +37,9 @@ benchmarks: []
 highlights:
   - 在 EuroLLM 1.7B 长上下文版本上接入 4 亿参数的 SigLIP 2 视觉编码器
   - 预览版支持多语种图像问答、图片描述和看图推理
+languages:
+  codes: [bg, hr, cs, da, nl, en, et, fi, fr, de, el, hu, ga, it, lv, lt, mt, pl, pt, ro, sk, sl, es, sv, ar, ca, zh, gl, hi, ja, ko, no, ru, tr, uk]
+  source: "https://huggingface.co/utter-project/EuroVLM-1.7B-Preview"
 sources:
   - https://huggingface.co/utter-project/EuroVLM-1.7B-Preview
   - https://huggingface.co/utter-project/EuroVLM-1.7B-Preview/commits/main

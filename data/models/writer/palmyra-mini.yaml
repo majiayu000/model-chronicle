@@ -66,6 +66,9 @@ benchmarks:
 highlights:
   - 常规对话版，基于 Qwen2.5-1.5B 微调，支持故事写作、数学和逻辑问答
   - 开放 Apache 2.0 权重，支持 131072 个 token 的上下文
+languages:
+  codes: [en]
+  source: "https://huggingface.co/Writer/palmyra-mini"
 sources:
   - https://writer.com/engineering/palmyra-mini-open-source-models/
   - https://research.writer.com/catalog/palmyra-mini/

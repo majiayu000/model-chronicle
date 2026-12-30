@@ -28,12 +28,11 @@ arch:
   type: moe
   active: 288
   experts: 16
-  topk: 1
-  shared: 1
-  attn: GQA
-  vision: early
   source: https://ai.meta.com/blog/llama-4-multimodal-intelligence/
 benchmarks: []
+review:
+  zh: 预告时模型仍在训练。Meta 披露总参数接近 2T、激活参数 288B、专家 16 个，未单列注意力、视觉融合和专家路由配置。
+  en: Meta reported nearly 2T parameters, 288B active and 16 experts during training. Attention, vision fusion and routing details remain unverified for Behemoth.
 highlights:
   - 288B 激活参数、16 专家、近 2 万亿总参数的 MoE 模型
   - 作为教师模型蒸馏 Llama 4 Maverick，发布时仍在训练未开放

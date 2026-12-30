@@ -63,8 +63,12 @@ highlights:
   - 基于 Gemini 4 Argon 开发，10 月 28 日公布，先向 Fairwind 伙伴开放，11 月 10 日上线 Gemini API 付费档
   - 输入与输出共用 1,048,576 token 窗口。同步输出默认上限为 65,536 token，后台长解码可用窗口内的剩余空间
   - 截至 11 月 30 日，每百万输入和输出 token 的优惠价分别为 2 和 10 美元，12 月 1 日起按标准价 4 和 20 美元计费
+languages:
+  codes: [af, sq, am, ar, hy, as, az, eu, be, bn, bs, bg, ca, ceb, zh, co, hr, cs, da, dv, nl, en, eo, et, fil, fi, fr, fy, gl, ka, de, el, gu, ht, ha, haw, he, hi, hmn, hu, is, ig, id, ga, it, ja, jv, kn, kk, km, ko, kri, ku, ky, lo, la, lv, lt, lb, mk, mg, ms, ml, mt, mi, mr, mni, mn, my, ne, no, ny, or, ps, fa, pl, pt, pa, ro, ru, sm, gd, sr, st, sn, sd, si, sk, sl, so, es, su, sw, sv, tg, ta, te, th, tr, uk, ur, ug, uz, vi, cy, xh, yi, yo, zu]
+  source: "https://docs.cloud.google.com/gemini/platform/models/google-models#languages-gemini"
 sources:
   - https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/
+  - "https://docs.cloud.google.com/gemini/platform/models/google-models#languages-gemini"
   - https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/
   - https://ai.google.dev/gemini-api/docs/changelog
   - https://ai.google.dev/gemini-api/docs/models/gemini-4-carbon

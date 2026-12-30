@@ -49,7 +49,9 @@ class Select {
   }
 }
 
-async function open(search) {
+async function open(search, lang = "zh-CN", rows = models) {
+  const base =
+    lang === "en" ? "https://example.invalid/en/" : "https://example.invalid/";
   const fields = { model: new Select(), price: new Select() };
   for (const [name, value] of Object.entries({
     input: 1000000,
@@ -90,21 +92,30 @@ async function open(search) {
     window: {},
     URL,
     URLSearchParams,
-    location: { search, pathname: "/model/calculator.html" },
+    location: {
+      search,
+      pathname: new URL("model/calculator.html", base).pathname,
+      hash: "#estimate",
+    },
     history: {
       replaceState: (_data, _title, url) => {
         updates.push(url);
       },
     },
     document: {
+      documentElement: { lang },
       querySelector: (selector) =>
         selector === "script[data-dataset]"
           ? { dataset: { dataset: "../dataset/models.json" } }
           : null,
       getElementById: (id) => ir[id] ?? null,
-      baseURI: "https://example.invalid/model/calculator.html",
+      baseURI: base + "model/calculator.html",
       createTextNode: (text) => ({ text }),
-      createElement: () => ({}),
+      createElement: () => ({
+        setAttribute(key, value) {
+          this[key] = value;
+        },
+      }),
     },
     Option: class {
       constructor(label, value) {
@@ -121,8 +132,8 @@ async function open(search) {
       }
     },
     fetch(url) {
-      assert.equal(url.href, "https://example.invalid/dataset/models.json");
-      return { ok: true, json: () => models };
+      assert.equal(url.href, base + "dataset/models.json");
+      return { ok: true, json: () => rows };
     },
   });
   runInContext(script("catalog-tools.js"), context);
@@ -192,4 +203,49 @@ test("finder links can name a dated observation when launch prices are unknown",
   assert.equal(page.output.textContent, "$1.00 USD");
   assert.match(page.basis.nodes[0].text, /历史观测 · 2025-02-01/);
   assert.equal(page.basis.nodes.at(-1).href, dated.source);
+});
+
+test("English links preserve usage, price and fragment and show localized review notes", async () => {
+  const review = { zh: "仅有公告", en: "Announcement only" };
+  const rows = [
+    { ...models[0], review },
+    { ...models[1], review },
+  ];
+  const page = await open(
+    "?model=priced&price=2025-02-01&input=2000000",
+    "en",
+    rows,
+  );
+  assert.equal(page.output.textContent, "$2.00 USD");
+  assert.match(page.basis.nodes[0].text, /Observed price · 2025-02-01/);
+  assert.equal(
+    page.basis.nodes[1]["aria-label"],
+    "Priced model price source 1",
+  );
+  assert.equal(
+    page.basis.nodes.at(-1).textContent,
+    "Review note · Announcement only",
+  );
+  const url = new URL(page.updates.at(-1), "https://example.invalid");
+  assert.equal(url.pathname, "/en/model/calculator.html");
+  assert.equal(url.searchParams.get("price"), "2025-02-01");
+  assert.equal(url.searchParams.get("input"), "2000000");
+  assert.equal(url.hash, "#estimate");
+  page.select("price", "launch");
+  assert.match(page.basis.nodes[0].text, /Launch price · 2025-01-01/);
+  const missing = await open("?model=unpriced", "en", rows);
+  assert.match(
+    missing.output.textContent,
+    /No prices are available for Unpriced model/,
+  );
+  assert.equal(
+    missing.basis.nodes.at(-1).textContent,
+    "Review note · Announcement only",
+  );
+  assert.deepEqual(missing.updates, []);
+  const invalid = await open("?model=priced&price=missing", "en", rows);
+  assert.match(invalid.output.textContent, /linked price is unavailable/);
+  assert.deepEqual(invalid.updates, []);
+  const zh = await open("?model=priced", "zh-CN", rows);
+  assert.equal(zh.basis.nodes.at(-1).textContent, "复核说明 · 仅有公告");
 });

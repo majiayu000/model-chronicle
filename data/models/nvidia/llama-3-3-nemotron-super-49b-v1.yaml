@@ -40,6 +40,9 @@ benchmarks:
       reasoning_effort: 开启推理
 highlights:
   - 以 Llama 3.3 70B 为基础，经架构搜索和剪枝压缩到 49B，支持按需推理
+languages:
+  codes: [en, de, fr, it, pt, hi, es, th]
+  source: "https://huggingface.co/nvidia/Llama-3_3-Nemotron-Super-49B-v1"
 sources:
   - https://huggingface.co/nvidia/Llama-3_3-Nemotron-Super-49B-v1
   - https://huggingface.co/nvidia/Llama-3_3-Nemotron-Super-49B-v1/blob/main/config.json

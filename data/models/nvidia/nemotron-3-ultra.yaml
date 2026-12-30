@@ -57,6 +57,9 @@ highlights:
   - 总参数 550B，每个 token 激活 55B，面向长时间运行的智能体任务
   - 默认上下文为 256K，可通过 vLLM 或 SGLang 设置为 1,048,576 个 token
   - 2025 年 12 月预告时约为 500B，2026 年 6 月正式发布 550B 版本
+languages:
+  codes: [en, fr, es, it, de, ja, hi, ko, pt, zh]
+  source: "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16"
 sources:
   - https://developer.nvidia.com/blog/nvidia-nemotron-3-ultra-powers-faster-more-efficient-reasoning-for-long-running-agents/
   - https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16

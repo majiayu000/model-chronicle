@@ -34,8 +34,12 @@ highlights:
   - 参数量从初版的 350 亿变为 320 亿，加强多语言检索、工具选择和输出格式控制
   - 新增可选安全模式，独立发布模型权重和 API 价格
   - Cohere 将此版列为原始版弃用后的迁移选项
+languages:
+  codes: [en, fr, es, it, de, pt, ja, ko, zh, ar]
+  source: "https://docs.cohere.com/docs/command-r"
 sources:
   - https://docs.cohere.com/changelog/command-gets-refreshed
+  - "https://docs.cohere.com/docs/command-r"
   - https://huggingface.co/CohereLabs/c4ai-command-r-08-2024
   - https://docs.cohere.com/v2/docs/models
   - https://docs.cohere.com/v2/docs/deprecations

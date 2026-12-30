@@ -101,8 +101,12 @@ highlights:
   - 使用 14.8 万亿 token 预训练，引入多 token 预测和无辅助损失的负载均衡策略
   - 首发促销期每百万 token 非缓存输入 0.14 美元、输出 0.28 美元，公告另列促销结束后的 0.27 和 1.10 美元
   - 公告价目表将促销结束时间标为 2025 年 2 月 8 日 16:00 UTC
+languages:
+  codes: [zh, en]
+  source: "https://arxiv.org/html/2412.19437v1"
 sources:
   - https://api-docs.deepseek.com/news/news1226/
+  - "https://arxiv.org/html/2412.19437v1"
   - https://github.com/deepseek-ai/DeepSeek-V3
   - https://huggingface.co/deepseek-ai/DeepSeek-V3/raw/main/config.json
   - https://storage.googleapis.com/crfm-helm-public/capabilities/benchmark_output/runs/v1.0.0/mmlu_pro:subset=all,use_chain_of_thought=true,use_few_shot=false,model=deepseek-ai_deepseek-v3/stats.json

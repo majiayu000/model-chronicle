@@ -36,6 +36,9 @@ benchmarks: []
 highlights:
   - 从头预训练的文本补全模型，覆盖 10 种印度语言和英语
   - 约 4 万亿个训练 token 中，印度语言约占一半
+languages:
+  codes: [en, bn, gu, hi, kn, ml, mr, or, pa, ta, te]
+  source: "https://www.sarvam.ai/blogs/sarvam-1"
 sources:
   - https://www.sarvam.ai/blogs/sarvam-1
   - https://huggingface.co/sarvamai/sarvam-1

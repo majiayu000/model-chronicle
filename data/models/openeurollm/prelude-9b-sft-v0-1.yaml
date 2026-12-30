@@ -51,6 +51,9 @@ benchmarks:
 highlights:
   - 覆盖英语和另外 34 种欧洲语言，可以用 /think 和 /no_think 切换思考模式
   - 第二阶段将安全回答、简短推理和长上下文三个训练分支的权重合并
+languages:
+  codes: [en]
+  source: "https://huggingface.co/openeurollm/prelude-sft-v0.1"
 sources:
   - https://huggingface.co/openeurollm/prelude-sft-v0.1
   - https://huggingface.co/openeurollm/prelude-sft-v0.1/commits/main

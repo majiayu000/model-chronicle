@@ -41,6 +41,9 @@ benchmarks:
       harness: 零样本
 highlights:
   - 从头训练的 70B 旗舰，使用 RoPE 和平方 ReLU，通过多阶段对齐改善双语指令跟随和多轮对话
+languages:
+  codes: [ar, en]
+  source: "https://huggingface.co/inception42/Jais-2-70B-Chat"
 sources:
   - https://www.cerebras.ai/blog/jais2
   - https://huggingface.co/inception42/Jais-2-70B-Chat

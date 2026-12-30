@@ -6,7 +6,6 @@ tier: small
 generation: "2"
 predecessor: deepseek-coder-1-3b
 open_weights: true
-reasoning: false
 dates:
   announced: 2024-06-17
   ga: 2024-06-17
@@ -49,6 +48,9 @@ benchmarks:
     source: https://github.com/deepseek-ai/DeepSeek-Coder-V2
     evaluation:
       benchmark_version: MMLU（Lite-Instruct）
+review:
+  zh: 所列成绩来自 Lite-Instruct。DeepSeek 的 Lite 版说明未确认是否支持独立推理模式。
+  en: The scores are for Lite-Instruct. DeepSeek does not specify whether the Lite models offer a separate reasoning mode.
 highlights:
   - 16B 轻量 MoE 版本，每个 token 激活 2.4B 参数
   - 与完整版同样支持 128K 上下文，开放 Base 和 Instruct 权重

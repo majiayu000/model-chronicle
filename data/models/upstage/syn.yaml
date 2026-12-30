@@ -27,6 +27,9 @@ benchmarks: []
 highlights:
   - Upstage 与 KARAKURI 联合开发，支持日语和英语对话，侧重指令遵循与结构化文本处理
   - Upstage 于 2026 年 10 月 30 日停止支持 syn 及其所有版本，Syn Pro 仍单独列出
+languages:
+  codes: [ja, en]
+  source: "https://console.upstage.ai/docs/models/history"
 sources:
   - https://www.upstage.ai/news/introducing-upstage-japan
   - https://console.upstage.ai/docs/models/history

@@ -43,6 +43,9 @@ benchmarks:
 highlights:
   - 可结合多张图片、视频或文档截图完成视觉问答和摘要
   - 支持最多 4 张图片或 128 帧视频，输入与回答共用 128K 窗口，部分部署需先提取视频帧
+languages:
+  codes: [en]
+  source: "https://huggingface.co/nvidia/NVIDIA-Nemotron-Nano-12B-v2-VL-BF16"
 sources:
   - https://huggingface.co/nvidia/NVIDIA-Nemotron-Nano-12B-v2-VL-BF16
   - https://huggingface.co/nvidia/NVIDIA-Nemotron-Nano-12B-v2-VL-BF16/blob/main/config.json

@@ -50,6 +50,9 @@ benchmarks:
       harness: IBM Granite 3.3 数学评测表，同尺寸的 3.2 行
 highlights:
   - 基于 Granite 3.1 2B Instruct 继续微调，新增可选的思考模式，能直接作答或逐步推理
+languages:
+  codes: [en, de, es, fr, ja, pt, ar, cs, it, ko, nl, zh]
+  source: "https://huggingface.co/ibm-granite/granite-3.2-2b-instruct"
 sources:
   - https://huggingface.co/ibm-granite/granite-3.2-2b-instruct
   - https://huggingface.co/ibm-granite/granite-3.2-2b-instruct/blob/main/config.json

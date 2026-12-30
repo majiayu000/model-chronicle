@@ -49,6 +49,9 @@ benchmarks:
 highlights:
   - 面向端侧设备和算力有限的环境，输入和输出共享词嵌入
   - 通过长上下文微调增强韩文和英文长文本处理能力
+languages:
+  codes: [en, ko]
+  source: "https://github.com/LG-AI-EXAONE/EXAONE-3.5"
 sources:
   - https://github.com/LG-AI-EXAONE/EXAONE-3.5
   - https://huggingface.co/LGAI-EXAONE/EXAONE-3.5-2.4B-Instruct

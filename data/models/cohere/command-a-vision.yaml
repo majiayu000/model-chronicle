@@ -29,6 +29,9 @@ highlights:
   - 每次请求最多可附 20 张图，支持图表理解、文档问答和文字识别
   - Chat API 支持 128K 上下文，开放权重的默认配置为 32K
   - 此版支持图像输入和文本输出，暂不支持工具调用
+languages:
+  codes: [en, pt, it, fr, de, es]
+  source: "https://huggingface.co/CohereLabs/command-a-vision-07-2025"
 sources:
   - https://docs.cohere.com/changelog/2025-07-31-command-a-vision
   - https://huggingface.co/CohereLabs/command-a-vision-07-2025

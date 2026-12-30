@@ -1,9 +1,9 @@
 import { readFileSync } from "node:fs";
 import { createContext, runInContext } from "node:vm";
 import { describe, expect, it } from "vitest";
+import { makeModel } from "./fixture";
 
-const catalog = JSON.parse(readFileSync(new URL("../src/generated/models.json", import.meta.url), "utf8"));
-const base = catalog.find(m => m.id === "claude-sonnet-5");
+const base = makeModel();
 const day = n => new Date(Date.UTC(2026, 0, 1 + n)).toISOString().slice(0, 10);
 function chain(gaps, overrides = {}) {
   let offset = 0;
@@ -13,9 +13,9 @@ function chain(gaps, overrides = {}) {
       dates: { announced: day(offset), ga: day(offset), deprecated: null, retired: null }, ...overrides };
   });
 }
-function load(records, today = "2026-10-12") {
+function load(records, today = "2026-10-12", lang) {
   const window = { __CHRONICLE_MODELS__: records };
-  const context = createContext({ window, URL, URLSearchParams });
+  const context = createContext({ window, URL, URLSearchParams, document: lang && { documentElement: { lang } } });
   for (const file of ["chronicle.js", "chronicle-forecast.js", "chronicle-route.js"]) {
     runInContext(readFileSync(new URL(`../public/graph-v2/${file}`, import.meta.url), "utf8"), context);
   }
@@ -25,6 +25,28 @@ function load(records, today = "2026-10-12") {
 }
 
 describe("release forecasts", () => {
+  it("localizes the forecast window, the passed reference day and the expired estimate", () => {
+    const { view, mc } = load(chain([10, 30, 50]), day(95), "en");
+    expect(view().available[0]).toMatchObject({ status: "Before the estimated window", target: day(120) });
+    mc.today = day(121);
+    expect(view().available[0]).toMatchObject({
+      status: "Within the estimated window", remainingWindow: `${day(121)} — ${day(130)}`,
+      note: expect.stringContaining("1 day ago"),
+    });
+    mc.today = day(131);
+    expect(view().overdue[0]).toMatchObject({ status: "Window passed", remainingWindow: null });
+    expect(JSON.stringify(view())).not.toMatch(/\p{Script=Han}/u);
+  });
+
+  it("does not forecast a successor for a standalone record with channel-specific retirement dates", () => {
+    const review = { zh: "各渠道下线日期不同", en: "Retirement dates vary by channel." };
+    const { view } = load(chain([], { review }), day(60), "en");
+    expect(view()).toMatchObject({ available: [], overdue: [], ended: 0 });
+    expect(view().insufficient[0]).toMatchObject({ count: 0, reason: expect.stringContaining("No usable intervals") });
+    const datedChain = load(chain([10, 30, 50], { review }), day(95), "en");
+    expect(datedChain.view().available).toHaveLength(1);
+  });
+
   it("projects the last five direct announcement intervals with median and interquartile range", () => {
     const records = chain([90, 10, 20, 30, 40, 50]);
     // GA delays must not change the announcement cadence.

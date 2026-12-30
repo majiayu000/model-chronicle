@@ -41,6 +41,9 @@ benchmarks:
 highlights:
   - 基于 GLM-4-9B 加入视觉理解，支持 1120 × 1120 图像和中英双语多轮对话
   - 9B 是语言基座规模，官方权重仓库列出的完整模型约为 14B
+languages:
+  codes: [zh, en]
+  source: "https://huggingface.co/zai-org/glm-4v-9b"
 sources:
   - https://github.com/zai-org/GLM-4
   - https://www.zhipuai.cn/zh/news/86

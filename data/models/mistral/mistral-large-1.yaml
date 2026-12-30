@@ -32,6 +32,9 @@ benchmarks:
       harness: 首发公告图 4，pass@1
 highlights:
   - 首代 Large 面向企业对话，支持 32K 上下文、函数调用和 JSON 输出
+languages:
+  codes: [en, fr, it, de, es]
+  source: "https://mistral.ai/news/mistral-large/"
 sources:
   - https://mistral.ai/news/mistral-large/
   - https://docs.mistral.ai/resources/release-notes/2024-02-26-mistral-large-and-mistral-small-api-endpoints

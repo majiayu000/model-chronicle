@@ -47,6 +47,9 @@ highlights:
   - 正式版总参数为 34B，单个 token 激活 3B，保留 512K 上下文
   - 40 层分成 10 组，每组由 3 层线性注意力和 1 层稀疏注意力组成
   - 正式版可用 none 或 minimal 关闭推理，预览版请求也会转入正式版
+languages:
+  codes: [en, ko, ja]
+  source: "https://console.upstage.ai/docs/models/history"
 sources:
   - https://www.upstage.ai/blog/en/solar-mini-4-5
   - https://console.upstage.ai/docs/models/solar-mini-4-5

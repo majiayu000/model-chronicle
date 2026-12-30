@@ -65,8 +65,12 @@ benchmarks:
 highlights:
   - 从更大的教师模型蒸馏，预训练数据约 8 万亿 token
   - 以分组查询注意力交替处理 4,096 token 局部窗口和 8,192 token 全局窗口
+languages:
+  codes: [en]
+  source: "https://docs.cloud.google.com/gemini/platform/models/google-models#languages-gemma"
 sources:
   - https://blog.google/innovation-and-ai/technology/developers-tools/google-gemma-2/
+  - "https://docs.cloud.google.com/gemini/platform/models/google-models#languages-gemma"
   - https://gemma.ai/models/gemma-2/
   - https://arxiv.org/html/2408.00118v1
   - https://arxiv.org/html/2503.19786v1

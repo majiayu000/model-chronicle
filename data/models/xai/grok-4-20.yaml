@@ -37,8 +37,12 @@ highlights:
   - 2 月以 Grok 4.2 名称开启产品公测，3 月 10 日以 Grok 4.20 上线 API
   - 支持图文输入和工具调用，另有多智能体研究端点
   - 百万 token 窗口取自原厂推理版 API 模型卡
+languages:
+  codes: [en, zh, ar, hi, es]
+  source: "https://data.x.ai/2026-04-07-grok-4-20-model-card.pdf"
 sources:
   - https://docs.grok.com/developers/release-notes
+  - "https://data.x.ai/2026-04-07-grok-4-20-model-card.pdf"
   - https://docs.grok.com/developers/models/grok-4.20
   - https://docs.grok.com/developers/model-capabilities/text/multi-agent
   - https://docs.grok.com/developers/files

@@ -50,6 +50,9 @@ benchmarks:
 highlights:
   - Granite 3.0 的 8B 稠密指令模型，采用分组查询注意力，支持检索问答和工具调用
   - IBM 于 2026 年 2 月 22 日从 watsonx.ai 多租户服务撤下 ibm/granite-3-8b-instruct，建议迁移至 Granite 4.0-H-Small，公开权重仍可下载
+languages:
+  codes: [en, de, es, fr, ja, pt, ar, cs, it, ko, nl, zh]
+  source: "https://huggingface.co/ibm-granite/granite-3.0-8b-instruct"
 sources:
   - https://www.ibm.com/new/announcements/ibm-granite-3-0-open-state-of-the-art-enterprise-models
   - https://huggingface.co/ibm-granite/granite-3.0-8b-instruct

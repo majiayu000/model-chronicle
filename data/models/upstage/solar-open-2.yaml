@@ -60,6 +60,9 @@ highlights:
   - 48 层混合注意力网络中只有 12 层保留键值缓存，上下文扩至 1M
   - 支持高强度推理和直接回答两种模式，适合文档分析、代码和工具调用
   - 7 月 8 日开放小范围测试，7 月 22 日发布权重，8 月 12 日停止测试 API，权重仍可获取
+languages:
+  codes: [en, ko, ja]
+  source: "https://console.upstage.ai/docs/models/history"
 sources:
   - https://huggingface.co/upstage/Solar-Open2-250B
   - https://huggingface.co/upstage/Solar-Open2-250B/blob/main/config.json

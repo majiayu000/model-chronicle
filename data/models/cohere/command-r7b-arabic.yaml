@@ -27,6 +27,9 @@ benchmarks: []
 highlights:
   - 为现代标准阿拉伯语和英语优化，可减少回答中无意的语言切换
   - 模型卡列出约 70 亿个 Transformer 参数和 10 亿个嵌入参数
+languages:
+  codes: [ar, en]
+  source: "https://huggingface.co/CohereLabs/c4ai-command-r7b-arabic-02-2025"
 sources:
   - https://cohere.com/blog/command-r7b-arabic
   - https://docs.cohere.com/changelog/command-r7b-arabic

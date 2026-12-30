@@ -71,8 +71,12 @@ benchmarks:
 highlights:
   - 支持动态思考预算，稳定版合并思考与非思考两档输出价格
   - Google AI Studio 于 2026 年 11 月 2 日移除该选项，12 月 1 日起 Gemini API 旧端点转到 Gemini 3.5 Flash-Lite，按目标型号计费
+languages:
+  codes: [af, sq, am, ar, hy, as, az, eu, be, bn, bs, bg, ca, ceb, zh, co, hr, cs, da, dv, nl, en, eo, et, fil, fi, fr, fy, gl, ka, de, el, gu, ht, ha, haw, he, hi, hmn, hu, is, ig, id, ga, it, ja, jv, kn, kk, km, ko, kri, ku, ky, lo, la, lv, lt, lb, mk, mg, ms, ml, mt, mi, mr, mni, mn, my, ne, no, ny, or, ps, fa, pl, pt, pa, ro, ru, sm, gd, sr, st, sn, sd, si, sk, sl, so, es, su, sw, sv, tg, ta, te, th, tr, uk, ur, ug, uz, vi, cy, xh, yi, yo, zu]
+  source: "https://docs.cloud.google.com/gemini/platform/models/google-models#languages-gemini"
 sources:
   - https://blog.google/products-and-platforms/products/gemini/gemini-2-5-flash-preview/
+  - "https://docs.cloud.google.com/gemini/platform/models/google-models#languages-gemini"
   - https://blog.google/products-and-platforms/products/gemini/gemini-2-5-model-family-expands/
   - https://ai.google.dev/gemini-api/docs/models/gemini-2.5-flash
   - https://developers.googleblog.com/gemini-2-5-thinking-model-updates/

@@ -43,6 +43,9 @@ benchmarks: []
 highlights:
 - 支持开放式生成、对话和检索增强生成，首发时另有 30 多种语言可供预览
 - AWS 发布文章给出的上下文为 8,192 个 token，实际生成长度还受输入占用影响
+languages:
+  codes: [en]
+  source: "https://aws.amazon.com/about-aws/whats-new/2023/11/amazon-titan-models-express-lite-bedrock/"
 sources:
 - https://docs.aws.amazon.com/nova/latest/userguide/additional-resources.html
 - https://docs.aws.amazon.com/bedrock/latest/userguide/model-parameters-titan-text.html

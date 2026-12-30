@@ -42,6 +42,9 @@ benchmarks:
 highlights:
   - 在 Microsoft Ignite 2023 公布，12 月 12 日进入 Azure AI Studio 模型目录
   - 基于合成数据与网页语料训练的 2.7B 基础模型，未进行指令微调
+languages:
+  codes: [en]
+  source: "https://huggingface.co/microsoft/phi-2"
 sources:
   - https://www.microsoft.com/en-us/research/blog/phi-2-the-surprising-power-of-small-language-models/
   - https://news.microsoft.com/ignite-2023-book-of-news/

@@ -36,6 +36,9 @@ benchmarks: []
 highlights:
   - 首批 La Plateforme 的 mistral-tiny 端点实际使用本版指令权重
   - 上下文扩展至 32K，基础版在次年 3 月另行公开
+languages:
+  codes: [en]
+  source: "https://mistral.ai/news/la-plateforme/"
 sources:
   - https://docs.mistral.ai/models/mistral-7b-0-2
   - https://mistral.ai/news/la-plateforme/

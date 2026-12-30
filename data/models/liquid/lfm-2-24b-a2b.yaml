@@ -43,6 +43,9 @@ highlights:
   - 公开可下载的早期权重，面向内存受限的设备端应用
   - 64 个专家中每个 token 路由到 4 个，激活参数为 2.3B
   - Liquid 已停止维护，权重仍可下载，官方建议使用 LFM2.5-24B-A2B
+languages:
+  codes: [en, ar, zh, fr, de, ja, ko, es, pt]
+  source: "https://huggingface.co/LiquidAI/LFM2-24B-A2B"
 sources:
   - https://www.liquid.ai/blog/lfm2-24b-a2b
   - https://huggingface.co/LiquidAI/LFM2-24B-A2B

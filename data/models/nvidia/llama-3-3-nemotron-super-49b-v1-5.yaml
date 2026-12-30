@@ -54,6 +54,9 @@ benchmarks:
       reasoning_effort: 开启推理
 highlights:
   - 沿用 49B 架构，继续后训练以改进数学、代码生成和面向工具的推理
+languages:
+  codes: [en, de, fr, it, pt, hi, es, th]
+  source: "https://huggingface.co/nvidia/Llama-3_3-Nemotron-Super-49B-v1_5"
 sources:
   - https://huggingface.co/nvidia/Llama-3_3-Nemotron-Super-49B-v1_5
   - https://huggingface.co/nvidia/Llama-3_3-Nemotron-Super-49B-v1_5/blob/main/config.json
