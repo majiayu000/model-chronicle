@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { createContext, runInContext } from "node:vm";
 import { describe, expect, it } from "vitest";
+import { catalogDocument } from "./fixture";
 
 const catalog = JSON.parse(readFileSync(new URL("../src/generated/models.json", import.meta.url), "utf8"));
 const base = catalog.find(m => m.id === "gpt-4o");
@@ -15,7 +16,7 @@ function load(records = catalog, initialStorage) {
     location: { hash: "#/timeline" }, addEventListener() {}, removeEventListener() {} };
   window.history = { pushState: (_a, _b, hash) => window.location.hash = hash, replaceState: (_a, _b, hash) => window.location.hash = hash };
   const focused = [];
-  const context = createContext({ window, URL, URLSearchParams, document: { querySelector: selector => ({ focus(options) { focused.push({ selector, options }); } }) },
+  const context = createContext({ window, URL, URLSearchParams, document: { ...catalogDocument(), querySelector: selector => ({ focus(options) { focused.push({ selector, options }); } }) },
     React: { Component: class {}, createElement(tag, props, ...children) { return { tag, props, children }; } },
     DCLogic: class { setState(p, callback) { this.state = { ...this.state, ...p }; callback?.(); } } });
   for (const name of ["chronicle.js", "catalog-tools.js", "chronicle-timeline.js", "chronicle-visibility.js", "chronicle-route.js", "chronicle-forecast.js", "chronicle-vm.js", "chronicle-inspect.js", "chronicle-ext.js", "chronicle-ext2.js"]) {

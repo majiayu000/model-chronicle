@@ -294,17 +294,12 @@
   let languageNames;
   const fmtLanguages = (languages) => {
     if (!languages?.codes.length) return unknown;
-    languageNames ??= new Intl.DisplayNames(en ? "en" : "zh-CN", {
-      type: "language",
-    });
+    // Use the finder's labels even when the browser ships a smaller ICU locale.
+    languageNames ??= JSON.parse(
+      document.getElementById("language-names").textContent,
+    );
     return languages.codes
-      .map((code) => {
-        // Some browser ICU releases fold these into Filipino and Akan.
-        if (code === "tl") return t("他加禄语", "Tagalog");
-        if (code === "tw") return t("契维语", "Twi");
-        if (code === "kri") return t("克里奥语", "Krio");
-        return languageNames.of(code);
-      })
+      .map((code) => languageNames[code])
       .join(t("、", ", "));
   };
   const fmtDays = (n) => t(n + " 天", n + (n === 1 ? " day" : " days"));

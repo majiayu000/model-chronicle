@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import type { Model } from "../src/lib/schema";
 
 type Overrides = Omit<Partial<Model>, "dates" | "specs"> & {
@@ -32,5 +33,16 @@ export function makeModel(o: Overrides = {}): Model {
       pricing: { input_per_mtok: null, output_per_mtok: null },
       ...specs,
     },
+  };
+}
+
+// Match the language data embedded in each homepage by Vite.
+export function catalogDocument(lang = "zh-CN") {
+  const file = lang === "en" ? "languages.en.json" : "languages.json";
+  return {
+    documentElement: { lang },
+    getElementById: (id: string) => id === "language-names"
+      ? { textContent: readFileSync(new URL("../src/generated/" + file, import.meta.url), "utf8") }
+      : null,
   };
 }

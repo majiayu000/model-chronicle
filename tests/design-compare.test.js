@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { createContext, runInContext } from "node:vm";
 import { describe, expect, it } from "vitest";
 import { parse } from "yaml";
-import { makeModel } from "./fixture";
+import { catalogDocument, makeModel } from "./fixture";
 
 function load(extra = []) {
   const records = ["anthropic/claude-opus-4", "anthropic/claude-sonnet-4", "openai/gpt-5-mini", "openai/gpt-5-nano", "openai/gpt-4o", ...extra]
@@ -12,7 +12,7 @@ function load(extra = []) {
 
 function runtime(records, lang) {
   const window = { __CHRONICLE_MODELS__: records, scrollTo() {} };
-  const context = createContext({ window, URL, URLSearchParams, document: lang && { documentElement: { lang } } });
+  const context = createContext({ window, URL, URLSearchParams, document: catalogDocument(lang) });
   for (const name of ["catalog-tools.js", "chronicle.js", "chronicle-route.js", "chronicle-ext2.js", "chronicle-inspect.js", "chronicle-ext.js"]) {
     runInContext(readFileSync(new URL("../public/graph-v2/" + name, import.meta.url), "utf8"), context);
   }

@@ -206,8 +206,9 @@ ${actions}<script type="application/ld+json">${JSON.stringify(breadcrumb).replac
 <details class="vendor-jump"><summary>${t(`跳到厂商 · ${groups.length} 家`, `Jump to a vendor · ${groups.length} vendors`)}</summary><p class="actions">${groups.map(g => `<a href="#vendor-${g.vendor}">${escape(vendorName(g.vendor, en))}</a>`).join("")}</p></details>${list}`;
   writeFileSync(join(out, "index.html"), layout(indexTitle, intro, `${home}model/`, index));
   const latest = models.map(m => m.verified_at).filter(d => d.length === 10).sort().at(-1) ?? "";
-  const discovery = buildDiscovery(models, out, layout, today, en);
-  return [...discovery, { url: home, date: latest }, { url: `${home}model/`, date: latest },
+  const { urls, labels } = buildDiscovery(models, out, layout, today, en);
+  writeFileSync(join(root, "src/generated", t("languages.json", "languages.en.json")), JSON.stringify(labels));
+  return [...urls, { url: home, date: latest }, { url: `${home}model/`, date: latest },
     ...models.map(m => ({ url: `${home}model/${m.id}.html`, date: m.verified_at }))];
 }
 

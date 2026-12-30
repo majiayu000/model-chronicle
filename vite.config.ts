@@ -49,12 +49,14 @@ export default defineConfig({
           { "@type": "DataDownload", encodingFormat: "text/csv", contentUrl: `${url}dataset/models.csv` },
         ],
       };
+      const labels = readFileSync(new URL(en ? "./src/generated/languages.en.json" : "./src/generated/languages.json", import.meta.url), "utf8");
       return html.replace("<!-- SITE_METADATA -->", `<link id="catalog-data" rel="preload" as="fetch" href="./${catalogPath(en)}" crossorigin="anonymous">
 <link rel="canonical" href="${escapeHtml(url)}">
 ${languageLinks()}
 <link rel="alternate" type="application/rss+xml" title="${en ? "Model releases" : "模型发布"}" href="${escapeHtml(url)}releases.xml">
 <link rel="alternate" type="application/rss+xml" title="${en ? "Record reviews" : "记录复核"}" href="${escapeHtml(url)}updates.xml">
 ${socialMeta(title, dataset.description, url, en)}
+<script type="application/json" id="language-names">${labels.replaceAll("<", "\\u003c")}</script>
 <script type="application/ld+json">${JSON.stringify(dataset).replaceAll("<", "\\u003c")}</script>
 <script defer src="${en ? "../" : "./"}graph-v2/locale.js?v=${runtimeVersion}"></script>`);
     },
