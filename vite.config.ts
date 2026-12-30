@@ -50,7 +50,7 @@ export default defineConfig({
         ],
       };
       const labels = readFileSync(new URL(en ? "./src/generated/languages.en.json" : "./src/generated/languages.json", import.meta.url), "utf8");
-      return html.replace("<!-- SITE_METADATA -->", `<link id="catalog-data" rel="preload" as="fetch" href="./${catalogPath(en)}" crossorigin="anonymous">
+      return html.replace("<!-- SITE_METADATA -->", `<meta id="catalog-data" content="./${catalogPath(en)}">
 <link rel="canonical" href="${escapeHtml(url)}">
 ${languageLinks()}
 <link rel="alternate" type="application/rss+xml" title="${en ? "Model releases" : "模型发布"}" href="${escapeHtml(url)}releases.xml">

@@ -268,6 +268,7 @@ button,input,select{accent-color:#d4f53c}
 .form-grid button:not(:disabled):hover,.card:hover,.pick:hover{border-color:#d4f53c}
 button:disabled{cursor:not-allowed}
 .form-grid input:not([type=checkbox]),.form-grid select{width:100%;min-width:0}
+.form-grid select{overflow:hidden;text-overflow:ellipsis}
 #finder .finder-more,#finder>.actions,#finder .finder-checks{grid-column:1/-1}
 .finder-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px;margin-top:14px}
 .finder-more{border-block:1px solid #30323a;padding-block:12px;font-size:14px}

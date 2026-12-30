@@ -10,6 +10,31 @@
       content="有来源的大模型发布时间线、规格、价格观测与同条件基准对照。"
     />
     <!-- SITE_METADATA -->
+    <script>
+      (() => {
+        // Resolve a saved language before requesting the catalog for a fresh visit.
+        if (
+          document.documentElement.lang === "zh-CN" &&
+          !location.search &&
+          !location.hash &&
+          !document.referrer.startsWith(location.origin + "/")
+        ) {
+          try {
+            if (localStorage.getItem("model-chronicle.locale") === "en") {
+              window.__CHRONICLE_CATALOG__ = null;
+              location.replace(new URL("./en/", location.href));
+              return;
+            }
+          } catch {
+            // Manual switching also works without storage.
+          }
+        }
+        // Start one request here. WebKit can download a fetch preload twice.
+        window.__CHRONICLE_CATALOG__ = fetch(
+          document.getElementById("catalog-data").content,
+        ).catch((error) => error);
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
