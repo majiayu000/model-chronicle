@@ -78,6 +78,7 @@ const descending = (models: Model[]) => models.slice().sort((a, b) => releaseDat
 // ICU aliases differ by platform. Keep each of the distinct source language codes selectable.
 export function languageNames(en: boolean) {
   const names = new Intl.DisplayNames(en ? "en" : "zh-CN", { type: "language" });
+  const labels = new Map<string, string>();
   return (code: string) => {
     if (code === "tl") return en ? "Tagalog" : "他加禄语";
     if (code === "tw") return en ? "Twi" : "契维语";
@@ -85,7 +86,13 @@ export function languageNames(en: boolean) {
     // The Linux build's ICU lacks Chinese names for these two CLDR entries.
     if (!en && code === "lmo") return "伦巴第语";
     if (!en && code === "szl") return "西里西亚语";
-    return names.of(code) ?? code;
+    // The finder and model pages reuse language codes across many records.
+    let label = labels.get(code);
+    if (label === undefined) {
+      label = names.of(code) ?? code;
+      labels.set(code, label);
+    }
+    return label;
   };
 }
 const languageList = (m: Model, names: ReturnType<typeof languageNames>, en: boolean) =>
