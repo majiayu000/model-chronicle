@@ -7,8 +7,7 @@ import { catalogDocument, makeModel } from "./fixture";
 const records = JSON.parse(readFileSync(new URL("../src/generated/models.json", import.meta.url), "utf8"));
 function load(lang, models = records) {
   const window = { __CHRONICLE_MODELS__: models, scrollTo() {} };
-  const context = createContext({ window, URL, URLSearchParams, document: catalogDocument() });
-  if (lang) context.document = { documentElement: { lang } };
+  const context = createContext({ window, URL, URLSearchParams, document: catalogDocument(lang) });
   for (const file of ["catalog-tools.js", "chronicle.js", "chronicle-vm.js", "chronicle-route.js", "chronicle-ext.js", "chronicle-ext2.js"]) runInContext(readFileSync(new URL(`../public/graph-v2/${file}`, import.meta.url), "utf8"), context);
   return { mc: window.MC, tools: window.MCCatalog, context };
 }
@@ -343,8 +342,8 @@ it("keeps launch pricing separate from individually dated estimates", () => {
   expect(tools.priceOptions({ ...partial, price_history: [] })).toEqual([]);
 });
 
-it("preserves the comparison order when opening the usage calculator", () => {
-  const { mc } = load();
+it.each(["zh-CN", "en"])("preserves the comparison order when opening the usage calculator in %s", lang => {
+  const { mc } = load(lang);
   const selected = mc.models.slice(0, 4).map(m => m.id).reverse();
   const link = cmp => mc.ext2({ ...mc.initState(), view: "compare", cmp }, () => {}).cp.priceHref;
   expect(link(selected)).toBe("./model/calculator.html?cmp=" + selected.join(","));
