@@ -81,57 +81,26 @@
         color: #d4f53c;
       }
       .site-loading-animation {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 20px;
+        display: grid;
+        justify-items: center;
+        width: min(100%, 392px);
+        gap: 16px;
       }
-      .site-loading-track {
-        position: relative;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        width: 144px;
-        height: 24px;
-        overflow: hidden;
-      }
-      .site-loading-track::before,
-      .site-loading-track::after {
-        content: "";
-        position: absolute;
-        inset: 50% 4px auto;
-        height: 1px;
-        background: #30332a;
-      }
-      .site-loading-track::after {
-        background: linear-gradient(90deg, transparent, #d4f53c, transparent);
-        animation: site-loading-sweep 1.6s ease-in-out infinite;
-      }
-      .site-loading-track span {
-        position: relative;
-        width: 8px;
-        height: 8px;
-        border-radius: 50%;
-        background: #d4f53c;
-        opacity: 0.25;
-        animation: site-loading-pulse 1.6s ease-in-out infinite;
-      }
-      .site-loading-track span:nth-child(2) {
-        animation-delay: 160ms;
-      }
-      .site-loading-track span:nth-child(3) {
-        animation-delay: 320ms;
-      }
-      .site-loading-track span:nth-child(4) {
-        animation-delay: 480ms;
-      }
-      .site-loading-track span:nth-child(5) {
-        animation-delay: 640ms;
+      .site-loading-animation svg {
+        display: block;
+        width: 100%;
       }
       .site-loading-title {
-        color: #9a9ca3;
-        font-size: 12px;
-        letter-spacing: 0.2em;
+        color: #ecebe6;
+        font:
+          600 18px/1.4 system-ui,
+          sans-serif;
+        letter-spacing: 0.12em;
+        text-indent: 0.12em;
+      }
+      .site-loading-title:lang(en) {
+        letter-spacing: -0.02em;
+        text-indent: 0;
       }
       #site-loading:not([data-state="error"]) #site-loading-message {
         position: absolute;
@@ -146,42 +115,62 @@
       #site-loading[data-state="error"] .site-loading-animation {
         display: none;
       }
-      @keyframes site-loading-sweep {
-        from {
-          transform: translateX(-100%);
-        }
-        to {
-          transform: translateX(100%);
-        }
-      }
-      @keyframes site-loading-pulse {
-        0%,
-        60%,
-        100% {
-          opacity: 0.25;
-          transform: scale(0.75);
-        }
-        30% {
-          opacity: 1;
-          transform: scale(1);
-        }
-      }
       @keyframes site-reveal {
         from {
-          opacity: 0;
-        }
-        to {
-          opacity: 1;
+          opacity: 0.6;
         }
       }
       @media (prefers-reduced-motion: reduce) {
-        .site-loading-track::after,
-        .site-loading-track span,
         html[data-app-ready] #dc-root {
           animation: none;
         }
-        .site-loading-track::after {
-          display: none;
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .loading-rails path {
+          stroke-dasharray: 160;
+          animation: draw-rail 900ms cubic-bezier(0.3, 0, 0.2, 1) backwards;
+        }
+        .loading-nodes path {
+          animation: light-node 320ms ease-out var(--delay) backwards;
+        }
+        .loading-source {
+          animation: emit-signal 1.8s ease-in-out infinite;
+        }
+        .loading-signal {
+          animation: send-signal 1.8s ease-in-out 260ms infinite both;
+        }
+        @keyframes draw-rail {
+          from {
+            stroke-dashoffset: 160;
+          }
+        }
+        @keyframes light-node {
+          from {
+            opacity: 0;
+          }
+        }
+        @keyframes emit-signal {
+          20% {
+            fill: #bedb40;
+          }
+          45% {
+            fill: #33363c;
+          }
+        }
+        @keyframes send-signal {
+          0% {
+            stroke-dashoffset: 18;
+            opacity: 0;
+          }
+          20%,
+          55% {
+            opacity: 1;
+          }
+          80%,
+          100% {
+            stroke-dashoffset: -160;
+            opacity: 0;
+          }
         }
       }
     </style>
@@ -190,9 +179,66 @@
   <body>
     <div id="site-loading" class="site-loading" role="status">
       <div class="site-loading-animation" aria-hidden="true">
-        <div class="site-loading-track">
-          <span></span><span></span><span></span><span></span><span></span>
-        </div>
+        <svg viewBox="0 0 392 88" fill="none" focusable="false">
+          <g class="loading-rails" stroke-width="1.5">
+            <path stroke="#49504a" d="M164 44H6 M228 44H386" />
+            <path
+              stroke="#35444b"
+              d="M164 29H145C123 29 127 10 105 10H54 M228 59H247C269 59 265 78 287 78H338"
+            />
+            <path
+              stroke="#3d3b4d"
+              d="M164 59H155C133 59 137 78 115 78H94 M228 29H237C259 29 255 10 277 10H298"
+            />
+          </g>
+          <path
+            class="loading-signal"
+            d="M164 44H6 M228 44H386"
+            stroke="#d4f53c"
+            stroke-width="2"
+            stroke-dasharray="18 160"
+            opacity="0"
+          />
+          <g class="loading-nodes">
+            <path
+              style="--delay: 180ms"
+              fill="#d4f53c"
+              d="M124 40h8v8h-8z M260 40h8v8h-8z"
+            />
+            <path
+              style="--delay: 330ms"
+              fill="#ae9cf8"
+              d="M91 75h6v6h-6z M295 7h6v6h-6z"
+            />
+            <path
+              style="--delay: 440ms"
+              fill="#52c4cf"
+              d="M50 6h8v8h-8z M334 74h8v8h-8z"
+            />
+            <path
+              style="--delay: 560ms"
+              fill="#8e938b"
+              d="M72 41h6v6h-6z M314 41h6v6h-6z"
+            />
+            <path
+              style="--delay: 690ms"
+              fill="#555961"
+              d="M4 42h4v4H4z M384 42h4v4h-4z"
+            />
+          </g>
+          <g transform="translate(172 20) scale(2)">
+            <path
+              fill="#d4f53c"
+              d="M2 2h5v5H2zM17 2h5v5h-5zM9.5 9.5h5v5h-5zM2 17h5v5H2zM9.5 17h5v5h-5z"
+            />
+            <path fill="#33363c" d="M9.5 2h5v5h-5zM17 17h5v5h-5z" />
+            <path
+              class="loading-source"
+              fill="#33363c"
+              d="M2 9.5h5v5H2zM17 9.5h5v5h-5z"
+            />
+          </g>
+        </svg>
         <span class="site-loading-title">模型编年史</span>
       </div>
       <p id="site-loading-message">正在加载模型编年史…</p>
